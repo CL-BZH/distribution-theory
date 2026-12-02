@@ -1,0 +1,105 @@
+% Solutions to the exercises of Chapter 16 (The Laplace Transform of Distributions)
+\solchapter{ch:laplace}{The Laplace Transform of Distributions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{laplace:exr:trig}
+By Example~\ref*{book-laplace:ex:basic}, $\Lap(\Heav\e^{\pm\iu\omega x})(s)=
+1/(s\mp\iu\omega)$ for $\operatorname{Re}s>0$. Since $\cos\omega x=\frac12
+(\e^{\iu\omega x}+\e^{-\iu\omega x})$ and $\sin\omega x=\frac1{2\iu}
+(\e^{\iu\omega x}-\e^{-\iu\omega x})$, linearity gives, for
+$\operatorname{Re}s>0$,
+\[
+  \Lap(\Heav\cos\omega x)(s)=\frac12\Bigl(\frac1{s-\iu\omega}+\frac1{s+\iu
+  \omega}\Bigr)=\frac s{s^2+\omega^2},\qquad
+  \Lap(\Heav\sin\omega x)(s)=\frac\omega{s^2+\omega^2}.
+\]
+For Example~\ref*{book-laplace:ex:oscillator}: $P(D)=D^2+\omega^2$, so $c_2=1$,
+$c_1=0$, $c_0=\omega^2$, and $q(s)=c_1y_0+c_2(sy_0+y_1)=sy_0+y_1$.
+Theorem~\ref*{book-laplace:thm:ivp} gives $\Lap(\Heav y)=(\Lap f+sy_0+y_1)/
+(s^2+\omega^2)$. On the other hand, from the formula for $y$,
+Theorem~\ref*{book-laplace:thm:convolution} and the transforms above,
+\[
+  \Lap(\Heav y)=\Lap f\cdot\frac1{s^2+\omega^2}+y_0\frac s{s^2+\omega^2}+
+  \frac{y_1}\omega\cdot\frac\omega{s^2+\omega^2},
+\]
+which is the same.
+
+% ---------------------------------------------------------------------
+\solution{laplace:exr:comb}
+Let $T=\sum_{k\ge0}\delta_k\in\Dpr_+$ (a locally finite sum).
+
+\emph{$0$ is admissible.} $T$ is a positive measure with
+$\int(1+\abs x)^{-2}\dd T=\sum_k(1+k)^{-2}<\infty$, so $T\in\Spr$
+(Proposition~\ref*{book-tempered:prop:examples}, part~3).
+
+\emph{No $a<0$ is admissible.} If $a<0$ and $U=\e^{-ax}T=\sum_k
+\e^{\abs a k}\delta_k$ were tempered, with $\abs{\pair U\varphi}\le Cq_m
+(\varphi)$, take a test function $\psi\ge0$ with $\psi(0)=1$, supported in
+$(-\frac12,\frac12)$, and $\varphi_k=\psi(\cdot-k)$. Then $\pair U{\varphi_k}
+=\e^{\abs ak}$ while $q_m(\varphi_k)\le(\frac32+k)^mq_m(\psi)$, a contradiction
+as $k\to\infty$. So the abscissa is $0$.
+
+\emph{The transform.} Let $\operatorname{Re}s>0$ and $0<a<\operatorname{Re}
+s$. The tempered distribution $\e^{-ax}T=\sum_k\e^{-ak}\delta_k$ acts on test
+functions by $\varphi\mapsto\sum_k\e^{-ak}\varphi(k)$; this formula is
+continuous on $\Ssp$ (it is bounded by $\sum_k\e^{-ak}\sup\abs\varphi$), so it
+is the pairing on $\Ssp$ as well. Hence
+\[
+  \Lap T(s)=\sum_{k\ge0}\e^{-ak}\theta(k)\e^{-(s-a)k}=\sum_{k\ge0}\e^{-sk}
+  =\frac1{1-\e^{-s}},
+\]
+a geometric series with ratio $\abs{\e^{-s}}=\e^{-\operatorname{Re}s}<1$.
+
+% ---------------------------------------------------------------------
+\solution{laplace:exr:not-transformable}
+$f=\Heav\e^{x^2}$ is locally integrable and vanishes on $(-\infty,0)$, so
+$T_f\in\Dpr_+$. Suppose $\e^{-ax}T_f\in\Spr$ for some $a$; it is $T_g$ with
+$g=\Heav\e^{x^2-ax}\ge0$, and $\abs{\int g\varphi}\le Cq_k(\varphi)$ for test
+functions. Let $\kappa$ be a test function with $0\le\kappa\le1$, $\kappa=1$
+on $[-1,1]$, $\kappa=0$ outside $[-2,2]$, and $\varphi_R=\kappa(\cdot/R)$ for
+$R\ge1$. Then $\abs{\varphi_R^{(j)}}\le R^{-j}\sup\abs{\kappa^{(j)}}\le\sup
+\abs{\kappa^{(j)}}$, and $\varphi_R$ vanishes for $\abs x>2R$, so
+$q_k(\varphi_R)\le(1+2R)^k\sum_{j\le k}\sup\abs{\kappa^{(j)}}$. Since $g\ge0$
+and $\varphi_R\ge\ind_{[-R,R]}$,
+\[
+  \int_{R-1}^R\e^{x^2-ax}\dd x\le\int g\varphi_R\le C'(1+2R)^k .
+\]
+For $R\ge2$, the left side is at least $\e^{(R-1)^2-\abs aR}$, which grows
+faster than any power of $R$: a contradiction. So $\Heav\e^{x^2}$ is not
+Laplace-transformable.
+
+% ---------------------------------------------------------------------
+\solution{laplace:exr:gamma-convolution}
+$Y_\alpha$ is locally integrable (since $\operatorname{Re}\alpha>0$),
+vanishes on $(-\infty,0)$ and, as in the proof of
+Theorem~\ref*{book-laplace:thm:abel}, is the sum of an $L^1$ function and a
+polynomially bounded one; so $0$ is admissible, and by
+Example~\ref*{book-laplace:ex:basic}, $\Lap Y_\alpha(s)=s^{-\alpha}$ for
+$\operatorname{Re}s>0$. By Theorem~\ref*{book-laplace:thm:convolution},
+$\Lap(Y_\alpha*Y_\beta)(s)=s^{-\alpha}s^{-\beta}=\exp(-(\alpha+\beta)
+\operatorname{Log}s)=\Lap Y_{\alpha+\beta}(s)$, so $Y_\alpha*Y_\beta=
+Y_{\alpha+\beta}$ by Corollary~\ref*{book-laplace:cor:inversion}.
+
+For the integral: by Example~\ref*{book-convolution:ex:functions} (after
+truncation), $Y_\alpha*Y_\beta$ is the function which, for $x>0$, equals
+\[
+  \frac1{\Gamma(\alpha)\Gamma(\beta)}\int_0^x(x-t)^{\alpha-1}t^{\beta-1}\dd t
+  =\frac{x^{\alpha+\beta-1}}{\Gamma(\alpha)\Gamma(\beta)}\int_0^1(1-u)^{
+  \alpha-1}u^{\beta-1}\dd u
+\]
+($t=xu$). This and $Y_{\alpha+\beta}(x)=x^{\alpha+\beta-1}/\Gamma(\alpha+
+\beta)$ are continuous on $(0,\infty)$ and equal almost everywhere, hence
+everywhere; at $x=1$,
+\[
+  \int_0^1t^{\alpha-1}(1-t)^{\beta-1}\dd t=\frac{\Gamma(\alpha)\Gamma(\beta)}
+  {\Gamma(\alpha+\beta)} .
+\]
+
+% ---------------------------------------------------------------------
+\solution{laplace:exr:growth}
+Suppose $\Lap T(s)=\e^{s^2}$ for $\operatorname{Re}s>b_0$. Take $b>\max(b_0,
+a_T)$. By Theorem~\ref*{book-laplace:thm:holomorphic} there are $C,k$ with
+$\abs{\Lap T(s)}\le C(1+\abs s)^k$ for $\operatorname{Re}s\ge b$. For real
+$s\ge b$ this says $\e^{s^2}\le C(1+s)^k$, which fails for large $s$.
