@@ -48,7 +48,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 **Part I — Distributions**
 
 1. Why Distributions? *(drafted)*
-2. Test Functions
+2. Test Functions *(drafted)*
 3. Distributions
 4. Derivatives of Distributions
 5. Convergence of Distributions
@@ -78,7 +78,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 **Appendices**
 
 A. Topological Vector Spaces
-B. The Integration Toolkit
+B. The Integration Toolkit *(drafted)*
 
 ## Concordance
 

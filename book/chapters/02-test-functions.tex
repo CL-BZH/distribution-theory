@@ -1,33 +1,1055 @@
-% Chapter 02: Test Functions -- not written yet
+% Chapter 2: Test Functions
 \chapter{Test Functions}
 \label{ch:test-functions}
-\chaptersubtitle{Smooth functions with compact support, and how to make them}
+\chaptersubtitle{Smooth functions with compact support, and how to make
+them}
 
-\begin{chapterplan}
+\begin{chapterintro}
+\Cref{ch:why-distributions} tested functions against $\Cc^1$ or $\Cc^2$
+functions, according to the number of derivatives to be moved. To move as
+many derivatives as we like, the test functions must be infinitely
+differentiable and vanish outside a compact set. It is not obvious that
+such functions exist: a polynomial that vanishes on an interval vanishes
+everywhere, and so does a convergent power series. This chapter builds
+them, shows that there are enough of them to approximate continuous and
+integrable functions, and introduces the tools that the rest of the book
+uses all the time: convolution, mollifiers, cut-off functions and
+partitions of unity. It ends with the convergence of sequences of test
+functions and with the du~Bois-Reymond lemma, which says that a locally
+integrable function is determined by its averages against test functions.
+
+You will learn:
 \begin{itemize}
-  \item multi-index notation; Leibniz's formula; Taylor's formula with
-        integral remainder
-  \item the function $\e^{-1/x}$; bump functions on balls;
-        $\Cc^\infty(\Omega)$ is not $\{0\}$
-  \item convolution of functions; differentiation under the integral sign;
-        mollifiers $\rho_\eps$ and their limits
-  \item cut-off functions equal to $1$ near a compact set; smooth partitions
-        of unity
-  \item density of $\Cc^\infty(\Omega)$ in $\Cc(\Omega)$ and in $L^p(\Omega)$,
-        $1\le p<\infty$
-  \item convergence of sequences in $\Dsp(\Omega)$, and why the supports must
-        stay in one compact set
-  \item the du~Bois-Reymond lemma: a locally integrable function that
-        integrates to zero against every test function vanishes almost
-        everywhere
+  \item multi-index notation, Leibniz's formula and Taylor's formula in
+        several variables;
+  \item the function $\e^{-1/t}$ and how it produces smooth functions
+        with compact support (bumps) and smooth steps;
+  \item convolution of a locally integrable function with a smooth
+        function with compact support, and why the result is smooth;
+  \item mollifiers, and the approximation of continuous, integrable and
+        $C^k$ functions by smooth ones;
+  \item cut-off functions and partitions of unity;
+  \item what it means for a sequence of test functions to converge;
+  \item the du~Bois-Reymond lemma.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:why-distributions}; open, closed and compact
+subsets of $\R^n$ (a subset of $\R^n$ is compact if and only if it is
+closed and bounded); partial derivatives and Schwarz's theorem on the
+symmetry of second derivatives; the results of \cref{ch:integration}
+(dominated convergence, integrals depending on a parameter, Fubini,
+$L^p$ spaces).}
+\end{chapterintro}
+
+Throughout the book, $\Omega$ denotes a non-empty open subset of $\R^n$,
+and functions take complex values.
+
+% =====================================================================
+\section{Multi-indices, Leibniz and Taylor}
+\label{test-functions:sec:multi-index}
+% =====================================================================
+
+Partial derivatives of high order in several variables are written with
+multi-indices.
+
+\begin{definition}[Multi-index notation]
+\label{test-functions:def:multi-index}
+A \emph{multi-index} is an $n$-tuple $\alpha=(\alpha_1,\dots,\alpha_n)$
+of non-negative integers. We write
+\[
+  \abs\alpha=\alpha_1+\dots+\alpha_n,\qquad
+  \alpha!=\alpha_1!\cdots\alpha_n!,\qquad
+  x^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}\quad(x\in\R^n),
+\]
+and, for a function $f$ that is $\abs\alpha$ times continuously
+differentiable,
+\[
+  \partial^\alpha f=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}f,
+  \qquad\partial_j=\frac{\partial}{\partial x_j}.
+\]
+For multi-indices $\alpha,\beta$ we write $\beta\le\alpha$ when
+$\beta_j\le\alpha_j$ for every $j$, and then
+$\binom\alpha\beta=\prod_{j=1}^n\binom{\alpha_j}{\beta_j}
+=\frac{\alpha!}{\beta!\,(\alpha-\beta)!}$. The multi-index with $1$ in
+position $j$ and $0$ elsewhere is $e_j$.
+\end{definition}
+
+The order in which the partial derivatives in $\partial^\alpha f$ are
+taken does not matter when $f\in C^{\abs\alpha}$: by Schwarz's theorem
+two partial derivatives of a $C^2$ function commute, and any order of
+the $\abs\alpha$ derivatives can be reached from any other by swapping
+neighbours. The number $\abs\alpha$ is the \emph{order} of the derivative.
+For $n=1$ a multi-index is just an integer $k\ge0$ and $\partial^kf$ is
+the $k$-th derivative $f^{(k)}$.
+
+\begin{example}
+\label{test-functions:ex:multi-index}
+In $\R^2$ take $\alpha=(2,1)$. Then $\abs\alpha=3$, $\alpha!=2!\,1!=2$,
+$x^\alpha=x_1^2x_2$ and $\partial^\alpha f=\partial_1^2\partial_2f$. The
+multi-indices $\beta\le\alpha$ are $(0,0),(1,0),(2,0),(0,1),(1,1),(2,1)$,
+and for instance $\binom{\alpha}{(1,1)}=\binom21\binom11=2$. For
+$f(x)=x^\alpha=x_1^2x_2$: $\partial_1f=2x_1x_2$,
+$\partial_1^2f=2x_2$, $\partial_1^2\partial_2f=2=\alpha!$.
+\end{example}
+
+\begin{proposition}[Leibniz's formula]
+\label{test-functions:prop:leibniz}
+Let $U\subset\R^n$ be open, $f,g\in C^k(U)$ and $\abs\alpha\le k$. Then
+\[
+  \partial^\alpha(fg)=\sum_{\beta\le\alpha}\binom\alpha\beta
+  \,\partial^\beta f\;\partial^{\alpha-\beta}g .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{One variable.} We show
+$\partial_j^m(fg)=\sum_{i=0}^m\binom mi\partial_j^if\,\partial_j^{m-i}g$
+for $m\le k$, by induction on $m$. For $m=0$ both sides are $fg$.
+If it holds for $m<k$, differentiate it with respect to $x_j$, using the
+product rule on each term:
+\[
+  \partial_j^{m+1}(fg)
+  =\sum_{i=0}^m\binom mi\bigl(\partial_j^{i+1}f\,\partial_j^{m-i}g
+  +\partial_j^{i}f\,\partial_j^{m+1-i}g\bigr).
+\]
+In the first sum put $i'=i+1$; the coefficient of
+$\partial_j^{i}f\,\partial_j^{m+1-i}g$ in the total is then
+$\binom m{i-1}+\binom mi=\binom{m+1}i$ for $1\le i\le m$ (Pascal's rule),
+and $1=\binom{m+1}{0}=\binom{m+1}{m+1}$ for $i=0$ and $i=m+1$. This is the
+formula for $m+1$.
+
+\emph{Several variables.} Apply the one-variable formula successively to
+$\partial_n^{\alpha_n}$, then $\partial_{n-1}^{\alpha_{n-1}}$, and so on.
+After $\partial_n^{\alpha_n}$:
+$\partial_n^{\alpha_n}(fg)=\sum_{\beta_n=0}^{\alpha_n}\binom{\alpha_n}
+{\beta_n}\partial_n^{\beta_n}f\,\partial_n^{\alpha_n-\beta_n}g$. Applying
+$\partial_{n-1}^{\alpha_{n-1}}$ to each product $\partial_n^{\beta_n}f\cdot
+\partial_n^{\alpha_n-\beta_n}g$ (both factors are $C^{k-\alpha_n}$) brings
+a sum over $\beta_{n-1}$ with coefficients $\binom{\alpha_{n-1}}
+{\beta_{n-1}}$, and so on. After the $n$ steps we have a sum over all
+$\beta\le\alpha$ of $\prod_j\binom{\alpha_j}{\beta_j}\,\partial^\beta f\,
+\partial^{\alpha-\beta}g$, which is the formula.
+\end{proof}
+
+\begin{proposition}[Taylor's formula with integral remainder]
+\label{test-functions:prop:taylor}
+Let $U\subset\R^n$ be open, $m\ge0$, $f\in C^{m+1}(U)$, and $a,h\in\R^n$
+such that the segment $\{a+th:0\le t\le1\}$ lies in $U$. Then
+\[
+  f(a+h)=\sum_{\abs\alpha\le m}\frac{\partial^\alpha f(a)}{\alpha!}\,h^\alpha
+  +\sum_{\abs\alpha=m+1}\frac{m+1}{\alpha!}\,h^\alpha
+  \int_0^1(1-t)^m\,\partial^\alpha f(a+th)\dd t .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: one variable.} Let $g\in C^{m+1}$ on an open interval
+containing $[0,1]$. We show
+\begin{equation}
+  \label{test-functions:eq:taylor-1d}
+  g(1)=\sum_{k=0}^m\frac{g^{(k)}(0)}{k!}
+  +\int_0^1\frac{(1-t)^m}{m!}\,g^{(m+1)}(t)\dd t
+\end{equation}
+by induction on $m$. For $m=0$ it is the fundamental theorem of calculus,
+$g(1)=g(0)+\int_0^1g'(t)\dd t$. If it holds for $m-1$ (and $g\in C^{m+1}$),
+integrate the remainder by parts, with $u=g^{(m)}$ and
+$v'=(1-t)^{m-1}/(m-1)!$, $v=-(1-t)^m/m!$:
+\begin{align*}
+  \int_0^1\frac{(1-t)^{m-1}}{(m-1)!}g^{(m)}(t)\dd t
+  &=\Bigl[-\frac{(1-t)^m}{m!}g^{(m)}(t)\Bigr]_0^1
+  +\int_0^1\frac{(1-t)^m}{m!}g^{(m+1)}(t)\dd t\\
+  &=\frac{g^{(m)}(0)}{m!}+\int_0^1\frac{(1-t)^m}{m!}g^{(m+1)}(t)\dd t,
+\end{align*}
+which turns the formula for $m-1$ into the formula for $m$.
+
+\emph{Step 2: derivatives along the segment.} Since $U$ is open and the
+segment is compact, $g(t)=f(a+th)$ is defined on an open interval
+containing $[0,1]$. We show that for $k\le m+1$,
+\begin{equation}
+  \label{test-functions:eq:chain}
+  g^{(k)}(t)=\sum_{j_1,\dots,j_k=1}^n\partial_{j_1}\cdots\partial_{j_k}
+  f(a+th)\,h_{j_1}\cdots h_{j_k}
+  =\sum_{\abs\alpha=k}\frac{k!}{\alpha!}\,\partial^\alpha f(a+th)\,h^\alpha .
+\end{equation}
+The first equality is proved by induction on $k$: for $k=0$ it is the
+definition of $g$, and the chain rule gives
+$\frac{\dd}{\dd t}\phi(a+th)=\sum_{j=1}^n\partial_j\phi(a+th)\,h_j$ for a
+$C^1$ function $\phi$, which, applied to
+$\phi=\partial_{j_1}\cdots\partial_{j_k}f$, adds one index $j_{k+1}$. For
+the second equality, group the terms of the sum according to the number
+of times each index $1,\dots,n$ occurs among $j_1,\dots,j_k$: a sequence
+$(j_1,\dots,j_k)$ in which $1$ occurs $\alpha_1$ times, \dots, $n$ occurs
+$\alpha_n$ times contributes $\partial^\alpha f(a+th)\,h^\alpha$ (the
+order of the derivatives does not matter, as $f\in C^{m+1}$), and the
+number of such sequences is the multinomial coefficient $k!/\alpha!$
+(choose the $\alpha_1$ positions of the index $1$ among $k$, then the
+$\alpha_2$ positions of $2$ among the $k-\alpha_1$ left, and so on:
+$\binom{k}{\alpha_1}\binom{k-\alpha_1}{\alpha_2}\cdots=\frac{k!}{\alpha!}$).
+
+\emph{Step 3.} Insert \eqref{test-functions:eq:chain} into
+\eqref{test-functions:eq:taylor-1d}. The term $g^{(k)}(0)/k!$ becomes
+$\sum_{\abs\alpha=k}\partial^\alpha f(a)h^\alpha/\alpha!$, and the
+remainder becomes
+$\int_0^1\frac{(1-t)^m}{m!}\sum_{\abs\alpha=m+1}\frac{(m+1)!}{\alpha!}
+\partial^\alpha f(a+th)h^\alpha\dd t$, which is the remainder of the
+statement since $(m+1)!/m!=m+1$.
+\end{proof}
+
+\begin{corollary}[Taylor estimate]
+\label{test-functions:cor:taylor-estimate}
+In the situation of \cref{test-functions:prop:taylor},
+\[
+  \Bigl|f(a+h)-\sum_{\abs\alpha\le m}\frac{\partial^\alpha f(a)}{\alpha!}
+  h^\alpha\Bigr|
+  \le\sum_{\abs\alpha=m+1}\frac{\abs{h^\alpha}}{\alpha!}\,
+  \sup_{0\le t\le1}\abs{\partial^\alpha f(a+th)} .
+\]
+\end{corollary}
+
+\begin{proof}
+Bound each remainder integral by
+$\int_0^1(1-t)^m\dd t\cdot\sup\abs{\partial^\alpha f(a+th)}$ and use
+$\int_0^1(1-t)^m\dd t=\frac1{m+1}$.
+\end{proof}
+
+% =====================================================================
+\section{Support, compact subsets and exhaustions}
+\label{test-functions:sec:support}
+% =====================================================================
+
+\begin{definition}[Support; compactly supported functions]
+\label{test-functions:def:support}
+The \emph{support} of a continuous function $f\colon\Omega\to\C$ is the
+closure in $\Omega$ of $\{x\in\Omega:f(x)\neq0\}$, written $\supp f$. For
+$k\in\{0,1,2,\dots\}\cup\{\infty\}$, $\Cc^k(\Omega)$ is the set of
+$f\in C^k(\Omega)$ whose support is a compact subset of $\Omega$. Elements
+of $\Cc^\infty(\Omega)$ are called \emph{test functions}. For a compact
+$K\subset\Omega$ we write $K\cc\Omega$ (``$K$ is a compact subset of
+$\Omega$''), and
+\[
+  C^\infty_K(\Omega)=\{\varphi\in\Cc^\infty(\Omega):\supp\varphi\subset K\}.
+\]
+\end{definition}
+
+The support is the smallest closed subset of $\Omega$ outside which $f$
+vanishes: $f$ vanishes on the open set $\Omega\setminus\supp f$, and if
+$f$ vanishes outside a closed set $A$ then $\{f\neq0\}\subset A$, so
+$\supp f\subset A$. In $\R$, this agrees with the recall at the start of
+\cref{ch:why-distributions}.
+
+\begin{pitfall}[Support relative to $\Omega$]
+The closure is taken in $\Omega$. For $\Omega=(0,1)$ and $f(x)=x(1-x)$,
+the support of $f$ is $(0,1)=\Omega$, which is closed in $\Omega$ but not
+compact, so $f\notin\Cc(\Omega)$, although $f$ vanishes at the end points.
+A function in $\Cc(\Omega)$ vanishes on a whole neighbourhood of the
+boundary of $\Omega$.
+\end{pitfall}
+
+For a set $A\subset\R^n$ and $x\in\R^n$, put
+$\operatorname{dist}(x,A)=\inf_{a\in A}\abs{x-a}$ (and
+$\operatorname{dist}(x,\emptyset)=+\infty$). It is $1$-Lipschitz in $x$:
+$\operatorname{dist}(x,A)\le\abs{x-y}+\operatorname{dist}(y,A)$ for all
+$x,y$, so it is continuous.
+
+\begin{lemma}[Compact subsets keep away from the boundary]
+\label{test-functions:lem:distance}
+Let $K\cc\Omega$ and $\Omega^c=\R^n\setminus\Omega$. Then
+$d=\inf_{x\in K}\operatorname{dist}(x,\Omega^c)>0$ (with $d=+\infty$ when
+$\Omega=\R^n$). For $0<r<d$, the set
+$K_r=\{x\in\R^n:\operatorname{dist}(x,K)\le r\}$ is a compact subset of
+$\Omega$.
+\end{lemma}
+
+\begin{proof}
+If $\Omega=\R^n$ there is nothing to prove for $d$. Otherwise $\Omega^c$
+is closed and non-empty, and for $x\in K$, $\operatorname{dist}(x,
+\Omega^c)>0$: if it were $0$ there would be $a_k\in\Omega^c$ with
+$a_k\to x$, and then $x\in\Omega^c$ since $\Omega^c$ is closed, a
+contradiction. The continuous function $x\mapsto\operatorname{dist}(x,
+\Omega^c)$ attains its minimum on the compact set $K$ (if $K\ne\emptyset$),
+so $d>0$. The set $K_r$ is closed (as the preimage of $[0,r]$ by a
+continuous function) and bounded (it lies within distance $r$ of the
+bounded set $K$), hence compact. If $x\in K_r$, the continuous function
+$y\mapsto\abs{x-y}$ attains its minimum on the compact set $K$, so there
+is $y\in K$ with $\abs{x-y}=\operatorname{dist}(x,K)\le r$; then
+$\operatorname{dist}(x,\Omega^c)\ge\operatorname{dist}(y,\Omega^c)
+-\abs{x-y}\ge d-r>0$, so $x\in\Omega$.
+\end{proof}
+
+\begin{lemma}[Exhaustion by compact sets]
+\label{test-functions:lem:exhaustion}
+For $j\ge1$ put
+$K_j=\{x\in\Omega:\abs x\le j,\ \operatorname{dist}(x,\Omega^c)\ge1/j\}$.
+Then each $K_j$ is a compact subset of $\Omega$, $K_j$ is contained in the
+interior of $K_{j+1}$, $\bigcup_jK_j=\Omega$, and every compact
+$K\subset\Omega$ is contained in some $K_j$.
+\end{lemma}
+
+\begin{proof}
+$K_j$ is the set of $x\in\R^n$ with $\abs x\le j$ and
+$\operatorname{dist}(x,\Omega^c)\ge1/j$ (such $x$ are automatically in
+$\Omega$); it is closed and bounded, hence compact. The set
+$V_{j+1}=\{x:\abs x<j+1,\ \operatorname{dist}(x,\Omega^c)>1/(j+1)\}$ is
+open, contains $K_j$ and is contained in $K_{j+1}$, so $K_j$ lies in the
+interior of $K_{j+1}$. Every $x\in\Omega$ has $\operatorname{dist}(x,
+\Omega^c)>0$ (as in \cref{test-functions:lem:distance}), so $x\in K_j$
+for $j$ large. Finally, the open sets $V_{j+1}$ increase and cover
+$\Omega$, so a compact $K\subset\Omega$ is covered by finitely many of
+them, hence by one, $V_{j+1}\subset K_{j+1}$.
+\end{proof}
+
+% =====================================================================
+\section{Smooth functions with compact support}
+\label{test-functions:sec:bumps}
+% =====================================================================
+
+Everything starts from one function of one variable.
+
+\begin{lemma}[Exponentials beat powers]
+\label{test-functions:lem:exp-powers}
+For every integer $m\ge0$, $s^m\e^{-s}\to0$ as $s\to+\infty$.
+\end{lemma}
+
+\begin{proof}
+For $s>0$ the exponential series has positive terms, so
+$\e^s\ge s^{m+1}/(m+1)!$, and $0<s^m\e^{-s}\le(m+1)!/s\to0$.
+\end{proof}
+
+\begin{proposition}[The function $\e^{-1/t}$]
+\label{test-functions:prop:h}
+The function $h\colon\R\to\R$, $h(t)=\e^{-1/t}$ for $t>0$ and $h(t)=0$
+for $t\le0$, is in $C^\infty(\R)$, with $h^{(k)}(t)=0$ for all $t\le0$ and
+all $k\ge0$. Moreover $h(t)>0$ for $t>0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Derivatives for $t>0$.} We show by induction that there are
+polynomials $P_k$ with $h^{(k)}(t)=P_k(1/t)\,\e^{-1/t}$ for $t>0$. For
+$k=0$, $P_0=1$. If it holds for $k$, the chain rule gives, writing
+$s=1/t$ and $\frac{\dd s}{\dd t}=-\frac1{t^2}=-s^2$,
+\[
+  h^{(k+1)}(t)=\Bigl(P_k'(s)(-s^2)+P_k(s)\,s^2\Bigr)\e^{-s}
+  =P_{k+1}(s)\,\e^{-1/t},\qquad P_{k+1}(s)=s^2\bigl(P_k(s)-P_k'(s)\bigr).
+\]
+\emph{Behaviour at $0$.} For every polynomial $P$,
+$P(1/t)\e^{-1/t}\to0$ as $t\to0^+$: with $s=1/t\to+\infty$ this is a
+finite sum of terms $c\,s^m\e^{-s}$, each tending to $0$ by
+\cref{test-functions:lem:exp-powers}. We show by induction on $k$ that
+$h^{(k)}$ exists on all of $\R$, is $0$ on $(-\infty,0]$, and equals
+$P_k(1/t)\e^{-1/t}$ on $(0,\infty)$. For $k=0$ this is the definition.
+Assume it for $k$. On $(-\infty,0)$, $h^{(k)}=0$ has derivative $0$; on
+$(0,\infty)$ the derivative was computed above. At $0$, the left
+difference quotient of $h^{(k)}$ is $0$, and the right one is
+\[
+  \frac{h^{(k)}(t)-h^{(k)}(0)}{t}=\frac1t\,P_k\Bigl(\frac1t\Bigr)
+  \e^{-1/t}=Q(1/t)\,\e^{-1/t},\qquad Q(s)=sP_k(s),
+\]
+which tends to $0$ as $t\to0^+$. So $h^{(k+1)}(0)=0$, which completes the
+induction. Each $h^{(k)}$ is continuous: on $t\ne0$ by its formula, and at
+$0$ because $P_k(1/t)\e^{-1/t}\to0=h^{(k)}(0)$ as $t\to0^+$. Finally
+$\e^{-1/t}>0$ for $t>0$.
+\end{proof}
+
+\begin{intuition}
+At $0$, $h$ and all its derivatives vanish, and yet $h$ is not $0$ to the
+right of $0$: $\e^{-1/t}$ is ``flatter than any power of $t$'' near $0$.
+So $h$ is a $C^\infty$ function that is not equal to its Taylor series
+(which is $0$) on any interval $(0,\eps)$. Such functions cannot be
+analytic, and this is exactly what makes them useful: they can be $0$ on
+one set and non-zero on another.
+\end{intuition}
+
+\begin{proposition}[Bumps and smooth steps]
+\label{test-functions:prop:bumps}
+\begin{enumerate}
+  \item The function $\rho_0(x)=h(1-\abs x^2)$ on $\R^n$ is in
+        $\Cc^\infty(\R^n)$, is $>0$ on the open ball $B(0,1)$ and $0$
+        outside it; its support is the closed ball $\cl{B(0,1)}$.
+  \item The function $\sigma(t)=\dfrac{h(t)}{h(t)+h(1-t)}$ on $\R$ is in
+        $C^\infty(\R)$, with $0\le\sigma\le1$, $\sigma=0$ on
+        $(-\infty,0]$ and $\sigma=1$ on $[1,\infty)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The map $x\mapsto1-\abs x^2=1-x_1^2-\dots-x_n^2$ is a polynomial, so
+$\rho_0$ is $C^\infty$ as a composition of $C^\infty$ maps. By
+\cref{test-functions:prop:h}, $\rho_0(x)>0$ if and only if $1-\abs x^2>0$,
+that is $\abs x<1$. So $\{\rho_0\neq0\}=B(0,1)$, whose closure
+$\cl{B(0,1)}$ is compact.
+
+2. The denominator $h(t)+h(1-t)$ is $>0$ for every $t$: if $t>0$ the first
+term is $>0$, and if $t\le0$ then $1-t\ge1>0$ and the second is $>0$. So
+$\sigma$ is a quotient of $C^\infty$ functions with non-vanishing
+denominator, hence $C^\infty$. Both terms are $\ge0$, so $0\le\sigma\le1$.
+For $t\le0$, $h(t)=0$ so $\sigma(t)=0$; for $t\ge1$, $h(1-t)=0$ so
+$\sigma(t)=h(t)/h(t)=1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=h, width=5.2cm, height=4.2cm, axis lines=left,
+  xmin=-1, xmax=3, ymin=0, ymax=1.05, xtick={0,1,2}, ytick={0.5,1},
+  title={$h(t)=\e^{-1/t}$ for $t>0$}]
+  \addplot[thick, bookaccent, domain=-1:0] {0};
+  \addplot[thick, bookaccent, domain=0.01:3, samples=120] {exp(-1/x)};
+\end{axis}
+\begin{axis}[name=b, at={(h.east)}, anchor=west, xshift=0.7cm,
+  width=5.2cm, height=4.2cm, axis lines=left, xmin=-1.5, xmax=1.5,
+  ymin=0, ymax=0.42, xtick={-1,0,1}, ytick={0.2,0.4},
+  title={bump $\rho_0(x)=h(1-x^2)$}]
+  \addplot[thick, bookaccent, domain=-1.5:-1] {0};
+  \addplot[thick, bookaccent, domain=1:1.5] {0};
+  \addplot[thick, bookaccent, domain=-0.995:0.995, samples=150]
+    {exp(-1/(1-x^2))};
+\end{axis}
+\begin{axis}[name=s, at={(b.east)}, anchor=west, xshift=0.7cm,
+  width=5.2cm, height=4.2cm, axis lines=left, xmin=-1, xmax=2,
+  ymin=0, ymax=1.1, xtick={0,1}, ytick={0.5,1},
+  title={smooth step $\sigma$}]
+  \addplot[thick, bookaccent, domain=-1:0] {0};
+  \addplot[thick, bookaccent, domain=1:2] {1};
+  \addplot[thick, bookaccent, domain=0.005:0.995, samples=150]
+    {exp(-1/x)/(exp(-1/x)+exp(-1/(1-x)))};
+\end{axis}
+\end{tikzpicture}
+\caption{The three functions of \cref{test-functions:sec:bumps}, in
+dimension one. Left: $h$, which vanishes with all its derivatives at $0$
+(\cref{test-functions:prop:h}). Middle: the bump $\rho_0$, positive on
+$(-1,1)$ and zero outside; its maximum is $\rho_0(0)=\e^{-1}\approx0.368$.
+Right: the smooth step $\sigma$, equal to $0$ for $t\le0$ and to $1$ for
+$t\ge1$ (\cref{test-functions:prop:bumps}).}
+\label{test-functions:fig:bumps}
+\end{figure}
+
+\begin{definition}[Standard mollifier]
+\label{test-functions:def:mollifier}
+Let $c=\bigl(\int_{\R^n}\rho_0(x)\dd x\bigr)^{-1}$ and $\rho=c\rho_0$. For
+$\eps>0$ put $\rho_\eps(x)=\eps^{-n}\rho(x/\eps)$. The family
+$(\rho_\eps)_{\eps>0}$ is the \emph{standard mollifier}.
+\end{definition}
+
+The constant $c$ is defined because $\int\rho_0$ is finite (a continuous
+function on the compact ball) and positive (the integral of a continuous
+function that is positive on the open set $B(0,1)$). The mollifier has the
+following properties: $\rho_\eps\in\Cc^\infty(\R^n)$, $\rho_\eps\ge0$,
+$\rho_\eps(x)>0$ exactly when $\abs x<\eps$, so
+$\supp\rho_\eps=\cl{B(0,\eps)}$, $\rho_\eps(-x)=\rho_\eps(x)$, and, by the
+change of variables $y=x/\eps$ (\cref{integration:thm:change}),
+\[
+  \int_{\R^n}\rho_\eps(x)\dd x=\int_{\R^n}\eps^{-n}\rho(x/\eps)\dd x
+  =\int_{\R^n}\rho(y)\dd y=c\int\rho_0=1 .
+\]
+In the language of \cref{why-distributions:def:approx-identity} (in
+dimension one, with $\eps=1/k$), $(\rho_{1/k})$ is the approximate identity
+built from $\rho$.
+
+% =====================================================================
+\section{Convolution}
+\label{test-functions:sec:convolution}
+% =====================================================================
+
+\begin{definition}[Convolution of functions]
+\label{test-functions:def:convolution}
+Let $f,g\colon\R^n\to\C$ be measurable. For each $x\in\R^n$ such that
+$y\mapsto f(x-y)g(y)$ is integrable, the \emph{convolution} of $f$ and $g$
+at $x$ is
+\[
+  (f*g)(x)=\int_{\R^n}f(x-y)\,g(y)\dd y .
+\]
+\end{definition}
+
+The definition does not say for which $x$ the integral exists; the next
+results give conditions. The change of variables $z=x-y$ (a translation
+followed by a reflection, \cref{integration:thm:change}) shows that the
+integral for $f*g$ at $x$ exists exactly when the one for $g*f$ does, and
+\begin{equation}
+  \label{test-functions:eq:commutative}
+  (f*g)(x)=\int_{\R^n}f(z)\,g(x-z)\dd z=(g*f)(x).
+\end{equation}
+
+\begin{proposition}[Convolution with a $\Cc^k$ function]
+\label{test-functions:prop:conv-smooth}
+Let $f\in\Lloc(\R^n)$ and $\varphi\in\Cc^k(\R^n)$, $0\le k\le\infty$.
+Then $(f*\varphi)(x)=\int f(y)\varphi(x-y)\dd y$ is defined for every
+$x\in\R^n$, $f*\varphi\in C^k(\R^n)$, and for $\abs\alpha\le k$,
+\[
+  \partial^\alpha(f*\varphi)=f*\partial^\alpha\varphi .
+\]
+If $f$ vanishes almost everywhere outside a closed set $A$, then $f*\varphi$
+vanishes outside $A+\supp\varphi=\{a+b:a\in A,\ b\in\supp\varphi\}$, which is
+closed; in particular, if $f$ vanishes a.e.\ outside a compact set, then
+$f*\varphi\in\Cc^k(\R^n)$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{test-functions:eq:commutative}, $(f*\varphi)(x)=\int F(x,y)\dd y$
+with $F(x,y)=f(y)\varphi(x-y)$. Let $L=\supp\varphi$, compact, and
+$M_\alpha=\sup\abs{\partial^\alpha\varphi}$, finite for $\abs\alpha\le k$
+(a continuous function with compact support is bounded). Fix $x_0$ and
+consider $x$ in the open ball $U=B(x_0,1)$. If $\partial^\alpha\varphi
+(x-y)\neq0$ then $x-y\in L$, so $y\in x-L\subset L'=\{z:\operatorname{dist}
+(z,x_0-L)\le1\}$, a compact set. Fix a finite $m\le k$ and put $M=\max_{\abs\beta\le m}M_\beta$. For
+$x\in U$, $\abs\alpha\le m$ and every $y$,
+\[
+  \abs{\partial_x^\alpha F(x,y)}=\abs{f(y)}\,\abs{\partial^\alpha
+  \varphi(x-y)}\le g(y)=M\,\abs{f(y)}\,\ind_{L'}(y).
+\]
+The function $g$ is integrable since $f$ is locally integrable
+and $L'$ is compact. For each $y$, $x\mapsto F(x,y)$ is $C^k$ with
+$\partial_x^\alpha F(x,y)=f(y)\,\partial^\alpha\varphi(x-y)$ (chain rule),
+and each $y\mapsto\partial_x^\alpha F(x,y)$ is measurable. By
+\cref{integration:cor:smooth} (with $m$ in place of $k$), $f*\varphi\in
+C^m(U)$ and
+$\partial^\alpha(f*\varphi)(x)=\int f(y)\partial^\alpha\varphi(x-y)\dd y
+=(f*\partial^\alpha\varphi)(x)$ for $\abs\alpha\le m$. Since $x_0$ is
+arbitrary, this holds on $\R^n$; and since $m\le k$ is any finite
+order ($m=k$ if $k$ is finite), $f*\varphi\in C^k(\R^n)$.
+
+For the support: if $x\notin A+L$, then for every $y$ either $y\notin A$
+or $x-y\notin L$ (otherwise $x=y+(x-y)\in A+L$). So $f(y)\varphi(x-y)=0$
+for almost every $y$ ($f(y)=0$ for a.e.\ $y\notin A$, and $\varphi(x-y)=0$
+when $x-y\notin L$), and $(f*\varphi)(x)=0$. The set $A+L$ is closed: if
+$a_k+b_k\to z$ with $a_k\in A$, $b_k\in L$, a subsequence of $(b_k)$
+converges to some $b\in L$ (as $L$ is compact), then $a_k=(a_k+b_k)-b_k\to
+z-b$ along it, so $z-b\in A$ ($A$ closed) and $z\in A+L$. If $A$ is
+compact, $A+L$ is bounded too, hence compact, and contains
+$\supp(f*\varphi)$, since $\supp(f*\varphi)$ is the smallest closed set
+outside which $f*\varphi$ vanishes.
+\end{proof}
+
+
+\begin{intuition}
+The value $(f*\varphi)(x)=\int f(y)\varphi(x-y)\dd y$ is an average of $f$
+with the weight $\varphi$ placed at $x$ (and reflected). Moving $x$ moves
+the weight, not $f$; so all the smoothness of $\varphi$ passes to the
+average, however rough $f$ is. Derivatives fall on the weight.
+\end{intuition}
+
+\begin{proposition}[Young's inequality, $L^1*L^p$]
+\label{test-functions:prop:young}
+Let $1\le p<\infty$, $f\in L^p(\R^n)$ and $g\in L^1(\R^n)$. Then for almost
+every $x$ the function $y\mapsto f(x-y)g(y)$ is integrable, $f*g\in
+L^p(\R^n)$, and
+\[
+  \norm{f*g}_p\le\norm f_p\,\norm g_1 .
+\]
+\end{proposition}
+
+\begin{proof}
+The function $(x,y)\mapsto f(x-y)g(y)$ is measurable on $\R^n\times\R^n$;
+this is quoted from Rudin, \emph{Real and Complex Analysis}, \S8.14
+(written there for $\R$, with the same proof in $\R^n$). If $g=0$ a.e.\
+there is nothing to prove, so assume $\norm g_1>0$.
+
+\emph{Case $p=1$.} By Tonelli (\cref{integration:thm:fubini}) and the
+translation invariance of the integral,
+\begin{align*}
+  \int\!\!\int\abs{f(x-y)}\,\abs{g(y)}\dd x\dd y
+  &=\int\abs{g(y)}\Bigl(\int\abs{f(x-y)}\dd x\Bigr)\dd y\\
+  &=\int\abs{g(y)}\,\norm f_1\dd y=\norm f_1\norm g_1<\infty .
+\end{align*}
+By Fubini, $y\mapsto f(x-y)g(y)$ is integrable for a.e.\ $x$, and
+\[
+  \norm{f*g}_1\le\int\Bigl(\int\abs{f(x-y)}\abs{g(y)}\dd y\Bigr)\dd x
+  =\norm f_1\norm g_1 .
+\]
+
+\emph{Case $1<p<\infty$.} Let $q$ be the conjugate exponent. Write
+\[
+  \abs{f(x-y)g(y)}=\bigl(\abs{f(x-y)}\abs{g(y)}^{1/p}\bigr)\,
+  \abs{g(y)}^{1/q}
+\]
+and apply Hölder's inequality (\cref{integration:thm:lp}) in $y$:
+\[
+  \int\abs{f(x-y)}\abs{g(y)}\dd y
+  \le\Bigl(\int\abs{f(x-y)}^p\abs{g(y)}\dd y\Bigr)^{1/p}\norm g_1^{1/q}
+\]
+(both sides may be $+\infty$). Raise to the power $p$ and integrate in
+$x$; by Tonelli and translation invariance, as in the case $p=1$,
+\[
+  \int\Bigl(\int\abs{f(x-y)}\abs{g(y)}\dd y\Bigr)^p\dd x
+  \le\norm g_1^{p/q}\int\abs{g(y)}\Bigl(\int\abs{f(x-y)}^p\dd x\Bigr)\dd y
+  =\norm g_1^{p/q}\,\norm g_1\,\norm f_p^p .
+\]
+The left-hand side is finite, so $\int\abs{f(x-y)}\abs{g(y)}\dd y<\infty$
+for a.e.\ $x$; and since $\abs{(f*g)(x)}\le\int\abs{f(x-y)}\abs{g(y)}\dd y$,
+we get $\norm{f*g}_p^p\le\norm g_1^{p/q+1}\norm f_p^p$. As
+$p/q+1=p(1/q+1/p)=p$, this is $\norm{f*g}_p\le\norm g_1\norm f_p$.
+\end{proof}
+
+% =====================================================================
+\section{Mollifiers: approximation by smooth functions}
+\label{test-functions:sec:mollifiers}
+% =====================================================================
+
+Convolution with $\rho_\eps$ is called \emph{mollification}: it replaces
+$f$ by its averages over balls of radius $\eps$, with the weight $\rho_\eps$.
+\Cref{test-functions:fig:mollified-step} shows the result for a jump.
+
+\input{figures/ch2-mollified-step}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5cm, axis lines=left, xmin=-1.5, xmax=1.5,
+  ymin=0, ymax=1.15, xtick={-1,-0.5,0,0.5,1}, ytick={0.5,1}]
+  \addplot[thick, black!35, dashed, domain=-1.5:0] {0};
+  \addplot[thick, black!35, dashed, domain=0:1.5] {1};
+  \addplot[thick, bookaccent!35] coordinates {\stepdataone};
+  \addplot[thick, bookaccent!65] coordinates {\stepdatahalf};
+  \addplot[thick, bookaccent] coordinates {\stepdataquarter};
+\end{axis}
+\end{tikzpicture}
+\caption{Mollification of the Heaviside function $\Heav$ (dashed) in
+dimension one: $\Heav*\rho_\eps$ for $\eps=1$, $\frac12$, $\frac14$ (from
+the lightest curve to the darkest). Each is smooth, equals $0$ for
+$x\le-\eps$ and $1$ for $x\ge\eps$, and increases in between; as
+$\eps\to0$ it converges to $\Heav$ at every $x\neq0$, and in $L^1$ on
+bounded intervals (\cref{test-functions:thm:mollify}). The values are
+computed by \texttt{tools/chapter2\_figures.py}.}
+\label{test-functions:fig:mollified-step}
+\end{figure}
+
+The figure can be read off the formula: by
+\eqref{test-functions:eq:commutative},
+\[
+  (\Heav*\rho_\eps)(x)=\int\rho_\eps(y)\Heav(x-y)\dd y
+  =\int_{-\infty}^x\rho_\eps(y)\dd y,
+\]
+the mass of $\rho_\eps$ to the left of
+$x$, which is $0$ for $x\le-\eps$, $1$ for $x\ge\eps$, and increases.
+
+\begin{theorem}[Mollification]
+\label{test-functions:thm:mollify}
+Let $f_\eps=f*\rho_\eps$.
+\begin{enumerate}
+  \item If $f\in C(\R^n)$, then $f_\eps\to f$ uniformly on every compact
+        set as $\eps\to0$.
+  \item If $f\in L^p(\R^n)$, $1\le p<\infty$, then $f_\eps\in L^p\cap
+        C^\infty$ and $\norm{f_\eps-f}_p\to0$ as $\eps\to0$.
+  \item If $f\in\Cc^k(\R^n)$, $k$ finite, then $f_\eps\in\Cc^\infty(\R^n)$,
+        $\supp f_\eps$ lies within distance $\eps$ of $\supp f$, and
+        $\sup\abs{\partial^\alpha f_\eps-\partial^\alpha f}\to0$ for every
+        $\abs\alpha\le k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\int\rho_\eps=1$, for every $x$ (where the integrals exist)
+\begin{equation}
+  \label{test-functions:eq:mollify-diff}
+  f_\eps(x)-f(x)=\int_{\R^n}\bigl(f(x-y)-f(x)\bigr)\rho_\eps(y)\dd y,
+\end{equation}
+and $\rho_\eps(y)=0$ for $\abs y>\eps$.
+
+1. Let $K$ be compact, $0<\eps\le1$, and $K_1$ the set of points within
+distance $1$ of $K$, which is compact. The function $f$ is uniformly
+continuous on $K_1$, so $\omega(\eps)=\sup\{\abs{f(z)-f(x)}:x\in K,\
+\abs{z-x}\le\eps\}\to0$ as $\eps\to0$. For $x\in K$ and $\abs y\le\eps$,
+$x-y\in K_1$ and $\abs{f(x-y)-f(x)}\le\omega(\eps)$; so by
+\eqref{test-functions:eq:mollify-diff}, $\abs{f_\eps(x)-f(x)}\le
+\omega(\eps)\int\rho_\eps=\omega(\eps)$, uniformly in $x\in K$.
+
+2. $f\in L^p$ is locally integrable (by Hölder on each ball: $\int_B\abs
+f\le\norm f_p\abs B^{1/q}$), so $f_\eps\in C^\infty$ by
+\cref{test-functions:prop:conv-smooth}, and $f_\eps\in L^p$ with
+$\norm{f_\eps}_p\le\norm f_p$ by \cref{test-functions:prop:young}
+($\norm{\rho_\eps}_1=1$). In \eqref{test-functions:eq:mollify-diff},
+apply Hölder's inequality with the measure $\rho_\eps(y)\dd y$, which has
+total mass $1$ (for $p>1$; for $p=1$ the inequality below is immediate):
+\[
+  \abs{f_\eps(x)-f(x)}^p\le\int\abs{f(x-y)-f(x)}^p\rho_\eps(y)\dd y .
+\]
+(Indeed $\int\abs{F}\rho_\eps\le(\int\abs F^p\rho_\eps)^{1/p}
+(\int\rho_\eps)^{1/q}$ with $F(y)=f(x-y)-f(x)$.) Integrate in $x$ and use
+Tonelli:
+\[
+  \norm{f_\eps-f}_p^p\le\int\rho_\eps(y)\Bigl(\int\abs{f(x-y)-f(x)}^p\dd x
+  \Bigr)\dd y\le\sup_{\abs y\le\eps}\norm{f(\cdot-y)-f}_p^p,
+\]
+since $\rho_\eps$ vanishes for $\abs y>\eps$ and has integral $1$. The
+right-hand side tends to $0$ by \cref{integration:prop:translation}.
+
+3. By \cref{test-functions:prop:conv-smooth} (with the roles of the two
+factors exchanged, using \eqref{test-functions:eq:commutative}: $f$ is
+locally integrable and $\rho_\eps\in\Cc^\infty$), $f_\eps\in C^\infty$ and
+$\supp f_\eps\subset\supp f+\cl{B(0,\eps)}$, the set of points within
+distance $\eps$ of $\supp f$, which is compact. Using the proposition the
+other way round ($\rho_\eps$ is locally integrable, $f\in\Cc^k$),
+$\partial^\alpha f_\eps=\partial^\alpha(\rho_\eps*f)=\rho_\eps*
+\partial^\alpha f=(\partial^\alpha f)*\rho_\eps$ for $\abs\alpha\le k$. The
+function $\partial^\alpha f$ is continuous and vanishes outside the compact
+set $\supp f$; by part~1 applied on the compact set $K$ of points within
+distance $1$ of $\supp f$, $(\partial^\alpha f)_\eps\to\partial^\alpha f$
+uniformly on $K$, and outside $K$ both vanish (for $\eps\le1$).
+\end{proof}
+
+\begin{keyidea}
+Mollification turns any locally integrable function into a $C^\infty$
+one, changing it as little as we like (in the sense appropriate to $f$:
+uniformly on compact sets, in $L^p$, or with derivatives), and moving its
+support by at most $\eps$.
+\end{keyidea}
+
+% =====================================================================
+\section{Cut-off functions and partitions of unity}
+\label{test-functions:sec:cutoff}
+% =====================================================================
+
+\begin{proposition}[Cut-off functions]
+\label{test-functions:prop:cutoff}
+Let $K\cc\Omega$. There is $\chi\in\Cc^\infty(\Omega)$ with
+$0\le\chi\le1$ and $\chi=1$ on an open set containing $K$.
+\end{proposition}
+
+\begin{proof}
+Let $d>0$ be as in \cref{test-functions:lem:distance} and choose
+$\delta>0$ with $3\delta<d$ ($\delta=1$ if $d=+\infty$). With the
+notation $K_r$ of that lemma, put $\chi=\ind_{K_{2\delta}}*\rho_\delta$.
+The indicator $\ind_{K_{2\delta}}$ is bounded and vanishes outside the
+compact set $K_{2\delta}$, so by \cref{test-functions:prop:conv-smooth}
+$\chi\in C^\infty(\R^n)$ and $\chi$ vanishes outside
+$K_{2\delta}+\cl{B(0,\delta)}\subset K_{3\delta}$, a compact subset of
+$\Omega$; so $\chi\in\Cc^\infty(\Omega)$. Since
+$\chi(x)=\int\ind_{K_{2\delta}}(x-y)\rho_\delta(y)\dd y$ with
+$0\le\ind_{K_{2\delta}}\le1$, $\rho_\delta\ge0$ and $\int\rho_\delta=1$, we
+have $0\le\chi\le1$. Let $V=\{x:\operatorname{dist}(x,K)<\delta\}$, an
+open set containing $K$. For $x\in V$ and $\abs y\le\delta$,
+$\operatorname{dist}(x-y,K)\le\operatorname{dist}(x,K)+\abs y<2\delta$, so
+$\ind_{K_{2\delta}}(x-y)=1$; as $\rho_\delta(y)=0$ for $\abs y>\delta$,
+$\chi(x)=\int\rho_\delta(y)\dd y=1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+  \draw[-{Stealth}] (-2.4,0) -- (2.5,0) node[right] {$x$};
+  \draw[thick, bookpitfall] (-2,0) -- (2,0);
+  \node[bookpitfall, font=\small, below] at (1.75,0) {$\Omega=(-2,2)$};
+  \draw[line width=2.5pt, bookexample] (-1,0) -- (1,0);
+  \node[bookexample, font=\small, below] at (0,-0.05) {$K=[-1,1]$};
+  \draw[thick, bookaccent, domain=-1.745:-1.255, samples=60]
+    plot (\x, {exp(-1/((\x+1.75)/0.5))/(exp(-1/((\x+1.75)/0.5))
+      +exp(-1/(1-(\x+1.75)/0.5)))});
+  \draw[thick, bookaccent] (-2.2,0) -- (-1.75,0);
+  \draw[thick, bookaccent] (-1.25,1) -- (1.25,1);
+  \draw[thick, bookaccent, domain=1.255:1.745, samples=60]
+    plot (\x, {exp(-1/((1.75-\x)/0.5))/(exp(-1/((1.75-\x)/0.5))
+      +exp(-1/(1-(1.75-\x)/0.5)))});
+  \draw[thick, bookaccent] (1.75,0) -- (2.2,0);
+  \node[bookaccent, font=\small, above] at (0,1) {$\chi=1$};
+  \draw[dotted] (-1.25,0) -- (-1.25,1);
+  \draw[dotted] (1.25,0) -- (1.25,1);
+  \draw (0,0.03) -- (0,-0.03);
+\end{tikzpicture}
+\caption{A cut-off function (\cref{test-functions:prop:cutoff}) for
+$K=[-1,1]$ in $\Omega=(-2,2)$: $\chi$ is smooth, equal to $1$ on a
+neighbourhood of $K$ (here $(-1.25,1.25)$), takes values in $[0,1]$, and
+vanishes outside a compact subset of $\Omega$ (here $[-1.75,1.75]$). The
+picture is drawn with the smooth step $\sigma$ of
+\cref{test-functions:fig:bumps}; any cut-off works.}
+\label{test-functions:fig:cutoff}
+\end{figure}
+
+\begin{theorem}[Smooth partition of unity]
+\label{test-functions:thm:partition}
+Let $K\subset\R^n$ be compact and $U_1,\dots,U_m$ open sets with
+$K\subset U_1\cup\dots\cup U_m$. There are $\chi_j\in\Cc^\infty(U_j)$,
+$j=1,\dots,m$, with $\chi_j\ge0$, $\sum_{j=1}^m\chi_j\le1$ on $\R^n$, and
+$\sum_{j=1}^m\chi_j=1$ on an open set containing $K$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: compact pieces.} Every $x\in K$ lies in some $U_j$, and as
+$U_j$ is open there is $r_x>0$ with $\cl{B(x,2r_x)}\subset U_j$; choose
+such a $j=j(x)$. The open balls $B(x,r_x)$, $x\in K$, cover $K$; by
+compactness finitely many, $B(x_1,r_{x_1}),\dots,B(x_N,r_{x_N})$, do. For
+each $j$ let $L_j$ be the union of the closed balls $\cl{B(x_i,r_{x_i})}$
+over those $i$ with $j(x_i)=j$ (possibly empty). Each $L_j$ is compact (a
+finite union of compact sets), $L_j\subset U_j$, and
+$K\subset L_1\cup\dots\cup L_m$.
+
+\emph{Step 2: cut-offs.} By \cref{test-functions:prop:cutoff} (with
+$\Omega=U_j$ and $K=L_j$) there are $\psi_j\in\Cc^\infty(U_j)$ with
+$0\le\psi_j\le1$ and $\psi_j=1$ on an open set $V_j\supset L_j$ (if $L_j$
+is empty take $\psi_j=0$ and $V_j=\emptyset$).
+
+\emph{Step 3: the partition.} Put $\chi_1=\psi_1$ and, for $2\le j\le m$,
+$\chi_j=\psi_j(1-\psi_1)\cdots(1-\psi_{j-1})$. Each $\chi_j$ is
+$C^\infty$, $\ge0$, and vanishes outside $\supp\psi_j$, so
+$\chi_j\in\Cc^\infty(U_j)$. By induction on $j$,
+\[
+  \chi_1+\dots+\chi_j=1-(1-\psi_1)(1-\psi_2)\cdots(1-\psi_j):
+\]
+for $j=1$ both sides are $\psi_1$, and if it holds for $j-1$, adding
+$\chi_j=\psi_j\prod_{i<j}(1-\psi_i)$ gives $1-\prod_{i<j}(1-\psi_i)
+(1-\psi_j)$. For $j=m$: since $0\le1-\psi_i\le1$, the product lies in
+$[0,1]$, so $0\le\sum\chi_j\le1$; and on the open set
+$V=V_1\cup\dots\cup V_m\supset K$, some factor $1-\psi_i$ vanishes, so
+$\sum\chi_j=1$ there.
+\end{proof}
+
+\begin{intuition}
+A partition of unity cuts the constant function $1$, near $K$, into
+smooth pieces each living in one of the given open sets. Multiplying a
+function $f$ by the pieces cuts $f$ into pieces $\chi_jf$, each supported
+in one $U_j$, which add up to $f$ near $K$. This is how local information
+(about $f$ on each $U_j$) is glued into global information, and it is used
+in \cref{ch:support} to glue distributions.
+\end{intuition}
+
+\begin{corollary}[Density of test functions]
+\label{test-functions:cor:density}
+Let $1\le p<\infty$. $\Cc^\infty(\Omega)$ is dense in $L^p(\Omega)$. Moreover,
+for every $g\in\Cc(\Omega)$ there are $g_k\in\Cc^\infty(\Omega)$ with
+supports in one compact subset of $\Omega$ and $\sup\abs{g_k-g}\to0$.
+\end{corollary}
+
+\begin{proof}
+Let $g\in\Cc(\Omega)$ and $L=\supp g$; extend $g$ by $0$ to $\R^n$, which
+gives a continuous function on $\R^n$ (it vanishes on the open set
+$\R^n\setminus L$ and agrees with $g$ on the open set $\Omega$, and these
+two open sets cover $\R^n$). Let $d$ be the distance of
+\cref{test-functions:lem:distance} for $L$, and $0<\eps<\min(d/2,1)$. By
+\cref{test-functions:thm:mollify} (part~3 with $k=0$), $g*\rho_\eps\in
+\Cc^\infty(\R^n)$ is supported in $L_\eps\subset L_{d/2}$, a compact
+subset of $\Omega$, and $\sup\abs{g*\rho_\eps-g}\to0$. This proves the
+second statement, with $g_k=g*\rho_{\eps_k}$ for any $\eps_k\to0$. For the
+first, let $f\in L^p(\Omega)$ and $\eta>0$; by
+\cref{integration:thm:density} there is $g\in\Cc(\Omega)$ with
+$\norm{f-g}_p<\eta$, and then
+$\norm{g*\rho_\eps-g}_p\le\sup\abs{g*\rho_\eps-g}\,\abs{L_{d/2}}^{1/p}<\eta$
+for $\eps$ small, so $\norm{f-g*\rho_\eps}_p<2\eta$.
+\end{proof}
+
+% =====================================================================
+\section{Convergence of test functions}
+\label{test-functions:sec:convergence}
+% =====================================================================
+
+To define continuity of linear maps on $\Cc^\infty(\Omega)$ we need to say
+when test functions are close. For $m\in\{0,1,2,\dots\}$ and
+$\varphi\in\Cc^\infty(\R^n)$ (or $\Cc^\infty(\Omega)$) put
+\begin{equation}
+  \label{test-functions:eq:seminorm}
+  p_m(\varphi)=\sum_{\abs\alpha\le m}\ \sup_{x}\abs{\partial^\alpha
+  \varphi(x)} ,
+\end{equation}
+which is finite because each $\partial^\alpha\varphi$ is continuous with
+compact support. It is a norm on $\Cc^\infty(\Omega)$ (it is positive for
+$\varphi\neq0$, homogeneous, and satisfies the triangle inequality, since
+each $\sup\abs{\partial^\alpha\cdot}$ does), and $p_0\le p_1\le p_2\le\cdots$.
+
+\begin{definition}[Convergence in $\Dsp(\Omega)$]
+\label{test-functions:def:convergence}
+A sequence $(\varphi_j)$ in $\Cc^\infty(\Omega)$ \emph{converges in
+$\Dsp(\Omega)$} to $\varphi\in\Cc^\infty(\Omega)$ if
+\begin{enumerate}
+  \item there is one compact $K\cc\Omega$ with $\supp\varphi_j\subset K$
+        for every $j$, and
+  \item for every multi-index $\alpha$,
+        $\sup_x\abs{\partial^\alpha\varphi_j(x)-\partial^\alpha\varphi(x)}
+        \to0$, that is, $p_m(\varphi_j-\varphi)\to0$ for every $m$.
+\end{enumerate}
+We write $\varphi_j\to\varphi$ in $\Dsp(\Omega)$. The space
+$\Cc^\infty(\Omega)$ with this notion of convergence is written
+$\Dsp(\Omega)$.
+\end{definition}
+
+If $\varphi_j\to\varphi$ in $\Dsp(\Omega)$ with supports in $K$, then also
+$\supp\varphi\subset K$: for $x\notin K$, $\varphi(x)=\lim\varphi_j(x)=0$,
+so $\{\varphi\ne0\}\subset K$ and $K$ is closed.
+
+\begin{example}[Three sequences]
+\label{test-functions:ex:three-sequences}
+Let $\varphi\in\Cc^\infty(\R)$ be non-zero with support in $[-1,1]$
+(for instance the bump $\rho_0$).
+\begin{enumerate}
+  \item $\varphi_j=\varphi/j\to0$ in $\Dsp(\R)$: the supports stay in
+        $[-1,1]$, and $\sup\abs{\varphi_j^{(k)}}=\sup\abs{\varphi^{(k)}}/j
+        \to0$ for every $k$.
+  \item $\psi_j(x)=\varphi(x-j)/j$ does not converge in $\Dsp(\R)$, although
+        $\sup\abs{\psi_j^{(k)}}=\sup\abs{\varphi^{(k)}}/j\to0$ for every $k$:
+        its support $[j-1,j+1]$ (or a subset containing a point where
+        $\psi_j\neq0$) is not contained in any fixed compact set.
+  \item $\theta_j(x)=\varphi(jx)/j$ does not converge in $\Dsp(\R)$,
+        although its supports lie in $[-1,1]$ and
+        $\sup\abs{\theta_j}\to0$: the derivative is
+        $\theta_j'(x)=\varphi'(jx)$, whose supremum is $\sup\abs{\varphi'}>0$
+        for every $j$, and $\theta_j''(x)=j\varphi''(jx)$, whose supremum
+        tends to $\infty$.
+\end{enumerate}
+\end{example}
+
+In the second and third examples, a limit $\varphi$ would have to be $0$
+(it is the uniform limit), and the conditions fail: for $\psi_j$, a point
+$x_j$ with $\psi_j(x_j)\ne0$ has $x_j\ge j-1$, so condition~1 fails; for
+$\theta_j$, $\sup\abs{\theta_j'-0}\not\to0$. That $\varphi'\not\equiv0$ in
+the third example holds because a $C^1$ function with $\varphi'=0$ is
+constant, and a constant with compact support is $0$.
+
+\begin{remark}[A topology]
+\Cref{test-functions:def:convergence} only says which \emph{sequences}
+converge. There is a topology on $\Cc^\infty(\Omega)$ whose convergent
+sequences are exactly these, but it is not given by a metric (it is an
+``inductive limit'' topology, described in \cref{ch:tvs}). For
+everything in this book, convergence of sequences is enough; this is
+shown in \cref{ch:distributions}, where distributions are defined by an
+estimate that is equivalent to continuity along convergent sequences.
+\end{remark}
+
+% =====================================================================
+\section{The du~Bois-Reymond lemma}
+\label{test-functions:sec:dubois}
+% =====================================================================
+
+\Cref{why-distributions:cor:determined} showed that a continuous function
+is determined by its averages against $\Cc(\R)$. With mollifiers we get
+the same for locally integrable functions and smooth test functions.
+
+\begin{lemma}[du~Bois-Reymond]
+\label{test-functions:lem:dubois}
+Let $f\in\Lloc(\Omega)$ with $\int_\Omega f\varphi\dd x=0$ for every
+$\varphi\in\Cc^\infty(\Omega)$. Then $f=0$ almost everywhere in $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Let $K\cc\Omega$, let $d$ be as in \cref{test-functions:lem:distance}, and
+put $U=\{x:\operatorname{dist}(x,K)<d/2\}$ (with $d/2$ replaced by $1$ if
+$d=\infty$). Then $\cl U\subset K_{d/2}$ is a compact subset of $\Omega$,
+so $g=f\ind_U$ (extended by $0$ outside $\Omega$) is in $L^1(\R^n)$. Let
+$0<\eps<d/2$. For $x\in K$, the function $y\mapsto\rho_\eps(x-y)$ is in
+$\Cc^\infty(\R^n)$ and vanishes outside $\cl{B(x,\eps)}$, which is
+contained in $U$; restricted to $\Omega$ it is a test function, so by
+hypothesis
+\[
+  (g*\rho_\eps)(x)=\int_Uf(y)\rho_\eps(x-y)\dd y
+  =\int_\Omega f(y)\rho_\eps(x-y)\dd y=0 \qquad(x\in K).
+\]
+By \cref{test-functions:thm:mollify} (part~2 with $p=1$),
+$\norm{g*\rho_\eps-g}_1\to0$. Hence
+\[
+  \int_K\abs f\dd x=\int_K\abs g\dd x=\int_K\abs{g*\rho_\eps-g}\dd x
+  \le\norm{g*\rho_\eps-g}_1\longrightarrow0,
+\]
+so $\int_K\abs f=0$ and $f=0$ a.e.\ on $K$. Apply this to the compact sets
+$K_j$ of \cref{test-functions:lem:exhaustion}, whose union is $\Omega$: $f$
+vanishes outside a countable union of sets of measure zero, which has
+measure zero.
+\end{proof}
+
+\begin{corollary}
+\label{test-functions:cor:same-averages}
+If $f,g\in\Lloc(\Omega)$ and $\int f\varphi=\int g\varphi$ for every
+$\varphi\in\Cc^\infty(\Omega)$, then $f=g$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{test-functions:lem:dubois} to $f-g$.
+\end{proof}
+
+\begin{intuition}
+Smooth test functions are rich enough to tell locally integrable
+functions apart, up to sets of measure zero, which no average can see.
+This is what allows, in \cref{ch:distributions}, to regard a locally
+integrable function as a distribution without losing anything.
+\end{intuition}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 1.1, 6.6 \\
-Duistermaat \& Kolk & 2 \\
-Bony & 3 \\
-Other sources & G 1; H 1; W 1
+Strichartz & \S1.1, \S6.6 \\
+Duistermaat \& Kolk & Chapter~2 \\
+Bony & Chapter~3 \\
+Other sources & Golse, Chapter~1; Hulin \S\S1.B--1.D;
+  Warnick \S\S1.1, 1.4
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Multi-indices: $\partial^\alpha$, $x^\alpha$, $\alpha!$,
+        $\abs\alpha$; Leibniz's formula; Taylor's formula with integral
+        remainder in $\R^n$.
+  \item $h(t)=\e^{-1/t}$ ($t>0$), $0$ ($t\le0$) is $C^\infty$; it gives the
+        bump $h(1-\abs x^2)$, smooth steps, and the standard mollifier
+        $\rho_\eps$ ($\ge0$, support $\cl{B(0,\eps)}$, integral $1$).
+  \item $f\in\Lloc$, $\varphi\in\Cc^k$ $\Rightarrow$ $f*\varphi\in C^k$ and
+        $\partial^\alpha(f*\varphi)=f*\partial^\alpha\varphi$;
+        $\norm{f*g}_p\le\norm f_p\norm g_1$.
+  \item $f*\rho_\eps\to f$ uniformly on compacts ($f$ continuous), in $L^p$
+        ($f\in L^p$), with derivatives ($f\in\Cc^k$).
+  \item Cut-off functions equal to $1$ near a compact set, and smooth
+        partitions of unity, exist; $\Cc^\infty(\Omega)$ is dense in
+        $L^p(\Omega)$, $1\le p<\infty$.
+  \item $\varphi_j\to\varphi$ in $\Dsp(\Omega)$: supports in one compact
+        set and uniform convergence of every derivative.
+  \item du~Bois-Reymond: $\int f\varphi=0$ for all test functions implies
+        $f=0$ a.e.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{test-functions:exr:leibniz}
+In $\R^2$, with $\alpha=(2,1)$, write out Leibniz's formula for
+$\partial^\alpha(fg)$ term by term (six terms, with their coefficients),
+and check it on $f(x)=x_1$, $g(x)=x_1x_2$.
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:not-analytic}
+Let $\varphi\in\Cc^\infty(\R)$ and suppose $\varphi$ is \emph{analytic} on
+$\R$: every point $a$ has a neighbourhood on which $\varphi$ equals the sum
+of its Taylor series at $a$. Show that $\varphi=0$.
+\hint{let $b=\sup\supp\varphi$, if the support is non-empty; what is the
+Taylor series of $\varphi$ at $b$? Then use that $\R$ is connected, or
+argue directly on the set where all derivatives vanish.}
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:plateau}
+Let $a<b<c<d$. Using the smooth step $\sigma$ of
+\cref{test-functions:prop:bumps}, write down explicitly a function
+$\chi\in\Cc^\infty(\R)$ with $0\le\chi\le1$, $\chi=1$ on $[b,c]$ and
+$\chi=0$ outside $(a,d)$, and prove these properties.
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:young-infty}
+Let $1\le p<\infty$, $q$ the conjugate exponent, $f\in L^p(\R^n)$ and
+$g\in L^q(\R^n)$. Show that $f*g(x)$ is defined for every $x$, that
+$\sup\abs{f*g}\le\norm f_p\norm g_q$, and that $f*g$ is uniformly
+continuous.
+\hint{for the continuity, write $(f*g)(x+h)-(f*g)(x)$ as an integral
+involving $f(\cdot+h)-f$, and use \cref{integration:prop:translation}.}
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:mollify-props}
+Let $f\in\Lloc(\R^n)$ and $\eps>0$. Show that
+\begin{enumerate}
+  \item if $f\ge0$ a.e., then $f*\rho_\eps\ge0$;
+  \item if $\abs f\le M$ a.e., then $\abs{f*\rho_\eps}\le M$;
+  \item if $f\in L^1(\R^n)$, then $\int f*\rho_\eps=\int f$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:positive}
+Let $f\in\Lloc(\Omega)$ be real-valued with $\int f\varphi\ge0$ for every
+$\varphi\in\Cc^\infty(\Omega)$ with $\varphi\ge0$. Show that $f\ge0$
+almost everywhere.
+\hint{follow the proof of \cref{test-functions:lem:dubois}: $g*\rho_\eps\ge0$
+on $K$, and a subsequence of $g*\rho_{\eps}$ converges a.e.}
+\end{exercise}
+
+\begin{exercise}
+\label{test-functions:exr:convergence}
+Let $\varphi\in\Cc^\infty(\R)$ and $h_j\to0$ in $\R$, $h_j\ne0$. Show that
+$\bigl(\varphi(x+h_j)-\varphi(x)\bigr)/h_j\to\varphi'(x)$ in $\Dsp(\R)$.
+\hint{use Taylor's formula with $m=0$ applied to
+$\varphi^{(k)}$: $\varphi^{(k)}(x+h)-\varphi^{(k)}(x)-h\varphi^{(k+1)}(x)
+=h\int_0^1\bigl(\varphi^{(k+1)}(x+th)-\varphi^{(k+1)}(x)\bigr)\dd t$.}
+\end{exercise}

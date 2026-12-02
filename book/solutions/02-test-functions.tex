@@ -1,0 +1,175 @@
+% Solutions to the exercises of Chapter 2 (Test Functions)
+\solchapter{ch:test-functions}{Test Functions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:leibniz}
+The multi-indices $\beta\le\alpha=(2,1)$ and the coefficients
+$\binom\alpha\beta=\binom2{\beta_1}\binom1{\beta_2}$ are:
+\[
+\begin{array}{c|cccccc}
+  \beta & (0,0) & (1,0) & (2,0) & (0,1) & (1,1) & (2,1)\\\hline
+  \binom\alpha\beta & 1 & 2 & 1 & 1 & 2 & 1\\
+  \alpha-\beta & (2,1) & (1,1) & (0,1) & (2,0) & (1,0) & (0,0)
+\end{array}
+\]
+So Leibniz's formula (Proposition~\ref*{book-test-functions:prop:leibniz})
+reads
+\begin{multline*}
+  \partial_1^2\partial_2(fg)=f\,\partial_1^2\partial_2g
+  +2\,\partial_1f\,\partial_1\partial_2g+\partial_1^2f\,\partial_2g\\
+  +\partial_2f\,\partial_1^2g+2\,\partial_1\partial_2f\,\partial_1g
+  +\partial_1^2\partial_2f\,g .
+\end{multline*}
+\emph{Check} with $f(x)=x_1$, $g(x)=x_1x_2$. Then $fg=x_1^2x_2$ and the
+left-hand side is $\partial_1^2\partial_2(x_1^2x_2)=\partial_1^2(x_1^2)=2$.
+On the right: $\partial_1f=1$ and every other derivative of $f$ of order
+$\ge1$ is $0$; for $g$, $\partial_1\partial_2g=1$, $\partial_1^2g=0$ and
+$\partial_1^2\partial_2g=0$. So the only non-zero term is
+$2\,\partial_1f\,\partial_1\partial_2g=2\cdot1\cdot1=2$, as it should be.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:not-analytic}
+Suppose $\supp\varphi\ne\emptyset$. It is compact, so it has a largest
+element $b$. For $x>b$, $\varphi(x)=0$, so every derivative
+$\varphi^{(k)}$ vanishes on $(b,\infty)$ (the derivative of a function that
+is $0$ on an open interval is $0$ there), and by continuity
+$\varphi^{(k)}(b)=\lim_{x\to b^+}\varphi^{(k)}(x)=0$. The Taylor series of
+$\varphi$ at $b$ is therefore $\sum_k\varphi^{(k)}(b)(x-b)^k/k!=0$. By
+analyticity there is $r>0$ with $\varphi=0$ on $(b-r,b+r)$. But
+$b\in\supp\varphi$, the closure of $\{\varphi\ne0\}$, so the interval
+$(b-r,b+r)$ contains a point where $\varphi\ne0$: a contradiction. Hence
+$\supp\varphi=\emptyset$, that is $\varphi=0$.
+
+The function $\rho_0$ of Proposition~\ref*{book-test-functions:prop:bumps}
+is therefore not analytic; indeed at $x=1$ its Taylor series is $0$ while
+$\rho_0>0$ on $(1-r,1)$ for every $r$.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:plateau}
+Put
+\[
+  \chi(x)=\sigma\Bigl(\frac{x-a}{b-a}\Bigr)\,
+  \sigma\Bigl(\frac{d-x}{d-c}\Bigr).
+\]
+\emph{Smoothness.} Each factor is $\sigma$ composed with an affine map, so
+it is $C^\infty$, and so is the product.
+
+\emph{Values.} Both factors lie in $[0,1]$
+(Proposition~\ref*{book-test-functions:prop:bumps}), so $0\le\chi\le1$.
+
+\emph{$\chi=1$ on $[b,c]$.} For $x\ge b$, $(x-a)/(b-a)\ge(b-a)/(b-a)=1$, so
+the first factor is $1$; for $x\le c$, $(d-x)/(d-c)\ge(d-c)/(d-c)=1$, so
+the second factor is $1$. For $x\in[b,c]$ both hold.
+
+\emph{$\chi=0$ outside $(a,d)$.} For $x\le a$, $(x-a)/(b-a)\le0$ and the
+first factor is $0$; for $x\ge d$, $(d-x)/(d-c)\le0$ and the second factor
+is $0$. So $\{\chi\ne0\}\subset(a,d)$ and $\supp\chi\subset[a,d]$, which is
+compact: $\chi\in\Cc^\infty(\R)$.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:young-infty}
+\emph{Definition and bound.} Fix $x$. By Hölder's inequality
+(Theorem~\ref*{book-integration:thm:lp}) and the invariance of the
+integral under $y\mapsto x-y$ (Theorem~\ref*{book-integration:thm:change}),
+\[
+  \int\abs{f(x-y)}\,\abs{g(y)}\dd y
+  \le\Bigl(\int\abs{f(x-y)}^p\dd y\Bigr)^{1/p}\norm g_q
+  =\norm f_p\,\norm g_q<\infty .
+\]
+So $y\mapsto f(x-y)g(y)$ is integrable for every $x$, and
+$\abs{(f*g)(x)}\le\norm f_p\norm g_q$.
+
+\emph{Uniform continuity.} For $x,h\in\R^n$,
+\[
+  (f*g)(x+h)-(f*g)(x)=\int\bigl(f(x+h-y)-f(x-y)\bigr)g(y)\dd y ,
+\]
+and, by Hölder again and the same change of variables (now $z=x-y$),
+\[
+  \abs{(f*g)(x+h)-(f*g)(x)}\le\Bigl(\int\abs{f(z+h)-f(z)}^p\dd z
+  \Bigr)^{1/p}\norm g_q=\norm{f(\cdot+h)-f}_p\,\norm g_q .
+\]
+The right-hand side does not depend on $x$ and tends to $0$ as $h\to0$, by
+Proposition~\ref*{book-integration:prop:translation} (applied with $-h$;
+this is where $p<\infty$ is used). Hence $f*g$ is uniformly continuous.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:mollify-props}
+By Proposition~\ref*{book-test-functions:prop:conv-smooth},
+$(f*\rho_\eps)(x)=\int f(y)\rho_\eps(x-y)\dd y$ for every $x$. Recall that
+$\rho_\eps\ge0$ and $\int\rho_\eps=1$.
+\begin{enumerate}
+  \item If $f\ge0$ a.e., the integrand $f(y)\rho_\eps(x-y)$ is $\ge0$ for
+        a.e.\ $y$, so its integral is $\ge0$.
+  \item If $\abs f\le M$ a.e., then
+        $\abs{(f*\rho_\eps)(x)}\le\int M\rho_\eps(x-y)\dd y=M$.
+  \item The function $(x,y)\mapsto f(y)\rho_\eps(x-y)$ is measurable on
+        $\R^n\times\R^n$ (a product of a measurable function of $y$ and a
+        continuous function of $(x,y)$). By Tonelli and the translation
+        invariance of the integral,
+        \[
+          \int\!\!\int\abs{f(y)}\rho_\eps(x-y)\dd x\dd y
+          =\int\abs{f(y)}\Bigl(\int\rho_\eps(x-y)\dd x\Bigr)\dd y
+          =\norm f_1<\infty .
+        \]
+        So Fubini applies, and
+        $\int(f*\rho_\eps)(x)\dd x=\int f(y)\bigl(\int\rho_\eps(x-y)\dd x
+        \bigr)\dd y=\int f(y)\dd y$.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:positive}
+We follow the proof of Lemma~\ref*{book-test-functions:lem:dubois}. Let
+$K\cc\Omega$, let $d>0$ be as in
+Lemma~\ref*{book-test-functions:lem:distance}, $U=\{x:\operatorname{dist}
+(x,K)<d/2\}$ (with $d/2$ replaced by $1$ if $d=\infty$), and $g=f\ind_U\in
+L^1(\R^n)$, real-valued. For $0<\eps<d/2$ and $x\in K$, the function
+$y\mapsto\rho_\eps(x-y)$ is a test function on $\Omega$, $\ge0$, supported
+in $\cl{B(x,\eps)}\subset U$; so by hypothesis
+\[
+  (g*\rho_\eps)(x)=\int_\Omega f(y)\rho_\eps(x-y)\dd y\ge0\qquad(x\in K).
+\]
+Take $\eps_k\to0$. By Theorem~\ref*{book-test-functions:thm:mollify}
+(part~2), $g*\rho_{\eps_k}\to g$ in $L^1$, and by the Riesz--Fischer
+theorem (Theorem~\ref*{book-integration:thm:lp}, part~3) a subsequence
+converges to $g$ almost everywhere. At almost every $x\in K$, $g(x)$ is
+then a limit of numbers $\ge0$, so $f(x)=g(x)\ge0$. Thus $f\ge0$ a.e.\ on
+$K$. Applying this to the compact sets $K_j$ of
+Lemma~\ref*{book-test-functions:lem:exhaustion}, whose union is $\Omega$,
+gives $f\ge0$ a.e.\ on $\Omega$.
+
+% ---------------------------------------------------------------------
+\solution{test-functions:exr:convergence}
+Write $h$ for $h_j$ and put $D_h(x)=\bigl(\varphi(x+h)-\varphi(x)\bigr)/h$.
+Let $\varphi$ vanish outside $[-R,R]$. We may assume $\abs{h}\le1$
+(this holds for $j$ large).
+
+\emph{Supports.} If $D_h(x)\ne0$ then $\varphi(x+h)\ne0$ or
+$\varphi(x)\ne0$, so $x\in[-R-1,R+1]$. Thus all $D_h$ are in
+$\Cc^\infty(\R)$ with support in the fixed compact set $[-R-1,R+1]$, which
+is condition~1 of Definition~\ref*{book-test-functions:def:convergence}.
+
+\emph{Derivatives.} For $k\ge0$, $D_h^{(k)}(x)=\bigl(\varphi^{(k)}(x+h)-
+\varphi^{(k)}(x)\bigr)/h$. By the fundamental theorem of calculus applied
+to $t\mapsto\varphi^{(k)}(x+th)$ on $[0,1]$,
+\[
+  \varphi^{(k)}(x+h)-\varphi^{(k)}(x)=\int_0^1h\,\varphi^{(k+1)}(x+th)\dd t,
+\]
+so
+\[
+  D_h^{(k)}(x)-\varphi^{(k+1)}(x)
+  =\int_0^1\bigl(\varphi^{(k+1)}(x+th)-\varphi^{(k+1)}(x)\bigr)\dd t .
+\]
+Applying the fundamental theorem of calculus once more, for
+$\abs s\le\abs h$,
+$\abs{\varphi^{(k+1)}(x+s)-\varphi^{(k+1)}(x)}=\abs{\int_0^1s\,
+\varphi^{(k+2)}(x+us)\dd u}\le\abs h\,M_{k+2}$, where
+$M_{k+2}=\sup\abs{\varphi^{(k+2)}}<\infty$. Hence
+\[
+  \sup_x\abs{D_h^{(k)}(x)-\varphi^{(k+1)}(x)}\le\abs h\,M_{k+2}
+  \longrightarrow0\qquad(h=h_j\to0),
+\]
+for every $k$, which is condition~2 of the definition (with limit
+$\varphi'$, whose $k$-th derivative is $\varphi^{(k+1)}$). So
+$D_{h_j}\to\varphi'$ in $\Dsp(\R)$.
