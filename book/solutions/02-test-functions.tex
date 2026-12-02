@@ -163,9 +163,11 @@ so
 \]
 Applying the fundamental theorem of calculus once more, for
 $\abs s\le\abs h$,
-$\abs{\varphi^{(k+1)}(x+s)-\varphi^{(k+1)}(x)}=\abs{\int_0^1s\,
-\varphi^{(k+2)}(x+us)\dd u}\le\abs h\,M_{k+2}$, where
-$M_{k+2}=\sup\abs{\varphi^{(k+2)}}<\infty$. Hence
+\[
+  \abs{\varphi^{(k+1)}(x+s)-\varphi^{(k+1)}(x)}
+  =\Bigl|\int_0^1s\,\varphi^{(k+2)}(x+us)\dd u\Bigr|\le\abs h\,M_{k+2},
+\]
+where $M_{k+2}=\sup\abs{\varphi^{(k+2)}}<\infty$. Hence
 \[
   \sup_x\abs{D_h^{(k)}(x)-\varphi^{(k+1)}(x)}\le\abs h\,M_{k+2}
   \longrightarrow0\qquad(h=h_j\to0),
