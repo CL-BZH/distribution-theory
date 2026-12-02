@@ -38,6 +38,7 @@ chapter.
 | --- | --- | --- | --- |
 | G. van Dijk, *Distribution Theory: Convolution, Fourier Transform, and Laplace Transform*, De Gruyter, 2013, ISBN 9783110295917 | a short course; the Laplace transform (Chapter 16) | [catalogue record](https://search.ub.tum.de/vufind/Record/DE-604.BV044566734) | Commercial |
 | A. H. Zemanian, *Distribution Theory and Transform Analysis*, Dover, 1987 (reprint of McGraw-Hill, 1965), ISBN 9780486654799 | the Laplace transform and operational calculus (Chapter 16) | [catalogue record](https://nantilus.univ-nantes.fr/vufind/Record/PPN020216106/Description) | Commercial |
+| W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, ISBN 9780070542341 | density of $C_c$ in $L^p$ (Thm 3.14) and the Riesz–Markov theorem (Thm 2.14), quoted in Appendix B | [McGraw-Hill](https://www.mheducation.com/highered/product.M0070542341.html) | Commercial |
 | D. Mitrea, *Distributions, Partial Differential Equations, and Harmonic Analysis*, 2nd ed., Universitext, Springer, 2018 | beyond the level of this book; for further reading | [Springer](https://link.springer.com/doi/10.1007/978-3-030-03296-8), DOI 10.1007/978-3-030-03296-8 | Commercial |
 
 ## Kernels and reproducing kernel Hilbert spaces (Chapter 18)

@@ -1,26 +1,515 @@
-% Appendix B: The Integration Toolkit -- not written yet
+% Appendix B: The Integration Toolkit
 \chapter{The Integration Toolkit}
 \label{ch:integration}
 \chaptersubtitle{Results of measure theory used in the book}
 
-\begin{chapterplan}
+\begin{chapterintro}
+This appendix collects the results of Lebesgue integration that the book
+uses, in the form in which they are used. Results proved in the companion
+books \emph{Measure Theory} (cited as [MT]) and \emph{Advanced Calculus for
+Machine Learning} (cited as [AC]) are quoted with the place where they are
+proved; two results that neither book proves in the form needed (the
+density of continuous functions with compact support in $L^p$ and the
+Riesz--Markov theorem) are quoted from Rudin's \emph{Real and Complex
+Analysis}. Everything else is proved here: integrals depending on a
+parameter, the Gaussian integral, the area of the unit sphere, and the
+continuity of translations in $L^p$.
+\prerequisites{measures, measurable functions and the Lebesgue integral,
+as in [MT], Chapters~4--6.}
+\end{chapterintro}
+
+\paragraph{Conventions.} Lebesgue measure on $\R^n$ is written $\dd x$,
+and $\abs{A}$ is the measure of a measurable set $A\subset\R^n$. Functions
+take complex values unless said otherwise; a function $f\colon X\to\C$ is
+measurable when its real and imaginary parts are, and integrable when it
+is measurable and $\int\abs f<\infty$; then
+$\int f=\int\operatorname{Re}f+\iu\int\operatorname{Im}f$, and
+$\abs{\int f}\le\int\abs f$ ([MT], Chapter~6). Two functions that agree
+outside a set of measure zero are said to agree \emph{almost everywhere}
+(a.e.). $B(a,r)=\{x\in\R^n:\abs{x-a}<r\}$ is the open ball and
+$\abs{x}=(x_1^2+\dots+x_n^2)^{1/2}$ the Euclidean norm.
+
+% =====================================================================
+\section{Convergence theorems}
+\label{integration:sec:convergence}
+% =====================================================================
+
+\begin{theorem}[Monotone convergence]
+\label{integration:thm:mct}
+Let $(X,\mu)$ be a measure space and $0\le f_1\le f_2\le\cdots$ measurable
+functions with values in $[0,\infty]$, and $f=\lim_kf_k$. Then
+$\int f\dd\mu=\lim_k\int f_k\dd\mu$.
+\end{theorem}
+
+\begin{theorem}[Dominated convergence]
+\label{integration:thm:dct}
+Let $(X,\mu)$ be a measure space and $f_k\colon X\to\C$ measurable
+functions with $f_k(x)\to f(x)$ for almost every $x$. Suppose there is an
+integrable $g\ge0$ with $\abs{f_k}\le g$ almost everywhere, for every $k$.
+Then $f$ is integrable and $\int\abs{f_k-f}\dd\mu\to0$; in particular
+$\int f_k\dd\mu\to\int f\dd\mu$.
+\end{theorem}
+
+Both are proved in [MT], Chapter~6 (Theorems \emph{Monotone convergence}
+and \emph{Dominated convergence}), for real functions; the complex case
+follows by applying the real case to the real and imaginary parts, which
+are dominated by $g$ too, and from $\abs{f_k-f}\le\abs{\operatorname{Re}
+(f_k-f)}+\abs{\operatorname{Im}(f_k-f)}$.
+
+\begin{corollary}[Limits along a continuous parameter]
+\label{integration:cor:dct-continuous}
+Let $(X,\mu)$ be a measure space, $T$ a metric space, $t_0\in T$, and
+$f_t\colon X\to\C$ measurable for each $t\in T$. Suppose that
+$f_t(x)\to f(x)$ as $t\to t_0$ for almost every $x$ (with an exceptional
+set that does not depend on $t$), and that there is an integrable $g$
+with $\abs{f_t}\le g$ a.e.\ for every $t$. Then $\int f_t\dd\mu\to\int
+f\dd\mu$ as $t\to t_0$.
+\end{corollary}
+
+\begin{proof}
+A function $F\colon T\to\C$ tends to $L$ as $t\to t_0$ if and only if
+$F(t_k)\to L$ for every sequence $t_k\to t_0$ (this is the sequential
+characterisation of limits in metric spaces). For a sequence $t_k\to t_0$,
+the functions $f_{t_k}$ satisfy the hypotheses of
+\cref{integration:thm:dct}, so $\int f_{t_k}\dd\mu\to\int f\dd\mu$.
+\end{proof}
+
+% =====================================================================
+\section{Integrals depending on a parameter}
+\label{integration:sec:parameter}
+% =====================================================================
+
+The following two theorems are used constantly: to show that
+convolutions are smooth (\cref{ch:test-functions}), that the Fourier
+transform of a rapidly decreasing function is smooth
+(\cref{ch:fourier-schwartz}), and many times more. We state them for a
+parameter $x$ in an open subset $U$ of $\R^n$.
+
+\begin{theorem}[Continuity of an integral depending on a parameter]
+\label{integration:thm:continuity}
+Let $(Y,\mu)$ be a measure space, $U\subset\R^n$ open, and
+$F\colon U\times Y\to\C$ such that
+\begin{enumerate}
+  \item for each $x\in U$, $y\mapsto F(x,y)$ is measurable;
+  \item for almost every $y\in Y$, $x\mapsto F(x,y)$ is continuous on $U$;
+  \item there is an integrable $g\colon Y\to[0,\infty)$ with
+        $\abs{F(x,y)}\le g(y)$ for every $x\in U$ and almost every $y$.
+\end{enumerate}
+Then $\Phi(x)=\int_YF(x,y)\dd\mu(y)$ is defined for every $x\in U$ and is
+continuous on $U$.
+\end{theorem}
+
+\begin{proof}
+For each $x$, $y\mapsto F(x,y)$ is measurable and dominated by $g$, so it
+is integrable and $\Phi(x)$ is defined. Fix $x_0\in U$. By hypothesis~2,
+there is a set $N$ of measure zero such that for $y\notin N$, $F(x,y)\to
+F(x_0,y)$ as $x\to x_0$. By hypothesis~3 and
+\cref{integration:cor:dct-continuous} (with $T=U$, $t=x$),
+$\Phi(x)\to\Phi(x_0)$ as $x\to x_0$.
+\end{proof}
+
+\begin{theorem}[Differentiation under the integral sign]
+\label{integration:thm:differentiation}
+Let $(Y,\mu)$ be a measure space, $U\subset\R^n$ open, $j\in\{1,\dots,n\}$
+and $F\colon U\times Y\to\C$ such that
+\begin{enumerate}
+  \item for each $x\in U$, $y\mapsto F(x,y)$ is integrable;
+  \item for almost every $y$, the partial derivative
+        $\partial_{x_j}F(x,y)$ exists at every $x\in U$;
+  \item there is an integrable $g\colon Y\to[0,\infty)$ with
+        $\abs{\partial_{x_j}F(x,y)}\le g(y)$ for every $x\in U$ and almost
+        every $y$.
+\end{enumerate}
+Then $\Phi(x)=\int_YF(x,y)\dd\mu(y)$ has a partial derivative
+$\partial_j\Phi$ at every $x\in U$, and
+\[
+  \partial_j\Phi(x)=\int_Y\partial_{x_j}F(x,y)\dd\mu(y).
+\]
+If moreover $x\mapsto\partial_{x_j}F(x,y)$ is continuous for almost every
+$y$, then $\partial_j\Phi$ is continuous on $U$.
+\end{theorem}
+
+\begin{proof}
+Let $N$ be a set of measure zero outside which hypotheses~2 and~3 hold for
+every $x$. Let $e_j$ be the $j$-th standard basis vector. Fix $x\in U$ and
+$r>0$ with $B(x,r)\subset U$. For real $h$ with $0<\abs h<r$, the segment
+from $x$ to $x+he_j$ lies in $U$, and
+\[
+  \frac{\Phi(x+he_j)-\Phi(x)}{h}
+  =\int_Yq_h(y)\dd\mu(y),\qquad
+  q_h(y)=\frac{F(x+he_j,y)-F(x,y)}{h}.
+\]
+Each $q_h$ is integrable, as a combination of two integrable functions.
+For $y\notin N$, $q_h(y)\to\partial_{x_j}F(x,y)$ as $h\to0$, by the
+definition of the partial derivative; this also shows that
+$y\mapsto\partial_{x_j}F(x,y)$ is measurable, as an a.e.\ limit of the
+measurable functions $q_{1/k}$. To dominate $q_h$, apply the mean value
+theorem to the real and imaginary parts of $s\mapsto F(x+se_j,y)$, which
+are differentiable on $(-r,r)$ for $y\notin N$: there are $s_1,s_2$
+between $0$ and $h$ with
+\[
+  \operatorname{Re}q_h(y)=\operatorname{Re}\partial_{x_j}F(x+s_1e_j,y),
+  \qquad
+  \operatorname{Im}q_h(y)=\operatorname{Im}\partial_{x_j}F(x+s_2e_j,y),
+\]
+so $\abs{q_h(y)}\le\abs{\operatorname{Re}q_h(y)}+\abs{\operatorname{Im}
+q_h(y)}\le2g(y)$. By \cref{integration:cor:dct-continuous} (with
+parameter $h\to0$ and dominating function $2g$),
+$\int q_h\dd\mu\to\int\partial_{x_j}F(x,y)\dd\mu(y)$, which is the
+formula. The last statement follows from
+\cref{integration:thm:continuity} applied to $\partial_{x_j}F$, which is
+measurable in $y$ (shown above) and dominated by $g$.
+\end{proof}
+
+\begin{corollary}[Smoothness of integrals depending on a parameter]
+\label{integration:cor:smooth}
+Let $(Y,\mu)$, $U$ and $F$ be as above, and $k\in\{0,1,2,\dots\}$.
+Suppose that for almost every $y$ the function $x\mapsto F(x,y)$ is in
+$C^k(U)$, that $y\mapsto\partial_x^\alpha F(x,y)$ is measurable for every
+$x$ and every multi-index $\abs{\alpha}\le k$, and that there is an
+integrable $g$ with $\abs{\partial_x^\alpha F(x,y)}\le g(y)$ for all
+$x\in U$, all $\abs\alpha\le k$ and almost every $y$. Then
+$\Phi\in C^k(U)$ and $\partial^\alpha\Phi(x)=\int_Y\partial_x^\alpha
+F(x,y)\dd\mu(y)$ for $\abs\alpha\le k$.
+\end{corollary}
+
+\begin{proof}
+By induction on $\abs\alpha$. For $\alpha=0$ the formula is the
+definition, and $\Phi$ is continuous by \cref{integration:thm:continuity}.
+If the formula holds for $\alpha$ with $\abs\alpha<k$, apply
+\cref{integration:thm:differentiation} to the function
+$\partial_x^\alpha F$ and the index $j$: its hypotheses hold because
+$\partial_x^\alpha F(x,\cdot)$ is integrable (dominated by $g$), its
+partial derivative $\partial_{x_j}\partial_x^\alpha F$ exists and is
+continuous in $x$ for a.e.\ $y$ (as $F(\cdot,y)\in C^k$), and is dominated
+by $g$. This gives the formula for $\alpha+e_j$ and the continuity of
+$\partial^{\alpha+e_j}\Phi$. (Multi-indices are defined in
+\cref{ch:test-functions}; here $\alpha+e_j$ is $\alpha$ with its $j$-th
+entry increased by $1$.)
+\end{proof}
+
+% =====================================================================
+\section{Fubini--Tonelli and changes of variables}
+\label{integration:sec:fubini}
+% =====================================================================
+
+\begin{theorem}[Tonelli and Fubini]
+\label{integration:thm:fubini}
+Let $(X,\mu)$ and $(Y,\nu)$ be $\sigma$-finite measure spaces and
+$F\colon X\times Y\to\C$ measurable for the product $\sigma$-algebra.
+\begin{enumerate}
+  \item (Tonelli) If $F\ge0$, then $x\mapsto\int F(x,y)\dd\nu(y)$ and
+        $y\mapsto\int F(x,y)\dd\mu(x)$ are measurable and
+        \[
+          \int_{X\times Y}F\dd(\mu\otimes\nu)
+          =\int_X\Bigl(\int_YF(x,y)\dd\nu(y)\Bigr)\dd\mu(x)
+          =\int_Y\Bigl(\int_XF(x,y)\dd\mu(x)\Bigr)\dd\nu(y),
+        \]
+        all three being allowed to equal $+\infty$.
+  \item (Fubini) If $\int_X\bigl(\int_Y\abs{F(x,y)}\dd\nu(y)\bigr)
+        \dd\mu(x)<\infty$, then $F$ is integrable on $X\times Y$; for
+        almost every $x$, $y\mapsto F(x,y)$ is integrable, and for almost
+        every $y$, $x\mapsto F(x,y)$ is integrable; and the three integrals
+        of part~1 are finite and equal.
+\end{enumerate}
+\end{theorem}
+
+This is proved in [MT], Chapter~8 (Theorems \emph{Tonelli} and
+\emph{Fubini}). Part~2 is always used together with part~1: to apply
+Fubini to $F$ one first checks, by Tonelli applied to $\abs F$, that the
+iterated integral of $\abs F$ is finite. Lebesgue measure on
+$\R^{n}=\R^{n_1}\times\R^{n_2}$ is the (completed) product of Lebesgue
+measures on $\R^{n_1}$ and $\R^{n_2}$ ([MT], Chapter~8), so the theorem
+applies to integrals over $\R^n$ split into two groups of variables.
+
+\begin{theorem}[Change of variables]
+\label{integration:thm:change}
+Let $U,V\subset\R^n$ be open and $\Psi\colon U\to V$ a $C^1$
+diffeomorphism (a bijection, $C^1$ with $C^1$ inverse). For every
+measurable $f\colon V\to[0,\infty]$, and for every integrable
+$f\colon V\to\C$,
+\[
+  \int_Vf(y)\dd y=\int_Uf(\Psi(x))\,\abs{\det D\Psi(x)}\dd x .
+\]
+\end{theorem}
+
+This is proved in [AC], Part~IV, chapter \emph{Change of Variables}
+(Theorem \emph{Change of variables}). Two cases are used all the time:
 \begin{itemize}
-  \item dominated convergence; continuity and differentiation of integrals
-        depending on a parameter
-  \item Fubini--Tonelli; change of variables
-  \item the Gaussian integral $\int_{\R}\e^{-ax^2}\dd x=\sqrt{\pi/a}$ for
-        $a>0$, with proof (Fubini and polar coordinates)
-  \item $L^p$ spaces, H\"older and Minkowski; density of continuous functions
-  \item the Riesz--Markov representation theorem (statement)
-  \item references to the companion book \emph{Measure Theory}
+  \item for a translation $\Psi(x)=x+a$, $\det D\Psi=1$, so
+        $\int f(x+a)\dd x=\int f(y)\dd y$; for the reflection
+        $\Psi(x)=-x$, $\abs{\det D\Psi}=1$, so
+        $\int f(-x)\dd x=\int f(y)\dd y$;
+  \item for an invertible linear map $\Psi(x)=Ax$,
+        $\int_{\R^n}f(Ax)\abs{\det A}\dd x=\int_{\R^n}f(y)\dd y$; in
+        particular, for $\lambda\neq0$,
+        $\int f(\lambda x)\dd x=\abs{\lambda}^{-n}\int f(y)\dd y$.
 \end{itemize}
-\end{chapterplan}
+
+\begin{theorem}[Polar coordinates]
+\label{integration:thm:polar}
+There is a finite Borel measure $\sigma$ on the unit sphere
+$S^{n-1}=\{\omega\in\R^n:\abs\omega=1\}$, the \emph{surface measure},
+such that for every measurable $f\colon\R^n\to[0,\infty]$ and every
+integrable $f\colon\R^n\to\C$,
+\[
+  \int_{\R^n}f(x)\dd x
+  =\int_0^\infty\Bigl(\int_{S^{n-1}}f(r\omega)\dd\sigma(\omega)\Bigr)
+  r^{n-1}\dd r .
+\]
+In particular, if $f(x)=\phi(\abs x)$ depends only on $\abs x$, then
+\[
+  \int_{\R^n}\phi(\abs x)\dd x=\omega_{n-1}\int_0^\infty\phi(r)\,r^{n-1}\dd r,
+  \qquad \omega_{n-1}=\sigma(S^{n-1}).
+\]
+\end{theorem}
+
+This is proved in [AC], Part~IV, chapter \emph{Change of Variables}
+(Theorem \emph{Polar coordinates in $\R^n$}). For $n=1$, $S^0=\{-1,1\}$
+and $\sigma$ is counting measure, so $\omega_0=2$; for $n=2$, $\sigma$ is
+arc length on the circle and $\omega_1=2\pi$. The value of $\omega_{n-1}$
+for every $n$ is computed in \cref{integration:prop:sphere}. The radial
+formula gives the integrability of powers of $\abs x$, which is used in
+nearly every chapter.
+
+\begin{corollary}[Integrability of powers of $\abs{x}$]
+\label{integration:cor:powers}
+Let $\lambda\in\R$ and $R>0$. The function $\abs x^{\lambda}$ is
+integrable on the ball $B(0,R)$ if and only if $\lambda>-n$, and on the
+complement $\{\abs x\ge R\}$ if and only if $\lambda<-n$. In the first
+case $\int_{B(0,R)}\abs x^\lambda\dd x=\omega_{n-1}R^{\lambda+n}/(\lambda+n)$.
+\end{corollary}
+
+\begin{proof}
+By \cref{integration:thm:polar} with $\phi(r)=r^\lambda\ind_{(0,R)}(r)$,
+\[
+  \int_{B(0,R)}\abs x^\lambda\dd x=\omega_{n-1}\int_0^R r^{\lambda+n-1}\dd r,
+\]
+and $\int_0^Rr^{\lambda+n-1}\dd r$ is finite exactly when
+$\lambda+n-1>-1$, that is $\lambda>-n$, and then equals
+$R^{\lambda+n}/(\lambda+n)$. In the same way
+$\int_{\abs x\ge R}\abs x^\lambda\dd x=\omega_{n-1}\int_R^\infty
+r^{\lambda+n-1}\dd r$, which is finite exactly when $\lambda+n-1<-1$.
+\end{proof}
+
+% =====================================================================
+\section{The Gaussian integral and the area of the sphere}
+\label{integration:sec:gaussian}
+% =====================================================================
+
+\begin{proposition}[The Gaussian integral]
+\label{integration:prop:gaussian}
+For every $a>0$,
+\[
+  \int_{\R}\e^{-ax^2}\dd x=\sqrt{\frac{\pi}{a}},
+  \qquad\text{and}\qquad
+  \int_{\R^n}\e^{-a\abs x^2}\dd x=\Bigl(\frac{\pi}{a}\Bigr)^{n/2}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Case $a=1$, $n=1$.} Put $I=\int_{\R}\e^{-x^2}\dd x$; it is finite
+because $\e^{-x^2}\le1$ for $\abs x\le1$ and $\e^{-x^2}\le\e^{-\abs x}$ for
+$\abs x\ge1$, and $\int_{\R}\e^{-\abs x}\dd x=2$. The function
+$(x,y)\mapsto\e^{-x^2-y^2}=\e^{-x^2}\e^{-y^2}$ is non-negative and
+continuous, so by Tonelli (\cref{integration:thm:fubini})
+\[
+  \iint_{\R^2}\e^{-(x^2+y^2)}\dd x\dd y
+  =\int_{\R}\e^{-y^2}\Bigl(\int_{\R}\e^{-x^2}\dd x\Bigr)\dd y=I\cdot I=I^2 .
+\]
+The same integral in polar coordinates (\cref{integration:thm:polar} with
+$n=2$, $\omega_1=2\pi$, $\phi(r)=\e^{-r^2}$) is
+\[
+  2\pi\int_0^\infty\e^{-r^2}r\dd r
+  =2\pi\Bigl[-\tfrac12\e^{-r^2}\Bigr]_0^\infty=2\pi\cdot\tfrac12=\pi .
+\]
+Hence $I^2=\pi$, and $I=\sqrt\pi$ since $I>0$.
+
+\emph{Any $a>0$, $n=1$.} The change of variables $y=\sqrt a\,x$
+(\cref{integration:thm:change}, linear case with $\lambda=\sqrt a$) gives
+$\int\e^{-ax^2}\dd x=\int\e^{-(\sqrt ax)^2}\dd x=a^{-1/2}\int\e^{-y^2}\dd y
+=\sqrt{\pi/a}$.
+
+\emph{Any $n$.} Since $\e^{-a\abs x^2}=\prod_{j=1}^n\e^{-ax_j^2}$, Tonelli
+applied $n-1$ times gives
+\[
+  \int_{\R^n}\e^{-a\abs x^2}\dd x
+  =\prod_{j=1}^n\int_{\R}\e^{-ax_j^2}\dd x_j=\Bigl(\frac\pi a\Bigr)^{n/2}.
+\]
+\end{proof}
+
+The \emph{Gamma function} is $\Gamma(s)=\int_0^\infty t^{s-1}\e^{-t}\dd t$
+for $s>0$; the integral converges because $t^{s-1}\e^{-t}\le t^{s-1}$ on
+$(0,1]$, where $\int_0^1t^{s-1}\dd t=1/s$, and $t^{s-1}\e^{-t}\le C_s
+\e^{-t/2}$ on $[1,\infty)$, where $C_s=\sup_{t\ge1}t^{s-1}\e^{-t/2}$ is
+finite because $t^{s-1}\e^{-t/2}\to0$ as $t\to\infty$.
+
+\begin{lemma}[Values of the Gamma function]
+\label{integration:lem:gamma}
+$\Gamma(1)=1$; $\Gamma(s+1)=s\,\Gamma(s)$ for $s>0$, so $\Gamma(m)=(m-1)!$
+for integers $m\ge1$; and $\Gamma(\frac12)=\sqrt\pi$.
+\end{lemma}
+
+\begin{proof}
+$\Gamma(1)=\int_0^\infty\e^{-t}\dd t=1$. For $0<\eps<R$, integration by
+parts gives $\int_\eps^Rt^{s}\e^{-t}\dd t=\bigl[-t^s\e^{-t}\bigr]_\eps^R
++s\int_\eps^Rt^{s-1}\e^{-t}\dd t$; letting $\eps\to0$ and $R\to\infty$
+(monotone convergence on each side, and $t^s\e^{-t}\to0$ at both ends
+because $s>0$) gives $\Gamma(s+1)=s\Gamma(s)$. Induction gives
+$\Gamma(m)=(m-1)!$. Finally, the substitution $t=x^2$, $\dd t=2x\dd x$
+on $(0,\infty)$ (\cref{integration:thm:change} with $\Psi(x)=x^2$, a $C^1$
+diffeomorphism of $(0,\infty)$) and \cref{integration:prop:gaussian} give
+\[
+  \Gamma(\tfrac12)=\int_0^\infty t^{-1/2}\e^{-t}\dd t
+  =\int_0^\infty x^{-1}\e^{-x^2}\,2x\dd x
+  =2\int_0^\infty\e^{-x^2}\dd x=\int_{\R}\e^{-x^2}\dd x=\sqrt\pi. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Area of the unit sphere]
+\label{integration:prop:sphere}
+For every $n\ge1$, $\displaystyle\omega_{n-1}=\sigma(S^{n-1})
+=\frac{2\pi^{n/2}}{\Gamma(n/2)}$. For example $\omega_0=2$, $\omega_1=2\pi$,
+$\omega_2=4\pi$. The volume of the unit ball is
+$\abs{B(0,1)}=\omega_{n-1}/n$.
+\end{proposition}
+
+\begin{proof}
+Compute $\int_{\R^n}\e^{-\abs x^2}\dd x$ in two ways. By
+\cref{integration:prop:gaussian} it equals $\pi^{n/2}$. By
+\cref{integration:thm:polar} it equals
+$\omega_{n-1}\int_0^\infty\e^{-r^2}r^{n-1}\dd r$, and the substitution
+$t=r^2$, $r=t^{1/2}$, $\dd r=\frac12t^{-1/2}\dd t$ gives
+\[
+  \int_0^\infty\e^{-r^2}r^{n-1}\dd r
+  =\int_0^\infty\e^{-t}t^{(n-1)/2}\tfrac12t^{-1/2}\dd t
+  =\tfrac12\int_0^\infty t^{n/2-1}\e^{-t}\dd t=\tfrac12\Gamma(\tfrac n2).
+\]
+So $\pi^{n/2}=\omega_{n-1}\frac12\Gamma(\frac n2)$. For the examples:
+$\Gamma(\frac12)=\sqrt\pi$ gives $\omega_0=2\sqrt\pi/\sqrt\pi=2$;
+$\Gamma(1)=1$ gives $\omega_1=2\pi$; $\Gamma(\frac32)=\frac12\Gamma(\frac12)
+=\frac{\sqrt\pi}2$ gives $\omega_2=2\pi^{3/2}/(\sqrt\pi/2)=4\pi$. Finally
+$\abs{B(0,1)}=\int_{B(0,1)}\abs x^0\dd x=\omega_{n-1}/n$ by
+\cref{integration:cor:powers} with $\lambda=0$, $R=1$.
+\end{proof}
+
+% =====================================================================
+\section{\texorpdfstring{$L^p$}{Lp} spaces}
+\label{integration:sec:lp}
+% =====================================================================
+
+Let $\Omega\subset\R^n$ be measurable and $1\le p<\infty$. $L^p(\Omega)$
+is the space of measurable $f\colon\Omega\to\C$ with
+$\norm f_p=(\int_\Omega\abs f^p\dd x)^{1/p}<\infty$, two functions equal
+a.e.\ being identified; $L^\infty(\Omega)$ is the space of measurable $f$
+with $\norm f_\infty=\inf\{M:\abs f\le M\text{ a.e.}\}<\infty$. The
+\emph{conjugate exponent} of $p$ is the $q\in[1,\infty]$ with
+$\frac1p+\frac1q=1$ ($q=\infty$ for $p=1$, and $q=1$ for $p=\infty$).
+
+\begin{theorem}[Hölder, Minkowski, completeness]
+\label{integration:thm:lp}
+Let $1\le p\le\infty$ with conjugate exponent $q$.
+\begin{enumerate}
+  \item (Hölder) If $f\in L^p(\Omega)$ and $g\in L^q(\Omega)$, then
+        $fg\in L^1(\Omega)$ and $\norm{fg}_1\le\norm f_p\norm g_q$.
+  \item (Minkowski) $\norm{f+g}_p\le\norm f_p+\norm g_p$, so $\norm\cdot_p$
+        is a norm on $L^p(\Omega)$.
+  \item (Riesz--Fischer) $L^p(\Omega)$ is complete. Moreover, if
+        $f_k\to f$ in $L^p$, a subsequence converges to $f$ almost
+        everywhere.
+\end{enumerate}
+\end{theorem}
+
+These are proved in [MT], Chapter~12 (Theorems \emph{Hölder's
+inequality}, \emph{Minkowski's inequality}, \emph{Riesz--Fischer}).
+
+\begin{theorem}[Density of continuous functions with compact support]
+\label{integration:thm:density}
+Let $\Omega\subset\R^n$ be open and $1\le p<\infty$. For every
+$f\in L^p(\Omega)$ and $\eps>0$ there is a continuous $g\colon\Omega\to\C$
+that vanishes outside a compact subset of $\Omega$ with
+$\norm{f-g}_p<\eps$.
+\end{theorem}
+
+This is quoted from W.~Rudin, \emph{Real and Complex Analysis}, 3rd
+edition, McGraw-Hill, 1987, Theorem~3.14 (applied to the restriction of
+Lebesgue measure to $\Omega$). [MT], Chapter~7 proves the case $p=1$,
+$\Omega=\R$.
+
+\begin{proposition}[Continuity of translations in $L^p$]
+\label{integration:prop:translation}
+Let $1\le p<\infty$ and $f\in L^p(\R^n)$. Then
+$\norm{f(\cdot-h)-f}_p\to0$ as $h\to0$ in $\R^n$.
+\end{proposition}
+
+\begin{proof}
+Let $\eps>0$. By \cref{integration:thm:density} there is a continuous $g$
+vanishing outside a compact set $K$ with $\norm{f-g}_p<\eps$. Let $K'$ be
+the set of points at distance at most $1$ from $K$; it is closed and
+bounded, hence compact, and for $\abs h\le1$ both $g$ and $g(\cdot-h)$
+vanish outside $K'$. Since $g$ is uniformly continuous on the compact set
+$K'$ (and vanishes outside it), $\delta_h=\sup_x\abs{g(x-h)-g(x)}\to0$ as
+$h\to0$. For $\abs h\le1$,
+\[
+  \norm{g(\cdot-h)-g}_p=\Bigl(\int_{K'}\abs{g(x-h)-g(x)}^p\dd x\Bigr)^{1/p}
+  \le\delta_h\,\abs{K'}^{1/p}\longrightarrow0 .
+\]
+By the translation invariance of the integral
+(\cref{integration:thm:change}), $\norm{f(\cdot-h)-g(\cdot-h)}_p
+=\norm{f-g}_p<\eps$. By Minkowski's inequality,
+\[
+  \norm{f(\cdot-h)-f}_p\le\norm{f(\cdot-h)-g(\cdot-h)}_p
+  +\norm{g(\cdot-h)-g}_p+\norm{g-f}_p
+  <2\eps+\delta_h\abs{K'}^{1/p},
+\]
+which is less than $3\eps$ for $\abs h$ small enough.
+\end{proof}
+
+\begin{pitfall}[$p=\infty$]
+\Cref{integration:prop:translation} fails for $p=\infty$: for
+$f=\ind_{[0,\infty)}$ on $\R$ and $h>0$, $f(x-h)-f(x)=-1$ for
+$0\le x<h$, so $\norm{f(\cdot-h)-f}_\infty=1$ for every $h>0$.
+\end{pitfall}
+
+% =====================================================================
+\section{Radon measures and the Riesz--Markov theorem}
+\label{integration:sec:riesz-markov}
+% =====================================================================
+
+Let $\Omega\subset\R^n$ be open. A \emph{Radon measure} on $\Omega$ is a
+measure $\mu$ on the Borel $\sigma$-algebra of $\Omega$ with
+$\mu(K)<\infty$ for every compact $K\subset\Omega$. (On open subsets of
+$\R^n$ such a measure is automatically regular; we shall not need this.)
+Examples: Lebesgue measure; $f\dd x$ for a locally integrable $f\ge0$;
+the Dirac measure $\delta_a(A)=1$ if $a\in A$ and $0$ otherwise; and finite
+sums of these. $\Cc(\Omega)$ denotes the space of continuous functions on
+$\Omega$ that vanish outside a compact subset of $\Omega$.
+
+\begin{theorem}[Riesz--Markov]
+\label{integration:thm:riesz-markov}
+Let $\Omega\subset\R^n$ be open and $\Lambda\colon\Cc(\Omega)\to\C$ a
+linear map that is \emph{positive}: $\Lambda\varphi\ge0$ whenever
+$\varphi\ge0$. Then there is a unique Radon measure $\mu$ on $\Omega$ such
+that
+\[
+  \Lambda\varphi=\int_\Omega\varphi\dd\mu\qquad
+  \text{for every }\varphi\in\Cc(\Omega).
+\]
+\end{theorem}
+
+This is quoted from Rudin, \emph{Real and Complex Analysis}, Theorem~2.14
+(stated there for locally compact Hausdorff spaces, of which $\Omega$ is
+an example; uniqueness is among regular Borel measures, and every Radon
+measure on $\Omega$ is regular by Rudin's Theorem~2.18). It is used
+once, in \cref{ch:distributions}, to identify positive distributions with
+measures.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
 Strichartz & --- \\
-Duistermaat \& Kolk & 20 \\
-Bony & 1 \\
-Other sources & W A.2
+Duistermaat \& Kolk & Chapter~20 \\
+Bony & Chapter~1 \\
+Other sources & Warnick, Appendix~A.2; \\
+ & Rudin, \emph{Real and Complex Analysis}, Ch.~2--3
 \end{tabular}
 \end{sources}
