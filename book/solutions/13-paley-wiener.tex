@@ -1,0 +1,106 @@
+% Solutions to the exercises of Chapter 13 (Compact Support and the Paley--Wiener Theorems)
+\solchapter{ch:paley-wiener}{Compact Support and the Paley--Wiener Theorems}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{paley-wiener:exr:triangle}
+\emph{The convolution.} For $x\in\R$,
+\[
+  (\ind_{[-1,1]}*\ind_{[-1,1]})(x)=\int\ind_{[-1,1]}(y)\ind_{[-1,1]}(x-y)\dd y
+\]
+is the length of $\{y:\abs y\le1,\ \abs{x-y}\le1\}=[-1,1]\cap[x-1,x+1]$. For
+$0\le x\le2$ this is $[x-1,1]$, of length $2-x$; for $x>2$ it is empty. The
+function is even (replace $y$ by $-y$), so it equals $(2-\abs x)_+=\Lambda(x)$.
+
+\emph{The transform.} On $\R$, part~5 of
+Proposition~\ref*{book-fourier-schwartz:prop:l1} and
+Example~\ref*{book-paley-wiener:ex:examples} give $\hat\Lambda(\xi)=
+\bigl(\frac{2\sin\xi}\xi\bigr)^2$ for $\xi\ne0$ and $\hat\Lambda(0)=4$. The
+function $G(\zeta)=\bigl(\frac{2\sin\zeta}\zeta\bigr)^2$, $G(0)=4$, is entire
+(the power series of $\sin\zeta/\zeta=\sum_k(-1)^k\zeta^{2k}/(2k+1)!$
+converges on $\C$). The Fourier--Laplace transform $\hat\Lambda$ is entire
+(Proposition~\ref*{book-paley-wiener:prop:entire}) and agrees with $G$ on
+$\R$, so $\hat\Lambda(\zeta)=\bigl(\frac{2\sin\zeta}\zeta\bigr)^2$ on $\C$ by
+Lemma~\ref*{book-paley-wiener:lem:uniqueness}.
+
+\emph{The bound.} $\Lambda$ is a continuous function, so it is a distribution
+of order $0$, supported in $[-2,2]$. Directly,
+\[
+  \abs{\hat\Lambda(\xi+\iu\eta)}\le\int_{-2}^2\Lambda(x)\e^{x\eta}\dd x\le
+  \e^{2\abs\eta}\int\Lambda=4\e^{2\abs\eta},
+\]
+which is the bound of Theorem~\ref*{book-paley-wiener:thm:growth} with $m=0$,
+$R=2$, $C=4$.
+
+% ---------------------------------------------------------------------
+\solution{paley-wiener:exr:derivative-delta}
+Let $\chi$ be a cut-off equal to $1$ near $0$. For $\psi\in C^\infty(\R)$,
+$\pair{\delta'}\psi=\pair{\delta'}{\chi\psi}=-(\chi\psi)'(0)=-\psi'(0)$,
+since $\chi\psi=\psi$ near $0$. With $\psi(x)=\e^{-\iu x\zeta}$,
+$\psi'(0)=-\iu\zeta$, so
+\[
+  \widehat{\delta'}(\zeta)=\iu\zeta .
+\]
+Then $\abs{\widehat{\delta'}(\zeta)}=\abs\zeta\le(1+\abs\zeta)^1\e^{0\cdot
+\abs{\operatorname{Im}\zeta}}$: this is the bound with $m=1$ (the order of
+$\delta'$), $R=0$ and $C=1$. It agrees on $\R$ with $\widehat{\delta'}=\iu\xi$
+(Proposition~\ref*{book-tempered:prop:basic}).
+
+% ---------------------------------------------------------------------
+\solution{paley-wiener:exr:polynomial}
+The bound is that of Theorem~\ref*{book-paley-wiener:thm:pws} with $R=0$.
+So $F=\hat T$ for some $T\in\Epr(\R^n)$ with $\supp T\subset\cl{B(0,0)}=
+\{0\}$. If $T=0$, then $F=0$, a polynomial. Otherwise, by
+Theorem~\ref*{book-support:thm:point}, $T=\sum_{\abs\alpha\le m}c_\alpha
+\partial^\alpha\delta$. For $\psi\in C^\infty$ and a cut-off $\chi$ equal to
+$1$ near $0$,
+\[
+  \pair{\partial^\alpha\delta}\psi=\pair{\partial^\alpha\delta}{\chi\psi}
+  =(-1)^{\abs\alpha}\partial^\alpha(\chi\psi)(0)=(-1)^{\abs\alpha}
+  \partial^\alpha\psi(0).
+\]
+With $\psi(x)=\e^{-\iu x\cdot\zeta}$, $\partial^\alpha\psi(0)=(-\iu\zeta)^
+\alpha$, so $\widehat{\partial^\alpha\delta}(\zeta)=(\iu\zeta)^\alpha$ and
+\[
+  F(\zeta)=\sum_{\abs\alpha\le m}c_\alpha\,\iu^{\abs\alpha}\zeta^\alpha ,
+\]
+a polynomial of degree at most $m$. (This is Liouville's theorem with
+polynomial growth.)
+
+% ---------------------------------------------------------------------
+\solution{paley-wiener:exr:gaussian}
+$\zeta\mapsto\e^{-\zeta^2}$ is the composition of the polynomial
+$-\zeta^2$ and the entire function $\exp$, so it is entire.
+
+Suppose $\e^{-\zeta^2}=\hat T(\zeta)$ with $T\in\Epr(\R)$. The support of
+$T$ is compact, so it lies in some $[-R,R]$, and
+Theorem~\ref*{book-paley-wiener:thm:pws} gives $C,N$ with
+$\abs{\e^{-\zeta^2}}\le C(1+\abs\zeta)^N\e^{R\abs{\operatorname{Im}\zeta}}$.
+At $\zeta=\iu y$, $y>0$: $\e^{-\zeta^2}=\e^{y^2}$, so $\e^{y^2}\le
+C(1+y)^N\e^{Ry}$, that is, $\e^{y^2-Ry}\le C(1+y)^N$. The left side divided
+by $(1+y)^N$ tends to $+\infty$ as $y\to\infty$ (for $y\ge2R+2N+2$, say,
+$y^2-Ry\ge y^2/2$ and $\e^{y^2/2}\ge(y^2/2)^{N+1}/(N+1)!$), a contradiction.
+
+On $\R$: by Proposition~\ref*{book-fourier-schwartz:prop:gaussian} with
+$a=1/4$, $\Four(\e^{-x^2/4})(\xi)=(4\pi)^{1/2}\e^{-\xi^2}$. So $\e^{-\xi^2}=
+\hat\varphi(\xi)$ with $\varphi(x)=(4\pi)^{-1/2}\e^{-x^2/4}\in\Ssp(\R)$. The
+function $\varphi$ is not compactly supported, in agreement with what was just
+shown.
+
+% ---------------------------------------------------------------------
+\solution{paley-wiener:exr:interval}
+The Fourier--Laplace transform $\hat\varphi$ is entire
+(Proposition~\ref*{book-paley-wiener:prop:entire}) and vanishes on the
+non-empty open interval $(a,b)$, so it vanishes on $\C$
+(Lemma~\ref*{book-paley-wiener:lem:uniqueness}). In particular $\hat\varphi=0$
+on $\R$, and $\varphi=0$ since $\Four$ is injective on $\Ssp$
+(Corollary~\ref*{book-fourier-schwartz:cor:bijection}).
+
+For Schwartz functions this fails. Let $\psi\ne0$ be a test function
+supported in $[b+1,b+2]$ (a translate of the bump function of
+Chapter~\ref*{book-ch:test-functions}), and let $\varphi=\Four^{-1}\psi\in\Ssp(\R)$
+(Corollary~\ref*{book-fourier-schwartz:cor:bijection}). Then $\hat\varphi=\psi$
+vanishes on $(a,b)$, but $\varphi\ne0$. By
+Corollary~\ref*{book-paley-wiener:cor:both}, this $\varphi$ is not compactly
+supported.

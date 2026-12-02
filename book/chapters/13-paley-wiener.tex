@@ -1,23 +1,514 @@
-% Chapter 13: Compact Support and the Paley--Wiener Theorems -- not written yet
+% Chapter 13: Compact Support and the Paley--Wiener Theorems
 \chapter{Compact Support and the Paley--Wiener Theorems}
 \label{ch:paley-wiener}
 \chaptersubtitle{Fourier transforms that extend to entire functions}
 
-\begin{chapterplan}
+\begin{chapterintro}
+For a compactly supported distribution $T$, the formula $\hat T(\xi)=
+\pair{T_x}{\e^{-\iu x\cdot\xi}}$ of \cref{tempered:prop:compact} still makes
+sense when $\xi$ is replaced by a complex vector $\zeta$: the function
+$x\mapsto\e^{-\iu x\cdot\zeta}$ is smooth, and $T$ only sees it near its
+support. The result is an entire function of $\zeta\in\C^n$, whose growth
+in the imaginary directions measures the size of the support. The
+Paley--Wiener theorems say exactly which entire functions arise: for test
+functions, those that decrease faster than every power in the real
+directions, up to a factor $\e^{R\abs{\operatorname{Im}\zeta}}$; for
+compactly supported distributions, those with polynomial growth times the
+same factor. A first consequence: a non-zero function and its Fourier
+transform cannot both have compact support.
+
+You will learn:
 \begin{itemize}
-  \item the Fourier--Laplace transform of a compactly supported distribution
-        is an entire function
-  \item the Paley--Wiener theorem for test functions
-  \item the Paley--Wiener--Schwartz theorem for $\Epr(\R^n)$
-  \item band-limited functions
+  \item the Fourier--Laplace transform of a compactly supported
+        distribution, and why it is entire;
+  \item the estimate $\abs{\hat T(\zeta)}\le C(1+\abs\zeta)^m\e^{R\abs{
+        \operatorname{Im}\zeta}}$ when $\supp T\subset\cl{B(0,R)}$;
+  \item the Paley--Wiener theorem for test functions, and the
+        Paley--Wiener--Schwartz theorem for $\Epr$;
+  \item that $T$ and $\hat T$ cannot both have compact support unless
+        $T=0$, and what band-limited functions are.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:support,ch:convolution,ch:fourier-schwartz,%
+ch:tempered}; holomorphic functions of one complex variable: Cauchy's
+theorem for a rectangle, and the identity theorem (a holomorphic function on
+$\C$ that vanishes on a non-empty open interval of $\R$ vanishes
+identically).}
+\end{chapterintro}
+
+\paragraph{Notation.} For $\zeta=\xi+\iu\eta\in\C^n$ ($\xi,\eta\in\R^n$) we
+write $\operatorname{Re}\zeta=\xi$, $\operatorname{Im}\zeta=\eta$,
+$\abs\zeta=(\abs\xi^2+\abs\eta^2)^{1/2}$, $\zeta^\alpha=\zeta_1^{\alpha_1}
+\cdots\zeta_n^{\alpha_n}$, and $x\cdot\zeta=\sum_jx_j\zeta_j$ for $x\in\R^n$.
+Then
+\begin{equation}
+  \label{paley-wiener:eq:exp-bound}
+  \abs{\e^{-\iu x\cdot\zeta}}=\e^{x\cdot\eta}\le\e^{\abs x\,\abs\eta},
+  \qquad
+  \abs{\zeta^\alpha}\le\abs\zeta^{\abs\alpha} .
+\end{equation}
+A function $F\colon\C^n\to\C$ is called \emph{entire} if it is continuous
+and, for each $j$ and each choice of the other variables, the function
+$\zeta_j\mapsto F(\zeta)$ is holomorphic on $\C$.
+
+% =====================================================================
+\section{The Fourier--Laplace transform}
+\label{paley-wiener:sec:fourier-laplace}
+% =====================================================================
+
+\begin{proposition}[The Fourier--Laplace transform is entire]
+\label{paley-wiener:prop:entire}
+Let $T\in\Epr(\R^n)$. The function
+\[
+  \hat T(\zeta)=\pair{T_x}{\e^{-\iu x\cdot\zeta}},\qquad\zeta\in\C^n,
+\]
+(the bracket being that of \cref{support:def:compact}) is entire, and on
+$\R^n$ it is the Fourier transform of $T$ (\cref{tempered:prop:compact}). It
+is called the \emph{Fourier--Laplace transform} of $T$.
+\end{proposition}
+
+\begin{proof}
+Write $\zeta=\xi+\iu\eta$ and regard $(\xi,\eta)$ as a point of $\R^{2n}$.
+Let $\chi$ be the cut-off of \cref{support:def:compact}, so that
+$\hat T(\zeta)=\pair{T_x}{\chi(x)\e^{-\iu x\cdot(\xi+\iu\eta)}}$. The function
+$(x,\xi,\eta)\mapsto\chi(x)\e^{-\iu x\cdot(\xi+\iu\eta)}$ is $C^\infty$ on
+$\R^n\times\R^{2n}$ and vanishes for $x\notin\supp\chi$, a compact set; so
+\cref{convolution:thm:diff-bracket} (with $U=\R^{2n}$) shows that $\hat T$
+is $C^\infty$ in $(\xi,\eta)$, with derivatives taken under the bracket.
+For fixed $x$, $\zeta_j\mapsto\e^{-\iu x\cdot\zeta}$ is holomorphic, so it
+satisfies the Cauchy--Riemann equation $(\partial_{\xi_j}+\iu
+\partial_{\eta_j})\e^{-\iu x\cdot\zeta}=0$. Taking this under the bracket gives
+$(\partial_{\xi_j}+\iu\partial_{\eta_j})\hat T=0$. A $C^1$ function of
+$\zeta_j=\xi_j+\iu\eta_j$ that satisfies the Cauchy--Riemann equation is
+holomorphic, so $\hat T$ is holomorphic in each $\zeta_j$; it is continuous
+because it is $C^\infty$. For $\eta=0$ the formula is that of
+\cref{tempered:prop:compact}.
+\end{proof}
+
+For a function $\varphi\in\Cc^\infty(\R^n)$, the bracket is an integral:
+$\hat\varphi(\zeta)=\int\varphi(x)\e^{-\iu x\cdot\zeta}\dd x$.
+
+\begin{lemma}[Uniqueness of entire functions]
+\label{paley-wiener:lem:uniqueness}
+Let $F$ be entire on $\C^n$ and suppose $F$ vanishes on a non-empty open
+subset of $\R^n$. Then $F=0$ on $\C^n$. In particular, two entire functions
+that agree on $\R^n$ are equal.
+\end{lemma}
+
+\begin{proof}
+The open set contains a box $I_1\times\dots\times I_n$ of non-empty open
+intervals. We show by induction on $k=0,\dots,n$ that $F=0$ on
+$\C^k\times I_{k+1}\times\dots\times I_n$. For $k=0$ this is the hypothesis.
+Suppose it holds for $k-1$, and fix $\zeta_1,\dots,\zeta_{k-1}\in\C$ and
+$\zeta_{k+1}\in I_{k+1},\dots,\zeta_n\in I_n$. The function
+$z\mapsto F(\zeta_1,\dots,\zeta_{k-1},z,\zeta_{k+1},\dots,\zeta_n)$ is
+holomorphic on $\C$ and, by the induction hypothesis, vanishes on $I_k$; by
+the identity theorem it vanishes on $\C$. This is the statement for $k$.
+For $k=n$ we get $F=0$. For the last sentence apply this to the difference.
+\end{proof}
+
+\begin{lemma}[Cut-offs adapted to a scale]
+\label{paley-wiener:lem:cutoff}
+Let $R\ge0$. There are constants $C_\alpha$ such that for every
+$0<\eps\le1$ there is $\chi_\eps\in\Cc^\infty(\R^n)$ with $\chi_\eps=1$ on
+an open set containing $\cl{B(0,R)}$, $\chi_\eps=0$ outside $B(0,R+\eps)$,
+and $\sup\abs{\partial^\alpha\chi_\eps}\le C_\alpha\eps^{-\abs\alpha}$ for
+every $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Put $\chi_\eps=\ind_{B(0,R+\eps/2)}*\rho_{\eps/4}$, with the standard
+mollifier of \cref{test-functions:def:mollifier}. By
+\cref{test-functions:prop:conv-smooth}, $\chi_\eps\in\Cc^\infty$, it vanishes
+outside $\cl{B(0,R+\eps/2)}+\cl{B(0,\eps/4)}\subset B(0,R+\eps)$, and
+$\partial^\alpha\chi_\eps=\ind_{B(0,R+\eps/2)}*\partial^\alpha\rho_{\eps/4}$.
+If $\abs x<R+\eps/4$ and $\abs y\le\eps/4$, then $\abs{x-y}<R+\eps/2$; since
+$\rho_{\eps/4}$ vanishes for $\abs y>\eps/4$ and has integral $1$,
+$\chi_\eps(x)=\int\ind_{B(0,R+\eps/2)}(x-y)\rho_{\eps/4}(y)\dd y=1$ on the
+open ball $B(0,R+\eps/4)\supset\cl{B(0,R)}$. Finally
+$\abs{\partial^\alpha\chi_\eps(x)}\le\int\abs{\partial^\alpha\rho_{\eps/4}}$.
+From $\rho_\delta(x)=\delta^{-n}\rho(x/\delta)$, the chain rule gives
+$\partial^\alpha\rho_\delta(x)=\delta^{-n-\abs\alpha}(\partial^\alpha\rho)
+(x/\delta)$, and the change of variables $x=\delta u$ gives
+$\int\abs{\partial^\alpha\rho_\delta}=\delta^{-\abs\alpha}\int\abs{
+\partial^\alpha\rho}$. With $\delta=\eps/4$ we may take $C_\alpha=4^{\abs
+\alpha}\int\abs{\partial^\alpha\rho}$.
+\end{proof}
+
+\begin{theorem}[Growth of the Fourier--Laplace transform]
+\label{paley-wiener:thm:growth}
+Let $T\in\Epr(\R^n)$ have order at most $m$ and $\supp T\subset
+\cl{B(0,R)}$. There is $C$ with
+\[
+  \abs{\hat T(\zeta)}\le C(1+\abs\zeta)^m\,\e^{R\abs{\operatorname{Im}\zeta}}
+  \qquad(\zeta\in\C^n).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $K=\cl{B(0,R+1)}$ and let $C_0$ be the constant of the order-$m$
+estimate of $T$ on $K$: $\abs{\pair T\varphi}\le C_0\,p_m(\varphi)$ for
+test functions $\varphi$ supported in $K$. Fix $\zeta=\xi+\iu\eta$, put
+$\eps=1/(1+\abs\zeta)\in(0,1]$, and let $\chi_\eps$ be as in
+\cref{paley-wiener:lem:cutoff}. Since $\chi_\eps=1$ near $\supp T$,
+$\hat T(\zeta)=\pair T{\chi_\eps\e^{-\iu x\cdot\zeta}}$ (the bracket of
+\cref{support:def:compact} does not depend on the cut-off), and $\chi_\eps
+\e^{-\iu x\cdot\zeta}$ is a test function supported in $K$. So
+$\abs{\hat T(\zeta)}\le C_0\,p_m(\chi_\eps\e^{-\iu x\cdot\zeta})$.
+
+Let $\abs\gamma\le m$. Since $\partial_x^\beta\e^{-\iu x\cdot\zeta}=
+(-\iu\zeta)^\beta\e^{-\iu x\cdot\zeta}$, Leibniz's formula gives
+\[
+  \partial^\gamma\bigl(\chi_\eps\e^{-\iu x\cdot\zeta}\bigr)
+  =\sum_{\alpha\le\gamma}\binom\gamma\alpha\,\partial^\alpha\chi_\eps\,
+  (-\iu\zeta)^{\gamma-\alpha}\e^{-\iu x\cdot\zeta} .
+\]
+On the support of $\chi_\eps$ we have $\abs x\le R+\eps$, so by
+\eqref{paley-wiener:eq:exp-bound}, $\abs{\e^{-\iu x\cdot\zeta}}\le
+\e^{R\abs\eta}\e^{\eps\abs\eta}\le\e\cdot\e^{R\abs\eta}$, because
+$\eps\abs\eta\le\abs\zeta/(1+\abs\zeta)\le1$. Also
+\[
+  \abs{\partial^\alpha\chi_\eps}\,\abs{\zeta^{\gamma-\alpha}}
+  \le C_\alpha(1+\abs\zeta)^{\abs\alpha}(1+\abs\zeta)^{\abs\gamma-\abs\alpha}
+  \le C_\alpha(1+\abs\zeta)^m .
+\]
+Summing the finitely many terms, $p_m(\chi_\eps\e^{-\iu x\cdot\zeta})\le
+C'(1+\abs\zeta)^m\e^{R\abs\eta}$, with $C'$ independent of $\zeta$.
+\end{proof}
+
+\begin{intuition}
+The cut-off is chosen at the scale $1/\abs\zeta$. A fixed cut-off would give
+$\e^{(R+1)\abs\eta}$; shrinking the margin to $\eps$ costs a factor
+$\eps^{-\abs\alpha}\approx\abs\zeta^{\abs\alpha}$ in the derivatives, which
+is absorbed in the polynomial factor, while $\e^{\eps\abs\eta}$ stays
+bounded.
+\end{intuition}
+
+\begin{example}
+\label{paley-wiener:ex:examples}
+$\hat\delta_a(\zeta)=\e^{-\iu a\cdot\zeta}$, and $\abs{\e^{-\iu a\cdot\zeta}}
+\le\e^{\abs a\abs\eta}$: here $m=0$ and $R=\abs a$. For $T=\ind_{[-1,1]}$
+on $\R$, $\hat T(\zeta)=\int_{-1}^1\e^{-\iu x\zeta}\dd x=\frac{2\sin\zeta}
+\zeta$ for $\zeta\ne0$, and $\hat T(0)=2$; and $\abs{\hat T(\zeta)}\le
+\int_{-1}^1\e^{x\eta}\dd x\le2\e^{\abs\eta}$.
+\end{example}
+
+% =====================================================================
+\section{The Paley--Wiener theorem for test functions}
+\label{paley-wiener:sec:test}
+% =====================================================================
+
+\begin{lemma}[Shifting the contour]
+\label{paley-wiener:lem:shift}
+Let $F$ be entire on $\C^n$ and suppose that for every $A\ge0$ there is $C$
+with $\abs{F(\zeta)}\le C(1+\abs\zeta)^{-n-1}$ whenever
+$\abs{\operatorname{Im}\zeta}\le A$. Then for every $\eta\in\R^n$,
+\[
+  \int_{\R^n}F(\xi)\dd\xi=\int_{\R^n}F(\xi+\iu\eta)\dd\xi ,
+\]
+both integrals converging absolutely.
+\end{lemma}
+
+\begin{proof}
+For $\abs{\operatorname{Im}\zeta}\le A$ we have $\abs\zeta\ge\abs{
+\operatorname{Re}\zeta}$, so $\abs{F(\xi+\iu c)}\le C(1+\abs\xi)^{-n-1}$
+for $\abs c\le A$, which is integrable in $\xi$
+(\cref{integration:cor:powers}); this gives absolute convergence. For
+$k=0,\dots,n$ let $\eta^{(k)}=(\eta_1,\dots,\eta_k,0,\dots,0)$. It suffices
+to show that $I_k=\int F(\xi+\iu\eta^{(k)})\dd\xi$ equals $I_{k-1}$ for each
+$k$. Fix the real variables $\xi_j$, $j\ne k$, and put
+$g(z)=F(\xi_1+\iu\eta_1,\dots,\xi_{k-1}+\iu\eta_{k-1},z,\xi_{k+1},\dots,
+\xi_n)$, an entire function of $z\in\C$. By Cauchy's theorem for the
+rectangle with vertices $-M$, $M$, $M+\iu\eta_k$, $-M+\iu\eta_k$,
+\[
+  \int_{-M}^Mg(t)\dd t-\int_{-M}^Mg(t+\iu\eta_k)\dd t
+  =\iu\int_0^{\eta_k}\bigl(g(-M+\iu s)-g(M+\iu s)\bigr)\dd s .
+\]
+On the vertical sides $\abs{\operatorname{Im}}\le\abs\eta$ and the modulus
+of the argument is at least $M$, so with $A=\abs\eta$ the right side is at
+most $2\abs{\eta_k}C(1+M)^{-n-1}\to0$. The integrals on the left converge
+absolutely (same bound in the variable $t$), so letting $M\to\infty$,
+$\int_\R g(t)\dd t=\int_\R g(t+\iu\eta_k)\dd t$. Integrating this identity
+over the other real variables (Fubini, justified by absolute convergence)
+gives $I_{k-1}=I_k$.
+\end{proof}
+
+\begin{theorem}[Paley--Wiener for test functions]
+\label{paley-wiener:thm:test}
+Let $R\ge0$.
+\begin{enumerate}
+  \item If $\varphi\in\Cc^\infty(\R^n)$ with $\supp\varphi\subset
+        \cl{B(0,R)}$, then the entire function $\hat\varphi$ satisfies, for
+        every $N$, $\abs{\hat\varphi(\zeta)}\le C_N(1+\abs\zeta)^{-N}
+        \e^{R\abs{\operatorname{Im}\zeta}}$.
+  \item Conversely, if $F$ is entire and satisfies these estimates for
+        every $N$, then $F=\hat\varphi$ for a test function $\varphi$ with
+        $\supp\varphi\subset\cl{B(0,R)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. $\hat\varphi$ is entire by \cref{paley-wiener:prop:entire}. By
+\eqref{paley-wiener:eq:exp-bound}, $\abs{\hat\varphi(\zeta)}\le\norm\varphi_1
+\e^{R\abs\eta}$. For each $j$, integration by parts in $x_j$ (no boundary
+terms, $\varphi$ having compact support) and $\partial_{x_j}\e^{-\iu x\cdot
+\zeta}=-\iu\zeta_j\e^{-\iu x\cdot\zeta}$ give $\widehat{\partial_j\varphi}
+(\zeta)=\iu\zeta_j\hat\varphi(\zeta)$; iterating,
+$\widehat{\partial_j^N\varphi}(\zeta)=(\iu\zeta_j)^N\hat\varphi(\zeta)$, so
+$\abs{\zeta_j}^N\abs{\hat\varphi(\zeta)}\le\norm{\partial_j^N\varphi}_1
+\e^{R\abs\eta}$. Now $1+\abs\zeta\le2\max(1,\abs\zeta)$ and $\abs\zeta\le
+\sqrt n\max_j\abs{\zeta_j}$, so
+\[
+  (1+\abs\zeta)^N\le2^N\Bigl(1+n^{N/2}\sum_{j=1}^n\abs{\zeta_j}^N\Bigr),
+  \qquad
+  (1+\abs\zeta)^N\abs{\hat\varphi(\zeta)}\le2^N\Bigl(\norm\varphi_1+n^{N/2}
+  \sum_j\norm{\partial_j^N\varphi}_1\Bigr)\e^{R\abs\eta}.
+\]
+
+2. Let $g$ be the restriction of $F$ to $\R^n$. It is continuous and
+$\abs{g(\xi)}\le C_N(1+\abs\xi)^{-N}$ for every $N$, so $\xi^\beta g\in
+L^1(\R^n)$ for every $\beta$. Put
+\[
+  \varphi(x)=(2\pi)^{-n}\int_{\R^n}g(\xi)\e^{\iu x\cdot\xi}\dd\xi .
+\]
+Differentiation under the integral sign (the $x$-derivatives of the
+integrand are $(\iu\xi)^\beta g(\xi)\e^{\iu x\cdot\xi}$, dominated by
+$\abs{\xi^\beta g(\xi)}$, integrable and independent of $x$) shows that
+$\varphi\in C^\infty(\R^n)$.
+
+\emph{Support.} Fix $x$ with $\abs x>R$ and $t>0$, and put $\eta=tx/\abs
+x$. The entire function $\zeta\mapsto F(\zeta)\e^{\iu x\cdot\zeta}$ satisfies
+the hypothesis of \cref{paley-wiener:lem:shift}: on $\abs{\operatorname{Im}
+\zeta}\le A$, $\abs{\e^{\iu x\cdot\zeta}}\le\e^{A\abs x}$ and $\abs{F(\zeta)}
+\le C_{n+1}(1+\abs\zeta)^{-n-1}\e^{RA}$. So, using $\abs{\e^{\iu x\cdot(\xi+
+\iu\eta)}}=\e^{-x\cdot\eta}=\e^{-t\abs x}$ and $\abs{\xi+\iu\eta}\ge\abs\xi$,
+\[
+  \abs{\varphi(x)}=(2\pi)^{-n}\Bigl|\int F(\xi+\iu\eta)\e^{\iu x\cdot(\xi+
+  \iu\eta)}\dd\xi\Bigr|\le(2\pi)^{-n}C_{n+1}\e^{Rt}\e^{-t\abs x}
+  \int(1+\abs\xi)^{-n-1}\dd\xi .
+\]
+The right side is $C\e^{-t(\abs x-R)}\to0$ as $t\to\infty$, so
+$\varphi(x)=0$. Hence $\varphi$ vanishes outside $\cl{B(0,R)}$, and
+$\varphi\in\Cc^\infty(\R^n)$ with $\supp\varphi\subset\cl{B(0,R)}$.
+
+\emph{$\hat\varphi=F$.} Since $g\in L^1$, $\Four T_g=T_{\hat g}$
+(\cref{tempered:def:fourier} and the remark after it), and by part~1 of
+\cref{tempered:thm:rules}, $\Four^{-1}T_g=(2\pi)^{-n}\check{\widehat{T_g}}$,
+which is the function $x\mapsto(2\pi)^{-n}\hat g(-x)=\varphi(x)$. So
+$T_\varphi=\Four^{-1}T_g$, that is, $\Four T_\varphi=T_g$. Also
+$\Four T_\varphi=T_{\hat\varphi}$. By \cref{distributions:prop:lloc},
+$\hat\varphi=g$ almost everywhere; both are continuous, so the set where they
+differ is open and of measure zero, hence empty. So the entire functions
+$\hat\varphi$ and $F$ agree on $\R^n$, and they are equal by
+\cref{paley-wiener:lem:uniqueness}.
+\end{proof}
+
+% =====================================================================
+\section{The Paley--Wiener--Schwartz theorem}
+\label{paley-wiener:sec:pws}
+% =====================================================================
+
+\begin{theorem}[Paley--Wiener--Schwartz]
+\label{paley-wiener:thm:pws}
+Let $R\ge0$. An entire function $F$ on $\C^n$ is the Fourier--Laplace
+transform of a distribution $T\in\Epr(\R^n)$ with $\supp T\subset
+\cl{B(0,R)}$ if and only if there are $C,N$ with
+\[
+  \abs{F(\zeta)}\le C(1+\abs\zeta)^N\e^{R\abs{\operatorname{Im}\zeta}}
+  \qquad(\zeta\in\C^n).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} A compactly supported distribution has finite order
+(\cref{support:thm:compact}); take $N$ to be that order in
+\cref{paley-wiener:thm:growth}.
+
+\emph{Sufficiency.} The restriction of $F$ to $\R^n$ is continuous and
+polynomially bounded, so it defines a tempered distribution
+(\cref{tempered:prop:examples}, part~1); let $T=\Four^{-1}F\in\Spr(\R^n)$.
+Fix $0<\eps\le1$. The test function $\rho_\eps$ is supported in
+$\cl{B(0,\eps)}$, so by \cref{tempered:thm:convolution},
+$\widehat{T*\rho_\eps}=\hat\rho_\eps F$ on $\R^n$. By part~1 of
+\cref{paley-wiener:thm:test}, $\hat\rho_\eps$ is entire with
+$\abs{\hat\rho_\eps(\zeta)}\le C_M(1+\abs\zeta)^{-M}\e^{\eps\abs{
+\operatorname{Im}\zeta}}$ for every $M$. So $G=\hat\rho_\eps F$ is entire
+(a product of entire functions) and, for every $M$,
+\[
+  \abs{G(\zeta)}\le CC_M(1+\abs\zeta)^{N-M}\e^{(R+\eps)\abs{
+  \operatorname{Im}\zeta}} .
+\]
+By part~2 of \cref{paley-wiener:thm:test}, $G=\hat\varphi_\eps$ for a test
+function $\varphi_\eps$ supported in $\cl{B(0,R+\eps)}$. Then $\Four(T*
+\rho_\eps)=\Four\varphi_\eps$ in $\Spr$, and since $\Four$ is injective on
+$\Spr$ (\cref{tempered:thm:rules}), $T*\rho_\eps=\varphi_\eps$.
+
+Let $\psi$ be a test function with $\supp\psi\cap\cl{B(0,R)}=\emptyset$.
+The distance $d$ from the compact set $\supp\psi$ to $\cl{B(0,R)}$ is
+positive; for $\eps<d$, $\supp\psi$ does not meet $\cl{B(0,R+\eps)}$, so
+$\pair{T*\rho_\eps}\psi=\int\varphi_\eps\psi=0$. Letting $\eps\to0$
+(\cref{convolution:thm:regularisation}) gives $\pair T\psi=0$. So
+$\supp T\subset\cl{B(0,R)}$ and $T\in\Epr(\R^n)$. Its Fourier--Laplace
+transform is entire and agrees with $F$ on $\R^n$ (\cref{tempered:prop:compact}
+and $\hat T=F$ there), so it equals $F$ by
+\cref{paley-wiener:lem:uniqueness}.
+\end{proof}
+
+\begin{intuition}
+The size of the support of $T$ is read off the exponential growth of $\hat
+T$ in imaginary directions, and the regularity of $T$ off its behaviour in
+real directions: test functions give decay faster than any power, a
+distribution of order $m$ gives growth at most like $\abs\zeta^m$.
+\end{intuition}
+
+% =====================================================================
+\section{Consequences}
+\label{paley-wiener:sec:consequences}
+% =====================================================================
+
+\begin{corollary}[No compact support on both sides]
+\label{paley-wiener:cor:both}
+Let $T\in\Epr(\R^n)$. If $\hat T$ vanishes on a non-empty open subset of
+$\R^n$ (in particular, if $\hat T$ has compact support), then $T=0$.
+Consequently, a non-zero test function does not have a compactly supported
+Fourier transform.
+\end{corollary}
+
+\begin{proof}
+The Fourier--Laplace transform of $T$ is entire
+(\cref{paley-wiener:prop:entire}) and vanishes on a non-empty open subset of
+$\R^n$, so it vanishes on $\C^n$ by \cref{paley-wiener:lem:uniqueness}. Then
+$\hat T=0$ in $\Spr$, and $T=0$ because $\Four$ is injective on $\Spr$. If
+$\hat T$ has compact support, it vanishes on the complement of a ball,
+which is a non-empty open set.
+\end{proof}
+
+This settles the claim made in \cref{ch:tempered}: $\Four$ maps $\Ssp$ onto
+$\Ssp$, but it does not map $\Cc^\infty$ into $\Cc^\infty$.
+
+\begin{definition}[Band-limited function]
+\label{paley-wiener:def:band-limited}
+Let $\Omega>0$. A function $f\in L^2(\R)$ is \emph{band-limited with band
+$[-\Omega,\Omega]$} if its Fourier transform (\cref{fourier-schwartz:thm:%
+plancherel}) vanishes almost everywhere outside $[-\Omega,\Omega]$.
+\end{definition}
+
+\begin{proposition}[Band-limited functions are entire]
+\label{paley-wiener:prop:band-limited}
+Let $f\in L^2(\R)$ be band-limited with band $[-\Omega,\Omega]$. Then $f$
+coincides almost everywhere with the restriction to $\R$ of the entire
+function
+\[
+  F(z)=\frac1{2\pi}\int_{-\Omega}^{\Omega}\hat f(\xi)\e^{\iu z\xi}\dd\xi,
+  \qquad\text{and}\qquad
+  \abs{F(x+\iu y)}\le\frac{\sqrt{2\Omega}}{2\pi}\norm{\hat f}_2
+  \e^{\Omega\abs y} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $h=\hat f\,\ind_{[-\Omega,\Omega]}$, equal to $\hat f$ almost
+everywhere. By Cauchy--Schwarz, $\int\abs h\le\sqrt{2\Omega}\norm{\hat f}_2$,
+so $h\in L^1$ and $T_h\in\Epr(\R)$ with support in $[-\Omega,\Omega]$. Its
+Fourier--Laplace transform is $\hat h(\zeta)=\int h(\xi)\e^{-\iu\xi\zeta}
+\dd\xi$, entire by \cref{paley-wiener:prop:entire}, and $F(z)=
+\frac1{2\pi}\hat h(-z)$; so $F$ is entire. The bound follows from
+$\abs{\e^{\iu z\xi}}=\e^{-y\xi}\le\e^{\Omega\abs y}$ for $\abs\xi\le\Omega$.
+On $\R$, as in the proof of \cref{paley-wiener:thm:test} (part~2),
+$T_{F|_\R}=\Four^{-1}T_h=\Four^{-1}T_{\hat f}$. And $\Four T_f=T_{\hat f}$
+(the remark after \cref{tempered:def:fourier}), so $T_{F|_\R}=T_f$ and
+$F|_\R=f$ almost everywhere (\cref{distributions:prop:lloc}).
+\end{proof}
+
+\begin{proposition}[A converse]
+\label{paley-wiener:prop:band-converse}
+Let $F$ be entire on $\C$ with $\abs{F(z)}\le C(1+\abs z)^N
+\e^{\Omega\abs{\operatorname{Im}z}}$ for some $C,N$, and suppose that the
+restriction $f=F|_\R$ is in $L^2(\R)$. Then $f$ is band-limited with band
+$[-\Omega,\Omega]$.
+\end{proposition}
+
+\begin{proof}
+By \cref{paley-wiener:thm:pws}, $F=\hat T$ with $T\in\Epr(\R)$ and $\supp
+T\subset[-\Omega,\Omega]$. On $\R$, $T_f=\Four T$, so by part~1 of
+\cref{tempered:thm:rules}, $\Four T_f=\Four^2T=2\pi\check T$, whose support
+is $-\supp T\subset[-\Omega,\Omega]$. Since $f\in L^2$, $\Four T_f=T_{\Four f}$
+(the remark after \cref{tempered:def:fourier}), so the $L^2$ function
+$\Four f$ defines a distribution supported in $[-\Omega,\Omega]$. Then
+$\int\Four f\,\psi=0$ for every test function $\psi$ supported in
+$(\Omega,\infty)$ or in $(-\infty,-\Omega)$, and by
+\cref{distributions:prop:lloc} (applied on these two open sets) $\Four f=0$
+almost everywhere outside $[-\Omega,\Omega]$.
+\end{proof}
+
+The classical theorem of Paley and Wiener (\emph{Fourier Transforms in the
+Complex Domain}, 1934) needs a weaker hypothesis than
+\cref{paley-wiener:prop:band-converse}: it is enough that $\abs{F(z)}\le
+C\e^{\Omega\abs z}$. We shall not need this. Band-limited functions
+reappear in the sampling theorem of \cref{ch:periodic}.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 7.2 \\
-Duistermaat \& Kolk & 18 \\
-Bony & 9 \\
-Other sources & H 8.H; W 3.4
+Strichartz & \S7.2 \\
+Duistermaat \& Kolk & Chapter~18 \\
+Bony & \S9.5 (the transform of a compactly supported distribution) \\
+Other sources & Golse \S5.4 (remark); Hulin \S8.H; Warnick \S3.4;
+  van Dijk \S7.9
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item For $T\in\Epr$, $\hat T(\zeta)=\pair{T_x}{\e^{-\iu x\cdot\zeta}}$ is
+        entire, and an entire function vanishing on an open subset of
+        $\R^n$ is $0$.
+  \item $\supp T\subset\cl{B(0,R)}$ and order $m$ give
+        $\abs{\hat T(\zeta)}\le C(1+\abs\zeta)^m\e^{R\abs{\operatorname{Im}
+        \zeta}}$.
+  \item Paley--Wiener: test functions supported in $\cl{B(0,R)}$
+        correspond to entire functions with bounds $C_N(1+\abs\zeta)^{-N}
+        \e^{R\abs{\operatorname{Im}\zeta}}$ for all $N$.
+  \item Paley--Wiener--Schwartz: distributions in $\Epr$ supported in
+        $\cl{B(0,R)}$ correspond to entire functions with a bound
+        $C(1+\abs\zeta)^N\e^{R\abs{\operatorname{Im}\zeta}}$.
+  \item A non-zero compactly supported distribution has a transform that
+        vanishes on no open set; band-limited $L^2$ functions are entire.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{paley-wiener:exr:triangle}
+Let $\Lambda(x)=(2-\abs x)_+$ on $\R$. Show that $\Lambda=\ind_{[-1,1]}*
+\ind_{[-1,1]}$ and compute $\hat\Lambda(\zeta)$ for $\zeta\in\C$. Check the
+bound of \cref{paley-wiener:thm:growth} with $m=0$ and $R=2$.
+\end{exercise}
+
+\begin{exercise}
+\label{paley-wiener:exr:derivative-delta}
+Compute the Fourier--Laplace transform of $\delta'$ on $\R$ and check the
+bound of \cref{paley-wiener:thm:growth} with $m=1$, $R=0$.
+\end{exercise}
+
+\begin{exercise}
+\label{paley-wiener:exr:polynomial}
+Let $F$ be entire on $\C^n$ with $\abs{F(\zeta)}\le C(1+\abs\zeta)^N$ for
+all $\zeta$. Show that $F$ is a polynomial.
+\hint{use \cref{paley-wiener:thm:pws} with $R=0$, then
+\cref{support:thm:point}.}
+\end{exercise}
+
+\begin{exercise}
+\label{paley-wiener:exr:gaussian}
+Show that $\zeta\mapsto\e^{-\zeta^2}$ is entire on $\C$ but is not the
+Fourier--Laplace transform of any compactly supported distribution, although
+its restriction to $\R$ is the Fourier transform of a Schwartz function.
+\end{exercise}
+
+\begin{exercise}
+\label{paley-wiener:exr:interval}
+Let $\varphi\in\Cc^\infty(\R)$ and suppose $\hat\varphi(\xi)=0$ for
+$\xi\in(a,b)$, with $a<b$. Show that $\varphi=0$. Is the same true for
+$\varphi\in\Ssp(\R)$?
+\end{exercise}
