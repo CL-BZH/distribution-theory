@@ -1,27 +1,469 @@
-% Chapter 05: Convergence of Distributions -- not written yet
+% Chapter 5: Convergence of Distributions
 \chapter{Convergence of Distributions}
 \label{ch:convergence}
 \chaptersubtitle{Limits that functions cannot have}
 
-\begin{chapterplan}
+\begin{chapterintro}
+\Cref{ch:why-distributions} found that the functions $k\,g(kx)$, which
+tend to $0$ at every $x\neq0$, converge ``in average'' to the Dirac
+$\delta$. This chapter makes that convergence official: a sequence of
+distributions converges when its values on every test function converge.
+The notion is weak enough that many sequences converge that have no
+pointwise limit (highly oscillating functions converge to $0$), and strong
+enough to be compatible with differentiation: derivatives of convergent
+sequences converge. We prove the convergence of approximate identities in
+$\R^n$, including the heat and Poisson kernels, give a meaning to the
+divergent Fourier series $\sum\e^{\iu kx}$, prove the Sokhotski--Plemelj
+formula, and state the Banach--Steinhaus theorem, which says that a
+pointwise limit of distributions is again a distribution.
+
+You will learn:
 \begin{itemize}
-  \item convergence in $\Dpr(\Omega)$: pointwise on test functions
-  \item approximations of the identity converge to $\delta$; the heat kernel
-        and the Poisson kernel as examples
-  \item differentiation is continuous: limits of derivatives
-  \item series of distributions; the Dirac comb $\sum_k\delta_{2\pi k}$
-  \item the Sokhotski--Plemelj formula $\frac{1}{x\pm\iu
-        0}=\pv\frac1x\mp\iu\pi\delta$
-  \item the Banach--Steinhaus theorem for $\Dpr$: a pointwise limit of
-        distributions is a distribution (proof via Baire in \cref{ch:tvs})
+  \item the definition of convergence in $\Dpr(\Omega)$, and how it
+        relates to convergence of functions;
+  \item that differentiation is continuous for this convergence;
+  \item that approximate identities, the heat kernel and the Poisson
+        kernel converge to $\delta$;
+  \item that $j^k\e^{\iu jx}\to0$ for every $k$, and that
+        $\sum_{k\in\Z}\e^{\iu kx}$ converges in $\Dpr(\R)$;
+  \item the Sokhotski--Plemelj formula
+        $\frac1{x\pm\iu0}=\pv\frac1x\mp\iu\pi\delta$;
+  \item the Banach--Steinhaus theorem for distributions.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:distributions,ch:derivatives}; dominated
+convergence and the Gaussian integral (\cref{ch:integration}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{The definition}
+\label{convergence:sec:definition}
+% =====================================================================
+
+\begin{definition}[Convergence in $\Dpr(\Omega)$]
+\label{convergence:def:convergence}
+A sequence $(T_j)$ in $\Dpr(\Omega)$ \emph{converges} to $T\in\Dpr(\Omega)$,
+written $T_j\to T$ in $\Dpr(\Omega)$, if $\pair{T_j}\varphi\to
+\pair T\varphi$ for every $\varphi\in\Cc^\infty(\Omega)$. The same
+definition is used for a family $(T_\eps)_{\eps>0}$ as $\eps\to0$, or
+$(T_t)$ as $t\to t_0$.
+\end{definition}
+
+The limit is unique: if $T_j\to T$ and $T_j\to S$, then $\pair T\varphi=
+\pair S\varphi$ for every $\varphi$, that is $T=S$. Linear combinations of
+convergent sequences converge to the linear combinations of the limits.
+
+\begin{proposition}[Convergence of functions implies convergence of
+distributions]
+\label{convergence:prop:functions}
+Let $f_j,f\in\Lloc(\Omega)$. Each of the following implies
+$T_{f_j}\to T_f$ in $\Dpr(\Omega)$:
+\begin{enumerate}
+  \item $\int_K\abs{f_j-f}\dd x\to0$ for every $K\cc\Omega$
+        (convergence in $\Lloc$);
+  \item $f_j\to f$ in $L^p(\Omega)$ for some $1\le p\le\infty$;
+  \item $f_j\to f$ uniformly on every compact subset of $\Omega$;
+  \item $f_j\to f$ almost everywhere, and there is $g\in\Lloc(\Omega)$ with
+        $\abs{f_j}\le g$ a.e.\ for every $j$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\varphi\in C^\infty_K(\Omega)$. Then
+\[
+  \abs{\pair{T_{f_j}}\varphi-\pair{T_f}\varphi}\le\sup\abs\varphi
+  \int_K\abs{f_j-f}\dd x,
+\]
+which gives~1. Conditions~2 and~3 imply~1: by Hölder,
+$\int_K\abs{f_j-f}\le\norm{f_j-f}_p\abs K^{1/q}$, and
+$\int_K\abs{f_j-f}\le\abs K\sup_K\abs{f_j-f}$. For~4, the functions
+$f_j\varphi$ tend to $f\varphi$ a.e.\ and are dominated by
+$g\sup\abs\varphi\,\ind_K$, which is integrable; apply dominated
+convergence.
+\end{proof}
+
+\begin{pitfall}[Convergence of distributions is weaker]
+The converse fails badly. $f_j(x)=\sin(jx)$ converges to $0$ in $\Dpr(\R)$
+(\cref{convergence:prop:oscillation}), although $f_j(x)$ has no limit for
+most $x$ and $\int_0^{2\pi}\abs{\sin jx}\dd x=4$ for every $j\ge1$. And
+$f_j=j\ind_{(0,1/j)}$ tends to $0$ at every point, yet converges to
+$\delta\ne0$ in $\Dpr(\R)$ (\cref{convergence:thm:approx-identity}). The
+pointwise limit and the distributional limit are different things.
+\end{pitfall}
+
+\begin{proposition}[Differentiation is continuous]
+\label{convergence:prop:derivatives}
+If $T_j\to T$ in $\Dpr(\Omega)$, then $\partial^\alpha T_j\to\partial^\alpha
+T$ for every multi-index $\alpha$.
+\end{proposition}
+
+\begin{proof}
+$\pair{\partial^\alpha T_j}\varphi=(-1)^{\abs\alpha}\pair{T_j}{\partial^\alpha
+\varphi}\to(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}=
+\pair{\partial^\alpha T}\varphi$, since $\partial^\alpha\varphi$ is a test
+function.
+\end{proof}
+
+\begin{intuition}
+For functions, a uniform limit of differentiable functions need not be
+differentiable, and when it is, its derivative need not be the limit of
+the derivatives. For distributions both problems disappear: the limit is
+differentiable (everything is) and its derivative is the limit of the
+derivatives. The proof is one line, because the derivative is defined by
+moving it onto the test function, which does not change with $j$.
+\end{intuition}
+
+% =====================================================================
+\section{Approximate identities}
+\label{convergence:sec:approx-identity}
+% =====================================================================
+
+\begin{theorem}[Approximate identities in $\R^n$]
+\label{convergence:thm:approx-identity}
+Let $g\in L^1(\R^n)$ with $\int g=1$, and $g_\eps(x)=\eps^{-n}g(x/\eps)$
+for $\eps>0$. Then $g_\eps\to\delta$ in $\Dpr(\R^n)$ as $\eps\to0$. More
+precisely, $\int g_\eps\varphi\to\varphi(0)$ for every bounded measurable
+$\varphi$ that is continuous at $0$.
+\end{theorem}
+
+\begin{proof}
+By the change of variables $y=x/\eps$ (\cref{integration:thm:change}),
+$\int g_\eps(x)\varphi(x)\dd x=\int g(y)\varphi(\eps y)\dd y$. As
+$\eps\to0$, $g(y)\varphi(\eps y)\to g(y)\varphi(0)$ for every $y$, with
+$\abs{g(y)\varphi(\eps y)}\le\sup\abs\varphi\,\abs{g(y)}$; by dominated
+convergence (\cref{integration:cor:dct-continuous}) the integral tends to
+$\varphi(0)\int g=\varphi(0)$.
+\end{proof}
+
+The standard mollifier $\rho_\eps$ (\cref{test-functions:def:mollifier})
+is an example: $\rho_\eps\to\delta$. Two other examples are central in the
+theory of partial differential equations.
+
+\begin{example}[The heat kernel]
+\label{convergence:ex:heat}
+For $t>0$ put
+\[
+  G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)},\qquad x\in\R^n .
+\]
+With $g(y)=(4\pi)^{-n/2}\e^{-\abs y^2/4}$ and $\eps=\sqrt t$,
+$G_t(x)=\eps^{-n}g(x/\eps)$, since
+$\eps^{-n}(4\pi)^{-n/2}\e^{-\abs{x}^2/(4\eps^2)}=(4\pi t)^{-n/2}
+\e^{-\abs x^2/(4t)}$. By the Gaussian integral
+(\cref{integration:prop:gaussian} with $a=\frac14$),
+$\int g=(4\pi)^{-n/2}(\pi/\tfrac14)^{n/2}=(4\pi)^{-n/2}(4\pi)^{n/2}=1$. So
+$G_t\to\delta$ in $\Dpr(\R^n)$ as $t\to0^+$. In \cref{ch:pde-fourier}, $G_t$
+is the temperature at time $t$ produced by a unit amount of heat placed at
+the origin at time $0$; the limit says that at time $0$ the heat is
+concentrated at the origin.
+\end{example}
+
+\begin{example}[The Poisson kernel]
+\label{convergence:ex:poisson}
+For $y>0$ put $P_y(x)=\dfrac1\pi\,\dfrac{y}{x^2+y^2}$, $x\in\R$. With
+$g(x)=\frac1\pi\frac1{1+x^2}$ and $\eps=y$, $P_y(x)=\eps^{-1}g(x/\eps)$,
+since $\frac1y\cdot\frac1\pi\frac{1}{1+x^2/y^2}=\frac1\pi\frac{y}{y^2+x^2}$.
+And $\int_\R g=\frac1\pi\bigl[\arctan x\bigr]_{-\infty}^{\infty}=
+\frac1\pi\bigl(\frac\pi2+\frac\pi2\bigr)=1$. So $P_y\to\delta$ in $\Dpr(\R)$
+as $y\to0^+$. The function $(x,y)\mapsto P_y(x)$ is harmonic in the upper
+half-plane (\cref{convergence:exr:poisson}); it is the potential that
+takes the boundary value $\delta$ on the real axis.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=heat, width=7cm, height=5cm, axis lines=left,
+  xmin=-3, xmax=3, ymin=0, ymax=1.5, xtick={-2,-1,0,1,2},
+  ytick={0.5,1}, title={heat kernel $G_t$, $n=1$}]
+  \addplot[thick, bookaccent!35, domain=-3:3, samples=121]
+    {exp(-x^2/4)/sqrt(4*pi)};
+  \addplot[thick, bookaccent!65, domain=-3:3, samples=121]
+    {exp(-x^2/1)/sqrt(pi)};
+  \addplot[thick, bookaccent, domain=-3:3, samples=161]
+    {exp(-x^2/0.25)/sqrt(0.25*pi)};
+\end{axis}
+\begin{axis}[name=poisson, at={(heat.east)}, anchor=west, xshift=0.8cm,
+  width=7cm, height=5cm, axis lines=left, xmin=-3, xmax=3, ymin=0,
+  ymax=1.5, xtick={-2,-1,0,1,2}, ytick={0.5,1},
+  title={Poisson kernel $P_y$}]
+  \addplot[thick, bookexample!35, domain=-3:3, samples=121]
+    {1/pi*1/(x^2+1)};
+  \addplot[thick, bookexample!65, domain=-3:3, samples=121]
+    {1/pi*0.5/(x^2+0.25)};
+  \addplot[thick, bookexample, domain=-3:3, samples=161]
+    {1/pi*0.25/(x^2+0.0625)};
+\end{axis}
+\end{tikzpicture}
+\caption{Left: the heat kernel $G_t$ of \cref{convergence:ex:heat} in
+dimension one, for $t=1,\frac14,\frac1{16}$ (from the lightest curve to
+the darkest). Right: the Poisson kernel $P_y$ of \cref{convergence:ex:poisson},
+for $y=1,\frac12,\frac14$. Both have total area $1$ and converge to
+$\delta$; the Poisson kernel has much heavier tails (it decreases like
+$1/x^2$, the heat kernel like $\e^{-x^2/(4t)}$), but this does not prevent
+convergence.}
+\label{convergence:fig:kernels}
+\end{figure}
+
+% =====================================================================
+\section{Oscillations converge to zero}
+\label{convergence:sec:oscillation}
+% =====================================================================
+
+\begin{proposition}[Fast oscillations]
+\label{convergence:prop:oscillation}
+For every integer $k\ge0$, $j^k\e^{\iu jx}\to0$ in $\Dpr(\R)$ as
+$j\to\infty$; consequently $j^k\sin(jx)\to0$ and $j^k\cos(jx)\to0$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ be a test function. For $j\ge1$, $\e^{\iu jx}=
+\frac{1}{\iu j}\frac{\dd}{\dd x}\e^{\iu jx}$, so by integration by parts
+(\cref{why-distributions:lem:ibp}),
+$\int\e^{\iu jx}\varphi\dd x=-\frac1{\iu j}\int\e^{\iu jx}\varphi'\dd x$.
+Repeating $k+1$ times,
+\[
+  \int j^k\e^{\iu jx}\varphi(x)\dd x=j^k\Bigl(-\frac{1}{\iu j}\Bigr)^{k+1}
+  \int\e^{\iu jx}\varphi^{(k+1)}(x)\dd x,
+\]
+whose absolute value is at most $\frac1j\int\abs{\varphi^{(k+1)}}\to0$. The
+statements for $\sin$ and $\cos$ follow by taking imaginary and real parts
+($\sin jx=\frac1{2\iu}(\e^{\iu jx}-\e^{-\iu jx})$, and $\e^{-\iu jx}$ is
+handled in the same way).
+\end{proof}
+
+\begin{intuition}
+Against a smooth test function, a fast oscillation averages out: the
+positive and negative half-waves nearly cancel. The faster the
+oscillation, the better the cancellation, and the smoothness of $\varphi$
+buys one factor $1/j$ for each derivative, which can absorb any power
+$j^k$. This is the distributional form of the Riemann--Lebesgue lemma
+(\cref{ch:fourier-schwartz}).
+\end{intuition}
+
+% =====================================================================
+\section{Series of distributions}
+\label{convergence:sec:series}
+% =====================================================================
+
+A series $\sum_kT_k$ of distributions \emph{converges in $\Dpr(\Omega)$} if
+its partial sums converge in $\Dpr(\Omega)$; the limit is written
+$\sum_kT_k$. By \cref{convergence:prop:derivatives} a convergent series can
+be differentiated term by term: $\partial^\alpha\sum_kT_k=\sum_k
+\partial^\alpha T_k$, the series on the right converging.
+
+\begin{example}[The Dirac comb]
+\label{convergence:ex:comb}
+For $a>0$, $\sum_{k\in\Z}\delta_{ka}$ converges in $\Dpr(\R)$: for a test
+function $\varphi$ vanishing outside $[-R,R]$, the terms $\varphi(ka)$
+vanish for $\abs k>R/a$, so the partial sums
+$\sum_{\abs k\le N}\varphi(ka)$ are eventually constant. The limit,
+$\pair{\sum_k\delta_{ka}}\varphi=\sum_k\varphi(ka)$, is the \emph{Dirac comb}
+of period $a$. It is a distribution of order $0$.
+\end{example}
+
+\begin{proposition}[A divergent Fourier series that converges]
+\label{convergence:prop:fourier-series}
+The series $\sum_{k\in\Z}\e^{\iu kx}$, whose terms do not tend to $0$ at
+any point, converges in $\Dpr(\R)$: the symmetric partial sums
+$S_N(x)=\sum_{k=-N}^N\e^{\iu kx}$ converge as $N\to\infty$.
+\end{proposition}
+
+\begin{proof}
+For $k\ne0$, $\e^{\iu kx}=\frac{\dd^2}{\dd x^2}\Bigl(-\frac{\e^{\iu kx}}
+{k^2}\Bigr)$. Put $F_N(x)=-\sum_{0<\abs k\le N}\e^{\iu kx}/k^2$. Since
+$\abs{\e^{\iu kx}/k^2}=1/k^2$ and $\sum_kk^{-2}<\infty$, $F_N$ converges
+uniformly on $\R$ (Weierstrass M-test) to a continuous function $F$. By
+\cref{convergence:prop:functions}, $F_N\to F$ in $\Dpr(\R)$, and by
+\cref{convergence:prop:derivatives}, $F_N''\to F''$. By
+\cref{derivatives:prop:consistency}, $F_N''$ is the classical second
+derivative, which is $\sum_{0<\abs k\le N}\e^{\iu kx}$. So
+$S_N=1+F_N''\to1+F''$ in $\Dpr(\R)$.
+\end{proof}
+
+The limit $1+F''$ is identified in \cref{ch:periodic}: it is the Dirac
+comb $2\pi\sum_{m\in\Z}\delta_{2\pi m}$ (the Poisson summation formula).
+For now, note that the terms $\e^{\iu kx}$ do not tend to $0$ at any $x$
+($\abs{\e^{\iu kx}}=1$), so the series diverges at every point.
+
+% =====================================================================
+\section{The Sokhotski--Plemelj formula}
+\label{convergence:sec:plemelj}
+% =====================================================================
+
+For $\eps>0$ the function $1/(x+\iu\eps)$ is smooth and bounded on $\R$.
+As $\eps\to0$ it tends to $1/x$ for $x\neq0$; its distributional limit
+contains, besides the principal value, a point mass.
+
+\begin{theorem}[Sokhotski--Plemelj]
+\label{convergence:thm:plemelj}
+In $\Dpr(\R)$, as $\eps\to0^+$,
+\[
+  \frac{1}{x+\iu\eps}\longrightarrow\pv\frac1x-\iu\pi\delta,
+  \qquad
+  \frac{1}{x-\iu\eps}\longrightarrow\pv\frac1x+\iu\pi\delta .
+\]
+\end{theorem}
+
+\begin{proof}
+Multiply numerator and denominator by $x-\iu\eps$:
+\[
+  \frac1{x+\iu\eps}=\frac{x-\iu\eps}{x^2+\eps^2}
+  =\frac{x}{x^2+\eps^2}-\iu\pi\,P_\eps(x),
+\]
+with the Poisson kernel $P_\eps(x)=\frac1\pi\frac{\eps}{x^2+\eps^2}$ of
+\cref{convergence:ex:poisson}, which tends to $\delta$. For the real part,
+let $\varphi$ vanish outside $[-R,R]$. Since $x/(x^2+\eps^2)$ is odd,
+substituting $x\mapsto-x$ on $(-\infty,0)$ gives
+\[
+  \int_\R\frac{x\varphi(x)}{x^2+\eps^2}\dd x
+  =\int_0^R\frac{x}{x^2+\eps^2}\bigl(\varphi(x)-\varphi(-x)\bigr)\dd x .
+\]
+For $0<x\le R$ the integrand tends to $(\varphi(x)-\varphi(-x))/x$ as
+$\eps\to0$, and it is bounded by $\frac1x\abs{\varphi(x)-\varphi(-x)}\le
+2\sup\abs{\varphi'}$ (as in \cref{distributions:lem:pv}), because
+$x/(x^2+\eps^2)\le1/x$. By dominated convergence on $[0,R]$, the integral
+tends to $\int_0^R(\varphi(x)-\varphi(-x))/x\dd x=\pair{\pv\frac1x}\varphi$
+(\cref{distributions:lem:pv}). The second formula is the complex conjugate
+of the first: $\frac1{x-\iu\eps}=\overline{\bigl(\frac1{x+\iu\eps}\bigr)}$,
+and $\bar T_j\to\bar T$ when $T_j\to T$
+(\cref{distributions:def:conjugate}), with $\pv\frac1x$ and $\delta$ real.
+\end{proof}
+
+The limits are written $\frac1{x\pm\iu0}$. They differ from each other by
+$2\pi\iu\delta$: the two ways of going around the pole of $1/z$ at $0$
+differ by a full turn, which is the residue theorem in disguise.
+
+\begin{mlthread}[Causal responses]
+In signal processing and physics, the response of a causal system (one
+that reacts only after it is excited) has a Fourier transform that is the
+boundary value of a holomorphic function in a half-plane. The
+Sokhotski--Plemelj formula then splits such a response into a principal
+value part and a point mass, and leads to the Kramers--Kronig relations
+between the real and imaginary parts of the response.
+\end{mlthread}
+
+% =====================================================================
+\section{Limits of distributions are distributions}
+\label{convergence:sec:banach-steinhaus}
+% =====================================================================
+
+In all the examples above the limit was known in advance. The next theorem
+says that it always exists as a distribution as soon as the values
+converge.
+
+\begin{theorem}[Banach--Steinhaus for distributions]
+\label{convergence:thm:banach-steinhaus}
+Let $(T_j)$ be a sequence in $\Dpr(\Omega)$ such that $\lim_j\pair{T_j}
+\varphi$ exists for every $\varphi\in\Cc^\infty(\Omega)$, and put
+$\pair T\varphi=\lim_j\pair{T_j}\varphi$. Then:
+\begin{enumerate}
+  \item $T$ is a distribution, and $T_j\to T$ in $\Dpr(\Omega)$;
+  \item for every $K\cc\Omega$ there are $C$ and $m$ such that
+        $\abs{\pair{T_j}\varphi}\le C\,p_m(\varphi)$ for all $j$ and all
+        $\varphi\in C^\infty_K(\Omega)$ (the estimate is \emph{uniform} in
+        $j$);
+  \item if $\varphi_j\to\varphi$ in $\Dsp(\Omega)$, then
+        $\pair{T_j}{\varphi_j}\to\pair T\varphi$.
+\end{enumerate}
+\end{theorem}
+
+The proof uses Baire's theorem on the complete metric space
+$C^\infty_K(\Omega)$ and is given in \cref{ch:tvs}
+(\cref{tvs:thm:banach-steinhaus-distributions}). Part~1 follows from
+part~2: $T$ is linear as a limit of linear maps, and the uniform estimate
+passes to the limit. Part~3 follows from part~2 too: if all $\varphi_j$
+and $\varphi$ are supported in $K$, then
+$\abs{\pair{T_j}{\varphi_j}-\pair{T_j}\varphi}\le C\,p_m(\varphi_j-\varphi)
+\to0$ and $\pair{T_j}\varphi\to\pair T\varphi$.
+
+\begin{corollary}[Series]
+\label{convergence:cor:series}
+If $\sum_k\pair{T_k}\varphi$ converges for every test function $\varphi$,
+then $\sum_kT_k$ converges in $\Dpr(\Omega)$ to a distribution.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{convergence:thm:banach-steinhaus} to the partial sums.
+\end{proof}
+
+\begin{pitfall}[What Banach--Steinhaus does not say]
+The theorem needs the values $\pair{T_j}\varphi$ to converge for
+\emph{every} test function. Convergence for $\varphi$ in a smaller class
+(say, test functions vanishing near $0$) only gives a limit on that class;
+for instance $j\delta_0$ converges to $0$ on test functions vanishing near
+$0$, but diverges on any $\varphi$ with $\varphi(0)\ne0$.
+\end{pitfall}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 6.5 \\
-Duistermaat \& Kolk & 5 \\
-Bony & 4 \\
-Other sources & G 3.3; H 3.D; W 2.3
+Strichartz & \S6.5 \\
+Duistermaat \& Kolk & Chapter~5 \\
+Bony & Chapter~4 (\S4.2) \\
+Other sources & Golse \S3.3; Hulin \S3.D; Warnick \S2.3
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $T_j\to T$ in $\Dpr$ means $\pair{T_j}\varphi\to\pair T\varphi$ for
+        every test function; $\Lloc$, $L^p$, locally uniform and dominated
+        a.e.\ convergence of functions imply it.
+  \item $T_j\to T$ implies $\partial^\alpha T_j\to\partial^\alpha T$.
+  \item $\eps^{-n}g(x/\eps)\to\delta$ when $\int g=1$: mollifiers, heat
+        kernel, Poisson kernel.
+  \item $j^k\e^{\iu jx}\to0$; $\sum_{k\in\Z}\e^{\iu kx}$ converges in
+        $\Dpr(\R)$ although it diverges everywhere.
+  \item $\frac{1}{x\pm\iu\eps}\to\pv\frac1x\mp\iu\pi\delta$.
+  \item A pointwise limit of distributions is a distribution, with uniform
+        estimates (Banach--Steinhaus, proved in \cref{ch:tvs}).
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{convergence:exr:dipole}
+Show that $\frac j2\bigl(\delta_{1/j}-\delta_{-1/j}\bigr)\to-\delta'$ in
+$\Dpr(\R)$, while $\delta_{1/j}-\delta_{-1/j}\to0$.
+\end{exercise}
+
+\begin{exercise}
+\label{convergence:exr:odd-limit}
+Let $f_j(x)=j^3x\,\ind_{[-1/j,1/j]}(x)$. Find the limit of $f_j$ in
+$\Dpr(\R)$.
+\end{exercise}
+
+\begin{exercise}
+\label{convergence:exr:poisson}
+Show that $u(x,y)=P_y(x)=\frac1\pi\frac{y}{x^2+y^2}$ satisfies
+$\partial_x^2u+\partial_y^2u=0$ for $y>0$, and that $\int_\R P_y(x)\dd x=1$
+for every $y>0$.
+\end{exercise}
+
+\begin{exercise}
+\label{convergence:exr:not-lloc}
+Show that $\sin(jx)\to0$ in $\Dpr(\R)$ but not in $\Lloc(\R)$ (that is,
+$\int_0^{2\pi}\abs{\sin(jx)}\dd x$ does not tend to $0$), and that
+$\sin^2(jx)\to\frac12$ in $\Dpr(\R)$. Conclude that convergence in
+$\Dpr$ does not commute with products: $\sin(jx)\to0$ but
+$\sin(jx)\cdot\sin(jx)\not\to0$.
+\end{exercise}
+
+\begin{exercise}
+\label{convergence:exr:sum-points}
+Let $(a_k)_{k\ge1}$ be complex numbers. Show that $\sum_{k\ge1}a_k
+\delta_{1/k}$ converges in $\Dpr(\R)$ if and only if the series
+$\sum_ka_k$ converges.
+\hint{for the converse, write $\sum_{k\le N}a_k\varphi(1/k)$ with the
+partial sums $A_N=\sum_{k\le N}a_k$ (summation by parts), and use
+$\abs{\varphi(1/k)-\varphi(1/(k+1))}\le\sup\abs{\varphi'}/k^2$.}
+\end{exercise}
+
+\begin{exercise}
+\label{convergence:exr:plemelj-log}
+For $\eps>0$, $\ln(x+\iu\eps)$ denotes the principal branch of the
+logarithm, $\ln\abs{x+\iu\eps}+\iu\arg(x+\iu\eps)$ with
+$\arg\in(0,\pi)$. Show that $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in
+$\Dpr(\R)$, and deduce \cref{convergence:thm:plemelj} again by
+differentiating.
+\end{exercise}

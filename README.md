@@ -51,7 +51,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 2. Test Functions *(drafted)*
 3. Distributions *(drafted)*
 4. Derivatives of Distributions *(drafted)*
-5. Convergence of Distributions
+5. Convergence of Distributions *(drafted)*
 6. Operations on Distributions
 
 **Part II — Support and Convolution**

@@ -1,0 +1,129 @@
+% Solutions to the exercises of Chapter 5 (Convergence of Distributions)
+\solchapter{ch:convergence}{Convergence of Distributions}
+
+Results quoted by number are those of the book. Throughout, $\varphi$ is
+a test function vanishing outside $[-R,R]$.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:dipole}
+First, $\pair{\delta_{1/j}-\delta_{-1/j}}\varphi=\varphi(1/j)-\varphi(-1/j)
+\to\varphi(0)-\varphi(0)=0$ by continuity of $\varphi$. Next, by the Taylor
+estimate (Corollary~\ref*{book-test-functions:cor:taylor-estimate} with
+$m=1$, applied to the real and imaginary parts),
+$\varphi(\pm h)=\varphi(0)\pm h\varphi'(0)+r_\pm(h)$ with
+$\abs{r_\pm(h)}\le h^2\sup\abs{\varphi''}$. With $h=1/j$,
+\[
+  \frac j2\bigl(\varphi(1/j)-\varphi(-1/j)\bigr)
+  =\frac j2\Bigl(\frac2j\varphi'(0)+r_+(1/j)-r_-(1/j)\Bigr)
+  =\varphi'(0)+\frac j2\bigl(r_+(1/j)-r_-(1/j)\bigr),
+\]
+and the last term is at most $\frac j2\cdot\frac2{j^2}\sup\abs{\varphi''}
+=\frac1j\sup\abs{\varphi''}\to0$. So the limit is $\varphi'(0)=
+\pair{-\delta'}\varphi$ (Proposition~\ref*{book-derivatives:prop:basic}).
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:odd-limit}
+Write $\varphi(x)=\varphi(0)+x\varphi'(0)+r(x)$ with $\abs{r(x)}\le x^2
+\sup\abs{\varphi''}$ (as in the previous solution). Then
+\[
+  \int f_j\varphi\dd x=j^3\int_{-1/j}^{1/j}\bigl(x\varphi(0)+x^2\varphi'(0)
+  +x\,r(x)\bigr)\dd x .
+\]
+The first term vanishes ($x$ is odd); the second is
+$j^3\varphi'(0)\cdot\frac{2}{3j^3}=\frac23\varphi'(0)$; the third is at
+most $j^3\sup\abs{\varphi''}\int_{-1/j}^{1/j}\abs x^3\dd x=j^3
+\sup\abs{\varphi''}\cdot\frac{2}{4j^4}\to0$. So $f_j\to\frac23\cdot(-\delta')
+=-\frac23\delta'$, since $\pair{-\delta'}\varphi=\varphi'(0)$.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:poisson}
+\emph{Harmonicity.} Up to the factor $\frac1\pi$, $u=y/(x^2+y^2)$. With
+$r^2=x^2+y^2$:
+\[
+  \partial_xu=-\frac{2xy}{r^4},\qquad
+  \partial_x^2u=-\frac{2y}{r^4}+\frac{8x^2y}{r^6},\qquad
+  \partial_yu=\frac1{r^2}-\frac{2y^2}{r^4},\qquad
+  \partial_y^2u=-\frac{2y}{r^4}-\frac{4y}{r^4}+\frac{8y^3}{r^6}.
+\]
+(For $\partial_x^2$, differentiate $-2xy\,r^{-4}$ with
+$\partial_x(r^{-4})=-4x\,r^{-6}$; for $\partial_y^2$, differentiate
+$r^{-2}-2y^2r^{-4}$ with $\partial_y(r^{-2})=-2y\,r^{-4}$ and
+$\partial_y(r^{-4})=-4y\,r^{-6}$.) Adding,
+\[
+  \partial_x^2u+\partial_y^2u=-\frac{8y}{r^4}+\frac{8y(x^2+y^2)}{r^6}
+  =-\frac{8y}{r^4}+\frac{8y}{r^4}=0 .
+\]
+\emph{Integral.} For fixed $y>0$, a primitive of $\frac1\pi\frac{y}{x^2+y^2}$
+in $x$ is $\frac1\pi\arctan(x/y)$, so
+$\int_\R P_y\dd x=\frac1\pi\bigl(\frac\pi2-(-\frac\pi2)\bigr)=1$ (the
+integrand is positive, so the improper integral is the Lebesgue integral,
+by monotone convergence).
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:not-lloc}
+\emph{$\sin jx\to0$ in $\Dpr$} is Proposition~\ref*{book-convergence:prop:oscillation}
+with $k=0$. \emph{Not in $\Lloc$:} on each interval $[\frac{m\pi}j,
+\frac{(m+1)\pi}j]$, $\int\abs{\sin jx}\dd x=\frac1j\int_0^\pi\sin t\dd t
+=\frac2j$, and $[0,2\pi]$ is the union of $2j$ such intervals, so
+$\int_0^{2\pi}\abs{\sin jx}\dd x=2j\cdot\frac2j=4$ for every $j$.
+
+\emph{$\sin^2jx\to\frac12$.} Since $\sin^2jx=\frac12-\frac12\cos(2jx)$ and
+$\cos(2jx)\to0$ in $\Dpr$ (Proposition~\ref*{book-convergence:prop:oscillation}
+along the sequence $2j$), $\sin^2jx\to\frac12$.
+
+\emph{Products.} If products were continuous, $\sin jx\to0$ would give
+$\sin^2jx\to0\cdot0=0$; but the limit is $\frac12\ne0$. (Even the product
+of a convergent sequence with itself need not converge to the square of
+the limit; Chapter~\ref*{book-ch:operations} returns to products.)
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:sum-points}
+\emph{Necessity.} Let $\chi$ be a test function equal to $1$ on $[0,1]$
+(Proposition~\ref*{book-test-functions:prop:cutoff}). The partial sums
+evaluated at $\chi$ are $\sum_{k\le N}a_k\chi(1/k)=\sum_{k\le N}a_k=A_N$.
+If the series of distributions converges, $(A_N)$ converges.
+
+\emph{Sufficiency.} Suppose $A_N\to A$; then $\abs{A_N}\le M$ for all $N$.
+Write $b_k=\varphi(1/k)$. Summation by parts ($a_k=A_k-A_{k-1}$, $A_0=0$)
+gives
+\[
+  \sum_{k=1}^Na_kb_k=\sum_{k=1}^N(A_k-A_{k-1})b_k
+  =A_Nb_N-\sum_{k=1}^{N-1}A_k(b_{k+1}-b_k).
+\]
+As $N\to\infty$, $A_Nb_N\to A\varphi(0)$. By the mean value theorem
+(applied to the real and imaginary parts),
+$\abs{b_{k+1}-b_k}\le2\sup\abs{\varphi'}\bigl(\frac1k-\frac1{k+1}\bigr)
+=\frac{2\sup\abs{\varphi'}}{k(k+1)}$, so
+$\sum_k\abs{A_k(b_{k+1}-b_k)}\le2M\sup\abs{\varphi'}\sum_k\frac1{k(k+1)}
+<\infty$ and the last series converges. So
+$\sum_ka_k\varphi(1/k)$ converges for every test function, and by
+Corollary~\ref*{book-convergence:cor:series} (or directly, as the limit is
+$A\varphi(0)-\sum_kA_k(b_{k+1}-b_k)$ with an explicit bound by
+$p_1(\varphi)$) the series converges in $\Dpr(\R)$.
+
+% ---------------------------------------------------------------------
+\solution{convergence:exr:plemelj-log}
+\emph{Pointwise limits.} For $x\ne0$, $\ln\abs{x+\iu\eps}=\frac12\ln(x^2+
+\eps^2)\to\ln\abs x$, and $\arg(x+\iu\eps)\to0$ if $x>0$, $\to\pi$ if
+$x<0$; so $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ for every $x\ne0$.
+
+\emph{Domination.} For $\abs x\le R$ and $0<\eps\le1$,
+$\ln\abs x\le\frac12\ln(x^2+\eps^2)\le\frac12\ln(R^2+1)$, so
+$\abs{\frac12\ln(x^2+\eps^2)}\le\abs{\ln\abs x}+\frac12\ln(R^2+1)$, which is
+integrable on $[-R,R]$ (Exercise~\ref*{book-distributions:exr:log}); and
+$\abs{\arg}\le\pi$. By Proposition~\ref*{book-convergence:prop:functions}
+(part~4), $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in $\Dpr(\R)$.
+
+\emph{Differentiating.} For $\eps>0$, $x\mapsto\ln(x+\iu\eps)$ is smooth
+on $\R$ (the principal logarithm is holomorphic on $\C\setminus(-\infty,0]$,
+which contains the line $\operatorname{Im}z=\eps$) with derivative
+$1/(x+\iu\eps)$. By Propositions~\ref*{book-derivatives:prop:consistency}
+and~\ref*{book-convergence:prop:derivatives},
+\[
+  \frac1{x+\iu\eps}=\bigl(\ln(x+\iu\eps)\bigr)'\longrightarrow
+  \bigl(\ln\abs x\bigr)'+\iu\pi\bigl(\Heav(-x)\bigr)'
+  =\pv\frac1x-\iu\pi\delta,
+\]
+using Proposition~\ref*{book-derivatives:prop:log} and
+$(\Heav(-x))'=-\delta$ (by the jump formula: $\Heav(-x)$ jumps by $-1$ at
+$0$).
