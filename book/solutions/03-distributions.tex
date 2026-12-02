@@ -1,0 +1,181 @@
+% Solutions to the exercises of Chapter 3 (Distributions)
+\solchapter{ch:distributions}{Distributions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:order-exact}
+Write $T\varphi=\varphi^{(k)}(a)$. By
+Proposition~\ref*{book-distributions:prop:point-derivatives}, $T$ has order
+at most $k$. Suppose it had order at most $k-1$; then for
+$K=[a-1,a+1]$ there would be $C$ with $\abs{\varphi^{(k)}(a)}\le C\,
+p_{k-1}(\varphi)$ for every $\varphi\in C^\infty_K(\R)$.
+
+Let $\chi\in\Cc^\infty(\R)$ be equal to $1$ near $0$ with support in
+$[-1,1]$ (Proposition~\ref*{book-test-functions:prop:cutoff}), put
+$\psi(x)=\frac{x^k}{k!}\chi(x)$, and for $0<\eps\le1$,
+$\varphi_\eps(x)=\eps^k\psi\bigl((x-a)/\eps\bigr)$. Then
+$\supp\varphi_\eps\subset[a-\eps,a+\eps]\subset K$. By the chain rule,
+$\varphi_\eps^{(j)}(x)=\eps^{k-j}\psi^{(j)}\bigl((x-a)/\eps\bigr)$. Near $0$,
+$\psi(x)=x^k/k!$, so $\psi^{(k)}(0)=1$, and
+\[
+  T\varphi_\eps=\varphi_\eps^{(k)}(a)=\eps^0\psi^{(k)}(0)=1 .
+\]
+For $j\le k-1$, $\sup\abs{\varphi_\eps^{(j)}}=\eps^{k-j}\sup\abs{\psi^{(j)}}
+\le\eps\sup\abs{\psi^{(j)}}$, so $p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$.
+The estimate would give $1\le C\eps\,p_{k-1}(\psi)$ for all $\eps\in(0,1]$,
+which fails for $\eps<1/(C\,p_{k-1}(\psi))$ (and for every $\eps$ if
+$C=0$). So the order is exactly $k$.
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:which}
+\begin{enumerate}
+  \item \emph{Not a distribution}: it is not linear. With $\varphi$ a test
+        function with $\varphi(0)=1$, the map sends $2\varphi$ to $4$ and
+        not to $2\cdot1=2$.
+  \item \emph{On $(0,\infty)$: a distribution of order $0$.} A compact
+        $K\subset(0,\infty)$ has a positive minimum $c$, so it contains
+        only the points $1/k$ with $k\le1/c$; for $\varphi\in
+        C^\infty_K((0,\infty))$ the series is a finite sum of at most
+        $N=\lfloor1/c\rfloor$ terms, it is linear, and
+        $\abs{\sum_k\varphi(1/k)}\le N\,p_0(\varphi)$.
+
+        \emph{On $\R$: not defined.} Take $\varphi$ with $\varphi(0)=1$.
+        Then $\varphi(1/k)\to\varphi(0)=1$, so the terms do not tend to $0$
+        and the series diverges.
+  \item \emph{A distribution of order $0$.} The map
+        $t\mapsto\varphi(t,t)$ is continuous on $[0,1]$, so the integral
+        exists; it is linear, and $\abs{\int_0^1\varphi(t,t)\dd t}\le
+        \sup\abs\varphi=p_0(\varphi)$ for every test function. Its order
+        is not less than $0$, so it is $0$. It is positive: it is the
+        distribution of the measure $\mu(A)=\abs{\{t\in[0,1]:(t,t)\in A\}}$
+        on the segment of the diagonal.
+  \item \emph{A distribution of order $1$.} Since
+        $\abs{\varphi'(1/k)}/k^3\le\sup\abs{\varphi'}/k^3$ and
+        $\sum1/k^3<\infty$, the series converges absolutely for every test
+        function, defines a linear map, and
+        $\abs{\pair T\varphi}\le\bigl(\sum_k k^{-3}\bigr)p_1(\varphi)$: the
+        order is at most $1$. It is not $0$: let $K=[\frac12,\frac32]$ and
+        $\varphi_\eps(x)=\eps\,\psi\bigl((x-1)/\eps\bigr)$ for
+        $0<\eps<\frac12$, with $\psi\in\Cc^\infty(\R)$ supported in
+        $[-1,1]$, $\psi(x)=x$ near $0$. Then $\varphi_\eps\in C^\infty_K(\R)$
+        vanishes at all points $1/k$ with $k\ge2$ (they are $\le\frac12$,
+        outside $[1-\eps,1+\eps]$) together with its derivative, so
+        $\pair T{\varphi_\eps}=\varphi_\eps'(1)=\psi'(0)=1$, while
+        $p_0(\varphi_\eps)=\eps\sup\abs\psi\to0$. No estimate by
+        $C\,p_0$ on $K$ is possible.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:log}
+The function $\ln\abs x$ is continuous on $\R^n\setminus\{0\}$, hence
+measurable. Every compact set lies in some ball $B(0,R)$, $R\ge1$, so it
+suffices to show $\int_{B(0,R)}\abs{\ln\abs x}\dd x<\infty$. By polar
+coordinates (Theorem~\ref*{book-integration:thm:polar}),
+\[
+  \int_{B(0,R)}\abs{\ln\abs x}\dd x=\omega_{n-1}\int_0^Rr^{n-1}
+  \abs{\ln r}\dd r
+  =\omega_{n-1}\Bigl(\int_0^1r^{n-1}\abs{\ln r}\dd r
+  +\int_1^Rr^{n-1}\ln r\dd r\Bigr).
+\]
+The second integral is that of a continuous function on $[1,R]$. For the
+first, $r^{n-1}\le1$ on $(0,1]$, and
+$\int_\eps^1\abs{\ln r}\dd r=\int_\eps^1(-\ln r)\dd r=\bigl[r-r\ln r
+\bigr]_\eps^1=1-\eps+\eps\ln\eps\to1$ as $\eps\to0$ (since $\eps\ln\eps\to0$:
+put $\eps=\e^{-s}$, then $\eps\ln\eps=-s\e^{-s}\to0$ by
+Lemma~\ref*{book-test-functions:lem:exp-powers}). By monotone convergence
+$\int_0^1\abs{\ln r}\dd r=1$. So $\ln\abs x\in\Lloc(\R^n)$, and it defines
+a distribution of order $0$ by Proposition~\ref*{book-distributions:prop:lloc}.
+(For $n=1$, $\omega_0=2$ and the computation reads
+$\int_{-R}^R\abs{\ln\abs x}\dd x=2\int_0^R\abs{\ln x}\dd x$.)
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:x-pv}
+Put $\varphi(x)=x\psi(x)$, a test function. For $x\ne0$,
+$\varphi(x)/x=\psi(x)$, so
+\[
+  \Bigl\langle\pv\frac1x,\varphi\Bigr\rangle
+  =\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\psi(x)\dd x .
+\]
+Since $\psi$ is integrable and $\psi\ind_{\{\abs x\ge\eps\}}\to\psi$ at
+every $x\ne0$ with $\abs{\psi\ind_{\{\abs x\ge\eps\}}}\le\abs\psi$, dominated
+convergence gives the limit $\int_\R\psi(x)\dd x$.
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:fp}
+Here $k=1$ ($-2<\lambda<-1$), and Definition~\ref*{book-distributions:def:fp}
+gives
+\[
+  \pair{\fp x_+^\lambda}\varphi=\int_0^1x^\lambda\bigl(\varphi(x)-\varphi(0)
+  \bigr)\dd x+\int_1^\infty x^\lambda\varphi(x)\dd x
+  +\frac{\varphi(0)}{\lambda+1}.
+\]
+\emph{Absolute convergence of $\int_0^\infty x^\lambda(\varphi-\varphi(0))$.}
+On $(0,1]$, $\abs{\varphi(x)-\varphi(0)}=\abs{\int_0^x\varphi'}\le
+x\sup\abs{\varphi'}$, so the integrand is bounded by
+$\sup\abs{\varphi'}\,x^{\lambda+1}$, integrable on $(0,1]$ since
+$\lambda+1>-1$. On $[1,\infty)$ the integrand is bounded by
+$2\sup\abs\varphi\,x^\lambda$, integrable since $\lambda<-1$.
+
+\emph{The two formulas agree.} On $[1,\infty)$, both $x^\lambda\varphi$
+and $x^\lambda\varphi(0)$ are integrable, and
+$\int_1^\infty x^\lambda\dd x=\bigl[\frac{x^{\lambda+1}}{\lambda+1}
+\bigr]_1^\infty=-\frac1{\lambda+1}$ (as $\lambda+1<0$, $x^{\lambda+1}\to0$).
+So
+\[
+  \int_1^\infty x^\lambda\bigl(\varphi(x)-\varphi(0)\bigr)\dd x
+  =\int_1^\infty x^\lambda\varphi(x)\dd x+\frac{\varphi(0)}{\lambda+1}.
+\]
+Adding $\int_0^1x^\lambda(\varphi-\varphi(0))\dd x$ to both sides gives
+$\int_0^\infty x^\lambda(\varphi-\varphi(0))\dd x=\pair{\fp x_+^\lambda}
+\varphi$.
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:positive}
+\emph{$T\colon\varphi\mapsto\varphi'(0)$ is not positive.} Let
+$\varphi(x)=\rho_0(x+\frac12)$, with $\rho_0(x)=h(1-x^2)$ the bump of
+Proposition~\ref*{book-test-functions:prop:bumps}. Then $\varphi\ge0$ is a
+test function, and by the chain rule
+\[
+  \varphi'(0)=\rho_0'(\tfrac12)=h'\bigl(1-\tfrac14\bigr)\cdot
+  \bigl(-2\cdot\tfrac12\bigr)=-h'(\tfrac34)<0,
+\]
+since $h'(t)=t^{-2}\e^{-1/t}>0$ for $t>0$. So $\pair T\varphi<0$ for this
+$\varphi\ge0$.
+
+\emph{$T$ is not given by a Radon measure.} If
+$\pair T\varphi=\int\varphi\dd\mu$ for a Radon measure $\mu\ge0$, then
+$\pair T\varphi\ge0$ for every $\varphi\ge0$, which we just saw is false.
+(Alternatively: $T$ has order $1$ by
+\cref{distributions:exr:order-exact}, while Radon measures give order $0$.)
+
+\emph{$\delta_a$ is positive}, since $\varphi\ge0$ implies
+$\pair{\delta_a}\varphi=\varphi(a)\ge0$. By
+Theorem~\ref*{book-distributions:thm:positive} it is given by a unique Radon
+measure; the Dirac measure $\delta_a(A)=\ind_A(a)$ has
+$\int\varphi\dd\delta_a=\varphi(a)$, so it is that measure.
+
+% ---------------------------------------------------------------------
+\solution{distributions:exr:real}
+\emph{Conjugation is conjugate-linear.} For $c\in\C$,
+$\pair{\overline{cT}}\varphi=\overline{c\pair T{\bar\varphi}}=\bar c\,
+\pair{\bar T}\varphi$, so $\overline{cT}=\bar c\,\bar T$, and clearly
+$\overline{S+T}=\bar S+\bar T$ and $\bar{\bar T}=T$.
+
+\emph{Characterisation.} If $T=\bar T$ and $\varphi$ is real, then
+$\bar\varphi=\varphi$ and $\pair T\varphi=\pair{\bar T}\varphi=
+\overline{\pair T\varphi}$, so $\pair T\varphi\in\R$. Conversely, suppose
+$\pair Tu\in\R$ for every real test function $u$. For a test function
+$\varphi=u+\iu v$ with $u,v$ real,
+\[
+  \pair{\bar T}\varphi=\overline{\pair T{u-\iu v}}
+  =\overline{\pair Tu-\iu\pair Tv}=\pair Tu+\iu\pair Tv=\pair T\varphi ,
+\]
+using that $\pair Tu$ and $\pair Tv$ are real. So $\bar T=T$.
+
+\emph{Real and imaginary parts.} By the rules above,
+$\overline{\tfrac12(T+\bar T)}=\tfrac12(\bar T+T)$, so $\operatorname{Re}T$
+is real; and $\overline{\tfrac1{2\iu}(T-\bar T)}=\tfrac1{-2\iu}(\bar T-T)
+=\tfrac1{2\iu}(T-\bar T)$, so $\operatorname{Im}T$ is real. Finally
+$\operatorname{Re}T+\iu\operatorname{Im}T=\tfrac12(T+\bar T)+\tfrac12
+(T-\bar T)=T$.

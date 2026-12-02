@@ -1,29 +1,733 @@
-% Chapter 03: Distributions -- not written yet
+% Chapter 3: Distributions
 \chapter{Distributions}
 \label{ch:distributions}
 \chaptersubtitle{Continuous linear functionals on test functions}
 
-\begin{chapterplan}
+\begin{chapterintro}
+\Cref{ch:why-distributions} replaced a function $f$ by the linear map
+$\varphi\mapsto\int f\varphi$ on test functions, and found linear maps,
+such as $\varphi\mapsto\varphi(0)$, that come from no function. A
+distribution is a linear map on test functions that satisfies one simple
+estimate. This chapter gives the definition, shows that the estimate is
+the same as continuity along the convergent sequences of
+\cref{ch:test-functions}, defines the order of a distribution, and goes
+through the basic examples: locally integrable functions, the Dirac
+distribution, measures, the principal value of $1/x$ and the finite parts
+of $x_+^\lambda$. It also proves that a distribution that takes
+non-negative values on non-negative test functions is a measure.
+
+You will learn:
 \begin{itemize}
-  \item definition by the seminorm estimate on each compact set; equivalence
-        with sequential continuity
-  \item the order of a distribution; an example of infinite order
-  \item locally integrable functions as distributions; the map $\Lloc\to\Dpr$
-        is injective
-  \item the Dirac distribution $\delta_a$; why it is not a function
-  \item Radon measures; positive distributions are measures (the Riesz--Markov
-        theorem quoted)
-  \item the principal value $\pv\frac1x$; Hadamard finite parts $\fp\,
-        x_+^{\lambda}$
-  \item complex-valued distributions; the bilinear pairing $\pair{T}{\varphi}$
+  \item the definition of a distribution, and why it is equivalent to
+        sequential continuity;
+  \item the order of a distribution, with an example of infinite order;
+  \item that locally integrable functions and Radon measures are
+        distributions of order $0$, without loss of information;
+  \item that positive distributions are exactly the Radon measures;
+  \item the principal value $\pv\frac1x$ and the finite parts
+        $\fp x_+^\lambda$, distributions of order $\ge1$ that extend
+        non-integrable functions;
+  \item how complex conjugation and real distributions work with the
+        bilinear pairing $\pair T\varphi$.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:test-functions}, in particular test functions,
+the norms $p_m$, convergence in $\Dsp(\Omega)$, cut-off functions and the
+du~Bois-Reymond lemma; the Riesz--Markov theorem
+(\cref{integration:thm:riesz-markov}) for \cref{distributions:sec:positive}.}
+\end{chapterintro}
+
+Recall from \cref{ch:test-functions} that $\Omega\subset\R^n$ is open,
+$C^\infty_K(\Omega)$ is the set of test functions with support in
+$K\cc\Omega$, and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha
+\varphi}$.
+
+% =====================================================================
+\section{The definition}
+\label{distributions:sec:definition}
+% =====================================================================
+
+\begin{definition}[Distribution]
+\label{distributions:def:distribution}
+A \emph{distribution} on $\Omega$ is a linear map
+$T\colon\Cc^\infty(\Omega)\to\C$ with the following property: for every
+compact $K\cc\Omega$ there are a constant $C\ge0$ and an integer $m\ge0$
+such that
+\begin{equation}
+  \label{distributions:eq:estimate}
+  \abs{T(\varphi)}\le C\,p_m(\varphi)
+  \qquad\text{for every }\varphi\in C^\infty_K(\Omega).
+\end{equation}
+The value $T(\varphi)$ is written $\pair T\varphi$. The set of
+distributions on $\Omega$ is written $\Dpr(\Omega)$.
+\end{definition}
+
+The constants $C$ and $m$ may depend on $K$. The set $\Dpr(\Omega)$ is a
+vector space: if $T_1,T_2$ satisfy \eqref{distributions:eq:estimate} on $K$
+with $(C_1,m_1)$ and $(C_2,m_2)$, then $\lambda_1T_1+\lambda_2T_2$ satisfies
+it with $C=\abs{\lambda_1}C_1+\abs{\lambda_2}C_2$ and $m=\max(m_1,m_2)$,
+because $p_{m_i}\le p_m$.
+
+\begin{intuition}
+The estimate says: on test functions supported in a fixed compact set, the
+value $\pair T\varphi$ is controlled by the size of $\varphi$ and of
+finitely many of its derivatives. A distribution may look at derivatives
+of $\varphi$ (the rule $\varphi\mapsto\varphi'(0)$ does), but only at
+finitely many of them on each compact set, and it cannot be large when all
+of these are small.
+\end{intuition}
+
+The estimate is the same thing as continuity along convergent sequences.
+
+\begin{proposition}[Sequential continuity]
+\label{distributions:prop:sequential}
+Let $T\colon\Cc^\infty(\Omega)\to\C$ be linear. Then $T$ is a distribution
+if and only if $\pair T{\varphi_j}\to\pair T\varphi$ whenever
+$\varphi_j\to\varphi$ in $\Dsp(\Omega)$.
+\end{proposition}
+
+\begin{proof}
+\emph{The estimate implies continuity.} Let $\varphi_j\to\varphi$ in
+$\Dsp(\Omega)$, with all supports in a compact $K$
+(\cref{test-functions:def:convergence}); then $\supp\varphi\subset K$ too
+(as noted after that definition), so $\varphi_j-\varphi\in C^\infty_K
+(\Omega)$. Take $C,m$ for $K$ as in \eqref{distributions:eq:estimate}. By
+linearity,
+\[
+  \abs{\pair T{\varphi_j}-\pair T\varphi}=\abs{\pair T{\varphi_j-\varphi}}
+  \le C\,p_m(\varphi_j-\varphi)\longrightarrow0,
+\]
+since $p_m(\varphi_j-\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha
+\varphi_j-\partial^\alpha\varphi}$ is a finite sum of terms that tend to
+$0$.
+
+\emph{Continuity implies the estimate.} Suppose the estimate fails for
+some $K$: for every $C\ge0$ and $m\ge0$ there is $\varphi\in
+C^\infty_K(\Omega)$ with $\abs{\pair T\varphi}>C\,p_m(\varphi)$. Taking
+$C=m=j$, we get $\varphi_j\in C^\infty_K(\Omega)$ with
+$\abs{\pair T{\varphi_j}}>j\,p_j(\varphi_j)$; in particular
+$\pair T{\varphi_j}\neq0$, so $\varphi_j\ne0$ and $p_j(\varphi_j)>0$. Put
+$\psi_j=\varphi_j/\bigl(j\,p_j(\varphi_j)\bigr)$. Then $\psi_j\in
+C^\infty_K(\Omega)$, $p_j(\psi_j)=1/j$, and $\abs{\pair T{\psi_j}}>1$ by
+linearity. For a fixed $m$ and every $j\ge m$,
+$p_m(\psi_j)\le p_j(\psi_j)=1/j$, so $p_m(\psi_j)\to0$ for every $m$: the
+sequence $(\psi_j)$ converges to $0$ in $\Dsp(\Omega)$ (all supports lie
+in $K$). But $\abs{\pair T{\psi_j}}>1$ for every $j$, while
+$\pair T0=0$: $T$ is not sequentially continuous.
+\end{proof}
+
+\begin{remark}
+In the second half of the proof the compact set $K$ is fixed; this is why
+condition~1 of \cref{test-functions:def:convergence} (one compact set for
+the whole sequence) is the right one. A linear map that is continuous
+for a weaker notion of convergence (supports allowed to escape) would be a
+\emph{stronger} requirement; the distributions with compact support of
+\cref{ch:support} are of that kind.
+\end{remark}
+
+\begin{definition}[Order]
+\label{distributions:def:order}
+A distribution $T\in\Dpr(\Omega)$ has \emph{order at most $m$} if, for
+every $K\cc\Omega$, the estimate \eqref{distributions:eq:estimate} holds
+with this $m$ and some constant $C=C_K$. It has \emph{finite order} if it
+has order at most $m$ for some $m$, and then its \emph{order} is the
+smallest such $m$. Otherwise it has \emph{infinite order}.
+\end{definition}
+
+Since $p_m\le p_{m'}$ for $m\le m'$, a distribution of order at most $m$
+has order at most $m'$ for every $m'\ge m$.
+
+\begin{example}[A distribution of infinite order]
+\label{distributions:ex:infinite-order}
+On $\R$, put
+\[
+  \pair T\varphi=\sum_{k=0}^\infty\varphi^{(k)}(k).
+\]
+\emph{$T$ is a distribution.} If $\varphi$ vanishes outside $[-R,R]$, then
+$\varphi^{(k)}(k)=0$ for $k>R$, so the sum is finite and $T$ is defined
+and linear. For $K\subset[-R,R]$ and $\varphi\in C^\infty_K(\R)$,
+\[
+  \abs{\pair T\varphi}\le\sum_{0\le k\le R}\abs{\varphi^{(k)}(k)}
+  \le\sum_{0\le k\le R}\sup\abs{\varphi^{(k)}}\le p_m(\varphi),
+  \qquad m=\lfloor R\rfloor,
+\]
+which is \eqref{distributions:eq:estimate} with $C=1$.
+
+\emph{$T$ has infinite order.} Fix $m\ge0$, put $a=m+1$ and
+$K=[a-\frac12,a+\frac12]$. Choose a cut-off $\chi\in\Cc^\infty(\R)$ with
+$\chi=1$ near $0$ and $\supp\chi\subset[-\frac12,\frac12]$
+(\cref{test-functions:prop:cutoff}), put
+$\psi(x)=\frac{x^{a}}{a!}\chi(x)$ and, for $0<\eps\le1$,
+$\varphi_\eps(x)=\eps^{a}\psi\bigl((x-a)/\eps\bigr)$. Then
+$\supp\varphi_\eps\subset[a-\frac\eps2,a+\frac\eps2]\subset K$, and the only
+term of the sum that can be non-zero is $k=a$ (the others are evaluated
+at integers outside $\supp\varphi_\eps$). Near $0$, $\psi(x)=x^a/a!$, so
+$\psi^{(a)}(0)=1$ and
+\[
+  \pair T{\varphi_\eps}=\varphi_\eps^{(a)}(a)=\eps^{a}\eps^{-a}
+  \psi^{(a)}(0)=1 .
+\]
+On the other hand, for $j\le m=a-1$,
+$\sup\abs{\varphi_\eps^{(j)}}=\eps^{a-j}\sup\abs{\psi^{(j)}}\le\eps
+\sup\abs{\psi^{(j)}}$, so $p_m(\varphi_\eps)\le\eps\,p_m(\psi)\to0$ as
+$\eps\to0$. An estimate $1=\abs{\pair T{\varphi_\eps}}\le C\,
+p_m(\varphi_\eps)\le C\eps\,p_m(\psi)$ for all $\eps$ is impossible. So
+$T$ does not have order at most $m$, for any $m$.
+\end{example}
+
+\begin{intuition}
+The order counts how many derivatives of $\varphi$ a distribution needs.
+In the example, near the point $k$ the distribution looks at the $k$-th
+derivative; since $k$ is unbounded, no finite number of derivatives
+suffices on all of $\R$, although on each compact set finitely many do.
+\end{intuition}
+
+% =====================================================================
+\section{Functions are distributions}
+\label{distributions:sec:functions}
+% =====================================================================
+
+\begin{proposition}[Locally integrable functions]
+\label{distributions:prop:lloc}
+For $f\in\Lloc(\Omega)$ the map
+\[
+  T_f\colon\varphi\longmapsto\pair{T_f}\varphi=\int_\Omega f(x)\varphi(x)
+  \dd x
+\]
+is a distribution of order $0$. The map $f\mapsto T_f$ from $\Lloc(\Omega)$
+to $\Dpr(\Omega)$ is linear and injective: $T_f=T_g$ if and only if $f=g$
+almost everywhere.
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in C^\infty_K(\Omega)$, $f\varphi$ is measurable, vanishes
+outside $K$ and is bounded by $\abs f\,\sup\abs\varphi$ on $K$, so it is
+integrable and
+\[
+  \abs{\pair{T_f}\varphi}\le\int_K\abs f\,\abs\varphi\dd x
+  \le\Bigl(\int_K\abs f\dd x\Bigr)p_0(\varphi).
+\]
+This is \eqref{distributions:eq:estimate} with $m=0$ and
+$C=\int_K\abs f<\infty$. Linearity of $T_f$ in $\varphi$ and of $f\mapsto
+T_f$ are linearity of the integral. If $T_f=T_g$ then $\int(f-g)\varphi=0$
+for all test functions, and $f=g$ a.e.\ by the du~Bois-Reymond lemma
+(\cref{test-functions:lem:dubois}); conversely, functions equal a.e.\ have
+the same integrals.
+\end{proof}
+
+\begin{keyidea}
+Because $f\mapsto T_f$ is injective, nothing is lost by regarding a
+locally integrable function as the distribution $T_f$. We usually write
+$f$ for $T_f$, and say that a distribution $T$ \emph{is a function} (or
+\emph{is in} $\Lloc$, $C^k$, \dots) if $T=T_f$ for some $f\in\Lloc$
+(respectively a $C^k$ function $f$). By injectivity, such an $f$ is unique
+up to a set of measure zero, and unique if it is continuous (two continuous
+functions equal a.e.\ are equal, since $\{f\ne g\}$ is open and an open
+set of measure zero is empty).
+\end{keyidea}
+
+Examples: every continuous function on $\Omega$; every $f\in L^p(\Omega)$,
+$1\le p\le\infty$ (Hölder on each compact set); $\abs x^\lambda$ on $\R^n$
+for $\lambda>-n$ (\cref{integration:cor:powers}); $\ln\abs x$ on $\R$
+(\cref{distributions:exr:log}); the Heaviside function $\Heav$. The
+function $1/x$ on $\R$ is \emph{not} locally integrable
+($\int_0^1\frac{\dd x}x=\infty$), so it does not define a distribution by
+this formula; \cref{distributions:sec:pv} shows how to repair this.
+
+% =====================================================================
+\section{The Dirac distribution and its derivatives}
+\label{distributions:sec:dirac}
+% =====================================================================
+
+\begin{definition}[Dirac distribution]
+\label{distributions:def:dirac}
+For $a\in\Omega$, the \emph{Dirac distribution} at $a$ is
+$\pair{\delta_a}\varphi=\varphi(a)$. We write $\delta=\delta_0$ when
+$0\in\Omega$.
+\end{definition}
+
+It is a distribution of order $0$: $\abs{\varphi(a)}\le p_0(\varphi)$ for
+every test function, so \eqref{distributions:eq:estimate} holds with $C=1$
+and $m=0$ for every $K$.
+
+\begin{proposition}[$\delta_a$ is not a function]
+\label{distributions:prop:dirac-not-function}
+There is no $f\in\Lloc(\Omega)$ with $T_f=\delta_a$.
+\end{proposition}
+
+\begin{proof}
+Suppose $T_f=\delta_a$. Choose $r_0>0$ with $\cl{B(a,r_0)}\subset\Omega$.
+For $0<r\le r_0$ put $\varphi_r(x)=\rho_0((x-a)/r)/\rho_0(0)$, with
+$\rho_0$ the bump of \cref{test-functions:prop:bumps}; then
+$\varphi_r\in\Cc^\infty(\Omega)$, $\varphi_r(a)=1$, $0\le\varphi_r\le1$
+(the bump attains its maximum $\e^{-1}$ at $0$, since $1-\abs x^2$ is
+largest there and $h$ is increasing on $(0,\infty)$, where
+$h'(t)=t^{-2}\e^{-1/t}>0$) and $\varphi_r=0$ outside
+$B(a,r)$. Hence
+\[
+  1=\varphi_r(a)=\Bigl|\int f\varphi_r\dd x\Bigr|
+  \le\int\abs f\,\ind_{B(a,r)}\dd x .
+\]
+As $r\to0$ along $r=r_0/k$, $\abs f\ind_{B(a,r)}\to\abs f\ind_{\{a\}}$,
+which is $0$ a.e., with domination by $\abs f\ind_{B(a,r_0)}$, integrable;
+by dominated convergence the right-hand side tends to $0$, a
+contradiction.
+\end{proof}
+
+\begin{proposition}[Point evaluations of derivatives]
+\label{distributions:prop:point-derivatives}
+For $a\in\Omega$ and a multi-index $\alpha$, the map
+$\varphi\mapsto\partial^\alpha\varphi(a)$ is a distribution of order at
+most $\abs\alpha$.
+\end{proposition}
+
+\begin{proof}
+It is linear, and $\abs{\partial^\alpha\varphi(a)}\le\sup\abs{\partial^\alpha
+\varphi}\le p_{\abs\alpha}(\varphi)$.
+\end{proof}
+
+Its order is exactly $\abs\alpha$ (\cref{distributions:exr:order-exact}).
+In \cref{ch:derivatives} we shall see that this distribution is
+$(-1)^{\abs\alpha}\partial^\alpha\delta_a$, the derivative of $\delta_a$.
+
+% =====================================================================
+\section{Measures are distributions}
+\label{distributions:sec:measures}
+% =====================================================================
+
+\begin{proposition}[Radon measures]
+\label{distributions:prop:radon}
+Let $\mu$ be a Radon measure on $\Omega$ (\cref{integration:sec:riesz-markov}).
+Then $\pair{T_\mu}\varphi=\int_\Omega\varphi\dd\mu$ defines a distribution
+of order $0$, and $T_\mu=T_\nu$ implies $\mu=\nu$.
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in C^\infty_K(\Omega)$, $\abs{\int\varphi\dd\mu}\le\mu(K)\,
+p_0(\varphi)$, with $\mu(K)<\infty$; so $T_\mu$ is a distribution of order
+$0$. Suppose $T_\mu=T_\nu$. Let $g\in\Cc(\Omega)$. By
+\cref{test-functions:cor:density} there are test functions $g_k$, all
+supported in one compact $L\cc\Omega$, with $\sup\abs{g_k-g}\to0$. Then
+$\abs{\int g_k\dd\mu-\int g\dd\mu}\le\mu(L\cup\supp g)\sup\abs{g_k-g}\to0$,
+and the same for $\nu$; since $\int g_k\dd\mu=\int g_k\dd\nu$, we get
+$\int g\dd\mu=\int g\dd\nu$. So $\mu$ and $\nu$ represent the same positive
+linear map on $\Cc(\Omega)$, and $\mu=\nu$ by the uniqueness in the
+Riesz--Markov theorem (\cref{integration:thm:riesz-markov}).
+\end{proof}
+
+The Dirac distribution is the distribution of the Dirac measure, and for
+$f\ge0$ locally integrable, $T_f=T_\mu$ with $\dd\mu=f\dd x$. More
+generally, if $\mu$ is a \emph{complex} measure on $\Omega$ (or a
+difference of Radon measures), $\varphi\mapsto\int\varphi\dd\mu$ is a
+distribution of order $0$ by the same estimate.
+
+% =====================================================================
+\section{Positive distributions are measures}
+\label{distributions:sec:positive}
+% =====================================================================
+
+\begin{definition}[Positive distribution]
+\label{distributions:def:positive}
+A distribution $T\in\Dpr(\Omega)$ is \emph{positive}, written $T\ge0$, if
+$\pair T\varphi\ge0$ for every $\varphi\in\Cc^\infty(\Omega)$ with
+$\varphi\ge0$. (The statement $\pair T\varphi\ge0$ includes that
+$\pair T\varphi$ is real.)
+\end{definition}
+
+Examples: $T_f$ with $f\ge0$ a.e.; $\delta_a$; $T_\mu$ for a Radon measure
+$\mu$. By \cref{test-functions:exr:positive}, $T_f\ge0$ implies $f\ge0$
+a.e.
+
+\begin{lemma}[A positive distribution has order $0$]
+\label{distributions:lem:positive-order}
+Let $T\ge0$, $K\cc\Omega$, and $\chi\in\Cc^\infty(\Omega)$ with
+$0\le\chi\le1$ and $\chi=1$ on $K$ (\cref{test-functions:prop:cutoff}).
+Then $\pair T\varphi\in\R$ for real $\varphi$, and
+\[
+  \abs{\pair T\varphi}\le2\pair T\chi\,p_0(\varphi)
+  \qquad\text{for every }\varphi\in C^\infty_K(\Omega).
+\]
+For real $\varphi$ the factor $2$ can be omitted.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\in C^\infty_K(\Omega)$ be real and $M=p_0(\varphi)=\sup
+\abs\varphi$. On $K$, $\chi=1$ and $-M\le\varphi\le M$; outside $K$,
+$\varphi=0$ and $\chi\ge0$. So $M\chi-\varphi\ge0$ and $M\chi+\varphi\ge0$
+everywhere, and these are test functions. By positivity,
+$M\pair T\chi-\pair T\varphi\ge0$ and $M\pair T\chi+\pair T\varphi\ge0$,
+both real. Since $M\pair T\chi$ is real ($\chi\ge0$), $\pair T\varphi$ is
+real and $-M\pair T\chi\le\pair T\varphi\le M\pair T\chi$. For complex
+$\varphi=u+\iu v$ with $u,v$ real, $\abs{\pair T\varphi}\le\abs{\pair Tu}+
+\abs{\pair Tv}\le\pair T\chi\,(\sup\abs u+\sup\abs v)\le2\pair T\chi\,
+p_0(\varphi)$.
+\end{proof}
+
+\begin{theorem}[Positive distributions are Radon measures]
+\label{distributions:thm:positive}
+For every positive distribution $T\in\Dpr(\Omega)$ there is a unique Radon
+measure $\mu$ on $\Omega$ with $\pair T\varphi=\int\varphi\dd\mu$ for every
+$\varphi\in\Cc^\infty(\Omega)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: extension to $\Cc(\Omega)$.} Let $g\in\Cc(\Omega)$. Choose
+$K\cc\Omega$ and $\eps_0>0$ such that the points within distance $\eps_0$
+of $\supp g$ lie in $K$ (\cref{test-functions:lem:distance}). For
+$0<\eps<\eps_0$, $g_\eps=g*\rho_\eps$ is a test function supported in $K$,
+and $\sup\abs{g_\eps-g}\to0$ (proof of \cref{test-functions:cor:density}).
+Let $\chi$ be a cut-off function for $K$, as in
+\cref{distributions:lem:positive-order}. By that lemma,
+\[
+  \abs{\pair T{g_\eps}-\pair T{g_{\eps'}}}\le2\pair T\chi\,
+  \sup\abs{g_\eps-g_{\eps'}}\le2\pair T\chi\bigl(\sup\abs{g_\eps-g}+
+  \sup\abs{g-g_{\eps'}}\bigr),
+\]
+so for any sequence $\eps_k\to0$, $(\pair T{g_{\eps_k}})$ is a Cauchy
+sequence; its limit does not depend on the sequence (two sequences can be
+interleaved into one). Put $\Lambda g=\lim_{\eps\to0}\pair T{g_\eps}$.
+
+\emph{Step 2: properties of $\Lambda$.} $\Lambda$ is linear, because
+$(\lambda g+\mu h)*\rho_\eps=\lambda g_\eps+\mu h_\eps$ and $T$ is linear.
+For a test function $\varphi$, $\varphi_\eps\to\varphi$ uniformly with
+supports in a fixed compact set, so $\pair T{\varphi_\eps}\to\pair
+T\varphi$ by the estimate of \cref{distributions:lem:positive-order}:
+$\Lambda\varphi=\pair T\varphi$. If $g\ge0$, then $g_\eps\ge0$
+(\cref{test-functions:exr:mollify-props}), so $\pair T{g_\eps}\ge0$ and
+$\Lambda g\ge0$. (The choice of $K$ above depends on $g$; for two functions
+take a compact set that works for both.)
+
+\emph{Step 3.} By the Riesz--Markov theorem
+(\cref{integration:thm:riesz-markov}) there is a unique Radon measure $\mu$
+with $\Lambda g=\int g\dd\mu$ for all $g\in\Cc(\Omega)$; in particular
+$\pair T\varphi=\Lambda\varphi=\int\varphi\dd\mu$ for test functions.
+Uniqueness of $\mu$ is \cref{distributions:prop:radon}.
+\end{proof}
+
+\begin{intuition}
+Positivity is a strong condition: it forces order $0$ (a positive
+distribution cannot look at derivatives), and then the distribution is an
+integral against a positive measure. So $\delta_a$ is ``as far from a
+function as a positive distribution can be'': a point mass. The derivative
+$\varphi\mapsto\varphi'(0)$ is not positive
+(\cref{distributions:exr:positive}).
+\end{intuition}
+
+% =====================================================================
+\section{The principal value of \texorpdfstring{$1/x$}{1/x}}
+\label{distributions:sec:pv}
+% =====================================================================
+
+The function $1/x$ is smooth on $\R\setminus\{0\}$ but not integrable near
+$0$. Its two halves have integrals of opposite signs, which cancel if the
+neighbourhood of $0$ that is removed is symmetric.
+
+\begin{lemma}[The principal value limit]
+\label{distributions:lem:pv}
+Let $\varphi\in\Cc^1(\R)$ vanish outside $[-R,R]$. The limit
+\[
+  \lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac{\varphi(x)}{x}\dd x
+  =\int_0^\infty\frac{\varphi(x)-\varphi(-x)}{x}\dd x
+\]
+exists, the integral on the right is absolutely convergent, and its
+absolute value is at most $2R\sup\abs{\varphi'}$.
+\end{lemma}
+
+\begin{proof}
+This is \cref{why-distributions:exr:pv}; we recall the argument. Substituting
+$x\mapsto-x$ in the integral over $(-\infty,-\eps]$ gives
+$\int_{\abs x\ge\eps}\varphi(x)/x\dd x=\int_\eps^\infty h(x)\dd x$ with
+$h(x)=(\varphi(x)-\varphi(-x))/x$. Since
+$\varphi(x)-\varphi(-x)=\int_{-x}^x\varphi'(s)\dd s$, $\abs{h(x)}\le2
+\sup\abs{\varphi'}$ for $x>0$, and $h(x)=0$ for $x>R$. So $h$ is integrable
+on $(0,\infty)$ and dominated convergence gives
+$\int_\eps^\infty h\to\int_0^\infty h$, with
+$\abs{\int_0^\infty h}=\abs{\int_0^Rh}\le2R\sup\abs{\varphi'}$.
+\end{proof}
+
+\begin{definition}[Principal value]
+\label{distributions:def:pv}
+The \emph{principal value of $1/x$} is the linear map
+\[
+  \Bigl\langle\pv\frac1x,\varphi\Bigr\rangle
+  =\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac{\varphi(x)}{x}\dd x
+  \qquad(\varphi\in\Cc^\infty(\R)).
+\]
+\end{definition}
+
+\begin{proposition}[$\pv\frac1x$ is a distribution of order $1$]
+\label{distributions:prop:pv}
+$\pv\frac1x\in\Dpr(\R)$, its order is exactly $1$, and on
+$\R\setminus\{0\}$ it agrees with the function $1/x$: if $\supp\varphi\subset
+\R\setminus\{0\}$ then $\pair{\pv\frac1x}\varphi=\int\varphi(x)/x\dd x$.
+\end{proposition}
+
+\begin{proof}
+Linearity holds for each $\eps$, hence for the limit. If
+$K\subset[-R,R]$ and $\varphi\in C^\infty_K(\R)$, \cref{distributions:lem:pv}
+gives $\abs{\pair{\pv\frac1x}\varphi}\le2R\sup\abs{\varphi'}\le2R\,
+p_1(\varphi)$: so it is a distribution of order at most $1$.
+
+\emph{Not of order $0$.} Let $K=[0,2]$. For $k\ge2$ let $\varphi_k\in
+\Cc^\infty(\R)$ with $0\le\varphi_k\le1$, $\varphi_k=1$ on $[\frac1k,1]$
+and $\varphi_k=0$ outside $(\frac1{2k},2)$ (\cref{test-functions:exr:plateau}).
+Then $\varphi_k\in C^\infty_K(\R)$, $p_0(\varphi_k)=1$, and since
+$\varphi_k$ vanishes on $(-\infty,\frac1{2k}]$,
+\[
+  \Bigl\langle\pv\frac1x,\varphi_k\Bigr\rangle
+  =\int_{1/(2k)}^2\frac{\varphi_k(x)}x\dd x\ge\int_{1/k}^1\frac{\dd x}{x}
+  =\ln k\longrightarrow\infty .
+\]
+No estimate $\abs{\pair{\pv\frac1x}\varphi}\le C\,p_0(\varphi)$ on $K$ is
+possible.
+
+\emph{Away from $0$.} If $\supp\varphi\subset\R\setminus\{0\}$, it is a
+compact set not containing $0$, so $\varphi=0$ on some $(-\eps_0,\eps_0)$;
+for $\eps<\eps_0$ the integral over $\abs x\ge\eps$ is the integral over
+$\R$ of $\varphi(x)/x$, a continuous function with compact support.
+\end{proof}
+
+\begin{pitfall}[Principal value versus the function $1/x$]
+$\pv\frac1x$ is not ``the function $1/x$'': there is no such distribution
+given by integration, and $\pv\frac1x$ is a \emph{choice} of a
+distribution that agrees with $1/x$ away from $0$. Other choices exist:
+$\pv\frac1x+c\,\delta$ also agrees with $1/x$ away from $0$, for every
+constant $c$. The principal value is singled out by being odd
+(\cref{ch:operations}), and \cref{ch:derivatives} shows it is the derivative
+of $\ln\abs x$.
+\end{pitfall}
+
+\begin{mlthread}[The Hilbert transform]
+The Hilbert transform of a signal $f$ is, up to a factor $1/\pi$, the
+convolution of $f$ with $\pv\frac1x$:
+$Hf(t)=\frac1\pi\lim_{\eps\to0}\int_{\abs s\ge\eps}\frac{f(t-s)}{s}\dd s$.
+It turns $\cos$ into $\sin$, and is used in signal processing to build the
+analytic signal (instantaneous amplitude and phase). Convolution with a
+distribution is defined in \cref{ch:convolution}.
+\end{mlthread}
+
+% =====================================================================
+\section{Hadamard finite parts}
+\label{distributions:sec:fp}
+% =====================================================================
+
+For $\lambda>-1$, $x_+^\lambda$ (equal to $x^\lambda$ for $x>0$ and $0$ for
+$x\le0$) is locally integrable on $\R$, so it is a distribution. For
+$\lambda<-1$ it is not integrable near $0$, and the integral
+$\int_\eps^\infty x^\lambda\varphi(x)\dd x$ diverges as $\eps\to0$ when
+$\varphi(0)\neq0$. Hadamard's idea is to subtract exactly the divergent
+terms.
+
+\begin{proposition}[Expansion of the divergent integral]
+\label{distributions:prop:fp-expansion}
+Let $\lambda<-1$ with $\lambda\notin\{-2,-3,\dots\}$, and let $k\ge1$ be
+the integer with $-k-1<\lambda<-k$. For $\varphi\in\Cc^\infty(\R)$ and
+$0<\eps<1$,
+\[
+  \int_\eps^\infty x^\lambda\varphi(x)\dd x
+  =F_\lambda(\varphi)
+  -\sum_{j=0}^{k-1}\frac{\varphi^{(j)}(0)}{j!}\,
+  \frac{\eps^{\lambda+j+1}}{\lambda+j+1}+r(\eps),
+  \qquad r(\eps)\to0\ (\eps\to0),
+\]
+where
+\begin{equation}
+  \label{distributions:eq:fp}
+  F_\lambda(\varphi)=\int_0^1x^\lambda\Bigl(\varphi(x)-\sum_{j=0}^{k-1}
+  \frac{\varphi^{(j)}(0)}{j!}x^j\Bigr)\dd x
+  +\int_1^\infty x^\lambda\varphi(x)\dd x
+  +\sum_{j=0}^{k-1}\frac{\varphi^{(j)}(0)}{j!\,(\lambda+j+1)} ,
+\end{equation}
+and both integrals in \eqref{distributions:eq:fp} converge absolutely.
+\end{proposition}
+
+\begin{proof}
+Write $P(x)=\sum_{j<k}\varphi^{(j)}(0)x^j/j!$, the Taylor polynomial of
+order $k-1$ at $0$. By \cref{test-functions:cor:taylor-estimate} (with
+$n=1$, $m=k-1$, $a=0$, $h=x$), $\abs{\varphi(x)-P(x)}\le
+\frac{x^k}{k!}\sup\abs{\varphi^{(k)}}$ for $x\in[0,1]$. So
+$\abs{x^\lambda(\varphi(x)-P(x))}\le C x^{\lambda+k}$ on $(0,1]$, and
+$\lambda+k>-1$: the first integral converges absolutely. The second does
+too: $\varphi$ is bounded with compact support and $x^\lambda\le1$ on
+$[1,\infty)$. Now split, for $0<\eps<1$,
+\[
+  \int_\eps^\infty x^\lambda\varphi\dd x
+  =\int_\eps^1x^\lambda(\varphi-P)\dd x+\int_\eps^1x^\lambda P\dd x
+  +\int_1^\infty x^\lambda\varphi\dd x .
+\]
+Since $\lambda+j+1\ne0$ for every $j$ (as $\lambda$ is not an integer),
+\[
+  \int_\eps^1x^\lambda P(x)\dd x=\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}
+  \int_\eps^1x^{\lambda+j}\dd x
+  =\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}\,\frac{1-\eps^{\lambda+j+1}}
+  {\lambda+j+1}.
+\]
+Finally $\int_\eps^1x^\lambda(\varphi-P)\to\int_0^1x^\lambda(\varphi-P)$ by
+dominated convergence (domination by $Cx^{\lambda+k}$). Collecting terms
+gives the formula, with $r(\eps)=-\int_0^\eps x^\lambda(\varphi-P)\dd x$.
+\end{proof}
+
+The terms $\eps^{\lambda+j+1}$ with $j<k$ have negative exponents
+($\lambda+j+1\le\lambda+k<0$), so they blow up as $\eps\to0$: they are the
+divergent part. $F_\lambda(\varphi)$ is what remains.
+
+\begin{definition}[Finite part of $x_+^\lambda$]
+\label{distributions:def:fp}
+For $\lambda<-1$, $\lambda\notin\Z$, the \emph{finite part}
+$\fp x_+^\lambda$ is the linear map $\varphi\mapsto F_\lambda(\varphi)$ of
+\eqref{distributions:eq:fp} on $\Cc^\infty(\R)$.
+\end{definition}
+
+\begin{proposition}
+\label{distributions:prop:fp}
+For $\lambda<-1$, $\lambda\notin\Z$, with $-k-1<\lambda<-k$,
+$\fp x_+^\lambda$ is a distribution of order at most $k$, and on
+$\R\setminus\{0\}$ it agrees with the function $x_+^\lambda$.
+\end{proposition}
+
+\begin{proof}
+Linearity is clear. Let $\varphi\in C^\infty_K(\R)$ with $K\subset[-R,R]$,
+$R\ge1$. The first integral in \eqref{distributions:eq:fp} is at most
+$\frac{\sup\abs{\varphi^{(k)}}}{k!}\int_0^1x^{\lambda+k}\dd x
+=\frac{\sup\abs{\varphi^{(k)}}}{k!(\lambda+k+1)}$; the second is at most
+$R\sup\abs\varphi$; the sum is at most $\sum_{j<k}\abs{\varphi^{(j)}(0)}/
+\abs{\lambda+j+1}$. Each is bounded by a constant (depending on $R$,
+$\lambda$, $k$) times $p_k(\varphi)$. If $\supp\varphi\subset\R\setminus\{0\}$,
+$\varphi$ and all its derivatives vanish near $0$, so the sum and $P$
+vanish and $F_\lambda(\varphi)=\int_0^\infty x^\lambda\varphi\dd x$.
+\end{proof}
+
+\begin{example}[$\lambda=-\frac32$]
+\label{distributions:ex:fp-three-halves}
+Here $k=1$ and
+\[
+  \pair{\fp x_+^{-3/2}}\varphi=\int_0^1\frac{\varphi(x)-\varphi(0)}{x^{3/2}}
+  \dd x+\int_1^\infty\frac{\varphi(x)}{x^{3/2}}\dd x-2\varphi(0),
+\]
+since $\frac1{\lambda+1}=\frac1{-1/2}=-2$. The expansion of
+\cref{distributions:prop:fp-expansion} reads
+$\int_\eps^\infty x^{-3/2}\varphi\dd x=F_{-3/2}(\varphi)+2\varphi(0)
+\eps^{-1/2}+r(\eps)$: the divergent part is $2\varphi(0)/\sqrt\eps$.
+\Cref{distributions:exr:fp} gives the equivalent formula
+$\int_0^\infty x^{-3/2}(\varphi(x)-\varphi(0))\dd x$.
+\end{example}
+
+% =====================================================================
+\section{Complex conjugation and real distributions}
+\label{distributions:sec:conjugate}
+% =====================================================================
+
+The pairing $\pair T\varphi$ is \emph{bilinear}: for a function,
+$\pair f\varphi=\int f\varphi$, without complex conjugation. This differs
+from the inner product of $L^2$, $(f\mid g)=\int f\bar g$, and the
+difference matters for Fourier transforms (\cref{ch:tempered}).
+
+\begin{definition}[Conjugate and real distributions]
+\label{distributions:def:conjugate}
+For $T\in\Dpr(\Omega)$, the \emph{conjugate} $\bar T$ is defined by
+$\pair{\bar T}\varphi=\overline{\pair T{\bar\varphi}}$. A distribution is
+\emph{real} if $\bar T=T$.
+\end{definition}
+
+The map $\bar T$ is linear (two conjugations cancel) and satisfies the
+same estimates as $T$, since $p_m(\bar\varphi)=p_m(\varphi)$; so
+$\bar T\in\Dpr(\Omega)$. For a function, $\bar{T_f}=T_{\bar f}$:
+$\overline{\int f\bar\varphi}=\int\bar f\varphi$. So $T_f$ is real
+exactly when $f$ is real a.e.; $\delta_a$, $\pv\frac1x$ and the finite
+parts are real. Every distribution is $T=\operatorname{Re}T+
+\iu\operatorname{Im}T$ with $\operatorname{Re}T=\frac12(T+\bar T)$ and
+$\operatorname{Im}T=\frac1{2\iu}(T-\bar T)$ real
+(\cref{distributions:exr:real}).
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 1.1--1.2, 6.4 \\
-Duistermaat \& Kolk & 3 \\
-Bony & 4 \\
-Other sources & G 3.2; H 2; W 2.1
+Strichartz & \S\S1.1--1.2, \S6.4 \\
+Duistermaat \& Kolk & Chapter~3 \\
+Bony & Chapter~4 \\
+Other sources & Golse \S3.2; Hulin Chapter~2; Warnick \S2.1
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A distribution is a linear $T$ on $\Cc^\infty(\Omega)$ such that on
+        each compact $K$, $\abs{\pair T\varphi}\le C\,p_m(\varphi)$; this
+        is equivalent to $\pair T{\varphi_j}\to\pair T\varphi$ whenever
+        $\varphi_j\to\varphi$ in $\Dsp(\Omega)$.
+  \item The order is the smallest $m$ that works on every $K$; it can be
+        infinite.
+  \item $f\mapsto T_f$ embeds $\Lloc(\Omega)$ into $\Dpr(\Omega)$; Radon
+        measures embed too; both give order $0$.
+  \item $\delta_a$ has order $0$ and is not a function;
+        $\varphi\mapsto\partial^\alpha\varphi(a)$ has order $\abs\alpha$.
+  \item Positive distributions have order $0$ and are Radon measures.
+  \item $\pv\frac1x$ (order $1$) and $\fp x_+^\lambda$ (order $\le k$ for
+        $-k-1<\lambda<-k$) extend non-integrable functions across $0$.
+  \item The pairing is bilinear; $\pair{\bar T}\varphi=
+        \overline{\pair T{\bar\varphi}}$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{distributions:exr:order-exact}
+Let $a\in\R$ and $k\ge1$. Show that the distribution
+$\varphi\mapsto\varphi^{(k)}(a)$ on $\R$ has order exactly $k$.
+\hint{adapt the second half of \cref{distributions:ex:infinite-order}.}
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:which}
+For each of the following maps, decide whether it is a distribution on
+the given open set; if it is, give its order.
+\begin{enumerate}
+  \item $\varphi\mapsto\varphi(0)^2$ on $\R$.
+  \item $\varphi\mapsto\sum_{k=1}^\infty\varphi(1/k)$ on $\Omega=(0,\infty)$;
+        and the same formula on $\R$.
+  \item $\varphi\mapsto\int_0^1\varphi(t,t)\dd t$ on $\R^2$.
+  \item $\varphi\mapsto\sum_{k=1}^\infty\varphi'(1/k)/k^3$ on $\R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:log}
+Show that $\ln\abs x$ is locally integrable on $\R$, so that it defines a
+distribution of order $0$. More generally, show that $\ln\abs x$ is locally
+integrable on $\R^n$ for every $n\ge1$.
+\hint{use \cref{integration:thm:polar} and $\int_0^1r^{n-1}\abs{\ln r}
+\dd r<\infty$.}
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:x-pv}
+Show that $\pair{\pv\frac1x}{x\psi}=\int_\R\psi(x)\dd x$ for every
+$\psi\in\Cc^\infty(\R)$. (In \cref{ch:operations} this will read
+$x\cdot\pv\frac1x=1$.)
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:fp}
+Let $-2<\lambda<-1$. Show that, for every $\varphi\in\Cc^\infty(\R)$,
+\[
+  \pair{\fp x_+^\lambda}\varphi=\int_0^\infty x^\lambda\bigl(\varphi(x)-
+  \varphi(0)\bigr)\dd x ,
+\]
+and that this integral converges absolutely.
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:positive}
+Show that the distribution $T\colon\varphi\mapsto\varphi'(0)$ on $\R$ is not
+positive, and that it is not given by a Radon measure. Show that $\delta_a$
+is positive and identify its measure.
+\end{exercise}
+
+\begin{exercise}
+\label{distributions:exr:real}
+Let $T\in\Dpr(\Omega)$. Show that $T$ is real if and only if
+$\pair T\varphi\in\R$ for every real-valued test function $\varphi$, and that
+$\operatorname{Re}T=\frac12(T+\bar T)$ and
+$\operatorname{Im}T=\frac1{2\iu}(T-\bar T)$ are real distributions with
+$T=\operatorname{Re}T+\iu\operatorname{Im}T$.
+\end{exercise}
