@@ -72,7 +72,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 **Part IV — Further Topics**
 
 16. The Laplace Transform of Distributions *(drafted)*
-17. Sobolev Spaces
+17. Sobolev Spaces *(drafted)*
 18. Kernels, Reproducing Kernel Hilbert Spaces and Bochner's Theorem
 
 **Appendices**
@@ -84,7 +84,8 @@ B. The Integration Toolkit *(drafted)*
 
 Where each chapter's material is in the sources: sections or chapters of
 Strichartz and of Duistermaat & Kolk, chapters of Bony, and chapters or
-sections of the lecture notes of Golse (G), Hulin (H) and Warnick (W).
+sections of the lecture notes of Golse (G), Hulin (H) and Warnick (W), and of
+the books of van Dijk (vD) and Zemanian (Z).
 A dash means that the source does not treat the topic. This first mapping
 was made from the tables of contents; it is checked, and refined, as each
 chapter is drafted.
@@ -105,9 +106,9 @@ chapter is drafted.
 | 12 Tempered distributions | 4.1–4.4 | 14 | 9 | G 5.3–5.4; H 8.D–8.F; W 3.3 |
 | 13 Paley–Wiener | 7.2 | 18 | 9 (§9.5) | G 5.4; H 8.H; W 3.4; vD 7.9 |
 | 14 Periodic distributions | 7.3 | 16, 18 (sampling) | 6 (§6.3), 2 (§2.7) | H 13; W 3.5 |
-| 15 PDEs by Fourier | 5.1–5.4 | 17 | 8, 9 | G 8–11; H 9; W 4.2 |
+| 15 PDEs by Fourier | 5.1–5.4 | 17 | 8, 9 | G 9–11; H 9; W 4.2 |
 | 16 Laplace transform | — | — | 9 (§9.8) | vD 8; Z 8–9 |
-| 17 Sobolev spaces | 8.1–8.3 | 19 | 10 | H 5, 14; W 4.1 |
+| 17 Sobolev spaces | 8.1–8.3 | 19 | 6 (§6.2), 10 | H 5, 14; W 4.1 |
 | 18 Kernels, RKHS, Bochner | 7.4 | — | — | Aronszajn (1950); Paulsen & Raghupathi 1–2; Rahimi & Recht (2007) |
 | A Topological vector spaces | — | scattered | 2 | H 12; W B |
 | B Integration toolkit | — | 20 | 1 | W A.2 |

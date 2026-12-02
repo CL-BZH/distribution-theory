@@ -1,23 +1,498 @@
-% Chapter 17: Sobolev Spaces -- not written yet
+% Chapter 17: Sobolev Spaces
 \chapter{Sobolev Spaces}
 \label{ch:sobolev}
 \chaptersubtitle{Measuring smoothness with integrals}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A distribution is smooth when all its derivatives are functions. Sobolev
+spaces measure how many derivatives are functions, and how large they are,
+with $L^p$ norms. Unlike the spaces $C^k$, they are complete for norms that
+come from inner products (when $p=2$), which is what variational methods
+need: the Dirichlet problem $-u''+cu=f$, $u(a)=u(b)=0$, is solved by the
+Riesz representation theorem in $H^1_0$. On $\R^n$ the Fourier transform
+gives Sobolev spaces $H^s$ of every real order $s$, including negative ones
+that contain $\delta$. Two theorems connect them with classical smoothness:
+the Sobolev embedding ($H^s\subset C^k$ when $s>k+\frac n2$) and elliptic
+regularity ($P(\partial)u\in H^s$ implies $u\in H^{s+m}$).
+
+You will learn:
 \begin{itemize}
-  \item the spaces $W^{k,p}(\Omega)$ and $H^1(I)$ on an interval
-  \item $H^1_0(I)$ and the Dirichlet problem in dimension one
-  \item the spaces $H^s(\R^n)$ via the Fourier transform
-  \item the Sobolev embedding $H^s\subset C^k$ for $s>k+n/2$
-  \item elliptic regularity in Sobolev spaces
+  \item the spaces $W^{k,p}(\Omega)$ and their completeness;
+  \item that functions in $H^1$ of an interval are continuous, and how
+        $H^1_0$ encodes boundary values;
+  \item how to solve the Dirichlet problem in dimension one by the Riesz
+        representation theorem;
+  \item the spaces $H^s(\R^n)$, the Sobolev embedding, and that $H^s$ is an
+        algebra for $s>n/2$;
+  \item elliptic regularity in Sobolev spaces.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:derivatives,ch:fourier-schwartz,ch:tempered};
+for \cref{sobolev:sec:dirichlet}, Hilbert spaces and the Riesz representation
+theorem (proved in \cref{positive-definite:thm:riesz}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{The spaces \texorpdfstring{$W^{k,p}$}{W k,p}}
+\label{sobolev:sec:wkp}
+% =====================================================================
+
+Recall from \cref{derivatives:def:weak} that $f\in\Lloc(\Omega)$ has a weak
+derivative $\partial^\alpha f=g\in\Lloc(\Omega)$ when $\partial^\alpha T_f=
+T_g$.
+
+\begin{definition}[Sobolev spaces $W^{k,p}$]
+\label{sobolev:def:wkp}
+Let $\Omega\subset\R^n$ be open, $k\ge0$ an integer and $1\le p<\infty$.
+$W^{k,p}(\Omega)$ is the space of $u\in L^p(\Omega)$ whose weak derivatives
+$\partial^\alpha u$, $\abs\alpha\le k$, exist and belong to $L^p(\Omega)$,
+with the norm
+\[
+  \norm u_{W^{k,p}}=\Bigl(\sum_{\abs\alpha\le k}\norm{\partial^\alpha u}_p^p
+  \Bigr)^{1/p}.
+\]
+We write $H^k(\Omega)=W^{k,2}(\Omega)$, with the inner product
+$\langle u,v\rangle_{H^k}=\sum_{\abs\alpha\le k}\int_\Omega\partial^\alpha u
+\,\overline{\partial^\alpha v}$.
+\end{definition}
+
+\begin{proposition}[Completeness]
+\label{sobolev:prop:complete}
+$W^{k,p}(\Omega)$ is a Banach space, and $H^k(\Omega)$ is a Hilbert space.
+\end{proposition}
+
+\begin{proof}
+The norm is a norm because it is the $\ell^p$ norm of the vector of
+$L^p$ norms (Minkowski's inequality, \cref{integration:thm:lp}). Let $(u_j)$
+be Cauchy in $W^{k,p}$. For each $\abs\alpha\le k$, $(\partial^\alpha u_j)$ is
+Cauchy in $L^p$, so it converges in $L^p$ to some $g_\alpha$
+(\cref{integration:thm:lp}); put $u=g_0$. For a test function $\varphi$,
+convergence in $L^p$ implies convergence of $\int\cdot\,\varphi$ (Hölder), so
+\[
+  \int g_\alpha\varphi=\lim_j\int\partial^\alpha u_j\,\varphi
+  =\lim_j(-1)^{\abs\alpha}\int u_j\,\partial^\alpha\varphi
+  =(-1)^{\abs\alpha}\int u\,\partial^\alpha\varphi .
+\]
+So $g_\alpha$ is the weak derivative $\partial^\alpha u$, $u\in W^{k,p}$ and
+$u_j\to u$ in $W^{k,p}$. For $p=2$ the norm comes from the inner product.
+\end{proof}
+
+% =====================================================================
+\section{Dimension one}
+\label{sobolev:sec:one}
+% =====================================================================
+
+Let $I=(a,b)$, $-\infty\le a<b\le\infty$.
+
+\begin{theorem}[Functions in $H^1(I)$ are continuous]
+\label{sobolev:thm:h1-continuous}
+Let $u\in H^1(I)$. There is a continuous function $\tilde u$ on $I$ with
+$\tilde u=u$ almost everywhere and
+\[
+  \tilde u(y)-\tilde u(x)=\int_x^yu'(t)\dd t,\qquad
+  \abs{\tilde u(y)-\tilde u(x)}\le\abs{y-x}^{1/2}\norm{u'}_2
+  \qquad(x,y\in I).
+\]
+If $I$ is bounded, of length $L$, then $\tilde u$ extends continuously to
+$[a,b]$, and $\sup_{[a,b]}\abs{\tilde u}\le L^{-1/2}\norm u_2+L^{1/2}
+\norm{u'}_2$.
+\end{theorem}
+
+\begin{proof}
+Fix $x_0\in I$ and put $v(x)=\int_{x_0}^xu'(t)\dd t$ ($u'\in L^2(I)\subset
+\Lloc(I)$). By Cauchy--Schwarz, $\abs{v(y)-v(x)}=\abs{\int_x^yu'}\le
+\abs{y-x}^{1/2}\norm{u'}_2$, so $v$ is continuous. We show that $v'=u'$ in
+$\Dpr(I)$. Let $\varphi\in\Cc^\infty(I)$. By Fubini,
+\[
+  \int_{x>x_0}\varphi'(x)\int_{x_0}^xu'(t)\dd t\dd x
+  =\int_{t>x_0}u'(t)\int_{x>t}\varphi'(x)\dd x\dd t
+  =-\int_{t>x_0}u'(t)\varphi(t)\dd t,
+\]
+and in the same way $\int_{x<x_0}\varphi'(x)v(x)\dd x=-\int_{x<x_0}
+\varphi'(x)\int_x^{x_0}u'\dd x=-\int_{t<x_0}u'(t)\varphi(t)\dd t$. So
+$\int v\varphi'=-\int u'\varphi$, that is $v'=u'$. Hence $(u-v)'=0$ in
+$\Dpr(I)$, and by \cref{derivatives:thm:gradient} ($I$ is connected),
+$u-v=c$ almost everywhere for a constant $c$. Put $\tilde u=v+c$.
+
+If $I$ is bounded, $\tilde u$ is uniformly continuous (by the H\"older
+estimate), so it has limits at $a$ and $b$. For $x,y\in I$,
+$\abs{\tilde u(x)}\le\abs{\tilde u(y)}+L^{1/2}\norm{u'}_2$; averaging over
+$y\in I$ and using $\int_I\abs u\le L^{1/2}\norm u_2$ gives the bound.
+\end{proof}
+
+From now on we identify $u\in H^1(I)$ with its continuous representative
+$\tilde u$. In particular $u(a)$ and $u(b)$ make sense when $I$ is bounded.
+
+\begin{definition}[$H^1_0(I)$]
+\label{sobolev:def:h10}
+For a bounded interval $I$, $H^1_0(I)$ is the closure of $\Cc^\infty(I)$ in
+$H^1(I)$.
+\end{definition}
+
+\begin{theorem}[Boundary values]
+\label{sobolev:thm:h10}
+Let $I=(a,b)$ be bounded and $u\in H^1(I)$. Then $u\in H^1_0(I)$ if and only
+if $u(a)=u(b)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Only if.} Let $\varphi_j\in\Cc^\infty(I)$ with $\varphi_j\to u$ in
+$H^1$. By the bound of \cref{sobolev:thm:h1-continuous} applied to
+$u-\varphi_j$, $\sup_{[a,b]}\abs{u-\varphi_j}\to0$; since $\varphi_j(a)=
+\varphi_j(b)=0$, $u(a)=u(b)=0$.
+
+\emph{If.} Fix $\omega\in\Cc^\infty(I)$ with $\int\omega=1$. By
+\cref{test-functions:cor:density} there are $h_j\in\Cc^\infty(I)$ with
+$h_j\to u'$ in $L^2(I)$. Put $g_j=h_j-(\int h_j)\omega$. Since
+$\int_I\abs{h_j-u'}\le L^{1/2}\norm{h_j-u'}_2\to0$, $\int h_j\to\int u'=
+u(b)-u(a)=0$, so $g_j\to u'$ in $L^2$, and $\int g_j=0$. Let
+$\varphi_j(x)=\int_a^xg_j$. It is smooth, vanishes to the left of $\supp g_j$
+and, because $\int g_j=0$, to the right of it: $\varphi_j\in\Cc^\infty(I)$.
+Then $\varphi_j'=g_j\to u'$ in $L^2$, and since $u(x)=\int_a^xu'$ (as
+$u(a)=0$), $\sup\abs{\varphi_j-u}\le L^{1/2}\norm{g_j-u'}_2\to0$, so
+$\varphi_j\to u$ in $L^2$. Hence $\varphi_j\to u$ in $H^1$.
+\end{proof}
+
+\begin{proposition}[Poincar\'e inequality]
+\label{sobolev:prop:poincare}
+For $u\in H^1_0(a,b)$, $\norm u_2\le\frac{b-a}{\sqrt2}\norm{u'}_2$.
+\end{proposition}
+
+\begin{proof}
+$u(x)=\int_a^xu'$, so $\abs{u(x)}^2\le(x-a)\norm{u'}_2^2$, and integrating,
+$\norm u_2^2\le\frac{(b-a)^2}2\norm{u'}_2^2$.
+\end{proof}
+
+% =====================================================================
+\section{The Dirichlet problem on an interval}
+\label{sobolev:sec:dirichlet}
+% =====================================================================
+
+\begin{theorem}[Weak solutions of the Dirichlet problem]
+\label{sobolev:thm:dirichlet}
+Let $I=(a,b)$ be bounded, $c\ge0$ a constant and $f\in L^2(I)$.
+\begin{enumerate}
+  \item There is exactly one $u\in H^1_0(I)$ with
+        \begin{equation}
+          \label{sobolev:eq:weak}
+          \int_I\bigl(u'\,\overline{v'}+c\,u\,\bar v\bigr)=\int_If\,\bar v
+          \qquad\text{for every }v\in H^1_0(I).
+        \end{equation}
+  \item This $u$ is in $H^2(I)$ and $-u''+cu=f$ in $\Dpr(I)$.
+  \item If $f$ is continuous on $[a,b]$, then $u\in C^2([a,b])$, $-u''+cu=f$
+        on $[a,b]$ and $u(a)=u(b)=0$: $u$ is a classical solution.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. On $H^1_0(I)$ put $B(u,v)=\int(u'\overline{v'}+cu\bar v)$, an inner
+product. By \cref{sobolev:prop:poincare}, with $L=b-a$,
+\[
+  \Bigl(1+\frac{L^2}2\Bigr)^{-1}\norm u_{H^1}^2\le\norm{u'}_2^2\le B(u,u)
+  \le(1+c)\norm u_{H^1}^2 ,
+\]
+so $B$ defines a norm equivalent to the $H^1$ norm. $H^1_0(I)$ is closed in
+the complete space $H^1(I)$ (\cref{sobolev:prop:complete}), so it is a
+Hilbert space for $B$. The linear functional $\Lambda(v)=\int v\bar f$
+satisfies $\abs{\Lambda(v)}\le\norm f_2\norm v_2\le C\,B(v,v)^{1/2}$. By the
+Riesz representation theorem (\cref{positive-definite:thm:riesz}) there is
+exactly one $u\in H^1_0$ with $\Lambda(v)=B(v,u)$ for all $v$; taking complex
+conjugates, this is \eqref{sobolev:eq:weak}.
+
+2. Take $v=\bar\varphi$ with $\varphi\in\Cc^\infty(I)$: $\int u'\varphi'=
+\int(f-cu)\varphi$, that is $\pair{u''}\varphi=-\int u'\varphi'=\pair{cu-f}
+\varphi$. So $u''=cu-f\in L^2(I)$ in $\Dpr(I)$: $u'\in H^1(I)$ and $u\in
+H^2(I)$.
+
+3. By \cref{sobolev:thm:h1-continuous} applied to $u'$, $u'$ has a continuous
+representative $w$ with $w(y)-w(x)=\int_x^y(cu-f)$; the integrand is
+continuous, so $w\in C^1([a,b])$ and $w'=cu-f$. And $u(y)-u(x)=\int_x^yu'=
+\int_x^yw$, so $u\in C^1([a,b])$ with $u'=w$. Hence $u\in C^2([a,b])$ and
+$-u''+cu=f$. The boundary values vanish by \cref{sobolev:thm:h10}.
+\end{proof}
+
+\begin{intuition}
+The weak formulation \eqref{sobolev:eq:weak} is what one gets by multiplying
+the equation by $\bar v$ and integrating by parts; the boundary terms vanish
+because $v(a)=v(b)=0$. The point of the method is that existence comes for
+free from the geometry of Hilbert space, and smoothness is proved afterwards.
+\end{intuition}
+
+% =====================================================================
+\section{The spaces \texorpdfstring{$H^s(\R^n)$}{H s}}
+\label{sobolev:sec:hs}
+% =====================================================================
+
+\begin{definition}[$H^s(\R^n)$]
+\label{sobolev:def:hs}
+For $s\in\R$, $H^s(\R^n)$ is the space of $u\in\Spr(\R^n)$ whose Fourier
+transform is a function, $\hat u\in\Lloc(\R^n)$, with
+\[
+  \norm u_s^2=(2\pi)^{-n}\int_{\R^n}(1+\abs\xi^2)^s\abs{\hat u(\xi)}^2\dd\xi
+  <\infty ,
+\]
+and the corresponding inner product $\langle u,v\rangle_s=(2\pi)^{-n}\int
+(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$.
+\end{definition}
+
+\begin{proposition}[Basic properties]
+\label{sobolev:prop:hs}
+\begin{enumerate}
+  \item $H^0=L^2$, with $\norm u_0=\norm u_2$.
+  \item $H^s$ is a Hilbert space, and $u\mapsto\hat u$ is a bijection from
+        $H^s$ onto the weighted space $\{g:\int(1+\abs\xi^2)^s\abs g^2<\infty
+        \}$.
+  \item If $s\le t$, then $H^t\subset H^s$ and $\norm u_s\le\norm u_t$.
+  \item $\partial^\alpha$ maps $H^s$ into $H^{s-\abs\alpha}$, with
+        $\norm{\partial^\alpha u}_{s-\abs\alpha}\le\norm u_s$.
+  \item $\Ssp$ is dense in $H^s$.
+  \item For an integer $k\ge0$, $H^k(\R^n)=W^{k,2}(\R^n)$, with
+        $\norm u_{W^{k,2}}\le\norm u_k\le C_k\norm u_{W^{k,2}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. \Cref{fourier-schwartz:thm:plancherel} and the remark after
+\cref{tempered:def:fourier}.
+
+2. Let $g$ be in the weighted space. It defines a tempered distribution: for
+$\varphi\in\Ssp$, by Cauchy--Schwarz,
+$\abs{\int g\varphi}\le(\int(1+\abs\xi^2)^s\abs g^2)^{1/2}(\int(1+\abs\xi^2
+)^{-s}\abs\varphi^2)^{1/2}$, and choosing $k$ with $2k-2\abs s>n$,
+$(1+\abs\xi^2)^{-s}\abs{\varphi(\xi)}^2\le(1+\abs\xi)^{2\abs s-2k}q_k
+(\varphi)^2$, which is integrable times $q_k(\varphi)^2$. So $u=\Four^{-1}T_g
+\in H^s$ with $\hat u=g$; the map is onto, and injective because $\Four$ is.
+The map $g\mapsto(2\pi)^{-n/2}(1+\abs\xi^2)^{s/2}g$ is an isometry of the
+weighted space onto $L^2(\R^n)$, which is complete (\cref{integration:thm:lp});
+so $H^s$ is complete.
+
+3. $(1+\abs\xi^2)^s\le(1+\abs\xi^2)^t$.
+
+4. $\widehat{\partial^\alpha u}=(\iu\xi)^\alpha\hat u$ (\cref{tempered:thm:rules})
+and $\abs{\xi^\alpha}^2\le\abs\xi^{2\abs\alpha}\le(1+\abs\xi^2)^{\abs\alpha}$.
+
+5. Let $u\in H^s$ and $h=(1+\abs\xi^2)^{s/2}\hat u\in L^2$. By
+\cref{test-functions:cor:density} there are $h_j\in\Cc^\infty$ with $h_j\to h$
+in $L^2$. Then $u_j=\Four^{-1}((1+\abs\xi^2)^{-s/2}h_j)\in\Ssp$ and
+$\norm{u_j-u}_s=(2\pi)^{-n/2}\norm{h_j-h}_2\to0$.
+
+6. By the multinomial formula, $(1+\abs\xi^2)^k=\sum_{\abs\alpha\le k}
+c_\alpha\xi^{2\alpha}$ with integer coefficients $c_\alpha\ge1$; let $C_k^2=
+\max c_\alpha$. If $u\in H^k$, then $(\iu\xi)^\alpha\hat u\in L^2$ for
+$\abs\alpha\le k$, so the distributions $\partial^\alpha u$ are $L^2$
+functions (part~1): $u\in W^{k,2}$. Conversely, if $u\in W^{k,2}$, then
+$\hat u\in L^2$ and $\xi^\alpha\hat u\in L^2$, so $u\in H^k$. In both cases, by
+Plancherel, $\norm u_{W^{k,2}}^2=(2\pi)^{-n}\int\sum_{\abs\alpha\le k}
+\xi^{2\alpha}\abs{\hat u}^2$, which lies between $C_k^{-2}\norm u_k^2$ and
+$\norm u_k^2$.
+\end{proof}
+
+\begin{example}
+\label{sobolev:ex:delta}
+$\hat\delta=1$, so $\delta\in H^s(\R^n)$ exactly when $\int(1+\abs\xi^2)^s
+\dd\xi<\infty$, that is $s<-\frac n2$ (\cref{integration:cor:powers}). More
+generally, a compactly supported distribution of order $m$ has $\abs{\hat
+T(\xi)}\le C(1+\abs\xi)^m$ (\cref{tempered:prop:compact}), so it lies in
+$H^s$ for every $s<-m-\frac n2$: $\Epr\subset\bigcup_sH^s$.
+\end{example}
+
+\begin{theorem}[Sobolev embedding]
+\label{sobolev:thm:embedding}
+Let $k\ge0$ be an integer and $s>k+\frac n2$. Every $u\in H^s(\R^n)$ is (as a
+distribution) a function of class $C^k$, given by $u(x)=(2\pi)^{-n}\int\hat
+u(\xi)\e^{\iu x\cdot\xi}\dd\xi$; for $\abs\alpha\le k$, $\partial^\alpha u$
+tends to $0$ at infinity and
+\[
+  \sup_{\R^n}\abs{\partial^\alpha u}\le C_{s,\alpha}\norm u_s,\qquad
+  C_{s,\alpha}=(2\pi)^{-n/2}\Bigl(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2)^{-s}
+  \dd\xi\Bigr)^{1/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $\abs\alpha\le k$, by Cauchy--Schwarz,
+\[
+  \int\abs{\xi^\alpha\hat u}\le\Bigl(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2
+  )^{-s}\Bigr)^{1/2}\Bigl(\int(1+\abs\xi^2)^s\abs{\hat u}^2\Bigr)^{1/2},
+\]
+and the first integral is finite because $\abs\xi^{2\abs\alpha}(1+\abs\xi^2
+)^{-s}\le(1+\abs\xi^2)^{\abs\alpha-s}$ with $2(s-\abs\alpha)>n$
+(\cref{integration:cor:powers}). So $\xi^\alpha\hat u\in L^1$ for
+$\abs\alpha\le k$. The function $g(x)=(2\pi)^{-n}\int\hat u\,\e^{\iu x\cdot
+\xi}\dd\xi$ is then $C^k$, with $\partial^\alpha g=(2\pi)^{-n}\int(\iu\xi)^
+\alpha\hat u\,\e^{\iu x\cdot\xi}\dd\xi$ (\cref{integration:cor:smooth},
+dominating function $\abs{\xi^\alpha\hat u}$). It equals $u$ as a
+distribution: $\Four^{-1}$ of an integrable function is given by the
+integral (as in the proof of \cref{paley-wiener:thm:test}). The bound is
+$\abs{\partial^\alpha g}\le(2\pi)^{-n}\int\abs{\xi^\alpha\hat u}$ together
+with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
+\Four\bigl((\iu\xi)^\alpha\hat u\bigr)(-x)\to0$ by the Riemann--Lebesgue lemma
+(\cref{fourier-schwartz:lem:riemann-lebesgue}).
+\end{proof}
+
+\begin{pitfall}
+The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $n\ge2$, a
+function can have all its first derivatives in $L^2$ without being bounded.
+In dimension one, $H^1(\R)\subset C(\R)$, in agreement with
+\cref{sobolev:thm:h1-continuous}.
+\end{pitfall}
+
+\begin{theorem}[$H^s$ is an algebra for $s>n/2$]
+\label{sobolev:thm:algebra}
+Let $s>\frac n2$. If $u,v\in H^s(\R^n)$, then the product $uv$ of the
+continuous functions $u,v$ is in $H^s(\R^n)$, and $\norm{uv}_s\le C_s\norm
+u_s\norm v_s$.
+\end{theorem}
+
+\begin{proof}
+Write $\langle\xi\rangle=1+\abs\xi$. Since $1+\abs\xi^2\le\langle\xi\rangle^2
+\le2(1+\abs\xi^2)$, the quantity
+\[
+  \nu(u)=(2\pi)^{-n/2}\norm{\langle\xi\rangle^s\hat u}_2
+  \quad\text{satisfies}\quad\norm u_s\le\nu(u)\le2^{s/2}\norm u_s .
+\]
+The triangle inequality gives $\langle\xi\rangle\le\langle\xi-\eta\rangle+
+\langle\eta\rangle$, hence, since $(A+B)^s\le(2\max(A,B))^s$,
+\[
+  \langle\xi\rangle^s\le2^s\bigl(\langle\xi-\eta\rangle^s+\langle\eta
+  \rangle^s\bigr).
+\]
+
+\emph{For Schwartz functions.} By \cref{fourier-schwartz:cor:bijection},
+$\widehat{uv}=(2\pi)^{-n}\hat u*\hat v$. With $U=\langle\cdot\rangle^s\abs{
+\hat u}$ and $V=\langle\cdot\rangle^s\abs{\hat v}$,
+\begin{align*}
+  \langle\xi\rangle^s\abs{\widehat{uv}(\xi)}
+  &\le(2\pi)^{-n}2^s\int\bigl(U(\xi-\eta)\abs{\hat v(\eta)}+\abs{\hat u(\xi
+  -\eta)}V(\eta)\bigr)\dd\eta\\
+  &=(2\pi)^{-n}2^s\bigl(U*\abs{\hat v}+\abs{\hat u}*V\bigr)(\xi).
+\end{align*}
+By Young's inequality (\cref{test-functions:prop:young}),
+$\norm{U*\abs{\hat v}}_2\le\norm U_2\norm{\hat v}_1$, and by Cauchy--Schwarz,
+$\norm{\hat v}_1\le\norm{\langle\cdot\rangle^{-s}}_2\norm V_2$, finite because
+$2s>n$. Together, $\nu(uv)\le C\nu(u)\nu(v)$.
+
+\emph{In general.} Let $u_j,v_j\in\Ssp$ with $u_j\to u$, $v_j\to v$ in $H^s$
+(\cref{sobolev:prop:hs}, part~5). By the estimate, $(u_jv_j)$ is Cauchy in
+$H^s$: $u_jv_j-u_kv_k=(u_j-u_k)v_j+u_k(v_j-v_k)$. So $u_jv_j\to w$ in $H^s$,
+hence in $\Spr$ (for $\varphi\in\Ssp$, $\abs{\pair{z}\varphi}=(2\pi)^{-n}
+\abs{\int\hat z\,\check{\hat\varphi}}\le C\norm z_s\,q_k(\varphi)$ for large
+$k$, by the computation in part~2 of \cref{sobolev:prop:hs}). By
+\cref{sobolev:thm:embedding} with $k=0$, $u_j\to u$ and $v_j\to v$
+uniformly, and the sequences are uniformly bounded, so $u_jv_j\to uv$
+uniformly, hence in $\Spr$ (for bounded functions, $\abs{\int(f_j-f)\varphi}
+\le\sup\abs{f_j-f}\norm\varphi_1$). So $uv=w\in H^s$, and the estimate passes
+to the limit.
+\end{proof}
+
+This is the positive answer promised in \cref{ch:operations}: the product of
+two distributions is not defined in general, but on $H^s$ with $s>n/2$ it is,
+and it is continuous.
+
+% =====================================================================
+\section{Elliptic regularity}
+\label{sobolev:sec:elliptic}
+% =====================================================================
+
+\begin{theorem}[Elliptic regularity in $H^s$]
+\label{sobolev:thm:elliptic}
+Let $P(\partial)$ be elliptic of order $m$ (\cref{pde-fourier:def:elliptic}),
+$s,t\in\R$, and $u\in H^t(\R^n)$ with $P(\partial)u\in H^s(\R^n)$. Then
+$u\in H^{s+m}(\R^n)$ and
+\[
+  \norm u_{s+m}\le C\bigl(\norm{P(\partial)u}_s+\norm u_t\bigr),
+\]
+with $C$ depending only on $P$, $s$ and $t$.
+\end{theorem}
+
+\begin{proof}
+Let $p$ be the symbol and $c,R_0$ as in \cref{pde-fourier:lem:symbol}:
+$\abs{p(\xi)}\ge c\abs\xi^m$ for $\abs\xi\ge R_0\ge1$. The Fourier transform of
+$P(\partial)u$ is the function $p\hat u$. For $\abs\xi\ge R_0$,
+$1+\abs\xi^2\le2\abs\xi^2$, so
+\[
+  (1+\abs\xi^2)^{s+m}\abs{\hat u}^2\le2^m(1+\abs\xi^2)^s\abs\xi^{2m}
+  \abs{\hat u}^2\le\frac{2^m}{c^2}(1+\abs\xi^2)^s\abs{p\hat u}^2 .
+\]
+For $\abs\xi<R_0$, $(1+\abs\xi^2)^{s+m}\le C'(1+\abs\xi^2)^t$, with
+$C'=\max_{\abs\xi\le R_0}(1+\abs\xi^2)^{s+m-t}$. Integrating the two
+estimates over the two regions gives $\norm u_{s+m}^2\le\frac{2^m}{c^2}
+\norm{P(\partial)u}_s^2+C'\norm u_t^2$.
+\end{proof}
+
+\begin{corollary}
+\label{sobolev:cor:smooth}
+If $P(\partial)$ is elliptic, $u\in H^t(\R^n)$ for some $t$, and
+$P(\partial)u\in H^s$ for every $s$, then $u$ is a smooth function, all of
+whose derivatives are bounded and tend to $0$ at infinity.
+\end{corollary}
+
+\begin{proof}
+$u\in H^s$ for every $s$; apply \cref{sobolev:thm:embedding} for every $k$.
+\end{proof}
+
+\begin{example}
+\label{sobolev:ex:laplace}
+If $u\in L^2(\R^n)$ and $\Delta u\in L^2(\R^n)$, then $u\in H^2(\R^n)$: all
+second derivatives $\partial_j\partial_ku$ are in $L^2$. In dimension
+$n\le3$, $u$ is then continuous and bounded (\cref{sobolev:thm:embedding}
+with $k=0$, $2>\frac n2$).
+\end{example}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 8.1--8.3 \\
-Duistermaat \& Kolk & 19 \\
-Bony & 10 \\
-Other sources & H 5, 14; W 4.1
+Strichartz & \S\S8.1--8.3 \\
+Duistermaat \& Kolk & Chapter~19 \\
+Bony & \S6.2; Chapter~10 \\
+Other sources & Hulin Chapters~5 and~14; Warnick \S4.1
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $W^{k,p}(\Omega)$: $L^p$ functions with weak derivatives up to order
+        $k$ in $L^p$; complete; $H^k=W^{k,2}$ is a Hilbert space.
+  \item On an interval, $H^1$ functions are $\frac12$-H\"older continuous;
+        $H^1_0(a,b)=\{u\in H^1:u(a)=u(b)=0\}$, with a Poincar\'e inequality.
+  \item The Dirichlet problem $-u''+cu=f$ has a unique weak solution in
+        $H^1_0$ (Riesz), which is in $H^2$, and classical if $f$ is
+        continuous.
+  \item $H^s(\R^n)$: $(1+\abs\xi^2)^{s/2}\hat u\in L^2$; $\delta\in H^s$ iff
+        $s<-\frac n2$; $H^s\subset C^k$ if $s>k+\frac n2$; $H^s$ is an algebra
+        if $s>\frac n2$.
+  \item Elliptic regularity: $u\in H^t$, $P(\partial)u\in H^s$
+        $\Rightarrow$ $u\in H^{s+m}$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{sobolev:exr:indicator}
+Determine the $s$ for which $\ind_{[-1,1]}\in H^s(\R)$.
+\end{exercise}
+
+\begin{exercise}
+\label{sobolev:exr:delta-prime}
+For which $s$ is $\delta'\in H^s(\R)$? For which $s$ is $\delta\otimes\delta
+=\delta_{(0,0)}\in H^s(\R^2)$?
+\end{exercise}
+
+\begin{exercise}
+\label{sobolev:exr:dirichlet-example}
+Find the weak solution of $-u''=1$ on $(0,1)$, $u(0)=u(1)=0$, and check
+\eqref{sobolev:eq:weak} directly.
+\end{exercise}
+
+\begin{exercise}
+\label{sobolev:exr:sharp-constant}
+Show that for $u\in H^1(\R)$, $\sup\abs u\le\frac1{\sqrt2}\norm u_{H^1}$, where
+$\norm u_{H^1}^2=\int(\abs{u'}^2+\abs u^2)$, and that equality holds for
+$u(x)=\e^{-\abs x}$.
+\end{exercise}
+
+\begin{exercise}
+\label{sobolev:exr:second-derivatives}
+Let $u\in H^2(\R^n)$. Show that $\norm{\partial_j\partial_ku}_2\le\norm{\Delta
+u}_2$ for all $j,k$.
+\end{exercise}

@@ -1,0 +1,76 @@
+% Solutions to the exercises of Chapter 17 (Sobolev Spaces)
+\solchapter{ch:sobolev}{Sobolev Spaces}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{sobolev:exr:indicator}
+Let $f=\ind_{[-1,1]}$. Then $\hat f(\xi)=2\sin\xi/\xi$ ($\xi\ne0$), $\hat f(0)=
+2$, and $\abs{\hat f(\xi)}\le\min(2,2/\abs\xi)$. So $\int(1+\xi^2)^s\abs{\hat
+f}^2$ is finite on $\abs\xi\le1$, and on $\abs\xi>1$ it is at most
+$\int_{\abs\xi>1}4(2\xi^2)^{\max(s,0)}\xi^{-2}\dd\xi$, finite when
+$2s-2<-1$. So $f\in H^s$ for $s<\frac12$.
+
+For $s\ge\frac12$: $(1+\xi^2)^s\ge\abs\xi$ for $\abs\xi\ge1$. On the
+intervals $J_k=[k\pi+\frac\pi4,k\pi+\frac{3\pi}4]$, $k\ge1$, we have
+$\sin^2\xi\ge\frac12$, so the integrand is at least $\abs\xi\cdot\frac{4
+\cdot\frac12}{\xi^2}=\frac2\xi\ge\frac2{(k+1)\pi}$, and
+\[
+  \int(1+\xi^2)^s\abs{\hat f}^2\ge\sum_{k\ge1}\frac\pi2\cdot\frac2{(k+1)\pi}
+  =\sum_{k\ge1}\frac1{k+1}=\infty .
+\]
+So $\ind_{[-1,1]}\in H^s(\R)$ exactly when $s<\frac12$. A jump costs half a
+derivative more than one might expect: the function is in $L^2$ but not in
+$H^{1/2}$.
+
+% ---------------------------------------------------------------------
+\solution{sobolev:exr:delta-prime}
+$\widehat{\delta'}=\iu\xi$ (Proposition~\ref*{book-tempered:prop:basic}), so
+$\delta'\in H^s(\R)$ iff $\int(1+\xi^2)^s\xi^2\dd\xi<\infty$. The integrand
+is comparable to $\abs\xi^{2s+2}$ for $\abs\xi\ge1$ and bounded near $0$, so
+the condition is $2s+2<-1$: $s<-\frac32$.
+
+For $\delta_{(0,0)}$ on $\R^2$, $\hat\delta=1$, and $\int_{\R^2}(1+\abs
+\xi^2)^s\dd\xi<\infty$ iff $2s<-2$ (Corollary~\ref*{book-integration:cor:powers} with
+$n=2$): $s<-1$. This is Example~\ref*{book-sobolev:ex:delta} with $n=2$.
+
+% ---------------------------------------------------------------------
+\solution{sobolev:exr:dirichlet-example}
+Let $u(x)=\frac12x(1-x)$. It is in $C^2([0,1])$ with $-u''=1$ and
+$u(0)=u(1)=0$, so $u\in H^1_0(0,1)$ by Theorem~\ref*{book-sobolev:thm:h10}. For
+$\varphi\in\Cc^\infty(0,1)$, integration by parts gives $\int u'\overline{
+\varphi'}=-\int u''\bar\varphi=\int\bar\varphi$. If $v\in H^1_0$, choose test
+functions $\varphi_j\to v$ in $H^1$; both sides of $\int u'\overline{\varphi_j'}
+=\int\overline{\varphi_j}$ converge (Cauchy--Schwarz), so $\int u'\overline{v'}
+=\int\bar v$: this is \eqref{book-sobolev:eq:weak} with $c=0$, $f=1$. By the
+uniqueness in Theorem~\ref*{book-sobolev:thm:dirichlet}, $u$ is the weak
+solution.
+
+% ---------------------------------------------------------------------
+\solution{sobolev:exr:sharp-constant}
+By part~6 of Proposition~\ref*{book-sobolev:prop:hs} (for $k=1$ all
+coefficients $c_\alpha$ equal $1$), $\norm u_{H^1}^2=\int(\abs{u'}^2+\abs u^2)
+=\frac1{2\pi}\int(1+\xi^2)\abs{\hat u}^2$. By
+Theorem~\ref*{book-sobolev:thm:embedding} ($s=1>\frac12$) and Cauchy--Schwarz,
+\[
+  \abs{u(x)}\le\frac1{2\pi}\int\abs{\hat u}\le\frac1{2\pi}\Bigl(\int\frac{\dd
+  \xi}{1+\xi^2}\Bigr)^{1/2}\Bigl(\int(1+\xi^2)\abs{\hat u}^2\Bigr)^{1/2}
+  =\frac1{2\pi}\sqrt\pi\,\sqrt{2\pi}\,\norm u_{H^1}=\frac{\norm u_{H^1}}{\sqrt2}.
+\]
+For $u=\e^{-\abs x}$: it is continuous and piecewise $C^1$ with no jump, so
+by the jump formula its weak derivative is $-\sgn(x)\e^{-\abs x}$. Then
+$\norm u_{H^1}^2=\int2\e^{-2\abs x}\dd x=2$, and $\sup\abs u=u(0)=1=
+\frac{\sqrt2}{\sqrt2}$: equality. (Equality in Cauchy--Schwarz needs
+$\abs{\hat u}$ proportional to $(1+\xi^2)^{-1}$, and indeed $\hat u=
+\frac2{1+\xi^2}$.) In Chapter~\ref*{book-ch:positive-definite} this function
+reappears as the reproducing kernel of $H^1(\R)$.
+
+% ---------------------------------------------------------------------
+\solution{sobolev:exr:second-derivatives}
+$\widehat{\partial_j\partial_ku}=-\xi_j\xi_k\hat u$ and $\widehat{\Delta u}=
+-\abs\xi^2\hat u$. For $j=k$, $\xi_j^2\le\abs\xi^2$; for $j\ne k$,
+$2\abs{\xi_j\xi_k}\le\xi_j^2+\xi_k^2\le\abs\xi^2$. So $\abs{\xi_j\xi_k\hat u}
+\le\abs{\abs\xi^2\hat u}$ pointwise, and by Plancherel
+(Theorem~\ref*{book-fourier-schwartz:thm:plancherel}),
+$\norm{\partial_j\partial_ku}_2=(2\pi)^{-n/2}\norm{\xi_j\xi_k\hat u}_2\le
+(2\pi)^{-n/2}\norm{\abs\xi^2\hat u}_2=\norm{\Delta u}_2$.
