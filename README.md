@@ -52,7 +52,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 3. Distributions *(drafted)*
 4. Derivatives of Distributions *(drafted)*
 5. Convergence of Distributions *(drafted)*
-6. Operations on Distributions
+6. Operations on Distributions *(drafted)*
 
 **Part II — Support and Convolution**
 

@@ -1,0 +1,128 @@
+% Solutions to the exercises of Chapter 6 (Operations on Distributions)
+\solchapter{ch:operations}{Operations on Distributions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:a-delta-second}
+By definition and Leibniz's formula,
+\[
+  \pair{a\delta''}\varphi=\pair{\delta''}{a\varphi}=(a\varphi)''(0)
+  =a(0)\varphi''(0)+2a'(0)\varphi'(0)+a''(0)\varphi(0).
+\]
+Since $\pair{\delta''}\varphi=\varphi''(0)$, $\pair{\delta'}\varphi=
+-\varphi'(0)$ and $\pair\delta\varphi=\varphi(0)$
+(Proposition~\ref*{book-derivatives:prop:basic}), the right-hand side is
+$\pair{a(0)\delta''-2a'(0)\delta'+a''(0)\delta}\varphi$.
+
+For $a(x)=x$: $a(0)=0$, $a'(0)=1$, $a''(0)=0$, so $x\delta''=-2\delta'$.
+For $a(x)=x^2$: $a(0)=a'(0)=0$, $a''(0)=2$, so $x^2\delta''=2\delta$.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:xk}
+\emph{Decomposition of test functions.} Let $\chi$ and $Q$ be as in
+Lemma~\ref*{book-operations:lem:division}. Applying the identity
+$\psi=\psi(0)\chi+xQ\psi$ to $\psi=\varphi,Q\varphi,\dots,Q^{k-1}\varphi$
+and substituting each into the previous one gives
+\[
+  \varphi=\sum_{j=0}^{k-1}b_j\,x^j\chi+x^kQ^k\varphi,\qquad
+  b_j=(Q^j\varphi)(0).
+\]
+(For $k=2$: $\varphi=\varphi(0)\chi+x\bigl((Q\varphi)(0)\chi+xQ^2\varphi\bigr)$.)
+Near $0$, $\chi=1$, so $\varphi(x)=\sum_{j<k}b_jx^j+x^k\psi(x)$ with
+$\psi=Q^k\varphi$ smooth. Differentiating $j<k$ times at $0$: by Leibniz,
+every derivative of order $<k$ of $x^k\psi$ vanishes at $0$ (each term
+contains a derivative of $x^k$ of order $<k$, which vanishes at $0$), so
+$\varphi^{(j)}(0)=j!\,b_j$, that is $b_j=\varphi^{(j)}(0)/j!$.
+
+\emph{Solutions.} If $x^kT=0$, then
+\[
+  \pair T\varphi=\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}\pair T{x^j\chi}
+  +\pair{x^kT}{Q^k\varphi}=\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}
+  \pair T{x^j\chi},
+\]
+which is $\pair{\sum_jc_j\delta^{(j)}}\varphi$ with
+$c_j=(-1)^j\pair T{x^j\chi}/j!$, since $\pair{\delta^{(j)}}\varphi=(-1)^j
+\varphi^{(j)}(0)$. Conversely, for $j<k$,
+$\pair{x^k\delta^{(j)}}\varphi=(-1)^j(x^k\varphi)^{(j)}(0)=0$ by the
+Leibniz argument above. So the solutions are exactly
+$\sum_{j<k}c_j\delta^{(j)}$.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:x-delta}
+By Example~\ref*{book-operations:ex:delta}, $x\delta'=-\delta$, so
+$T_0=-\delta'$ is a solution. By Theorem~\ref*{book-operations:thm:division}
+(part~2, or directly part~1 applied to $T-T_0$), the solutions are
+$T=-\delta'+c\delta$, $c\in\C$.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:first-order}
+The equation is $T'=-T+\delta$. By Theorem~\ref*{book-operations:thm:first-order}
+with $a=-1$, $A(x)=-x$, the solutions are $T=\e^{-x}U$ with
+$U'=\e^{x}\delta$. Since $\e^x\delta=\e^0\delta=\delta$
+(Example~\ref*{book-operations:ex:delta}), $U'=\delta$, so $U=\Heav+c$
+(the primitives of $\delta$ are $\Heav$ plus constants, by
+Proposition~\ref*{book-derivatives:prop:basic} and
+Theorem~\ref*{book-derivatives:thm:constant}). Hence
+\[
+  T=\Heav(x)\e^{-x}+c\,\e^{-x},\qquad c\in\C .
+\]
+On $(-\infty,0)$, $T=c\,\e^{-x}$, which vanishes there exactly when $c=0$.
+So the solution vanishing on $(-\infty,0)$ is $\Heav(x)\e^{-x}$.
+
+\emph{Check.} $\Heav\e^{-x}$ is piecewise $C^1$ with jump $1$ at $0$ and
+pointwise derivative $-\Heav\e^{-x}$, so by the jump formula
+$(\Heav\e^{-x})'=-\Heav\e^{-x}+\delta$.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:homogeneous}
+\emph{$\partial^\alpha\delta$.} For $t>0$, the chain rule gives
+$\partial^\alpha[\varphi(\cdot/t)]=t^{-\abs\alpha}(\partial^\alpha
+\varphi)(\cdot/t)$. Hence
+\[
+  \pair{(\partial^\alpha\delta)(tx)}\varphi=t^{-n}\pair{\partial^\alpha
+  \delta}{\varphi(\cdot/t)}=t^{-n}(-1)^{\abs\alpha}t^{-\abs\alpha}
+  \partial^\alpha\varphi(0)=t^{-n-\abs\alpha}\pair{\partial^\alpha\delta}
+  \varphi .
+\]
+\emph{Derivatives of homogeneous distributions.} Let $T$ be homogeneous of
+degree $\lambda$. Using $\partial_j[\varphi(\cdot/t)]=t^{-1}(\partial_j
+\varphi)(\cdot/t)$,
+\[
+  \pair{(\partial_jT)(tx)}\varphi=t^{-n}\pair{\partial_jT}{\varphi(\cdot/t)}
+  =-t^{-n}\pair T{\partial_j[\varphi(\cdot/t)]}
+  =-t^{-1}\,t^{-n}\pair T{(\partial_j\varphi)(\cdot/t)}
+  =-t^{-1}\pair{T(tx)}{\partial_j\varphi}.
+\]
+Since $T(tx)=t^\lambda T$, the right-hand side is
+$-t^{\lambda-1}\pair T{\partial_j\varphi}=t^{\lambda-1}\pair{\partial_jT}
+\varphi$. So $(\partial_jT)(tx)=t^{\lambda-1}\partial_jT$.
+
+% ---------------------------------------------------------------------
+\solution{operations:exr:delta-cos}
+\emph{$\delta(\cos x)$ on $(0,2\pi)$.} The zeros of $\cos$ in $(0,2\pi)$
+are $\frac\pi2$ and $\frac{3\pi}2$, where $\abs{(\cos)'}=\abs{\sin}=1$; they
+are simple. By Proposition~\ref*{book-operations:prop:delta-composition},
+$\delta(\cos x)=\delta_{\pi/2}+\delta_{3\pi/2}$.
+
+\emph{$\rho_\eps(x^2)$ on $(-1,1)$.} The zero of $x^2$ at $0$ is not simple,
+and the proposition does not apply. Let $\varphi$ be a test function on
+$(-1,1)$ and $0<\eps<1$. Since $\rho_\eps(x^2)=\eps^{-1}\rho(x^2/\eps)$
+vanishes unless $x^2<\eps$, the substitution $x=\sqrt\eps\,y$ gives
+\[
+  \int\rho_\eps(x^2)\varphi(x)\dd x=\eps^{-1}\sqrt\eps\int_{-1}^1\rho(y^2)
+  \varphi(\sqrt\eps\,y)\dd y=\eps^{-1/2}\int_{-1}^1\rho(y^2)\varphi(\sqrt\eps
+  \,y)\dd y .
+\]
+By dominated convergence the last integral tends to $c\,\varphi(0)$ with
+$c=\int_{-1}^1\rho(y^2)\dd y>0$. So if $\varphi(0)\ne0$, the left-hand side
+is equivalent to $c\,\varphi(0)\eps^{-1/2}$ and tends to infinity: there is
+no limit in $\Dpr((-1,1))$. (If $\varphi(0)=0$, write
+$\varphi(\sqrt\eps y)=\sqrt\eps\,y\varphi'(0)+r$ with $\abs r\le\eps y^2
+\sup\abs{\varphi''}$; the term with $y$ integrates to $0$ because
+$\rho(y^2)y$ is odd, and the remainder contributes at most
+$\eps^{-1/2}\cdot\eps\sup\abs{\varphi''}\int\rho(y^2)y^2\to0$: on such
+test functions the limit is $0$.) The family diverges because $x^2$ vanishes
+to second order: the region where $\rho_\eps(x^2)\ne0$ has width
+$2\sqrt\eps$, much larger than the $2\eps$ of a simple zero, while the
+height is still $\eps^{-1}\rho(0)$.
