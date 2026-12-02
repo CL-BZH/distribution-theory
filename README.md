@@ -50,7 +50,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 1. Why Distributions? *(drafted)*
 2. Test Functions *(drafted)*
 3. Distributions *(drafted)*
-4. Derivatives of Distributions
+4. Derivatives of Distributions *(drafted)*
 5. Convergence of Distributions
 6. Operations on Distributions
 

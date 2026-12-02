@@ -1,30 +1,705 @@
-% Chapter 04: Derivatives of Distributions -- not written yet
+% Chapter 4: Derivatives of Distributions
 \chapter{Derivatives of Distributions}
 \label{ch:derivatives}
 \chaptersubtitle{Integration by parts as a definition}
 
-\begin{chapterplan}
+\begin{chapterintro}
+Every distribution has derivatives of every order. The definition is the
+integration by parts of \cref{ch:why-distributions}, turned around: the
+derivative of $T$ acts on $\varphi$ as $T$ acts on $-\varphi'$. This
+chapter proves that the definition agrees with the classical derivative
+for smooth functions, computes the basic examples ($\Heav'=\delta$,
+$(\ln\abs x)'=\pv\frac1x$), proves the jump formula for piecewise smooth
+functions, and shows that in dimension one every distribution has a
+primitive, unique up to a constant. It ends with the derivative of a
+monotone function (a measure; for the Cantor function, a measure that is
+not a function), and with distributions whose partial derivatives all
+vanish.
+
+You will learn:
 \begin{itemize}
-  \item definition $\pair{\partial^\alpha
-        T}{\varphi}=(-1)^{|\alpha|}\pair{T}{\partial^\alpha\varphi}$;
-        consistency with classical derivatives
-  \item $\Heav'=\delta$; $(\ln|x|)'=\pv\frac1x$; derivatives of $\delta$
-  \item the jump formula in dimension one; piecewise $C^1$ functions
-  \item primitives: $T'=0$ implies $T$ constant; every distribution on an
-        interval has a primitive
-  \item weak derivatives and the distributional derivative; the Cantor
-        function, whose derivative is a singular measure
-  \item partial derivatives in $\R^n$; $\partial_j T=0$ for all $j$ on a
-        connected open set
-  \item first distributional solutions of differential equations
+  \item the definition $\pair{\partial^\alpha T}\varphi=
+        (-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}$ and why it is
+        consistent with classical derivatives;
+  \item the derivatives of $\Heav$, $\abs x$, $\delta$, $\ln\abs x$;
+  \item the jump formula in dimension one;
+  \item that on an interval, $T'=0$ implies that $T$ is constant, and
+        every distribution has a primitive;
+  \item that the derivative of a non-decreasing function is a measure,
+        and why the Cantor function has no derivative in $\Lloc$;
+  \item that on a connected open set, $\partial_jT=0$ for all $j$ implies
+        that $T$ is constant.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:distributions}; integration by parts; Fubini's
+theorem (\cref{integration:thm:fubini}). For
+\cref{derivatives:sec:monotone}, Lebesgue--Stieltjes measures and the
+Cantor function, as in \emph{Measure Theory} [MT], Chapters~3--4.}
+\end{chapterintro}
+
+% =====================================================================
+\section{The definition}
+\label{derivatives:sec:definition}
+% =====================================================================
+
+\begin{lemma}[Differentiating test functions]
+\label{derivatives:lem:transpose}
+Let $T\in\Dpr(\Omega)$ and $\alpha$ a multi-index. The map
+$\varphi\mapsto(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}$ on
+$\Cc^\infty(\Omega)$ is a distribution. If $T$ has order at most $m$, it
+has order at most $m+\abs\alpha$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi\in C^\infty_K(\Omega)$ then $\partial^\alpha\varphi\in
+C^\infty_K(\Omega)$ (a derivative vanishes on any open set where the
+function vanishes, so $\supp\partial^\alpha\varphi\subset\supp\varphi$).
+The map is linear because $\partial^\alpha$ and $T$ are. Let $C,m$ be the
+constants of \eqref{distributions:eq:estimate} for $T$ and $K$. Every
+derivative $\partial^\beta\partial^\alpha\varphi=\partial^{\alpha+\beta}
+\varphi$ with $\abs\beta\le m$ has order $\le m+\abs\alpha$, and distinct
+$\beta$ give distinct $\alpha+\beta$, so
+$p_m(\partial^\alpha\varphi)\le p_{m+\abs\alpha}(\varphi)$. Hence
+$\abs{\pair T{\partial^\alpha\varphi}}\le C\,p_m(\partial^\alpha\varphi)
+\le C\,p_{m+\abs\alpha}(\varphi)$ for $\varphi\in C^\infty_K(\Omega)$.
+\end{proof}
+
+\begin{definition}[Derivative of a distribution]
+\label{derivatives:def:derivative}
+For $T\in\Dpr(\Omega)$ and a multi-index $\alpha$, the distribution
+$\partial^\alpha T\in\Dpr(\Omega)$ is defined by
+\[
+  \pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair T
+  {\partial^\alpha\varphi}\qquad(\varphi\in\Cc^\infty(\Omega)).
+\]
+For $n=1$ we write $T'$, $T''$, $T^{(k)}$.
+\end{definition}
+
+Since $\partial^\alpha\partial^\beta\varphi=\partial^{\alpha+\beta}\varphi$
+for test functions, the definition gives
+$\partial^\alpha(\partial^\beta T)=\partial^{\alpha+\beta}T$:
+\[
+  \pair{\partial^\alpha(\partial^\beta T)}\varphi
+  =(-1)^{\abs\alpha}\pair{\partial^\beta T}{\partial^\alpha\varphi}
+  =(-1)^{\abs\alpha+\abs\beta}\pair T{\partial^\beta\partial^\alpha\varphi}
+  =\pair{\partial^{\alpha+\beta}T}\varphi .
+\]
+In particular $\partial_i\partial_jT=\partial_j\partial_iT$ for every
+distribution: partial derivatives of distributions always commute, with
+no regularity assumption, because those of test functions do. The map
+$T\mapsto\partial^\alpha T$ is linear.
+
+\begin{keyidea}
+Every distribution, in particular every locally integrable function, has
+partial derivatives of all orders, which are distributions. The price is
+that the derivative of a function need not be a function.
+\end{keyidea}
+
+The next lemma is the integration by parts of
+\cref{why-distributions:lem:ibp} in $\R^n$.
+
+\begin{lemma}[Integration by parts in $\R^n$]
+\label{derivatives:lem:ibp}
+Let $f\in C^1(\Omega)$ and $\varphi\in\Cc^1(\Omega)$. Then for each
+$j$,
+\[
+  \int_\Omega\partial_jf\,\varphi\dd x=-\int_\Omega f\,\partial_j\varphi\dd x .
+\]
+\end{lemma}
+
+\begin{proof}
+The function $g=f\varphi$ is $C^1$ on $\Omega$ with compact support
+$L=\supp\varphi\cc\Omega$. Extended by $0$, it is $C^1$ on $\R^n$: on the
+open set $\Omega$ it is $C^1$, and on the open set $\R^n\setminus L$ it is
+$0$; these two open sets cover $\R^n$. Choose $R$ with
+$L\subset(-R,R)^n$. By Fubini (the integrand is continuous with compact
+support), integrating first in $x_j$, and by the fundamental theorem of
+calculus,
+\[
+  \int_{\R^n}\partial_jg\dd x=\int_{\R^{n-1}}\Bigl(\int_{-R}^{R}\partial_jg
+  \dd x_j\Bigr)\dd x'=\int_{\R^{n-1}}\bigl(g|_{x_j=R}-g|_{x_j=-R}\bigr)
+  \dd x'=0,
+\]
+where $x'$ denotes the other $n-1$ variables. Since
+$\partial_jg=\partial_jf\,\varphi+f\,\partial_j\varphi$ (product rule),
+this is the claim.
+\end{proof}
+
+\begin{proposition}[Consistency with classical derivatives]
+\label{derivatives:prop:consistency}
+Let $f\in C^k(\Omega)$ and $\abs\alpha\le k$. Then $\partial^\alpha T_f=
+T_{\partial^\alpha f}$: the derivative of $f$ as a distribution is the
+classical derivative.
+\end{proposition}
+
+\begin{proof}
+By induction on $\abs\alpha$; for $\abs\alpha=0$ there is nothing to prove.
+If it holds for $\alpha$ with $\abs\alpha<k$ and $j$ is an index, then
+$\partial^\alpha f\in C^1$ and, by \cref{derivatives:lem:ibp},
+\[
+  \pair{\partial_j\partial^\alpha T_f}\varphi
+  =-\pair{T_{\partial^\alpha f}}{\partial_j\varphi}
+  =-\int\partial^\alpha f\,\partial_j\varphi\dd x
+  =\int\partial_j\partial^\alpha f\,\varphi\dd x
+  =\pair{T_{\partial^{\alpha+e_j}f}}\varphi . \qedhere
+\]
+\end{proof}
+
+\begin{definition}[Weak derivative]
+\label{derivatives:def:weak}
+Let $f\in\Lloc(\Omega)$. If the distribution $\partial^\alpha T_f$ is a
+locally integrable function $g$, that is $\partial^\alpha T_f=T_g$, then $g$
+is called the \emph{weak derivative} $\partial^\alpha f$ of $f$.
+\end{definition}
+
+By \cref{distributions:prop:lloc}, a weak derivative is unique up to a set
+of measure zero; by \cref{derivatives:prop:consistency}, it is the
+classical derivative when $f\in C^k$. Concretely, $g$ is the weak
+derivative $\partial^\alpha f$ when $\int g\varphi=(-1)^{\abs\alpha}\int f
+\partial^\alpha\varphi$ for every test function $\varphi$.
+
+% =====================================================================
+\section{First examples}
+\label{derivatives:sec:examples}
+% =====================================================================
+
+\begin{proposition}[Derivatives of $\Heav$, $\abs x$, $\sgn$, $\delta$]
+\label{derivatives:prop:basic}
+On $\R$: $\Heav'=\delta$; $\abs x'=\sgn$ (a weak derivative);
+$\sgn'=2\delta$; $\abs x''=2\delta$; and
+$\pair{\delta^{(k)}}\varphi=(-1)^k\varphi^{(k)}(0)$. More generally
+$\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}\partial^\alpha
+\varphi(a)$ in $\R^n$.
+\end{proposition}
+
+\begin{proof}
+$\pair{\Heav'}\varphi=-\int\Heav\varphi'=\varphi(0)$, and
+$\pair{\abs x'}\varphi=-\int\abs x\varphi'=\int\sgn\varphi$, by
+\cref{why-distributions:prop:three} (proved there for $\Cc^1$, so in
+particular for test functions). Since $\sgn=2\Heav-1$ almost everywhere,
+$\sgn'=2\Heav'-1'=2\delta$ (the derivative of a constant is $0$ by
+\cref{derivatives:prop:consistency}). Then $\abs x''=(\abs x')'=\sgn'=2\delta$.
+Finally $\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}
+\pair{\delta_a}{\partial^\alpha\varphi}=(-1)^{\abs\alpha}\partial^\alpha
+\varphi(a)$ by definition.
+\end{proof}
+
+\begin{proposition}[$(\ln\abs x)'=\pv\frac1x$]
+\label{derivatives:prop:log}
+On $\R$, the derivative of the locally integrable function $\ln\abs x$
+(\cref{distributions:exr:log}) is the principal value of $1/x$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ be a test function vanishing outside $[-R,R]$. Since
+$\ln\abs x\,\varphi'$ is integrable, dominated convergence gives
+\[
+  \pair{(\ln\abs x)'}\varphi=-\int_\R\ln\abs x\,\varphi'(x)\dd x
+  =-\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\ln\abs x\,\varphi'(x)\dd x .
+\]
+On $[\eps,R]$, integrate by parts with $u=\ln x$, $v=\varphi$
+(and $\varphi(R)=0$):
+\[
+  \int_\eps^R\ln x\,\varphi'\dd x=\bigl[\ln x\,\varphi(x)\bigr]_\eps^R
+  -\int_\eps^R\frac{\varphi(x)}x\dd x=-\ln\eps\,\varphi(\eps)
+  -\int_\eps^R\frac{\varphi(x)}x\dd x .
+\]
+On $[-R,-\eps]$, with $u=\ln(-x)$, $u'=1/x$ (and $\varphi(-R)=0$):
+\[
+  \int_{-R}^{-\eps}\ln(-x)\varphi'\dd x=\ln\eps\,\varphi(-\eps)
+  -\int_{-R}^{-\eps}\frac{\varphi(x)}x\dd x .
+\]
+Adding,
+\[
+  -\int_{\abs x\ge\eps}\ln\abs x\,\varphi'\dd x
+  =\ln\eps\,\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
+  +\int_{\abs x\ge\eps}\frac{\varphi(x)}x\dd x .
+\]
+The first term tends to $0$: $\abs{\varphi(\eps)-\varphi(-\eps)}\le2\eps
+\sup\abs{\varphi'}$ and $\eps\ln\eps\to0$. The second tends to
+$\pair{\pv\frac1x}\varphi$ by \cref{distributions:def:pv}.
+\end{proof}
+
+\begin{intuition}
+Away from $0$, $(\ln\abs x)'=1/x$ classically. The distributional
+derivative is the extension of $1/x$ across $0$ that ``comes from''
+$\ln\abs x$, and it is the principal value: no point mass at $0$ appears,
+because $\ln\abs x$ does not jump there (its singularity is integrable and
+symmetric).
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=6.2cm, height=4.6cm, axis lines=middle,
+  xmin=-3, xmax=3, ymin=-3, ymax=1.6, xtick={-2,-1,1,2}, ytick={-2,-1,1},
+  title={$\ln\abs x$}]
+  \addplot[thick, bookaccent, domain=0.05:3, samples=100] {ln(x)};
+  \addplot[thick, bookaccent, domain=-3:-0.05, samples=100] {ln(-x)};
+\end{axis}
+\begin{axis}[name=P, at={(L.east)}, anchor=west, xshift=0.8cm,
+  width=6.2cm, height=4.6cm, axis lines=middle, xmin=-3, xmax=3, ymin=-3,
+  ymax=3, xtick={-2,-1,1,2}, ytick={-2,-1,1,2},
+  title={its derivative: $\pv\frac1x$}]
+  \addplot[thick, bookexample, domain=0.34:3, samples=100] {1/x};
+  \addplot[thick, bookexample, domain=-3:-0.34, samples=100] {1/x};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $\ln\abs x$ (left) and its derivative (right), which
+is the function $1/x$ away from $0$, and across $0$ the principal value
+$\pv\frac1x$ of \cref{derivatives:prop:log}: the two infinite areas under
+the branches of $1/x$ near $0$ are paired symmetrically and cancel.}
+\label{derivatives:fig:log}
+\end{figure}
+
+% =====================================================================
+\section{The jump formula}
+\label{derivatives:sec:jump}
+% =====================================================================
+
+\begin{definition}[Piecewise $C^1$ function]
+\label{derivatives:def:piecewise}
+Let $I=(\alpha,\beta)$ be an open interval ($-\infty\le\alpha<\beta\le
++\infty$) and $a_1<\dots<a_N$ points of $I$; put $a_0=\alpha$,
+$a_{N+1}=\beta$. A function $f\colon I\setminus\{a_1,\dots,a_N\}\to\C$ is
+\emph{piecewise $C^1$ with jumps at the $a_i$} if, on each interval
+$(a_{i-1},a_i)$, $f$ is $C^1$, and $f$ and $f'$ extend continuously to
+every end point $a_i$ with $1\le i\le N$ (from the side of that interval).
+Write $f(a_i^\pm)$ for the one-sided limits, $[f]_{a_i}=f(a_i^+)-f(a_i^-)$
+for the \emph{jump}, and $\{f'\}$ for the pointwise derivative, defined on
+$I\setminus\{a_1,\dots,a_N\}$.
+\end{definition}
+
+Such an $f$ is locally integrable on $I$ (it is bounded on each compact
+subset of $I$: near $a_i$ by the existence of the one-sided limits, and
+elsewhere by continuity), and so is $\{f'\}$; the values at the points
+$a_i$ do not matter.
+
+\begin{theorem}[Jump formula]
+\label{derivatives:thm:jump}
+If $f$ is piecewise $C^1$ on $I$ with jumps at $a_1,\dots,a_N$, then, in
+$\Dpr(I)$,
+\[
+  f'=\{f'\}+\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\varphi\in\Cc^\infty(I)$, vanishing outside $[c,d]\subset I$ with
+$c<a_1$ and $d>a_N$. Put $b_0=c$, $b_i=a_i$ for $1\le i\le N$,
+$b_{N+1}=d$. On each $[b_{i-1},b_i]$, $f$ coincides (except possibly at
+the end points) with a $C^1$ function $f_i$ on $[b_{i-1},b_i]$: the
+continuous extension of $f$ and $f'$ from the open interval. Integration
+by parts on that closed interval gives
+\[
+  \int_{b_{i-1}}^{b_i}f\varphi'\dd x
+  =f_i(b_i)\varphi(b_i)-f_i(b_{i-1})\varphi(b_{i-1})
+  -\int_{b_{i-1}}^{b_i}\{f'\}\varphi\dd x .
+\]
+Here $f_i(b_i)=f(a_i^-)$ and $f_i(b_{i-1})=f(a_{i-1}^+)$ at interior
+points, while $\varphi(c)=\varphi(d)=0$. Summing over $i=1,\dots,N+1$,
+the boundary terms are
+$\sum_{i=1}^N\bigl(f(a_i^-)-f(a_i^+)\bigr)\varphi(a_i)=-\sum_i[f]_{a_i}
+\varphi(a_i)$. Hence
+\[
+  \pair{f'}\varphi=-\int_If\varphi'\dd x
+  =\int_I\{f'\}\varphi\dd x+\sum_{i=1}^N[f]_{a_i}\varphi(a_i). \qedhere
+\]
+\end{proof}
+
+\begin{intuition}
+Differentiating in the sense of distributions gives the pointwise
+derivative \emph{plus} a point mass at each jump, whose weight is the size
+of the jump. The pointwise derivative alone misses the jumps, as
+$\Heav'=0$ (pointwise, for $x\neq0$) shows.
+\end{intuition}
+
+\begin{example}[$\Heav(x)\cos x$]
+\label{derivatives:ex:hcos}
+$f(x)=\Heav(x)\cos x$ is piecewise $C^1$ with one jump at $0$, where
+$f(0^-)=0$ and $f(0^+)=\cos0=1$, so $[f]_0=1$; and $\{f'\}=-\Heav(x)\sin
+x$. By the jump formula, $f'=-\Heav(x)\sin x+\delta$.
+\end{example}
+
+\begin{corollary}[Second derivatives]
+\label{derivatives:cor:jump-second}
+If $f$ and $\{f'\}$ are piecewise $C^1$ on $I$ with jumps at
+$a_1,\dots,a_N$, then
+\[
+  f''=\{f''\}+\sum_{i=1}^N[f']_{a_i}\,\delta_{a_i}
+  +\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}',
+\]
+where $[f']_{a_i}$ is the jump of $\{f'\}$ at $a_i$.
+\end{corollary}
+
+\begin{proof}
+Differentiate the jump formula: $f''=(\{f'\})'+\sum_i[f]_{a_i}\delta_{a_i}'$,
+and apply the jump formula to $\{f'\}$.
+\end{proof}
+
+% =====================================================================
+\section{Primitives in dimension one}
+\label{derivatives:sec:primitives}
+% =====================================================================
+
+Throughout this section $I$ is an open interval. Fix once and for all
+$\theta\in\Cc^\infty(I)$ with $\int_I\theta=1$ (a translated and rescaled
+bump, divided by its integral).
+
+\begin{lemma}[Test functions that are derivatives]
+\label{derivatives:lem:zero-integral}
+For $\varphi\in\Cc^\infty(I)$ the following are equivalent:
+\begin{enumerate}
+  \item $\varphi=\psi'$ for some $\psi\in\Cc^\infty(I)$;
+  \item $\int_I\varphi=0$.
+\end{enumerate}
+In this case $\psi$ is unique, and if $\varphi$ vanishes outside
+$[c,d]\subset I$, so does $\psi$, with $\psi(x)=\int_c^x\varphi$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi=\psi'$ with $\psi$ vanishing outside $[c,d]$, then
+$\int_I\varphi=\psi(d)-\psi(c)=0$. Conversely, if $\int\varphi=0$ and
+$\varphi$ vanishes outside $[c,d]$, put $\psi(x)=\int_c^x\varphi(t)\dd t$
+for $x\in I$ (an integral with sign if $x<c$). Then $\psi\in C^\infty$ with
+$\psi'=\varphi$ (fundamental theorem of calculus), $\psi(x)=0$ for $x\le c$,
+and $\psi(x)=\int_c^d\varphi=0$ for $x\ge d$. Two such $\psi$ differ by a
+constant (their difference has derivative $0$ on the interval $I$) which
+vanishes near the ends of $I$, hence is $0$.
+\end{proof}
+
+\begin{theorem}[Distributions with zero derivative]
+\label{derivatives:thm:constant}
+If $T\in\Dpr(I)$ and $T'=0$, then $T$ is a constant function: there is
+$c\in\C$ with $\pair T\varphi=c\int_I\varphi$ for every $\varphi$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi\in\Cc^\infty(I)$. The test function
+$\varphi-\bigl(\int\varphi\bigr)\theta$ has integral $0$, so by
+\cref{derivatives:lem:zero-integral} it is $\psi'$ for a test function
+$\psi$. Then $\pair T{\psi'}=-\pair{T'}\psi=0$, so
+\[
+  \pair T\varphi=\Bigl(\int\varphi\Bigr)\pair T\theta+\pair T{\psi'}
+  =c\int_I\varphi,\qquad c=\pair T\theta . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Polynomials]
+\label{derivatives:cor:polynomial}
+If $T\in\Dpr(I)$ and $T^{(k)}=0$ for some $k\ge1$, then $T$ is a polynomial
+of degree less than $k$.
+\end{corollary}
+
+This is \cref{derivatives:exr:polynomial}.
+
+\begin{theorem}[Existence of primitives]
+\label{derivatives:thm:primitive}
+For every $S\in\Dpr(I)$ there is $T\in\Dpr(I)$ with $T'=S$; two such
+primitives differ by a constant.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} For $\varphi\in\Cc^\infty(I)$, the test function
+$\varphi-(\int\varphi)\theta$ has integral $0$; let $A\varphi$ be the
+test function with $(A\varphi)'=\varphi-(\int\varphi)\theta$ given by
+\cref{derivatives:lem:zero-integral}. The map $A$ is linear (by uniqueness
+in the lemma). Define $\pair T\varphi=-\pair S{A\varphi}$.
+
+\emph{$T$ is a distribution.} Let $K\cc I$ and choose $[c,d]\subset I$
+containing $K$ and $\supp\theta$. For $\varphi\in C^\infty_K(I)$,
+$\varphi-(\int\varphi)\theta$ vanishes outside $[c,d]$, so
+$A\varphi(x)=\int_c^x\bigl(\varphi-(\int\varphi)\theta\bigr)$ vanishes
+outside $[c,d]$. With $\ell=d-c$, $\abs{\int\varphi}\le\ell\sup\abs\varphi$
+and
+\[
+  \sup\abs{A\varphi}\le\ell\bigl(\sup\abs\varphi+\ell\sup\abs\varphi\sup
+  \abs\theta\bigr),\qquad
+  (A\varphi)^{(j)}=\varphi^{(j-1)}-\Bigl(\int\varphi\Bigr)\theta^{(j-1)}
+  \ (j\ge1),
+\]
+so $p_m(A\varphi)\le C_1\,p_m(\varphi)$ with $C_1$ depending only on $\ell$,
+$m$ and $\theta$. Taking $C,m$ for $S$ on the compact $[c,d]$,
+$\abs{\pair T\varphi}\le C\,p_m(A\varphi)\le CC_1\,p_m(\varphi)$.
+
+\emph{$T'=S$.} For $\varphi\in\Cc^\infty(I)$, $\int\varphi'=0$, so
+$(A\varphi')'=\varphi'$ and $A\varphi'=\varphi$ (both are test functions
+with derivative $\varphi'$; uniqueness in the lemma). Hence
+$\pair{T'}\varphi=-\pair T{\varphi'}=\pair S{A\varphi'}=\pair S\varphi$.
+
+\emph{Uniqueness.} If $T_1'=T_2'=S$, then $(T_1-T_2)'=0$ and $T_1-T_2$ is a
+constant by \cref{derivatives:thm:constant}.
+\end{proof}
+
+\begin{proposition}[Primitives of functions]
+\label{derivatives:prop:primitive-function}
+Let $g\in\Lloc(I)$, $x_0\in I$, and $G(x)=\int_{x_0}^xg(t)\dd t$. Then $G$
+is continuous and $G'=g$ in $\Dpr(I)$. Consequently, if $T\in\Dpr(I)$ and
+$T'=g$, then $T=G+c$ for a constant $c$; if moreover $g$ is continuous,
+$T$ is a $C^1$ function with classical derivative $g$.
+\end{proposition}
+
+\begin{proof}
+$G$ is continuous by dominated convergence. Let $\varphi$ vanish outside
+$[c,d]\subset I$, with $c<x_0<d$. Then
+\[
+  -\int_c^dG\varphi'\dd x
+  =-\int_c^{x_0}\Bigl(-\int_x^{x_0}g(t)\dd t\Bigr)\varphi'(x)\dd x
+  -\int_{x_0}^d\Bigl(\int_{x_0}^xg(t)\dd t\Bigr)\varphi'(x)\dd x .
+\]
+The functions $(x,t)\mapsto g(t)\varphi'(x)$ on the triangles
+$\{c\le x\le t\le x_0\}$ and $\{x_0\le t\le x\le d\}$ are integrable
+(bounded by $\abs g\sup\abs{\varphi'}$, with $g$ integrable on $[c,d]$), so
+by Fubini we may integrate in $x$ first:
+\[
+  \int_c^{x_0}\Bigl(\int_x^{x_0}g\Bigr)\varphi'(x)\dd x
+  =\int_c^{x_0}g(t)\Bigl(\int_c^t\varphi'\Bigr)\dd t
+  =\int_c^{x_0}g(t)\varphi(t)\dd t,
+\]
+\[
+  \int_{x_0}^d\Bigl(\int_{x_0}^xg\Bigr)\varphi'(x)\dd x
+  =\int_{x_0}^dg(t)\Bigl(\int_t^d\varphi'\Bigr)\dd t
+  =-\int_{x_0}^dg(t)\varphi(t)\dd t,
+\]
+using $\varphi(c)=\varphi(d)=0$. So $-\int G\varphi'=\int g\varphi$, that
+is $G'=g$. If $T'=g$, then $(T-G)'=0$ and $T-G$ is constant by
+\cref{derivatives:thm:constant}. If $g$ is continuous, $G$ is $C^1$ with
+$G'=g$ classically (fundamental theorem of calculus), and so is $G+c$.
+\end{proof}
+
+% =====================================================================
+\section{Derivatives of monotone functions}
+\label{derivatives:sec:monotone}
+% =====================================================================
+
+\begin{proposition}[The derivative of a non-decreasing function]
+\label{derivatives:prop:monotone}
+Let $F\colon\R\to\R$ be non-decreasing and right-continuous, and let
+$\mu_F$ be its Lebesgue--Stieltjes measure, the unique Borel measure with
+$\mu_F((a,b])=F(b)-F(a)$ for $a\le b$ ([MT], Chapter~4, Theorem
+\emph{Lebesgue--Stieltjes measures}). Then $F'=\mu_F$ in $\Dpr(\R)$, that
+is, $-\int F\varphi'\dd x=\int\varphi\dd\mu_F$ for every test function
+$\varphi$.
+\end{proposition}
+
+\begin{proof}
+$F$ is locally integrable (it is bounded on bounded intervals, by its
+values at the end points, and Borel measurable, being monotone). Let
+$\varphi$ vanish outside $[c,d]$. For $x\in[c,d]$, $F(x)=F(c)+\mu_F((c,x])
+=F(c)+\int\ind_{(c,x]}(t)\dd\mu_F(t)$. Since $\int_c^d\varphi'=0$,
+\[
+  -\int_c^dF(x)\varphi'(x)\dd x
+  =-\int_c^d\Bigl(\int_{(c,d]}\ind_{\{t\le x\}}\dd\mu_F(t)\Bigr)\varphi'(x)
+  \dd x .
+\]
+The function $(x,t)\mapsto\ind_{\{t\le x\}}\varphi'(x)$ on
+$[c,d]\times(c,d]$ is bounded and measurable, and the product of Lebesgue
+measure on $[c,d]$ and $\mu_F$ on $(c,d]$ is finite
+($\mu_F((c,d])=F(d)-F(c)$), so Fubini applies:
+\[
+  -\int_{(c,d]}\Bigl(\int_t^d\varphi'(x)\dd x\Bigr)\dd\mu_F(t)
+  =-\int_{(c,d]}\bigl(\varphi(d)-\varphi(t)\bigr)\dd\mu_F(t)
+  =\int_{(c,d]}\varphi\dd\mu_F .
+\]
+Since $\varphi=0$ outside $[c,d]$ and $\varphi(c)=0$, this is
+$\int_\R\varphi\dd\mu_F$.
+\end{proof}
+
+\begin{example}[The Cantor function]
+\label{derivatives:ex:cantor}
+Let $F$ be the Cantor function on $[0,1]$ ([MT], Chapter~3, Proposition
+\emph{The Cantor function}), extended by $F=0$ on $(-\infty,0)$ and $F=1$ on
+$(1,\infty)$. It is continuous and non-decreasing, and constant on each
+open interval removed in the construction of the Cantor set $\mathcal C$,
+which has Lebesgue measure $0$ ([MT], Chapter~2). By
+\cref{derivatives:prop:monotone}, $F'=\mu_F$. The measure $\mu_F$ gives
+mass $0$ to each removed interval $J$ (on $J=(a,b)$, $\mu_F(J)=\lim_k
+\mu_F((a,b-1/k])=\lim_k(F(b-1/k)-F(a))=0$ as $F$ is constant on $J$, by
+continuity of measures from below), hence to their countable union
+$[0,1]\setminus\mathcal C$, and also to $(-\infty,0)$ and $(1,\infty)$
+where $F$ is constant. Its total mass is $F(1)-F(-1)=1$. So
+$\mu_F(\mathcal C)=1$ although $\abs{\mathcal C}=0$.
+
+\emph{$F$ has no weak derivative.} If $F'=T_g$ with $g\in\Lloc(\R)$, then
+$\int\varphi g\dd x=\int\varphi\dd\mu_F$ for all test functions, so $g\ge0$
+a.e.\ (\cref{test-functions:exr:positive}), and by
+\cref{distributions:prop:radon} $\mu_F=g\dd x$; then
+$\mu_F(\mathcal C)=\int_{\mathcal C}g\dd x=0$, a contradiction.
+\end{example}
+
+\begin{pitfall}[Pointwise derivative almost everywhere]
+The Cantor function is differentiable with derivative $0$ at every point
+of the open set $\R\setminus\mathcal C$, hence almost everywhere. Its
+distributional derivative is not $0$ (else $F$ would be constant by
+\cref{derivatives:thm:constant}): a function that is differentiable almost
+everywhere need not have its a.e.\ derivative as its distributional
+derivative. For piecewise $C^1$ functions the difference is the point
+masses of the jump formula; for the Cantor function it is a measure spread
+over a set of measure zero.
+\end{pitfall}
+
+% =====================================================================
+\section{Several variables: vanishing gradient}
+\label{derivatives:sec:gradient}
+% =====================================================================
+
+A \emph{box} is a product $Q=I_1\times\dots\times I_n$ of bounded open
+intervals. For each $j$ fix $\theta_j\in\Cc^\infty(I_j)$ with
+$\int\theta_j=1$, and put $\Theta(x)=\theta_1(x_1)\cdots\theta_n(x_n)$, a
+test function on $Q$ with $\int\Theta=1$ (Fubini).
+
+\begin{lemma}[Test functions with zero integral on a box]
+\label{derivatives:lem:box}
+Let $\varphi\in\Cc^\infty(Q)$ with $\int_Q\varphi=0$. There are
+$\psi_1,\dots,\psi_n\in\Cc^\infty(Q)$ with
+$\varphi=\partial_1\psi_1+\dots+\partial_n\psi_n$.
+\end{lemma}
+
+\begin{proof}
+By induction on $n$. For $n=1$ this is \cref{derivatives:lem:zero-integral}.
+Let $n\ge2$, write $x=(x_1,x')$ with $x'\in Q'=I_2\times\dots\times I_n$,
+and let $\varphi$ vanish outside $[c_1,d_1]\times L'$, with $L'\cc Q'$.
+Put $\varphi_1(x')=\int_{I_1}\varphi(t,x')\dd t$; by
+\cref{integration:cor:smooth} it is $C^\infty$ on $Q'$, it vanishes outside
+$L'$, and $\int_{Q'}\varphi_1=\int_Q\varphi=0$ (Fubini). Let $a_1=\min(c_1,\inf\supp\theta_1)$ and
+$b_1=\max(d_1,\sup\supp\theta_1)$, so that $[a_1,b_1]\subset I_1$ and, for
+every $x'$, the function $t\mapsto\varphi(t,x')-\theta_1(t)\varphi_1(x')$
+vanishes outside $[a_1,b_1]$. Define
+\[
+  \psi_1(x_1,x')=\int_{a_1}^{x_1}\bigl(\varphi(t,x')-\theta_1(t)
+  \varphi_1(x')\bigr)\dd t .
+\]
+It is $C^\infty$ (differentiation under the integral sign in $x'$, and the
+fundamental theorem of calculus in $x_1$), with
+$\partial_1\psi_1=\varphi-\theta_1\varphi_1$. It vanishes if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
+$\varphi_1(x')=0$), if $x_1\le a_1$ (the integrand vanishes between $x_1$
+and $a_1$), and if $x_1\ge b_1$ (then the integral covers all of
+$[a_1,b_1]$, and equals $\varphi_1(x')-\varphi_1(x')\int\theta_1=0$); so
+$\psi_1$ vanishes outside $[a_1,b_1]\times L'$ and $\psi_1\in
+\Cc^\infty(Q)$. By the induction hypothesis in $Q'$,
+$\varphi_1=\sum_{j\ge2}\partial_j\psi_j'$ with $\psi_j'\in\Cc^\infty(Q')$.
+Put $\psi_j(x)=\theta_1(x_1)\psi_j'(x')$ for $j\ge2$; these are in
+$\Cc^\infty(Q)$, and $\sum_{j\ge2}\partial_j\psi_j=\theta_1\varphi_1$. So
+$\varphi=\partial_1\psi_1+\theta_1\varphi_1=\sum_{j=1}^n\partial_j\psi_j$.
+\end{proof}
+
+\begin{theorem}[Vanishing gradient]
+\label{derivatives:thm:gradient}
+Let $\Omega$ be open and connected, and $T\in\Dpr(\Omega)$ with
+$\partial_jT=0$ for $j=1,\dots,n$. Then $T$ is a constant function.
+\end{theorem}
+
+\begin{proof}
+\emph{On a box.} If $Q\subset\Omega$ is a box and $\varphi\in\Cc^\infty(Q)$,
+then $\varphi-(\int\varphi)\Theta$ has integral $0$, so by
+\cref{derivatives:lem:box} it is $\sum_j\partial_j\psi_j$ and
+$\pair T{\varphi-(\int\varphi)\Theta}=-\sum_j\pair{\partial_jT}{\psi_j}=0$.
+So $\pair T\varphi=c_Q\int\varphi$ for $\varphi\in\Cc^\infty(Q)$, with
+$c_Q=\pair T\Theta$.
+
+\emph{The constants agree.} If two boxes $Q,Q'\subset\Omega$ meet, their
+intersection is a box; for a non-zero test function $\varphi\ge0$ on it,
+$c_Q\int\varphi=\pair T\varphi=c_{Q'}\int\varphi$, so $c_Q=c_{Q'}$. For
+$x\in\Omega$ let $c(x)=c_Q$ for any box $Q\subset\Omega$ containing $x$
+(boxes containing $x$ meet, so this is well defined). Every $x$ has a box
+$Q$ around it in $\Omega$, and $c$ is constant on $Q$; so $c$ is locally
+constant. The sets $\{x:c(x)=c(x_0)\}$ and $\{x:c(x)\ne c(x_0)\}$ are
+then open, disjoint, with union $\Omega$; as $\Omega$ is connected and the
+first contains $x_0$, $c$ is a constant $c_0$.
+
+\emph{Gluing.} Let $\varphi\in\Cc^\infty(\Omega)$. Cover the compact set
+$\supp\varphi$ by finitely many boxes $Q_1,\dots,Q_m\subset\Omega$ and take
+a partition of unity $\chi_j\in\Cc^\infty(Q_j)$ with $\sum\chi_j=1$ near
+$\supp\varphi$ (\cref{test-functions:thm:partition}). Then
+$\varphi=\sum_j\chi_j\varphi$ with $\chi_j\varphi\in\Cc^\infty(Q_j)$, and
+\[
+  \pair T\varphi=\sum_j\pair T{\chi_j\varphi}=\sum_jc_0\int\chi_j\varphi
+  =c_0\int\varphi . \qedhere
+\]
+\end{proof}
+
+\begin{pitfall}[Connectedness]
+On $\Omega=(-1,0)\cup(0,1)$ the function equal to $0$ on $(-1,0)$ and $1$
+on $(0,1)$ has derivative $0$ in $\Dpr(\Omega)$ but is not constant. On
+$\R$, the same function (that is, $\Heav$ restricted to $(-1,1)$) has
+derivative $\delta$: the point $0$ belongs to the domain there.
+\end{pitfall}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 2.1--2.5 \\
-Duistermaat \& Kolk & 4 \\
-Bony & 5 \\
-Other sources & G 3.4.1, 3.5.1; H 3.B, 4; W 2.2
+Strichartz & \S\S2.1--2.5 \\
+Duistermaat \& Kolk & Chapter~4 \\
+Bony & Chapter~5 \\
+Other sources & Golse \S\S3.4.1, 3.5.1; Hulin \S3.B, Chapter~4;
+  Warnick \S2.2
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}
+        \pair T{\partial^\alpha\varphi}$; derivatives always exist and
+        commute; for $C^k$ functions they are the classical ones.
+  \item $\Heav'=\delta$, $\abs x'=\sgn$, $\sgn'=2\delta$,
+        $(\ln\abs x)'=\pv\frac1x$,
+        $\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}
+        \partial^\alpha\varphi(a)$.
+  \item Jump formula: $f'=\{f'\}+\sum[f]_{a_i}\delta_{a_i}$.
+  \item On an interval, $T'=0$ implies $T$ constant, and every
+        distribution has a primitive, unique up to a constant;
+        $T'\in\Lloc$ implies that $T$ is a continuous function.
+  \item The derivative of a non-decreasing right-continuous $F$ is its
+        Stieltjes measure; for the Cantor function it is not a function.
+  \item On a connected open set, $\nabla T=0$ implies $T$ constant.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{derivatives:exr:sqrt}
+Show that $f(x)=\sqrt{\abs x}$ has the weak derivative
+$g(x)=\frac{\sgn x}{2\sqrt{\abs x}}$ on $\R$ (in particular, check that
+$g\in\Lloc(\R)$), although $f$ has no classical derivative at $0$.
+\end{exercise}
+
+\begin{exercise}
+\label{derivatives:exr:pv-derivative}
+Show that for every test function $\varphi$ on $\R$,
+\[
+  \Bigl\langle\Bigl(\pv\frac1x\Bigr)',\varphi\Bigr\rangle
+  =-\lim_{\eps\to0^+}\Bigl(\int_{\abs x\ge\eps}\frac{\varphi(x)}{x^2}\dd x
+  -\frac{2\varphi(0)}\eps\Bigr).
+\]
+(The distribution $-(\pv\frac1x)'$ is called the finite part of $1/x^2$.)
+\end{exercise}
+
+\begin{exercise}
+\label{derivatives:exr:hsin}
+Show that $u(x)=\Heav(x)\sin x$ satisfies $u''+u=\delta$ in $\Dpr(\R)$.
+Find all distributions $v$ on $\R$ with $v''+v=\delta$ that vanish on
+$(-\infty,0)$. (You may use that the solutions of $w''+w=0$ in $\Dpr(\R)$
+are $a\cos x+b\sin x$; this is proved in \cref{ch:operations}.)
+\end{exercise}
+
+\begin{exercise}
+\label{derivatives:exr:quadrant}
+In $\R^2$, let $u(x_1,x_2)=\Heav(x_1)\Heav(x_2)$, the indicator of the
+quadrant. Show that $\partial_1\partial_2u=\delta_0$.
+\end{exercise}
+
+\begin{exercise}
+\label{derivatives:exr:polynomial}
+Prove \cref{derivatives:cor:polynomial}: if $T\in\Dpr(I)$ satisfies
+$T^{(k)}=0$, then $T$ is a polynomial of degree less than $k$.
+\end{exercise}
+
+\begin{exercise}
+\label{derivatives:exr:sqrt-plus}
+Let $f(x)=x_+^{1/2}$ ($=\sqrt x$ for $x>0$, $0$ for $x\le0$). Show that
+$f'=\frac12x_+^{-1/2}$ (a weak derivative) and that
+$f''=-\frac14\fp x_+^{-3/2}$, with the finite part of
+\cref{distributions:def:fp}.
+\hint{integrate by parts on $[\eps,\infty)$ and use
+\cref{distributions:exr:fp}.}
+\end{exercise}

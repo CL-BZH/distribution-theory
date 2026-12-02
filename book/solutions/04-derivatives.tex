@@ -1,0 +1,150 @@
+% Solutions to the exercises of Chapter 4 (Derivatives of Distributions)
+\solchapter{ch:derivatives}{Derivatives of Distributions}
+
+Results quoted by number are those of the book. Throughout, $\varphi$ is
+a test function on $\R$ (or $\R^2$) vanishing outside $[-R,R]$ (or
+$[-R,R]^2$).
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:sqrt}
+\emph{$g$ is locally integrable.} It is continuous on $\R\setminus\{0\}$,
+and $\int_{-R}^R\abs g\dd x=2\int_0^R\frac{\dd x}{2\sqrt x}=2\sqrt R<\infty$
+(the improper integral, computed with the primitive $\sqrt x$, equals the
+Lebesgue integral by monotone convergence).
+
+\emph{$g$ is the weak derivative.} Since $f\varphi'$ is integrable,
+dominated convergence gives $-\int f\varphi'=-\lim_{\eps\to0^+}
+\int_{\abs x\ge\eps}f\varphi'$. Integrating by parts on $[\eps,R]$ and on
+$[-R,-\eps]$, where $f$ is $C^1$ with $f'=g$:
+\[
+  \int_\eps^R\sqrt x\,\varphi'\dd x=-\sqrt\eps\,\varphi(\eps)
+  -\int_\eps^R\frac{\varphi(x)}{2\sqrt x}\dd x,\qquad
+  \int_{-R}^{-\eps}\sqrt{-x}\,\varphi'\dd x=\sqrt\eps\,\varphi(-\eps)
+  +\int_{-R}^{-\eps}\frac{\varphi(x)}{2\sqrt{-x}}\dd x .
+\]
+Hence
+\[
+  -\int_{\abs x\ge\eps}f\varphi'\dd x
+  =\sqrt\eps\bigl(\varphi(\eps)-\varphi(-\eps)\bigr)
+  +\int_{\abs x\ge\eps}g\varphi\dd x .
+\]
+The first term tends to $0$, and the second to $\int g\varphi$ by dominated
+convergence ($g\varphi$ is integrable). So $\pair{f'}\varphi=\int g\varphi$.
+
+\emph{No classical derivative at $0$.} The difference quotient
+$(f(h)-f(0))/h=\sqrt{\abs h}/h=\sgn h/\sqrt{\abs h}$ is unbounded as
+$h\to0$.
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:pv-derivative}
+By definition, $\pair{(\pv\frac1x)'}\varphi=-\pair{\pv\frac1x}{\varphi'}
+=-\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi'(x)/x\dd x$. For
+$0<\eps<R$, integrate by parts with $u=1/x$, $u'=-1/x^2$:
+\[
+  \int_\eps^R\frac{\varphi'}x\dd x=\Bigl[\frac{\varphi}x\Bigr]_\eps^R
+  +\int_\eps^R\frac{\varphi}{x^2}\dd x=-\frac{\varphi(\eps)}\eps
+  +\int_\eps^R\frac{\varphi}{x^2}\dd x,
+\]
+\[
+  \int_{-R}^{-\eps}\frac{\varphi'}x\dd x=\Bigl[\frac{\varphi}x
+  \Bigr]_{-R}^{-\eps}+\int_{-R}^{-\eps}\frac{\varphi}{x^2}\dd x
+  =-\frac{\varphi(-\eps)}\eps+\int_{-R}^{-\eps}\frac{\varphi}{x^2}\dd x .
+\]
+Adding, and writing $\varphi(\eps)+\varphi(-\eps)=2\varphi(0)+r(\eps)$,
+\[
+  -\int_{\abs x\ge\eps}\frac{\varphi'}x\dd x
+  =-\Bigl(\int_{\abs x\ge\eps}\frac{\varphi}{x^2}\dd x
+  -\frac{2\varphi(0)}\eps\Bigr)+\frac{r(\eps)}\eps .
+\]
+By the Taylor estimate (Corollary~\ref*{book-test-functions:cor:taylor-estimate}
+with $m=1$), $\abs{\varphi(\pm\eps)-\varphi(0)\mp\eps\varphi'(0)}\le
+\eps^2\sup\abs{\varphi''}$ (the factor $\frac12$ of the estimate is lost by
+treating real and imaginary parts separately), so
+$\abs{r(\eps)}\le2\eps^2\sup\abs{\varphi''}$ and $r(\eps)/\eps\to0$. The
+left-hand side has the limit $\pair{(\pv\frac1x)'}\varphi$; hence the
+bracket has a limit too, and the formula holds.
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:hsin}
+\emph{First derivative.} $u=\Heav\sin$ is piecewise $C^1$ with one possible
+jump at $0$, where $u(0^-)=0$ and $u(0^+)=\sin0=0$, so $[u]_0=0$; and
+$\{u'\}=\Heav\cos$. By the jump formula
+(Theorem~\ref*{book-derivatives:thm:jump}), $u'=\Heav\cos$.
+
+\emph{Second derivative.} $\Heav\cos$ is piecewise $C^1$ with jump
+$[\Heav\cos]_0=\cos0-0=1$ and pointwise derivative $-\Heav\sin$. So
+$u''=-\Heav\sin+\delta$ (Example~\ref*{book-derivatives:ex:hcos}), and
+$u''+u=\delta$.
+
+\emph{All solutions vanishing on $(-\infty,0)$.} Let $v$ be such a
+solution and $w=v-u$. Then $w''+w=\delta-\delta=0$, so $w=a\cos x+b\sin
+x$ by the result quoted from Chapter~\ref*{book-ch:operations}, and $w=v-u$ vanishes on
+$(-\infty,0)$ (both $v$ and $u$ do). A continuous function that vanishes as
+a distribution on an open interval vanishes there (two continuous
+functions equal a.e.\ are equal), so $a\cos x+b\sin x=0$ for $x<0$.
+Letting $x\to0^-$ gives $a=0$, and then $b\sin x=0$ for $x<0$ gives $b=0$.
+So $v=u$: the solution vanishing on $(-\infty,0)$ is unique.
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:quadrant}
+By definition, with $(-1)^2=1$,
+\[
+  \pair{\partial_1\partial_2u}\varphi=\pair u{\partial_1\partial_2\varphi}
+  =\int_0^\infty\!\!\int_0^\infty\partial_1\partial_2\varphi(x_1,x_2)
+  \dd x_1\dd x_2 ,
+\]
+the iterated integral being allowed by Fubini (continuous integrand with
+compact support). For fixed $x_2$, the fundamental theorem of calculus in
+$x_1$ (the function $x_1\mapsto\partial_2\varphi(x_1,x_2)$ vanishes for
+$x_1\ge R$) gives $\int_0^\infty\partial_1(\partial_2\varphi)\dd x_1
+=-\partial_2\varphi(0,x_2)$; then
+$\int_0^\infty-\partial_2\varphi(0,x_2)\dd x_2=\varphi(0,0)$ in the same
+way. So $\pair{\partial_1\partial_2u}\varphi=\varphi(0,0)=\pair{\delta_0}
+\varphi$.
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:polynomial}
+By induction on $k$. For $k=1$, $T'=0$ implies $T$ constant
+(Theorem~\ref*{book-derivatives:thm:constant}), a polynomial of degree
+$<1$. Suppose the statement holds for $k$, and $T^{(k+1)}=0$. Then
+$(T')^{(k)}=0$, so $T'$ is a polynomial $P(x)=\sum_{j<k}c_jx^j$. Let
+$Q(x)=\sum_{j<k}c_jx^{j+1}/(j+1)$, a polynomial of degree $<k+1$ with
+$Q'=P$ classically, hence in $\Dpr(I)$
+(Proposition~\ref*{book-derivatives:prop:consistency}). Then $(T-Q)'=0$, so
+$T-Q=c$ is a constant and $T=Q+c$ is a polynomial of degree $<k+1$.
+
+% ---------------------------------------------------------------------
+\solution{derivatives:exr:sqrt-plus}
+\emph{First derivative.} $\frac12x_+^{-1/2}$ is locally integrable (as in
+the first exercise). By dominated convergence and integration by parts on
+$[\eps,R]$,
+\[
+  \pair{f'}\varphi=-\int_0^\infty\sqrt x\,\varphi'\dd x
+  =\lim_{\eps\to0^+}\Bigl(\sqrt\eps\,\varphi(\eps)+\int_\eps^R
+  \frac{\varphi(x)}{2\sqrt x}\dd x\Bigr)=\int_0^\infty\frac{\varphi(x)}
+  {2\sqrt x}\dd x .
+\]
+
+\emph{Second derivative.} By definition and the first part,
+$\pair{f''}\varphi=-\pair{f'}{\varphi'}=-\frac12\int_0^\infty x^{-1/2}
+\varphi'(x)\dd x$. Since $\varphi'=(\varphi-\varphi(0))'$, integrate by
+parts on $[\eps,M]$ with $u=x^{-1/2}$, $u'=-\frac12x^{-3/2}$ and
+$v=\varphi-\varphi(0)$:
+\[
+  \int_\eps^Mx^{-1/2}\varphi'\dd x
+  =\Bigl[x^{-1/2}\bigl(\varphi(x)-\varphi(0)\bigr)\Bigr]_\eps^M
+  +\frac12\int_\eps^Mx^{-3/2}\bigl(\varphi(x)-\varphi(0)\bigr)\dd x .
+\]
+At $x=M>R$ the bracket is $-M^{-1/2}\varphi(0)\to0$ as $M\to\infty$; at
+$x=\eps$ it is $\eps^{-1/2}(\varphi(\eps)-\varphi(0))$, of absolute value at
+most $\eps^{1/2}\sup\abs{\varphi'}\to0$. The integral on the right
+converges absolutely on $(0,\infty)$ (Exercise~\ref*{book-distributions:exr:fp}), and
+the one on the left too ($x^{-1/2}$ is integrable near $0$ and $\varphi'$
+has compact support). Letting $\eps\to0$ and $M\to\infty$,
+\[
+  \int_0^\infty x^{-1/2}\varphi'\dd x=\frac12\int_0^\infty x^{-3/2}
+  \bigl(\varphi(x)-\varphi(0)\bigr)\dd x=\frac12\pair{\fp x_+^{-3/2}}
+  \varphi,
+\]
+by Exercise~\ref*{book-distributions:exr:fp} with $\lambda=-\frac32$. Hence
+$\pair{f''}\varphi=-\frac14\pair{\fp x_+^{-3/2}}\varphi$.
