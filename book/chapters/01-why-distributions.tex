@@ -53,6 +53,23 @@ if $\int_a^b\abs{f}\dd x<\infty$ for every bounded interval $[a,b]$. The
 function} is $\sgn x=1$ for $x>0$, $\sgn x=-1$ for $x<0$, $\sgn0=0$, and
 $\mathrm{ReLU}(x)=\max(x,0)=x\Heav(x)$.
 
+\paragraph{Compact support.} The \emph{support} of a continuous function
+$\varphi$, written $\supp\varphi$, is the closure of the set
+$\{x:\varphi(x)\neq0\}$ where $\varphi$ does not vanish, and $\varphi$
+has \emph{compact support} when $\supp\varphi$ is compact. In $\R$ (and in
+$\R^n$) a set is compact exactly when it is closed and bounded
+(Heine--Borel); since $\supp\varphi$ is closed by definition, $\varphi$
+has compact support exactly when it vanishes outside some bounded
+interval. For example, the tent $\varphi(x)=\max(1-\abs{x},0)$ is nonzero
+exactly on $(-1,1)$, so $\supp\varphi=[-1,1]$, which is compact; the
+closure adds the end points $\pm1$, where $\varphi$ vanishes but every
+neighbourhood contains points where it does not. The functions $\cos x$
+and $\e^{-x^2}$ do not have compact support: the first is nonzero on an
+unbounded set, the second is nonzero everywhere, so its support is $\R$.
+Compact support is what makes the boundary terms vanish in the
+integrations by parts below. \Cref{ch:test-functions} studies the
+support in $\R^n$ and in open subsets of $\R^n$.
+
 % =====================================================================
 \section{Derivatives that do not exist}
 \label{why-distributions:sec:derivatives}
