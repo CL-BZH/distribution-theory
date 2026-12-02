@@ -221,15 +221,44 @@ CHAPTERS = [
       "the Sobolev embedding $H^s\\subset C^k$ for $s>k+n/2$",
       "elliptic regularity in Sobolev spaces"],
      "8.1--8.3", "19", "10", "H 5, 14; W 4.1"),
-    ("18", "positive-definite", "Positive Definite Functions and "
-     "Bochner's Theorem", "Fourier transforms of positive measures",
-     ["positive definite functions and positive definite "
-      "distributions",
-      "Bochner's theorem: positive definite continuous functions are "
-      "Fourier transforms of finite positive measures",
+    ("18", "positive-definite", "Kernels, Reproducing Kernel Hilbert "
+     "Spaces and Bochner's Theorem",
+     "Positive definite kernels, the Hilbert spaces they define, and "
+     "their Fourier transforms",
+     ["what a kernel method needs: a similarity $k(x,y)$ that is an inner "
+      "product $\\langle\\Phi(x),\\Phi(y)\\rangle$ of features",
+      "Hilbert spaces recalled, with proofs: inner product, "
+      "Cauchy--Schwarz, completeness, orthogonal projection, the Riesz "
+      "representation theorem",
+      "positive definite kernels on a set $X$: every Gram matrix "
+      "$[k(x_i,x_j)]$ is positive semidefinite; the linear, polynomial, "
+      "Gaussian and Laplace kernels, and how to check each one",
+      "reproducing kernel Hilbert spaces (RKHS): Hilbert spaces of "
+      "functions in which every evaluation $f\\mapsto f(x)$ is "
+      "continuous; the kernel $k_x$ given by the Riesz theorem; the "
+      "reproducing property $f(x)=\\langle f,k_x\\rangle$",
+      "why $L^2(\\R)$ is not an RKHS: evaluation at a point is not "
+      "continuous, which is the statement that $\\delta$ is not a "
+      "function (\\cref{why-distributions:prop:no-dirac})",
+      "the Moore--Aronszajn theorem, with every step of the construction "
+      "written out: from a positive definite kernel to its RKHS",
+      "a complete worked example: $H^1(\\R)$ with "
+      "$\\langle u,v\\rangle=\\int(u'\\bar v'+u\\bar v)$ has kernel "
+      "$\\frac12\\e^{-\\abs{x-y}}$, the solution of $-E''+E=\\delta$ "
+      "of \\cref{why-distributions:exr:helmholtz}",
+      "the Sobolev spaces $H^s(\\R^n)$, $s>n/2$, are RKHS; their "
+      "kernels, computed by the Fourier transform, are the Mat\\'ern "
+      "kernels",
+      "positive definite functions; Bochner's theorem, with proof; the "
+      "Gaussian kernel and its Gaussian spectral measure; "
       "characteristic functions of probability measures",
-      "kernels in machine learning; random Fourier features"],
-     "7.4", "---", "---", "---"),
+      "the representer theorem; kernel ridge regression, with a small "
+      "example computed with numbers",
+      "random Fourier features: approximating a translation-invariant "
+      "kernel by sampling its spectral measure, with an error estimate"],
+     "7.4", "---", "---",
+     "Aronszajn (1950); Paulsen \\& Raghupathi, Ch.~1--2; "
+     "Rahimi \\& Recht (2007)"),
 ]
 
 APPENDICES = [

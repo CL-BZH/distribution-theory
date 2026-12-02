@@ -104,6 +104,11 @@ topology of $\mathscr D(\Omega)$ itself is only needed in Appendix A.
 
 ## Writing
 
+- Clarity before elegance: every step of a proof or computation is
+  written out, including the ones a specialist would skip; a reader should
+  never have to guess a detail. When a short, elegant argument and a
+  longer, explicit one are both available, use the explicit one (the
+  short one may follow, as a remark).
 - Explain before formalizing: motivation, then definition, then result
   and proof, then a worked example with numbers.
 - A definition only defines. When a definition relies on a fact (a

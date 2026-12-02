@@ -22,8 +22,9 @@ The book is written to be read alongside three main sources:
   Fourier* (in French) — a second rigorous account, with the topology and
   Sobolev spaces.
 
-Freely available lecture notes by Golse, Hulin and Warnick, and the books
-of van Dijk and Zemanian for the Laplace transform, are cited where they
+Freely available lecture notes by Golse, Hulin and Warnick, the books
+of van Dijk and Zemanian for the Laplace transform, and Aronszajn,
+Paulsen & Raghupathi and Rahimi & Recht for kernels, are cited where they
 are followed. See [`references/`](references/README.md).
 
 **Status: plan complete, Chapter 1 drafted.** Every other chapter holds
@@ -72,7 +73,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 
 16. The Laplace Transform of Distributions
 17. Sobolev Spaces
-18. Positive Definite Functions and Bochner's Theorem
+18. Kernels, Reproducing Kernel Hilbert Spaces and Bochner's Theorem
 
 **Appendices**
 
@@ -107,7 +108,7 @@ chapter is drafted.
 | 15 PDEs by Fourier | 5.1–5.4 | 17 | 8, 9 | G 8–11; H 9; W 4.2 |
 | 16 Laplace transform | — | — | — | van Dijk 8; Zemanian 8–9; W 3.4 |
 | 17 Sobolev spaces | 8.1–8.3 | 19 | 10 | H 5, 14; W 4.1 |
-| 18 Bochner's theorem | 7.4 | — | — | — |
+| 18 Kernels, RKHS, Bochner | 7.4 | — | — | Aronszajn (1950); Paulsen & Raghupathi 1–2; Rahimi & Recht (2007) |
 | A Topological vector spaces | — | scattered | 2 | H 12; W B |
 | B Integration toolkit | — | 20 | 1 | W A.2 |
 

@@ -39,3 +39,11 @@ chapter.
 | G. van Dijk, *Distribution Theory: Convolution, Fourier Transform, and Laplace Transform*, De Gruyter, 2013, ISBN 9783110295917 | a short course; the Laplace transform (Chapter 16) | [catalogue record](https://search.ub.tum.de/vufind/Record/DE-604.BV044566734) | Commercial |
 | A. H. Zemanian, *Distribution Theory and Transform Analysis*, Dover, 1987 (reprint of McGraw-Hill, 1965), ISBN 9780486654799 | the Laplace transform and operational calculus (Chapter 16) | [catalogue record](https://nantilus.univ-nantes.fr/vufind/Record/PPN020216106/Description) | Commercial |
 | D. Mitrea, *Distributions, Partial Differential Equations, and Harmonic Analysis*, 2nd ed., Universitext, Springer, 2018 | beyond the level of this book; for further reading | [Springer](https://link.springer.com/doi/10.1007/978-3-030-03296-8), DOI 10.1007/978-3-030-03296-8 | Commercial |
+
+## Kernels and reproducing kernel Hilbert spaces (Chapter 18)
+
+| Reference | Role in the book | Official copy or record | Access |
+| --- | --- | --- | --- |
+| N. Aronszajn, Theory of reproducing kernels, *Transactions of the American Mathematical Society* 68 (1950), 337–404 | the founding paper; the Moore–Aronszajn theorem | [AMS](https://www.doi.org/10.1090/S0002-9947-1950-0051437-7), DOI 10.1090/S0002-9947-1950-0051437-7 | Free to read on the AMS site |
+| V. I. Paulsen and M. Raghupathi, *An Introduction to the Theory of Reproducing Kernel Hilbert Spaces*, Cambridge Studies in Advanced Mathematics 152, Cambridge University Press, 2016, ISBN 9781107104099 | definitions, examples (Sobolev spaces), fundamental results | [Cambridge](https://doi.org/10.1017/CBO9781316219232), DOI 10.1017/CBO9781316219232 | Commercial |
+| A. Rahimi and B. Recht, Random features for large-scale kernel machines, *Advances in Neural Information Processing Systems 20* (NIPS 2007), 1177–1184 | random Fourier features | [NeurIPS proceedings](https://papers.nips.cc/paper/3182-random-features-for-large-scale-kernel-machines) | Free to read |
