@@ -58,9 +58,16 @@ $\varphi$, written $\supp\varphi$, is the closure of the set
 $\{x:\varphi(x)\neq0\}$ where $\varphi$ does not vanish, and $\varphi$
 has \emph{compact support} when $\supp\varphi$ is compact. In $\R$ (and in
 $\R^n$) a set is compact exactly when it is closed and bounded
-(Heine--Borel); since $\supp\varphi$ is closed by definition, $\varphi$
-has compact support exactly when it vanishes outside some bounded
-interval. For example, the tent $\varphi(x)=\max(1-\abs{x},0)$ is nonzero
+(Heine--Borel, quoted from any first course in analysis). Since
+$\supp\varphi$ is closed by definition, $\varphi$ has compact support
+exactly when $\supp\varphi$ is bounded, and this happens exactly when
+$\varphi$ vanishes outside some bounded interval. Indeed, if
+$\supp\varphi\subset[a,b]$, then $\varphi(x)=0$ for every
+$x\notin[a,b]$, because $\{x:\varphi(x)\ne0\}\subset\supp\varphi$.
+Conversely, if $\varphi(x)=0$ for every $x\notin[a,b]$, then
+$\{x:\varphi(x)\neq0\}\subset[a,b]$; the closure of a set contained in
+the closed set $[a,b]$ is contained in $[a,b]$, so
+$\supp\varphi\subset[a,b]$ is bounded. For example, the tent $\varphi(x)=\max(1-\abs{x},0)$ is nonzero
 exactly on $(-1,1)$, so $\supp\varphi=[-1,1]$, which is compact; the
 closure adds the end points $\pm1$, where $\varphi$ vanishes but every
 neighbourhood contains points where it does not. The functions $\cos x$
@@ -77,8 +84,13 @@ support in $\R^n$ and in open subsets of $\R^n$.
 
 The three functions $\Heav$, $\abs{x}$ and $\mathrm{ReLU}$ are drawn in
 \cref{why-distributions:fig:kinks}. Each is differentiable at every
-$x\neq0$, and not at $0$: $\Heav$ jumps there, $\abs{x}$ and
-$\mathrm{ReLU}$ have a corner. The pointwise derivative, where it exists,
+$x\neq0$, because near such a point it coincides with a constant or with
+$x\mapsto\pm x$. None is differentiable at $0$. The function $\Heav$ is
+not even continuous there: $\Heav(h)=0$ for $h<0$ while $\Heav(0)=1$.
+For $\abs{x}$, the difference quotient $(\abs{0+h}-\abs{0})/h=\abs{h}/h$
+equals $1$ for $h>0$ and $-1$ for $h<0$, so it has no limit as $h\to0$;
+for $\mathrm{ReLU}$ the same quotient equals $1$ for $h>0$ and $0$ for
+$h<0$. These two functions have a corner at $0$. The pointwise derivative, where it exists,
 loses the most interesting information: the derivative of $\Heav$ is $0$
 at every $x\neq0$, exactly like the derivative of a constant, although
 $\Heav$ is not constant.
@@ -278,12 +290,14 @@ $y=kx$, $\dd y=k\dd x$,
   \int_{\R}g_k(x)\dd x=\int_{\R}g(kx)\,k\dd x=\int_{\R}g(y)\dd y=1,
 \end{equation}
 so every $g_k$ has total integral $1$. If $g$ vanishes outside $[-1,1]$,
-then $g_k$ vanishes outside $[-1/k,1/k]$.
+then $g_k$ vanishes outside $[-1/k,1/k]$: for $\abs{x}>1/k$ we have
+$\abs{kx}>1$, so $g_k(x)=k\,g(kx)=0$.
 
 \begin{proposition}[Approximate identities recover point values]
 \label{why-distributions:prop:approx-identity}
 Let $(g_k)$ be the approximate identity built from $g$, and let
-$\varphi\colon\R\to\C$ be bounded and continuous at $0$. Then
+$\varphi\colon\R\to\C$ be measurable, bounded, and continuous at $0$.
+Then
 \[
   \int_{\R}g_k(x)\,\varphi(x)\dd x\longrightarrow\varphi(0)
   \qquad(k\to\infty).
@@ -332,7 +346,7 @@ to~$1$.
   \item The \emph{Gaussian}: $g(x)=\frac{1}{\sqrt{2\pi}}\e^{-x^2/2}$, so
         $g_k(x)=\frac{k}{\sqrt{2\pi}}\e^{-k^2x^2/2}$. That $\int g=1$ is
         the Gaussian integral $\int_{\R}\e^{-ax^2}\dd x=\sqrt{\pi/a}$
-        for $a>0$, with $a=1/2$. Take
+        for $a>0$, proved in \cref{ch:integration}, with $a=1/2$. Take
         $\varphi(x)=\e^{-x^2/2}$, which is bounded and continuous. With
         $a=(k^2+1)/2$,
         \[
@@ -376,7 +390,8 @@ cases.
 \caption{The approximate identities of
 \cref{why-distributions:ex:two-approx}, for $k=1,2,4$ (from the lightest
 curve to the darkest). Every $g_k$ has total area $1$, and the area is squeezed towards $0$ as $k$ grows. The
-values $g_k(0)$ tend to $\infty$, and $g_k(x)\to0$ for every $x\neq0$.}
+values $g_k(0)$ tend to $\infty$, and $g_k(x)\to0$ for every $x\neq0$
+(proved in \cref{why-distributions:sec:dirac}).}
 \label{why-distributions:fig:approx}
 \end{figure}
 
@@ -485,8 +500,13 @@ the limit:
   \int_{\R}g_k\varphi\dd x\longrightarrow\varphi(0)
   \quad\text{for every bounded continuous }\varphi .
 \]
-They do not converge to a function: $g_k(x)\to0$ for every $x\neq0$ (for
-the box and the Gaussian), and $g_k(0)\to\infty$. What they converge to
+They do not converge to a function. Fix $x\neq0$. For the box,
+$g_k(x)=0$ as soon as $1/(2k)<\abs{x}$, that is, $k>1/(2\abs{x})$. For the
+Gaussian, $g_k(x)=\frac{k}{\sqrt{2\pi}}\e^{-k^2x^2/2}\to0$, because
+$\e^{-k^2x^2/2}\le\frac{2}{k^2x^2}$ (from $\e^{t}\ge1+t\ge t$ for
+$t\ge0$), so $g_k(x)\le\frac{2}{\sqrt{2\pi}\,k x^2}$. In both cases
+$g_k(x)\to0$, while $g_k(0)=k$ for the box and
+$g_k(0)=k/\sqrt{2\pi}$ for the Gaussian, which tend to $\infty$. What they converge to
 is the \emph{rule} $\varphi\mapsto\varphi(0)$. This rule is linear in
 $\varphi$, and it is what \eqref{why-distributions:eq:dirac-formal}
 really describes.
@@ -509,11 +529,12 @@ Formula \eqref{why-distributions:eq:dirac-formal} is a convenient
 shorthand for ``$\delta$ applied to $\varphi$ gives $\varphi(0)$'', and
 it is used in physics and engineering texts, including some of the
 sources of this book. Taken literally it is false, by
-\cref{why-distributions:prop:no-dirac}. Computations with $\delta(x)$
-that only use linearity, changes of variables and integration by parts
-can always be justified; computations that use the ``values'' of
-$\delta$, such as $\delta(x)^2$, cannot (\cref{ch:operations} shows that
-there is no reasonable product of distributions).
+\cref{why-distributions:prop:no-dirac}. The usual manipulations of
+$\delta(x)$ by linearity, changes of variables and integration by parts
+are given an exact meaning in \cref{ch:derivatives,ch:operations};
+manipulations that use the ``values'' of $\delta$, such as
+$\delta(x)^2$, have none (\cref{ch:operations} shows that there is no
+reasonable product of distributions).
 \end{pitfall}
 
 % =====================================================================
@@ -680,9 +701,38 @@ along the line $x=ct$, where it has no partial derivatives.}
 
 As in \cref{why-distributions:sec:derivatives}, integration by parts
 gives a meaning to \eqref{why-distributions:eq:transport} that does not
-use derivatives of $u$. If $u\in C^1(\R^2)$ and $\varphi\in\Cc^1(\R^2)$,
-integrating by parts in $t$ and in $x$ (\cref{why-distributions:lem:ibp}
-in each variable, with Fubini's theorem) gives
+use derivatives of $u$.
+
+\begin{lemma}[Integration by parts in the plane]
+\label{why-distributions:lem:ibp-plane}
+Let $u\in C^1(\R^2)$ and $\varphi\in\Cc^1(\R^2)$. Then
+\[
+  \iint_{\R^2}\partial_tu\,\varphi\dd x\dd t
+  =-\iint_{\R^2}u\,\partial_t\varphi\dd x\dd t,
+  \qquad
+  \iint_{\R^2}\partial_xu\,\varphi\dd x\dd t
+  =-\iint_{\R^2}u\,\partial_x\varphi\dd x\dd t .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varphi$ vanish outside the square $[-R,R]\times[-R,R]$. All four
+integrands are continuous and vanish outside this square, so they are
+bounded and integrable, and by Fubini's theorem each double integral can
+be computed as an iterated integral, in either order. For the first
+identity, integrate first in $t$. For fixed $x$, the function
+$t\mapsto u(t,x)$ is in $C^1(\R)$ and $t\mapsto\varphi(t,x)$ is in
+$\Cc^1(\R)$, so \cref{why-distributions:lem:ibp} gives
+\[
+  \int_{\R}\partial_tu(t,x)\,\varphi(t,x)\dd t
+  =-\int_{\R}u(t,x)\,\partial_t\varphi(t,x)\dd t .
+\]
+Integrating this identity in $x$ gives the first identity. The second is
+proved in the same way, integrating first in $x$ for fixed $t$.
+\end{proof}
+
+Multiplying the second identity by $c$ and adding it to the first gives,
+for $u\in C^1(\R^2)$ and $\varphi\in\Cc^1(\R^2)$,
 \[
   \iint_{\R^2}\bigl(\partial_tu+c\,\partial_xu\bigr)\varphi\dd x\dd t
   =-\iint_{\R^2}u\,\bigl(\partial_t\varphi+c\,\partial_x\varphi\bigr)
@@ -804,8 +854,8 @@ Other sources & Warnick, Introduction; Golse \S3.1; Hulin \S1.A
         $\mathrm{ReLU}'=\Heav$, and $\Heav'$ is the rule
         $\varphi\mapsto\varphi(0)$.
   \item If $\int g=1$ and $g_k(x)=kg(kx)$, then
-        $\int g_k\varphi\to\varphi(0)$ for every bounded $\varphi$
-        continuous at $0$; a continuous function is determined by its
+        $\int g_k\varphi\to\varphi(0)$ for every measurable bounded
+        $\varphi$ continuous at $0$; a continuous function is determined by its
         averages against $\Cc(\R)$.
   \item No locally integrable function $f$ satisfies
         $\int f\varphi=\varphi(0)$ for all $\varphi\in\Cc(\R)$: the Dirac

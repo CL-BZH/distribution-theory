@@ -1,9 +1,10 @@
 # Style guide
 
 Conventions shared by the book and its solutions volume. All environments
-and macros are defined in `tex/style.tex`; the visual language is the one
-of the companion books *Measure Theory* and *Advanced Calculus for Machine
-Learning*. Documents use only the environments listed here.
+and macros are defined in `tex/style.tex`; the visual language and the
+writing rules are those of the companion books *Measure Theory* and
+*Advanced Calculus for Machine Learning*. Documents use only the
+environments listed here and define no boxes of their own.
 
 ## Structure of a chapter
 
@@ -58,6 +59,8 @@ tables of contents; they are checked when the chapter is drafted.
 | `chapterintro`, `chaptersummary`, `chapterplan` | chapter frame | shaded / grey |
 | `exercise` (+ `\hint`) | exercises of the book, numbered per chapter | plain |
 
+Boxes take an optional title: `\begin{pitfall}[The notation $\delta(x)$]`.
+
 ## Notation
 
 | Symbol | Macro | Meaning |
@@ -90,8 +93,15 @@ This is the convention of Duistermaat & Kolk, Bony, Golse and Hulin.
 Strichartz puts the minus sign in the inverse transform instead, and signal
 processing (and much of machine learning) uses
 $\int f(x)\mathrm e^{-2\pi\mathrm i x\cdot\xi}\mathrm dx$. Chapter 11 has
-a conversion table; whenever a formula from a source is quoted, it is first
-converted to this convention.
+a conversion table.
+
+### Results taken from the sources
+
+The sources differ in notation (Fourier conventions, $N$ or $n$ for the
+dimension, $\mathscr D$ or $C^\infty_c$, $\operatorname{vp}$ or
+$\operatorname{p.v.}$, a sesquilinear or a bilinear pairing). A result taken
+from a source is restated in the book's notation, and its proof is written
+out in that notation, never quoted in the source's.
 
 ### Distributions are defined by sequences
 
@@ -109,13 +119,23 @@ topology of $\mathscr D(\Omega)$ itself is only needed in Appendix A.
   never have to guess a detail. When a short, elegant argument and a
   longer, explicit one are both available, use the explicit one (the
   short one may follow, as a remark).
+- Rigour is never traded for brevity or for readability: the explicit
+  argument is a complete proof, with every hypothesis of every theorem it
+  uses checked where it is used (integrability before Fubini, a
+  dominating function before dominated convergence, compact support
+  before dropping boundary terms).
 - Explain before formalizing: motivation, then definition, then result
   and proof, then a worked example with numbers.
-- A definition only defines. When a definition relies on a fact (a
+- A definition only defines. If a definition relies on a fact (a
   quantity does not depend on a choice, a supremum is finite, a linear
-  form is continuous), the fact is stated and proved first, separately.
-- Every result that is stated is proved; a result that is only quoted is
-  attributed.
+  form is continuous, the defined object is a distribution), that fact
+  gets its own statement (a lemma or a proposition) and its own proof,
+  placed before the definition. A definition never asserts anything.
+- Every claim is accounted for: it is proved where it is made, or it is
+  proved elsewhere in the book and the place is cited, or it is quoted
+  from a named reference. This holds for remarks, `intuition` boxes,
+  examples and captions as well as for theorems. A claim that is only
+  quoted says so.
 - After a definition or a proof, say in words what it means.
 - Computations are written first as an expression, then with the numbers;
   solutions restate the values they use.
@@ -123,6 +143,7 @@ topology of $\mathscr D(\Omega)$ itself is only needed in Appendix A.
   and the caption says which earlier figure or example it relates to.
 - Data of figures that are read quantitatively are computed by a script in
   `tools/`, not sketched by hand.
+- Prose over bullet lists; lists only for genuinely parallel items.
 - In a titled list, the first item starts on the line after the title.
 - Nothing is copied from the sources: statements, proofs and exercises are
   written in our own words, and a source is cited where it is followed.

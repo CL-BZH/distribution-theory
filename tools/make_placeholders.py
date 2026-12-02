@@ -276,6 +276,9 @@ APPENDICES = [
      ["dominated convergence; continuity and differentiation of "
       "integrals depending on a parameter",
       "Fubini--Tonelli; change of variables",
+      "the Gaussian integral $\\int_{\\R}\\e^{-ax^2}\\dd x="
+      "\\sqrt{\\pi/a}$ for $a>0$, with proof (Fubini and polar "
+      "coordinates)",
       "$L^p$ spaces, H\\\"older and Minkowski; density of continuous "
       "functions",
       "the Riesz--Markov representation theorem (statement)",
