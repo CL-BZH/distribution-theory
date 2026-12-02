@@ -100,7 +100,7 @@ chapter is drafted.
 | 7 Support | 6.1–6.3 | 7, 8 | 6 | G 4.1; H 3.E, 6.A–6.B; W 2.5 |
 | 8 Convolution | 6.2, 6.7 | 11, 15 | 7 | G 4.2–4.4; H 7.A–7.D; W 2.4 |
 | 9 Fundamental solutions | 2.5, 5.1 | 12, 13 | 8 | G 7–8; H 6.C, 7.E; W 2.4.1 |
-| 10 Jump formulas, Green | — | — | — | G 3.5 and Appendix; H 10–11 |
+| 10 Jump formulas, Green | — | 12 (Problem 12.4) | 5 (§§5.3–5.4) | G 3.5 and Appendix; H 10–11 |
 | 11 Fourier transform of functions | 3.1–3.5, 7.1, 7.5 | 14 | 9 | G 5.1–5.2; H 8.B–8.C, 8.G; W 3.1–3.2 |
 | 12 Tempered distributions | 4.1–4.4 | 14 | 9 | G 5.3–5.4; H 8.D–8.F; W 3.3 |
 | 13 Paley–Wiener | 7.2 | 18 | 9 | H 8.H; W 3.4 |
