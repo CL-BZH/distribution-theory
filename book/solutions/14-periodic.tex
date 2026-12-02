@@ -1,0 +1,104 @@
+% Solutions to the exercises of Chapter 14 (Periodic Distributions and Fourier Series)
+\solchapter{ch:periodic}{Periodic Distributions and Fourier Series}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{periodic:exr:sawtooth}
+\emph{Coefficients.} $f$ is bounded and periodic, so $c_k=\frac1{2\pi}
+\int_{-\pi}^\pi x\e^{-\iu kx}\dd x$ (the remark after
+Definition~\ref*{book-periodic:def:coefficients}). For $k=0$ the integrand is
+odd and $c_0=0$. For $k\ne0$, integrating by parts,
+\[
+  \int_{-\pi}^\pi x\e^{-\iu kx}\dd x
+  =\Bigl[\frac{x\e^{-\iu kx}}{-\iu k}\Bigr]_{-\pi}^{\pi}
+   +\frac1{\iu k}\int_{-\pi}^\pi\e^{-\iu kx}\dd x
+  =\frac{\pi\e^{-\iu k\pi}+\pi\e^{\iu k\pi}}{-\iu k}+0
+  =\frac{2\pi(-1)^k}{-\iu k},
+\]
+so $c_k=\frac{(-1)^k}{-\iu k}=\frac{\iu(-1)^k}k$.
+
+\emph{Derivative.} Let $\varphi$ be a test function, vanishing outside
+$(-A,A)$. On $I=(-A,A)$, $f$ is piecewise $C^1$
+(Definition~\ref*{book-derivatives:def:piecewise}) with finitely many jumps,
+at the points $(2m+1)\pi\in I$, each of size $f((2m+1)\pi^+)-f((2m+1)\pi^-)
+=-\pi-\pi=-2\pi$, and $\{f'\}=1$. By the jump formula
+(Theorem~\ref*{book-derivatives:thm:jump}),
+$\pair{f'}\varphi=\int\varphi-2\pi\sum_m\varphi((2m+1)\pi)$. So, in
+$\Dpr(\R)$,
+\[
+  f'=1-2\pi\sum_{m\in\Z}\delta_{(2m+1)\pi} .
+\]
+
+\emph{Check.} $c_k(1)=1$ for $k=0$ and $0$ otherwise. For the shifted comb,
+with a periodic partition of unity $\theta$,
+\[
+  c_k\Bigl(\sum_m\delta_{(2m+1)\pi}\Bigr)=\frac1{2\pi}\sum_m\theta((2m+1)\pi)
+  \e^{-\iu k(2m+1)\pi}=\frac{(-1)^k}{2\pi}\sum_m\theta(\pi+2\pi m)
+  =\frac{(-1)^k}{2\pi},
+\]
+by Lemma~\ref*{book-periodic:lem:partition} at $x=\pi$. Hence $c_k(f')=-(-1)^k$
+for $k\ne0$ and $c_0(f')=1-1=0$. Part~1 of
+Corollary~\ref*{book-periodic:cor:derivatives} predicts $c_k(f')=\iu kc_k=
+\iu k\cdot\frac{\iu(-1)^k}k=-(-1)^k$ for $k\ne0$, and $0$ for $k=0$: the two
+agree.
+
+% ---------------------------------------------------------------------
+\solution{periodic:exr:primitive}
+\emph{Necessity.} If $T'=S$ with $T$ periodic, part~1 of
+Corollary~\ref*{book-periodic:cor:derivatives} gives $c_0(S)=\iu\cdot0\cdot
+c_0(T)=0$.
+
+\emph{Existence.} Suppose $c_0(S)=0$. Put $a_0=0$ and $a_k=c_k(S)/(\iu k)$
+for $k\ne0$. Then $\abs{a_k}\le\abs{c_k(S)}$, which is polynomially bounded
+(part~1 of Theorem~\ref*{book-periodic:thm:series}). By part~2 of that
+theorem, $T=\sum_ka_ke_k$ is a periodic distribution with $c_k(T)=a_k$. Then
+$c_k(T')=\iu ka_k=c_k(S)$ for $k\ne0$, and $c_0(T')=0=c_0(S)$. A periodic
+distribution is determined by its coefficients (Theorem~\ref*{book-periodic:thm:series}),
+so $T'=S$.
+
+\emph{Uniqueness.} If $T_1'=T_2'=S$, then $U=T_1-T_2$ is periodic with
+$U'=0$, so $\iu kc_k(U)=0$, $c_k(U)=0$ for $k\ne0$, and $U$ is a constant
+(part~2 of Corollary~\ref*{book-periodic:cor:derivatives}).
+
+% ---------------------------------------------------------------------
+\solution{periodic:exr:jacobi}
+Let $\varphi(x)=(4\pi t)^{-1/2}\e^{-x^2/(4t)}$, a Schwartz function. By
+Proposition~\ref*{book-fourier-schwartz:prop:gaussian} with $a=1/(4t)$,
+$\Four(\e^{-x^2/(4t)})(\xi)=(4\pi t)^{1/2}\e^{-t\xi^2}$, so $\hat\varphi(\xi)=
+\e^{-t\xi^2}$. The Poisson summation formula
+(Theorem~\ref*{book-periodic:thm:poisson}, $n=1$) gives
+\[
+  \sum_k\e^{-tk^2}=2\pi\sum_m\varphi(2\pi m)=\frac{2\pi}{\sqrt{4\pi t}}
+  \sum_m\e^{-4\pi^2m^2/(4t)}=\sqrt{\frac\pi t}\sum_m\e^{-\pi^2m^2/t} .
+\]
+For small $t$ the right side converges much faster than the left; this is
+how such sums are computed in practice.
+
+% ---------------------------------------------------------------------
+\solution{periodic:exr:heat-kernel}
+By Example~\ref*{book-periodic:ex:comb}, $c_k(\Sha)=1/(2\pi)$, so
+$u(t,x)=\frac1{2\pi}\sum_k\e^{-tk^2}\e^{\iu kx}$. Fix $t>0$ and $x$, let
+$g(y)=(4\pi t)^{-1/2}\e^{-y^2/(4t)}$ (so $\hat g(\xi)=\e^{-t\xi^2}$, as in the
+previous solution) and $\psi(y)=g(y+x)$, a Schwartz function. By part~2 of
+Proposition~\ref*{book-fourier-schwartz:prop:l1} (translation by $-x$),
+$\hat\psi(\xi)=\e^{\iu x\xi}\hat g(\xi)$. The Poisson summation formula for
+$\psi$ gives
+\[
+  \sum_k\e^{\iu kx}\e^{-tk^2}=\sum_k\hat\psi(k)=2\pi\sum_m\psi(2\pi m)
+  =2\pi\sum_mg(x+2\pi m).
+\]
+Dividing by $2\pi$: $u(t,x)=\sum_m(4\pi t)^{-1/2}\e^{-(x+2\pi m)^2/(4t)}$, a
+sum of positive terms.
+
+% ---------------------------------------------------------------------
+\solution{periodic:exr:basel}
+The function $h(x)=x$ is in $L^2(Q)$, $Q=[-\pi,\pi]$, with coefficients
+$b_0=0$ and $\abs{b_k}=1/\abs k$ for $k\ne0$
+(Exercise~\ref*{book-periodic:exr:sawtooth}: on $(-\pi,\pi)$, $h=f$). By the identity of
+Theorem~\ref*{book-periodic:thm:l2},
+\[
+  \frac{2\pi^3}3=\int_{-\pi}^\pi x^2\dd x=2\pi\sum_{k\ne0}\frac1{k^2}
+  =4\pi\sum_{k\ge1}\frac1{k^2},
+\]
+so $\sum_{k\ge1}k^{-2}=\pi^2/6$.

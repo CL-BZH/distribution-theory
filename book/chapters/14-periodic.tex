@@ -1,24 +1,662 @@
-% Chapter 14: Periodic Distributions and Fourier Series -- not written yet
+% Chapter 14: Periodic Distributions and Fourier Series
 \chapter{Periodic Distributions and Fourier Series}
 \label{ch:periodic}
 \chaptersubtitle{Fourier series that always converge}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A periodic function has a Fourier series, but for a merely continuous
+function that series may fail to converge at some points, and the classical
+theory spends much effort on modes of convergence. For distributions the
+situation is simple: every periodic distribution is the sum, in $\Dpr$, of
+its Fourier series, and the Fourier coefficients that occur are exactly the
+sequences of at most polynomial growth. Differentiation multiplies the
+$k$-th coefficient by $\iu k$, so smoothness is read off the decay of the
+coefficients. The Fourier series of the Dirac comb gives the Poisson
+summation formula, which in turn explains the sampling theorem of signal
+processing and the phenomenon of aliasing.
+
+You will learn:
 \begin{itemize}
-  \item periodic distributions; Fourier coefficients
-  \item a distribution is periodic exactly when it is a Fourier series with
-        polynomially bounded coefficients
-  \item Fourier series of the Dirac comb; the Poisson summation formula
-  \item the Shannon sampling theorem and aliasing
-  \item the heat equation on the circle
+  \item what a periodic distribution and its Fourier coefficients are;
+  \item that $T$ is periodic if and only if $T=\sum_kc_k\e^{\iu k\cdot x}$
+        with polynomially bounded coefficients, the series converging in
+        $\Dpr$;
+  \item Fej\'er's theorem and the completeness of the trigonometric system
+        in $L^2$;
+  \item the Poisson summation formula, the sampling theorem, and aliasing;
+  \item how to solve the heat equation on the circle with distributional
+        initial data.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:convergence,ch:operations,ch:tempered,ch:paley-wiener};
+in \cref{periodic:sec:l2}, inner product spaces (orthogonal projection onto
+a finite-dimensional subspace).}
+\end{chapterintro}
+
+Throughout, \emph{periodic} means $2\pi$-periodic in each variable. We write
+\[
+  Q=[-\pi,\pi]^n,\qquad e_k(x)=\e^{\iu k\cdot x}\quad(k\in\Z^n,\ x\in\R^n),
+\]
+and $\abs k=(k_1^2+\dots+k_n^2)^{1/2}$. The translates $2\pi l+Q$,
+$l\in\Z^n$, cover $\R^n$, and two of them meet only in a set of measure zero
+(part of the boundary of a cube).
+
+% =====================================================================
+\section{Periodic distributions}
+\label{periodic:sec:periodic}
+% =====================================================================
+
+\begin{definition}[Periodic distribution]
+\label{periodic:def:periodic}
+A distribution $T\in\Dpr(\R^n)$ is \emph{periodic} if $\tau_{2\pi l}T=T$ for
+every $l\in\Z^n$, with the translation of \cref{operations:def:linear}.
+A function $g$ on $\R^n$ is periodic if $g(x+2\pi l)=g(x)$ for all $x$ and
+$l\in\Z^n$.
+\end{definition}
+
+For $g\in\Lloc$ periodic, $T_g$ is periodic, since $\tau_aT_g=T_{g(\cdot-a)}$.
+Derivatives of periodic distributions are periodic, because
+$\partial^\alpha$ commutes with translations. By the definition of $\tau_a$,
+a periodic $T$ satisfies
+\begin{equation}
+  \label{periodic:eq:invariance}
+  \pair T\varphi=\pair T{\tau_{2\pi l}\varphi}
+  \qquad(\varphi\in\Cc^\infty(\R^n),\ l\in\Z^n).
+\end{equation}
+
+\begin{lemma}[Periodic partitions of unity]
+\label{periodic:lem:partition}
+There is $\theta\in\Cc^\infty(\R^n)$ with $\theta\ge0$ and
+\[
+  \sum_{l\in\Z^n}\theta(x-2\pi l)=1\qquad(x\in\R^n).
+\]
+For every compact set $K$, only finitely many terms of the sum are non-zero
+somewhere on $K$. We call such a $\theta$ a \emph{periodic partition of
+unity}.
+\end{lemma}
+
+\begin{proof}
+By \cref{test-functions:prop:cutoff} (with $\Omega=\R^n$) there is a test
+function $\psi$ with $0\le\psi\le1$ and $\psi=1$ on $Q$; let
+$\supp\psi\subset\cl{B(0,r)}$. If $K\subset\cl{B(0,s)}$, the term
+$\psi(x-2\pi l)$ can be non-zero for some $x\in K$ only if $2\pi\abs l\le
+r+s$, which holds for finitely many $l$. So $\Psi(x)=\sum_l\psi(x-2\pi l)$
+is, near every point, a finite sum of smooth functions; it is smooth and
+periodic. Every $x$ lies in some $2\pi l+Q$, so $\Psi(x)\ge\psi(x-2\pi l)=1$.
+Put $\theta=\psi/\Psi$, smooth with compact support. Then $\sum_l\theta(x-
+2\pi l)=\sum_l\psi(x-2\pi l)/\Psi(x-2\pi l)=\Psi(x)/\Psi(x)=1$, using
+the periodicity of $\Psi$. The finiteness statement holds for $\theta$ since
+it holds for $\psi$.
+\end{proof}
+
+\begin{lemma}[Integrals over a period]
+\label{periodic:lem:period-integral}
+Let $g\in\Lloc(\R^n)$ be periodic and $\theta$ a periodic partition of
+unity. Then for every $a\in\R^n$,
+\[
+  \int_{\R^n}\theta(x)g(x)\dd x=\int_{a+Q}g(x)\dd x .
+\]
+In particular $\int_{a+Q}g$ does not depend on $a$, and
+$\int_Q e_k=(2\pi)^n$ if $k=0$, $0$ if $k\in\Z^n\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+The cubes $a+2\pi l+Q$ cover $\R^n$ and overlap only in null sets, and only
+finitely many of them meet $\supp\theta$. So
+\[
+  \int\theta g=\sum_l\int_{a+2\pi l+Q}\theta g
+  =\sum_l\int_{a+Q}\theta(y+2\pi l)g(y)\dd y
+  =\int_{a+Q}\Bigl(\sum_l\theta(y+2\pi l)\Bigr)g(y)\dd y=\int_{a+Q}g ,
+\]
+by the substitution $x=y+2\pi l$, the periodicity of $g$, and
+$\sum_l\theta(y+2\pi l)=1$ (the sum over $-l$ in
+\cref{periodic:lem:partition}). For $e_k$: $\int_Qe_k=\prod_j\int_{-\pi}^\pi
+\e^{\iu k_jt}\dd t$, and $\int_{-\pi}^\pi\e^{\iu mt}\dd t$ is $2\pi$ for $m=0$
+and $[\e^{\iu mt}/(\iu m)]_{-\pi}^\pi=0$ for $m\ne0$.
+\end{proof}
+
+\begin{lemma}[The periodic pairing]
+\label{periodic:lem:pairing}
+Let $T$ be periodic, $\Phi\in C^\infty(\R^n)$ periodic, and $\theta,\theta'$
+two periodic partitions of unity. Then $\pair T{\theta\Phi}=\pair T{\theta'
+\Phi}$.
+\end{lemma}
+
+\begin{proof}
+Only finitely many $l$ have $\theta\cdot\tau_{2\pi l}\theta'\ne0$, and
+$\theta=\theta\sum_l\tau_{2\pi l}\theta'$. So, using
+\eqref{periodic:eq:invariance} with $-l$ and the periodicity of $\Phi$,
+\[
+  \pair T{\theta\Phi}=\sum_l\pair T{\theta\,(\tau_{2\pi l}\theta')\,\Phi}
+  =\sum_l\pair T{(\tau_{-2\pi l}\theta)\,\theta'\,\Phi}
+  =\Bigl\langle T,\theta'\Phi\sum_l\tau_{-2\pi l}\theta\Bigr\rangle
+  =\pair T{\theta'\Phi} .
+\]
+The middle sums are finite: $(\tau_{-2\pi l}\theta)\theta'=\tau_{-2\pi l}
+\bigl(\theta\,\tau_{2\pi l}\theta'\bigr)$ vanishes for the same $l$.
+\end{proof}
+
+\begin{definition}[Periodic pairing, Fourier coefficients]
+\label{periodic:def:coefficients}
+Let $T$ be periodic. For a periodic $\Phi\in C^\infty(\R^n)$ put
+$\pair T\Phi_{\mathrm{per}}=\pair T{\theta\Phi}$, with any periodic partition
+of unity $\theta$ (\cref{periodic:lem:pairing}). The \emph{Fourier
+coefficients} of $T$ are
+\[
+  c_k(T)=(2\pi)^{-n}\pair T{e_{-k}}_{\mathrm{per}}
+  =(2\pi)^{-n}\pair{T_x}{\theta(x)\e^{-\iu k\cdot x}},\qquad k\in\Z^n .
+\]
+\end{definition}
+
+For $T=T_g$ with $g\in\Lloc$ periodic, \cref{periodic:lem:period-integral}
+gives $\pair{T_g}\Phi_{\mathrm{per}}=\int_Qg\Phi$ and $c_k(T_g)=(2\pi)^{-n}
+\int_Qg(x)\e^{-\iu k\cdot x}\dd x$: the classical Fourier coefficients.
+
+\begin{example}[The Dirac comb]
+\label{periodic:ex:comb}
+The comb $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$ (\cref{convergence:ex:comb}
+in dimension one; the same argument works in $\R^n$) is periodic, since
+$\tau_{2\pi l}\delta_{2\pi m}=\delta_{2\pi(m+l)}$. Its coefficients are
+$c_k(\Sha)=(2\pi)^{-n}\sum_m\theta(2\pi m)\e^{-2\pi\iu k\cdot m}=(2\pi)^{-n}
+\sum_m\theta(2\pi m)=(2\pi)^{-n}$, the last sum being the identity of
+\cref{periodic:lem:partition} at $x=0$ (with $m=-l$).
+\end{example}
+
+% =====================================================================
+\section{Fourier series of periodic distributions}
+\label{periodic:sec:series}
+% =====================================================================
+
+We say that $\sum_{k\in\Z^n}a_ke_k$ \emph{converges} in $\Dpr$ (or in $\Spr$)
+to $T$ if the partial sums $S_R=\sum_{\abs k\le R}a_ke_k$ satisfy
+$\pair{S_R}\varphi\to\pair T\varphi$ as $R\to\infty$ for every test function
+(or every Schwartz function) $\varphi$.
+
+\begin{lemma}[Lattice sums]
+\label{periodic:lem:lattice}
+$\sum_{k\in\Z^n}(1+\abs k)^{-s}<\infty$ for every $s>n$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of part~3 of \cref{tempered:prop:examples}, the number of
+$k\in\Z^n$ with $N\le\abs k<N+1$ is at most $C_n(N+1)^{n-1}$. So the sum is
+at most $C_n\sum_{N\ge0}(N+1)^{n-1-s}$, finite since $s-n+1>1$.
+\end{proof}
+
+\begin{theorem}[Periodic distributions are Fourier series]
+\label{periodic:thm:series}
+\begin{enumerate}
+  \item If $T$ is periodic, there are $C,N$ with $\abs{c_k(T)}\le C(1+\abs
+        k)^N$ for all $k$.
+  \item Conversely, let $(a_k)_{k\in\Z^n}$ satisfy $\abs{a_k}\le
+        C(1+\abs k)^N$. Then $\sum_ka_ke_k$ converges in $\Dpr$ and in
+        $\Spr$ to a periodic tempered distribution $T$, with $c_k(T)=a_k$ for
+        every $k$, and for $\varphi\in\Ssp(\R^n)$
+        \[
+          \pair T\varphi=\sum_{k\in\Z^n}a_k\hat\varphi(-k),
+        \]
+        the series converging absolutely.
+  \item If $T$ is periodic, then $T=\sum_kc_k(T)\,e_k$, the series
+        converging in $\Dpr$.
+\end{enumerate}
+In particular, a periodic distribution is tempered, and it is determined by
+its Fourier coefficients.
+\end{theorem}
+
+The proof of part~3 needs the completeness of the trigonometric system, which
+we prove in \cref{periodic:sec:fejer}; parts~1 and~2 are proved now.
+
+\begin{proof}[Proof of parts~1 and~2]
+1. Let $K=\supp\theta$ and let $C_0,m$ be the constants of the estimate of
+$T$ on $K$ (\cref{distributions:def:distribution}). By Leibniz's formula,
+$\partial^\gamma(\theta e_{-k})$ is a sum of terms $\binom\gamma\alpha
+\partial^\alpha\theta\,(-\iu k)^{\gamma-\alpha}e_{-k}$, so $p_m(\theta
+e_{-k})\le C'(1+\abs k)^m$ and $\abs{c_k(T)}\le(2\pi)^{-n}C_0C'(1+\abs k)^m$.
+
+2. Choose an integer $M$ with $2M>N+n$. For $k\in\Z^n$, $(1-\Delta)^Me_k=
+(1+\abs k^2)^Me_k$. The series $F=\sum_ka_k(1+\abs k^2)^{-M}e_k$ converges
+absolutely and uniformly on $\R^n$, because $\abs{a_k}(1+\abs k^2)^{-M}\le
+C(1+\abs k)^{N}(1+\abs k)^{-2M}\cdot2^M$ (since $(1+\abs k)^2\le2(1+\abs k^2)$)
+and $\sum_k(1+\abs k)^{N-2M}<\infty$ (\cref{periodic:lem:lattice}). So $F$ is
+continuous, bounded and periodic, and the partial sums $F_R=\sum_{\abs k\le
+R}a_k(1+\abs k^2)^{-M}e_k$ tend to $F$ uniformly. Put $T=(1-\Delta)^MF$.
+Then $S_R=(1-\Delta)^MF_R$ (classical derivatives,
+\cref{derivatives:prop:consistency}).
+
+For $\varphi\in\Ssp$: $\abs{\int(F_R-F)\varphi}\le\sup\abs{F_R-F}\,
+\norm\varphi_1\to0$, and $\pair{S_R}\varphi=\int F_R\,(1-\Delta)^M\varphi\to
+\int F\,(1-\Delta)^M\varphi=\pair T\varphi$, since $(1-\Delta)^M\varphi\in
+\Ssp$. This is convergence in $\Spr$, hence in $\Dpr$. $T$ is tempered
+because $F$ is bounded (\cref{tempered:prop:examples}, parts~1 and~6), and
+periodic because $F$ is and translations commute with derivatives.
+
+\emph{The formula.} The series for $F$ converges uniformly and
+$(1-\Delta)^M\varphi\in L^1$, so we may integrate term by term:
+\begin{align*}
+  \pair T\varphi
+  &=\sum_ka_k(1+\abs k^2)^{-M}\int\e^{\iu k\cdot x}(1-\Delta)^M\varphi(x)\dd x\\
+  &=\sum_ka_k(1+\abs k^2)^{-M}\widehat{(1-\Delta)^M\varphi}(-k)
+  =\sum_ka_k\hat\varphi(-k),
+\end{align*}
+using $\widehat{\partial^\alpha\varphi}(\xi)=(\iu\xi)^\alpha\hat\varphi(\xi)$
+(\cref{fourier-schwartz:thm:schwartz}), so that $\widehat{(1-\Delta)^M
+\varphi}(\xi)=(1+\abs\xi^2)^M\hat\varphi(\xi)$. The last series converges
+absolutely, since $\hat\varphi\in\Ssp$ and $(a_k)$ grows polynomially.
+
+\emph{The coefficients.} $\theta e_{-j}$ is a test function, so
+\[
+  c_j(T)=(2\pi)^{-n}\lim_{R\to\infty}\pair{S_R}{\theta e_{-j}}
+  =(2\pi)^{-n}\lim_{R\to\infty}\sum_{\abs k\le R}a_k\int\theta e_{k-j}
+  =a_j,
+\]
+since by \cref{periodic:lem:period-integral}, $\int\theta e_{k-j}=\int_Q
+e_{k-j}$ is $(2\pi)^n$ for $k=j$ and $0$ otherwise.
+\end{proof}
+
+\begin{intuition}
+$\sum_kk^{-2}e_k$ converges uniformly; differentiating twice in the sense of
+distributions gives $-\sum_ke_k$, which converges nowhere pointwise but
+converges in $\Dpr$. Every polynomially bounded series is obtained in this
+way, by differentiating a uniformly convergent series finitely many times.
+This is the argument of \cref{convergence:prop:fourier-series}.
+\end{intuition}
+
+% =====================================================================
+\section{Fej\'er's theorem and completeness}
+\label{periodic:sec:fejer}
+% =====================================================================
+
+\begin{lemma}[The Fej\'er kernel]
+\label{periodic:lem:fejer-kernel}
+For $N\ge0$ and $t\in\R$ put $\Phi_N(t)=\sum_{\abs m\le N}\bigl(1-\frac{
+\abs m}{N+1}\bigr)\e^{\iu mt}$. Then
+\begin{enumerate}
+  \item $\Phi_N(t)=\dfrac1{N+1}\Bigl(\dfrac{\sin((N+1)t/2)}{\sin(t/2)}
+        \Bigr)^2$ for $t\notin2\pi\Z$; in particular $\Phi_N\ge0$;
+  \item $\frac1{2\pi}\int_{-\pi}^\pi\Phi_N(t)\dd t=1$;
+  \item for $0<\delta\le\abs t\le\pi$, $\Phi_N(t)\le\dfrac1{(N+1)
+        \sin^2(\delta/2)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. $\bigl|\sum_{j=0}^N\e^{\iu jt}\bigr|^2=\sum_{j,l=0}^N\e^{\iu(j-l)t}$, and
+the number of pairs $(j,l)$ with $j-l=m$ is $N+1-\abs m$ for $\abs m\le N$.
+So $(N+1)\Phi_N(t)=\bigl|\sum_{j=0}^N\e^{\iu jt}\bigr|^2=\Bigl|\frac{\e^{\iu
+(N+1)t}-1}{\e^{\iu t}-1}\Bigr|^2$, and $\abs{\e^{\iu s}-1}=\abs{\e^{\iu s/2}
+-\e^{-\iu s/2}}=2\abs{\sin(s/2)}$. 2. Integrate term by term: only $m=0$
+contributes (\cref{periodic:lem:period-integral}). 3. The numerator is at most
+$1$, and $\abs{\sin(t/2)}\ge\sin(\delta/2)$ for $\delta\le\abs t\le\pi$.
+\end{proof}
+
+\begin{theorem}[Fej\'er]
+\label{periodic:thm:fejer}
+Let $g$ be continuous and periodic on $\R^n$, with coefficients
+$b_k=c_k(T_g)=(2\pi)^{-n}\int_Qg\,e_{-k}$. For $N\ge0$ put
+\[
+  \sigma_Ng=\sum_{k\in\Z^n,\ \max_j\abs{k_j}\le N}\ \prod_{j=1}^n\Bigl(1-
+  \frac{\abs{k_j}}{N+1}\Bigr)\,b_k\,e_k .
+\]
+Then $\sigma_Ng\to g$ uniformly on $\R^n$. In particular, if $b_k=0$ for
+every $k$, then $g=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\Phi_N^{(n)}(y)=\prod_j\Phi_N(y_j)$; expanding the product,
+$\Phi_N^{(n)}=\sum_k w_ke_k$ with the weights $w_k$ of the statement. For each
+$k$, substituting $z=x-y$ and using \cref{periodic:lem:period-integral}
+(for the periodic function $g\,e_{-k}$, and the cube $x-Q$, which is $x+Q$
+up to a null set),
+\[
+  (2\pi)^{-n}\int_Qg(x-y)e_k(y)\dd y=e_k(x)(2\pi)^{-n}\int_{x-Q}g(z)e_{-k}(z)
+  \dd z=b_ke_k(x).
+\]
+Hence $\sigma_Ng(x)=(2\pi)^{-n}\int_Qg(x-y)\Phi_N^{(n)}(y)\dd y$. By
+\cref{periodic:lem:fejer-kernel} and Fubini, $\Phi_N^{(n)}\ge0$ and
+$(2\pi)^{-n}\int_Q\Phi_N^{(n)}=1$, so
+\[
+  \abs{\sigma_Ng(x)-g(x)}\le(2\pi)^{-n}\int_Q\abs{g(x-y)-g(x)}\,
+  \Phi_N^{(n)}(y)\dd y .
+\]
+Let $\eps>0$. A continuous periodic function is uniformly continuous (it is
+uniformly continuous on the compact set $2Q$, and every pair of points at
+distance less than $\pi$ can be translated by some $2\pi l$ into $2Q$). Choose
+$0<\delta\le\pi$ with $\abs{g(x-y)-g(x)}\le\eps$ whenever $\max_j\abs{y_j}
+<\delta$. The part of the integral over $\{y\in Q:\max_j\abs{y_j}<\delta\}$ is
+at most $\eps$. The rest of $Q$ is contained in the union over $j$ of the sets
+$\{y\in Q:\abs{y_j}\ge\delta\}$; on the $j$-th set, by part~3 of
+\cref{periodic:lem:fejer-kernel} for the factor $\Phi_N(y_j)$ and part~2 for
+the others,
+\[
+  (2\pi)^{-n}\int_{\abs{y_j}\ge\delta}\abs{g(x-y)-g(x)}\Phi^{(n)}_N(y)\dd y
+  \le2\sup\abs g\cdot\frac1{(N+1)\sin^2(\delta/2)} .
+\]
+So $\sup_x\abs{\sigma_Ng(x)-g(x)}\le\eps+\frac{2n\sup\abs g}{(N+1)
+\sin^2(\delta/2)}$, which is less than $2\eps$ for large $N$.
+\end{proof}
+
+\begin{proof}[Proof of part~3 of \cref{periodic:thm:series}]
+Let $T$ be periodic. By parts~1 and~2, $S=\sum_kc_k(T)e_k$ converges in
+$\Dpr$ to a periodic $S$ with $c_k(S)=c_k(T)$. Put $U=T-S$: it is periodic
+and all its coefficients vanish. We show $U=0$.
+
+\emph{Step 1: smooth periodic functions are sums of their Fourier series.}
+Let $\Phi$ be smooth and periodic, with coefficients $b_k$. Integrating by
+parts on $Q$ in the variable $x_j$, the boundary terms cancel by periodicity,
+so the coefficients of $\partial_j\Phi$ are $\iu k_jb_k$; iterating, the
+coefficients of $\partial^\alpha\Phi$ are $(\iu k)^\alpha b_k$, so
+$\abs{k^\alpha b_k}\le\sup\abs{\partial^\alpha\Phi}$. Hence
+$\abs{b_k}\le C_s(1+\abs k)^{-s}$ for every $s$ (as in the proof of part~1 of
+\cref{paley-wiener:thm:test}). By \cref{integration:cor:smooth} (with the
+counting measure on $\Z^n$ and the dominating function
+$\abs{k^\alpha b_k}$, summable by \cref{periodic:lem:lattice}),
+$\Psi=\sum_kb_ke_k$ is a smooth periodic function, and the partial sums
+$\Psi_R$ converge to $\Psi$ uniformly with all their derivatives. Termwise
+integration gives $c_k(T_\Psi)=b_k$, so $g=\Phi-\Psi$ is continuous,
+periodic, with all coefficients $0$; by \cref{periodic:thm:fejer}, $g=0$.
+So $\Phi_R=\sum_{\abs k\le R}b_ke_k\to\Phi$ uniformly with all derivatives.
+
+\emph{Step 2: $\pair U{\theta\Phi}=0$ for smooth periodic $\Phi$.} By
+Leibniz's formula, $\theta\Phi_R\to\theta\Phi$ in $\Dsp$ (all supports lie in
+$\supp\theta$). So $\pair U{\theta\Phi}=\lim_R\sum_{\abs k\le R}b_k
+\pair U{\theta e_k}=\lim_R\sum_{\abs k\le R}b_k(2\pi)^nc_{-k}(U)=0$.
+
+\emph{Step 3: $U=0$.} Let $\varphi$ be a test function and $\Phi(x)=\sum_l
+\varphi(x+2\pi l)$, a locally finite sum: $\Phi$ is smooth and periodic. Then
+$\varphi=\varphi\sum_l\tau_{2\pi l}\theta$, a finite sum, so by
+\eqref{periodic:eq:invariance},
+\[
+  \pair U\varphi=\sum_l\pair U{\varphi\,\tau_{2\pi l}\theta}
+  =\sum_l\pair U{(\tau_{-2\pi l}\varphi)\,\theta}
+  =\Bigl\langle U,\theta\sum_l\tau_{-2\pi l}\varphi\Bigr\rangle
+  =\pair U{\theta\Phi}=0 ,
+\]
+the sums being finite since only finitely many $l$ have $\varphi\,\tau_{2\pi l}
+\theta\ne0$. So $U=0$ and $T=S$.
+\end{proof}
+
+\begin{corollary}[Derivatives, smoothness, Fourier transform]
+\label{periodic:cor:derivatives}
+Let $T$ be periodic, with coefficients $c_k$.
+\begin{enumerate}
+  \item $c_k(\partial^\alpha T)=(\iu k)^\alpha c_k$.
+  \item $T$ is a smooth function if and only if $\abs{c_k}\le C_s(1+\abs
+        k)^{-s}$ for every $s$; $T$ is a constant if and only if $c_k=0$ for
+        $k\ne0$.
+  \item $\hat T=(2\pi)^n\sum_kc_k\delta_k$, the series converging in
+        $\Spr$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+1. $S_R\to T$ in $\Dpr$, so $\partial^\alpha S_R=\sum_{\abs k\le R}c_k(\iu
+k)^\alpha e_k\to\partial^\alpha T$ (\cref{convergence:prop:derivatives}). The
+coefficients $(\iu k)^\alpha c_k$ grow polynomially, and by part~2 of
+\cref{periodic:thm:series} the limit of this series has coefficients
+$(\iu k)^\alpha c_k$.
+
+2. If $T=T_\Phi$ with $\Phi$ smooth, this is Step~1 above. Conversely, if the
+coefficients decrease rapidly, $\Psi=\sum c_ke_k$ is smooth (Step~1), the
+series converges uniformly, hence in $\Dpr$, and $T=T_\Psi$ by part~3 of
+\cref{periodic:thm:series}. If $c_k=0$ for $k\ne0$, then $T=c_0e_0=c_0$.
+
+3. $S_R\to T$ in $\Spr$ (part~2 of \cref{periodic:thm:series}, applied to the
+coefficients of $T$, whose limit is $T$ by part~3 and
+\cref{tempered:prop:inclusion}). $\Four$ is continuous on $\Spr$
+(\cref{tempered:thm:rules}) and $\hat e_k=(2\pi)^n\delta_k$
+(\cref{tempered:prop:basic}).
+\end{proof}
+
+% =====================================================================
+\section{Square-integrable periodic functions}
+\label{periodic:sec:l2}
+% =====================================================================
+
+\begin{theorem}[Fourier series in $L^2$]
+\label{periodic:thm:l2}
+The functions $(2\pi)^{-n/2}e_k$, $k\in\Z^n$, are orthonormal in $L^2(Q)$,
+and for every $h\in L^2(Q)$, with $b_k=(2\pi)^{-n}\int_Qh\,e_{-k}$,
+\[
+  \Bigl\|h-\sum_{\abs k\le R}b_ke_k\Bigr\|_{L^2(Q)}\to0\quad(R\to\infty),
+  \qquad
+  \int_Q\abs h^2=(2\pi)^n\sum_k\abs{b_k}^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Orthonormality is $\int_Qe_k\overline{e_j}=\int_Qe_{k-j}=(2\pi)^n$ or $0$
+(\cref{periodic:lem:period-integral}). Write $u_k=(2\pi)^{-n/2}e_k$, so that
+$\sum_{\abs k\le R}b_ke_k=\sum_{\abs k\le R}\langle h,u_k\rangle u_k=:P_Rh$
+with $\langle f,g\rangle=\int_Qf\bar g$. This is the orthogonal projection
+of $h$ onto $V_R=\operatorname{span}\{u_k:\abs k\le R\}$: $h-P_Rh$ is
+orthogonal to every $u_k$, $\abs k\le R$. Hence, for every $P\in V_R$,
+$\norm{h-P}^2=\norm{h-P_Rh}^2+\norm{P_Rh-P}^2\ge\norm{h-P_Rh}^2$, and
+$\norm h^2=\norm{h-P_Rh}^2+\sum_{\abs k\le R}\abs{\langle h,u_k\rangle}^2$.
+
+Let $\eps>0$. By \cref{test-functions:cor:density} (on the open cube
+$(-\pi,\pi)^n$, whose complement in $Q$ is a null set) there is a test
+function $\varphi$ supported in $(-\pi,\pi)^n$ with $\norm{h-\varphi}_{L^2(Q)}
+<\eps$. Its periodic extension $g$ is continuous, so by
+\cref{periodic:thm:fejer} there is a trigonometric polynomial
+$P=\sigma_Ng$ with $\sup\abs{g-P}<\eps(2\pi)^{-n/2}$, hence $\norm{g-P}_{L^2(Q)}<
+\eps$. $P\in V_R$ for $R\ge\sqrt nN$, and then $\norm{h-P_Rh}\le
+\norm{h-P}<2\eps$. Since $\norm{h-P_Rh}$ decreases with $R$ ($V_R$ grows),
+$\norm{h-P_Rh}\to0$. Then $\sum_k\abs{\langle h,u_k\rangle}^2=\norm h^2$,
+which is the stated identity since $\langle h,u_k\rangle=(2\pi)^{n/2}b_k$.
+\end{proof}
+
+% =====================================================================
+\section{The Poisson summation formula}
+\label{periodic:sec:poisson}
+% =====================================================================
+
+\begin{theorem}[Fourier series of the Dirac comb; Poisson summation]
+\label{periodic:thm:poisson}
+In $\Dpr(\R^n)$ and in $\Spr(\R^n)$,
+\[
+  \sum_{k\in\Z^n}\e^{\iu k\cdot x}=(2\pi)^n\sum_{m\in\Z^n}\delta_{2\pi m}.
+\]
+Consequently, for every $\varphi\in\Ssp(\R^n)$,
+\[
+  \sum_{k\in\Z^n}\hat\varphi(k)=(2\pi)^n\sum_{m\in\Z^n}\varphi(2\pi m),
+\]
+both series converging absolutely. More generally, for $a>0$,
+$\sum_m\varphi(am)=a^{-n}\sum_k\hat\varphi(2\pi k/a)$.
+\end{theorem}
+
+\begin{proof}
+By \cref{periodic:ex:comb}, $c_k(\Sha)=(2\pi)^{-n}$ for all $k$, so part~3 of
+\cref{periodic:thm:series} gives $\Sha=(2\pi)^{-n}\sum_ke_k$ in $\Dpr$. Both
+sides are tempered (\cref{tempered:prop:examples}, part~3, and
+\cref{periodic:thm:series}, part~2), so they agree on $\Ssp$
+(\cref{tempered:prop:inclusion}). Pairing with $\varphi\in\Ssp$ and using the
+formula of part~2 of \cref{periodic:thm:series} with $a_k=1$:
+$\sum_k\hat\varphi(-k)=(2\pi)^n\sum_m\varphi(2\pi m)$; replace $k$ by $-k$.
+The left side converges absolutely because $\hat\varphi\in\Ssp$, the right
+side because $\varphi\in\Ssp$ (\cref{periodic:lem:lattice}).
+
+For $a>0$ apply this to $\psi(x)=\varphi(ax/(2\pi))$: $\psi(2\pi m)=
+\varphi(am)$, and by part~3 of \cref{fourier-schwartz:prop:l1},
+$\hat\psi(k)=(2\pi/a)^n\hat\varphi(2\pi k/a)$.
+\end{proof}
+
+For $n=1$ the first identity says that the symmetric partial sums of
+$\sum_k\e^{\iu kx}$ converge in $\Dpr(\R)$ to $2\pi\sum_m\delta_{2\pi m}$,
+which identifies the limit found in \cref{convergence:prop:fourier-series}.
+
+\begin{corollary}[Sampling and periodisation]
+\label{periodic:cor:aliasing}
+Let $\varphi\in\Ssp(\R)$ and $h>0$. For every $\xi\in\R$,
+\[
+  h\sum_{m\in\Z}\varphi(mh)\e^{-\iu mh\xi}=\sum_{j\in\Z}\hat\varphi\Bigl(\xi+
+  \frac{2\pi j}h\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the last formula of \cref{periodic:thm:poisson} with $a=h$ to the
+Schwartz function $x\mapsto\varphi(x)\e^{-\iu x\xi}$, whose Fourier transform
+is $\eta\mapsto\hat\varphi(\eta+\xi)$ (part~2 of
+\cref{fourier-schwartz:prop:l1}).
+\end{proof}
+
+\begin{intuition}[Aliasing]
+The left side of \cref{periodic:cor:aliasing} is computed from the samples
+$\varphi(mh)$ only. The right side is the \emph{periodisation} of $\hat
+\varphi$ with period $2\pi/h$. If $\hat\varphi$ vanishes outside
+$[-\pi/h,\pi/h]$, the translates do not overlap and $\hat\varphi$ (hence
+$\varphi$) can be recovered from the samples: this is the sampling theorem
+below. Otherwise the translates overlap, and frequencies $\xi$ and
+$\xi+2\pi j/h$ become indistinguishable. For example, $\e^{\iu\omega x}$ and
+$\e^{\iu(\omega+2\pi/h)x}$ have the same values at all points $mh$. This is
+\emph{aliasing}; the frequency $\pi/h$ is the \emph{Nyquist frequency} of
+the sampling step $h$.
+\end{intuition}
+
+\begin{theorem}[Shannon--Whittaker--Kotel'nikov sampling theorem]
+\label{periodic:thm:sampling}
+Let $\Omega>0$, $h=\pi/\Omega$, and let $f\in L^2(\R)$ be band-limited with
+band $[-\Omega,\Omega]$ (\cref{paley-wiener:def:band-limited}); by
+\cref{paley-wiener:prop:band-limited} we may take $f$ continuous. Then
+\[
+  f(x)=\sum_{m\in\Z}f(mh)\,\frac{\sin(\Omega(x-mh))}{\Omega(x-mh)}
+\]
+(the quotient being $1$ at $x=mh$), the symmetric partial sums converging
+uniformly on $\R$ and in $L^2(\R)$.
+\end{theorem}
+
+\begin{proof}
+By \cref{periodic:thm:l2} with $n=1$ and the change of variables
+$\xi=s/h$ (which maps $[-\pi,\pi]$ onto $[-\Omega,\Omega]$), the functions
+$\e^{-\iu mh\xi}$, $m\in\Z$, satisfy: for $g\in L^2(-\Omega,\Omega)$, with
+$\beta_m=\frac1{2\Omega}\int_{-\Omega}^\Omega g(\xi)\e^{\iu mh\xi}\dd\xi$,
+$\sum_{\abs m\le M}\beta_m\e^{-\iu mh\xi}\to g$ in $L^2(-\Omega,\Omega)$.
+Take $g=\hat f$ on $[-\Omega,\Omega]$. By the formula of
+\cref{paley-wiener:prop:band-limited},
+\[
+  \beta_m=\frac1{2\Omega}\int_{-\Omega}^\Omega\hat f(\xi)\e^{\iu mh\xi}\dd\xi
+  =\frac{2\pi}{2\Omega}f(mh)=h\,f(mh).
+\]
+Let $P_M(\xi)=\sum_{\abs m\le M}hf(mh)\e^{-\iu mh\xi}$ on $[-\Omega,\Omega]$,
+$0$ outside. Then $\norm{\hat f-P_M}_{L^2(\R)}\to0$. Put
+$f_M(x)=\frac1{2\pi}\int_{-\Omega}^{\Omega}P_M(\xi)\e^{\iu x\xi}\dd\xi$;
+computing the integral term by term,
+\[
+  \frac h{2\pi}\int_{-\Omega}^\Omega\e^{\iu(x-mh)\xi}\dd\xi
+  =\frac h{2\pi}\cdot\frac{2\sin(\Omega(x-mh))}{x-mh}
+  =\frac{\sin(\Omega(x-mh))}{\Omega(x-mh)} ,
+\]
+so $f_M$ is the $M$-th partial sum of the series. Finally, by
+\cref{paley-wiener:prop:band-limited} and Cauchy--Schwarz,
+\[
+  \abs{f(x)-f_M(x)}=\frac1{2\pi}\Bigl|\int_{-\Omega}^\Omega(\hat f-P_M)(\xi)
+  \e^{\iu x\xi}\dd\xi\Bigr|\le\frac{\sqrt{2\Omega}}{2\pi}\norm{\hat f-P_M}_2
+  \to0
+\]
+uniformly in $x$; and $f-f_M$ is the inverse $L^2$ transform of $\hat f-P_M$
+(both are in $L^1\cap L^2$), so $\norm{f-f_M}_2=(2\pi)^{-1/2}\norm{\hat f-
+P_M}_2\to0$ by \cref{fourier-schwartz:thm:plancherel}.
+\end{proof}
+
+% =====================================================================
+\section{The heat equation on the circle}
+\label{periodic:sec:heat}
+% =====================================================================
+
+\begin{theorem}[Heat equation with periodic distributional data]
+\label{periodic:thm:heat}
+Let $T$ be periodic with coefficients $c_k$, and for $t>0$, $x\in\R^n$ put
+\[
+  u(t,x)=\sum_{k\in\Z^n}c_k\,\e^{-t\abs k^2}\e^{\iu k\cdot x}.
+\]
+Then $u\in C^\infty((0,\infty)\times\R^n)$, $u$ is periodic in $x$,
+$\partial_tu=\Delta_xu$, and $u(t,\cdot)\to T$ in $\Dpr(\R^n)$ as $t\to0^+$.
+\end{theorem}
+
+\begin{proof}
+Fix $t_0>0$. For $t>t_0$, the $(t,x)$-derivative $\partial_t^j\partial_x^
+\alpha$ of the $k$-th term has modulus $\abs{c_k}\abs k^{2j}\abs{k^\alpha}
+\e^{-t\abs k^2}\le C(1+\abs k)^{N+2j+\abs\alpha}\e^{-t_0\abs k^2}$, and this is
+summable over $k$ ($\e^{-t_0r^2}\le C_s(1+r)^{-s}$ for every $s$, and
+\cref{periodic:lem:lattice}). By \cref{integration:cor:smooth} (counting
+measure on $\Z^n$, open set $(t_0,\infty)\times\R^n$), $u$ is smooth there and
+can be differentiated term by term. Each term satisfies $\partial_t=\Delta_x$
+(both give $-\abs k^2$ times the term), so $u$ does. Since $t_0$ is arbitrary,
+this holds on $(0,\infty)\times\R^n$.
+
+For a test function $\varphi$, the series for $u(t,\cdot)$ converges
+uniformly, so $\pair{u(t,\cdot)}\varphi=\sum_kc_k\e^{-t\abs k^2}\hat
+\varphi(-k)$. The terms are bounded by $\abs{c_k\hat\varphi(-k)}$, which is
+summable, and tend to $c_k\hat\varphi(-k)$ as $t\to0^+$. By dominated
+convergence (for the counting measure, \cref{integration:thm:dct}),
+$\pair{u(t,\cdot)}\varphi\to\sum_kc_k\hat\varphi(-k)=\pair T\varphi$, by
+parts~2 and~3 of \cref{periodic:thm:series}.
+\end{proof}
+
+For $T=\Sha$ (a unit heat source at each point $2\pi m$), $u$ is the
+\emph{heat kernel of the circle}; \cref{periodic:exr:heat-kernel} shows that
+it is the periodisation of the Gaussian heat kernel of $\R^n$.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 7.3 \\
-Duistermaat \& Kolk & 16 \\
-Bony & (to check) \\
-Other sources & H 13; W 3.5
+Strichartz & \S7.3 \\
+Duistermaat \& Kolk & Chapter~16; Chapter~18 (sampling theorem) \\
+Bony & \S2.7 (Fourier series of functions); \S6.3 \\
+Other sources & Hulin Chapter~13 (Example~13.17); Warnick \S3.5
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A periodic distribution has Fourier coefficients
+        $c_k=(2\pi)^{-n}\pair{T}{\theta e_{-k}}$, independent of the periodic
+        partition of unity $\theta$.
+  \item Periodic distributions are exactly the sums $\sum c_k\e^{\iu
+        k\cdot x}$ with polynomially bounded $c_k$; the series converges in
+        $\Dpr$ and $\Spr$, and $c_k(\partial^\alpha T)=(\iu k)^\alpha c_k$.
+  \item Fej\'er's theorem gives uniqueness and the completeness of the
+        trigonometric system in $L^2$.
+  \item $\sum_k\e^{\iu kx}=2\pi\sum_m\delta_{2\pi m}$ and $\sum_k\hat
+        \varphi(k)=2\pi\sum_m\varphi(2\pi m)$ (Poisson).
+  \item A function band-limited to $[-\Omega,\Omega]$ is determined by its
+        samples at spacing $\pi/\Omega$; sampling more coarsely causes
+        aliasing.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{periodic:exr:sawtooth}
+Let $f$ be the periodic function with $f(x)=x$ for $-\pi<x<\pi$. Compute its
+Fourier coefficients. Compute $f'$ in $\Dpr(\R)$ and check part~1 of
+\cref{periodic:cor:derivatives}.
+\end{exercise}
+
+\begin{exercise}
+\label{periodic:exr:primitive}
+Let $n=1$ and let $S$ be periodic. Show that there is a periodic $T$ with
+$T'=S$ if and only if $c_0(S)=0$, and that $T$ is then unique up to an
+additive constant.
+\end{exercise}
+
+\begin{exercise}
+\label{periodic:exr:jacobi}
+Use the Poisson summation formula to prove, for $t>0$,
+\[
+  \sum_{k\in\Z}\e^{-tk^2}=\sqrt{\frac\pi t}\sum_{m\in\Z}\e^{-\pi^2m^2/t} .
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{periodic:exr:heat-kernel}
+Let $n=1$ and $u$ be the solution of \cref{periodic:thm:heat} for $T=\Sha$.
+Show that $u(t,x)=\sum_{m\in\Z}(4\pi t)^{-1/2}\e^{-(x+2\pi m)^2/(4t)}$; in
+particular $u>0$.
+\end{exercise}
+
+\begin{exercise}
+\label{periodic:exr:basel}
+Apply \cref{periodic:thm:l2} to the function of \cref{periodic:exr:sawtooth}
+to compute $\sum_{k\ge1}k^{-2}$.
+\end{exercise}

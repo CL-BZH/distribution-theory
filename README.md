@@ -66,7 +66,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 11. The Fourier Transform of Functions *(drafted)*
 12. Tempered Distributions *(drafted)*
 13. Compact Support and the Paley–Wiener Theorems *(drafted)*
-14. Periodic Distributions and Fourier Series
+14. Periodic Distributions and Fourier Series *(drafted)*
 15. Solving PDEs with the Fourier Transform
 
 **Part IV — Further Topics**
@@ -104,7 +104,7 @@ chapter is drafted.
 | 11 Fourier transform of functions | 3.1–3.5, 7.1, 7.5 | 14 | 9 | G 5.1–5.2; H 8.B–8.C, 8.G; W 3.1–3.2 |
 | 12 Tempered distributions | 4.1–4.4 | 14 | 9 | G 5.3–5.4; H 8.D–8.F; W 3.3 |
 | 13 Paley–Wiener | 7.2 | 18 | 9 (§9.5) | G 5.4; H 8.H; W 3.4; vD 7.9 |
-| 14 Periodic distributions | 7.3 | 16 | to check | H 13; W 3.5 |
+| 14 Periodic distributions | 7.3 | 16, 18 (sampling) | 6 (§6.3), 2 (§2.7) | H 13; W 3.5 |
 | 15 PDEs by Fourier | 5.1–5.4 | 17 | 8, 9 | G 8–11; H 9; W 4.2 |
 | 16 Laplace transform | — | — | — | van Dijk 8; Zemanian 8–9; W 3.4 |
 | 17 Sobolev spaces | 8.1–8.3 | 19 | 10 | H 5, 14; W 4.1 |

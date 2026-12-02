@@ -77,6 +77,7 @@ Boxes take an optional title: `\begin{pitfall}[The notation $\delta(x)$]`.
 | $T_f$ | | the distribution defined by a function $f$ |
 | $\delta_a$, $\delta=\delta_0$ | | Dirac distribution at $a$ |
 | $H$ | `\Heav` | Heaviside function, $H=\mathbf 1_{[0,\infty)}$ |
+| $\mathrm{III}$ | `\Sha` | Dirac comb $\sum_{m\in\mathbb Z^n}\delta_{2\pi m}$ (Chapter 14) |
 | $\operatorname{supp}$, $\operatorname{sing\,supp}$ | `\supp`, `\singsupp` | support, singular support |
 | $\operatorname{p.v.}\frac1x$, $\operatorname{f.p.}$ | `\pv`, `\fp` | principal value; Hadamard finite part |
 | $\mathcal F f=\hat f$ | `\Four` | Fourier transform |
