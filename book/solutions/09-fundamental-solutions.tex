@@ -1,0 +1,97 @@
+% Solutions to the exercises of Chapter 9 (Fundamental Solutions)
+\solchapter{ch:fundamental-solutions}{Fundamental Solutions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:double-root}
+Here $\lambda_1=\lambda_2=1$. By Theorem~\ref*{book-fundamental-solutions:thm:ode},
+$E=\Heav\e^x*\Heav\e^x$, and for $x\ge0$
+\[
+  E(x)=\int_0^x\e^{s}\e^{x-s}\dd s=x\,\e^x ,
+\]
+so $E=\Heav(x)\,x\e^x$. (Indeed $y=x\e^x$ satisfies $y''-2y'+y=0$, $y(0)=0$,
+$y'(0)=1$.)
+
+\emph{Check.} $E$ is continuous at $0$ (no jump), with pointwise derivative
+$\Heav(x)(1+x)\e^x$; by the jump formula, $E'=\Heav(x)(1+x)\e^x$. This has
+the jump $(1+0)\e^0=1$ at $0$ and pointwise derivative $\Heav(x)(2+x)\e^x$,
+so $E''=\Heav(x)(2+x)\e^x+\delta$. Then
+\[
+  E''-2E'+E=\Heav(x)\e^x\bigl((2+x)-2(1+x)+x\bigr)+\delta=\delta .
+\]
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:all-derivative}
+\emph{$D$.} $\Heav'=\delta$. If $E'=\delta$, then $(E-\Heav)'=0$, so
+$E=\Heav+c$ (Theorem~\ref*{book-derivatives:thm:constant}); conversely
+every $\Heav+c$ works. \emph{$D^2$.} $x_+''=\Heav'=\delta$. If
+$E''=\delta$, then $(E-x_+)''=0$ and $E-x_+$ is a polynomial of degree
+$\le1$ (Corollary~\ref*{book-derivatives:cor:polynomial}). So the
+fundamental solutions of $D^2$ are $x_++ax+b$; for $a=-\frac12$, $b=0$ this
+is $\frac12\abs x$.
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:helmholtz-1d}
+$E=\frac12\e^{-\abs x}$ is continuous, so $[E]_0=0$. Its pointwise
+derivative is $\{E'\}=-\frac12\sgn(x)\e^{-\abs x}$, with one-sided limits
+$\frac12$ (from the left) and $-\frac12$ (from the right) at $0$, so
+$[E']_0=-1$; and $\{E''\}=\frac12\e^{-\abs x}$ for $x\ne0$. By
+Corollary~\ref*{book-derivatives:cor:jump-second},
+$E''=\frac12\e^{-\abs x}-\delta$, so $-E''+E=\delta$.
+
+\emph{Uniqueness among bounded functions.} Another fundamental solution is
+$E+h$ with $-h''+h=0$; by Theorem~\ref*{book-operations:thm:constant-coefficients}
+(with $P(D)=D^2-1=(D-1)(D+1)$, whose classical solutions are $a\e^x+b\e^{-x}$),
+$h=a\e^x+b\e^{-x}$. If $E+h$ is bounded, so is $h=(E+h)-E$; letting
+$x\to+\infty$ forces $a=0$ and $x\to-\infty$ forces $b=0$. So $E$ is the
+only bounded fundamental solution.
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:bilaplace}
+\emph{$\Delta\abs x$.} Put $s=\abs x^2+\eps^2$ and $u_\eps=s^{1/2}$. Then
+$\partial_ju_\eps=x_js^{-1/2}$, $\partial_j^2u_\eps=s^{-1/2}-x_j^2s^{-3/2}$,
+and in $\R^3$
+\[
+  \Delta u_\eps=3s^{-1/2}-\abs x^2s^{-3/2}=s^{-3/2}\bigl(3s-\abs x^2\bigr)
+  =\frac{2\abs x^2+3\eps^2}{(\abs x^2+\eps^2)^{3/2}} .
+\]
+For $x\ne0$ this tends to $2\abs x^2/\abs x^3=2/\abs x$, and
+$0\le\Delta u_\eps\le3s/s^{3/2}=3s^{-1/2}\le3/\abs x$, which is locally
+integrable in $\R^3$ (Corollary~\ref*{book-integration:cor:powers}). By
+Proposition~\ref*{book-convergence:prop:functions} (part~4),
+$\Delta u_\eps\to2/\abs x$ in $\Dpr$. Also $\abs{u_\eps-\abs x}\le\eps$ (as
+$\sqrt{a+b}\le\sqrt a+\sqrt b$), so $u_\eps\to\abs x$ uniformly, hence in
+$\Dpr$, and $\Delta u_\eps\to\Delta\abs x$. So $\Delta\abs x=2/\abs x$.
+
+\emph{Fundamental solution of $\Delta^2$.} By
+Theorem~\ref*{book-fundamental-solutions:thm:laplace} with $n=3$,
+$\Delta(1/\abs x)=-4\pi\delta$. Hence $\Delta^2\abs x=\Delta(2/\abs x)=
+-8\pi\delta$, and $E=-\frac{\abs x}{8\pi}$ satisfies $\Delta^2E=\delta$.
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:holomorphic}
+The hypothesis says $\pair{\partial_{\bar z}u}\varphi=-\int u\,
+\partial_{\bar z}\varphi=0$ for every test function (the derivative of
+Definition~\ref*{book-derivatives:def:derivative}, extended by linearity to
+$\partial_{\bar z}=\frac12(\partial_x+\iu\partial_y)$), that is
+$\partial_{\bar z}T_u=0$ in $\Dpr(\Omega)$. By
+Corollary~\ref*{book-fundamental-solutions:cor:weyl} (part~2), $T_u$ is a
+holomorphic function $f$; then $T_u=T_f$, so $u=f$ almost everywhere
+(Proposition~\ref*{book-distributions:prop:lloc}).
+
+% ---------------------------------------------------------------------
+\solution{fundamental-solutions:exr:wave-solution}
+$f$ is continuous with compact support, so $T_f\in\Epr(\R^2)$ and
+$u=E*f$ solves the equation (Proposition~\ref*{book-fundamental-solutions:prop:solve}).
+By Example~\ref*{book-convolution:ex:functions}, $u$ is the function
+\[
+  u(t,x)=\iint E(t-s,x-y)f(s,y)\dd s\dd y
+  =\frac12\iint_{\{t-s>\abs{x-y}\}}f(s,y)\dd s\dd y
+  =\frac12\int_{-\infty}^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\dd y\dd s .
+\]
+The region of integration is $\{(s,y):s<t,\ \abs{y-x}<t-s\}$: the cone with
+vertex $(t,x)$ opening towards the past, bounded by the two characteristic
+lines $y-x=\pm(t-s)$ through $(t,x)$. The value of $u$ at $(t,x)$ depends
+only on the source $f$ in this backward cone (the \emph{domain of
+dependence}), which expresses again that waves travel at speed at most $1$.

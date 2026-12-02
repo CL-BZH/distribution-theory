@@ -1,27 +1,588 @@
-% Chapter 09: Fundamental Solutions -- not written yet
+% Chapter 9: Fundamental Solutions
 \chapter{Fundamental Solutions}
 \label{ch:fundamental-solutions}
-\chaptersubtitle{Solving $P(\partial)u=f$ by convolution with $E$, where $P(\partial)E=\delta$}
+\chaptersubtitle{Solving $P(\partial)u=f$ by convolution with $E$, where
+$P(\partial)E=\delta$}
 
-\begin{chapterplan}
+\begin{chapterintro}
+In \cref{ch:why-distributions} the function $-\abs x/2$, which solves
+$-u''=\delta$, produced the solution of $-u''=f$ for every $f$ by
+superposition: $u=G*f$. A distribution $E$ with $P(\partial)E=\delta$ is
+called a fundamental solution of the differential operator $P(\partial)$,
+and with the convolution of \cref{ch:convolution} the same mechanism works
+for every linear operator with constant coefficients. This chapter computes
+the fundamental solutions of the classical operators: ordinary differential
+operators, the Laplacian in every dimension, the heat operator, the wave
+operator in dimension one, and the Cauchy--Riemann operator. It then shows
+how the singularities of $E$ control those of the solutions: when $E$ is
+smooth away from the origin, every distributional solution of
+$P(\partial)u=f$ with smooth $f$ is smooth. In particular harmonic
+distributions are smooth functions (Weyl's lemma).
+
+You will learn:
 \begin{itemize}
-  \item fundamental solutions and why they solve $P(\partial)u=f$
-  \item ordinary differential operators with constant coefficients
-  \item the Laplacian in $\R^n$: $\frac{1}{2\pi}\ln|x|$ and $c_n|x|^{2-n}$
-  \item the heat operator and the Gaussian kernel
-  \item the wave operator in dimension one; the Cauchy--Riemann operator
-        $\partial_{\bar z}$ and $\frac{1}{\pi z}$
-  \item hypoellipticity; Weyl's lemma: harmonic distributions are smooth
-        functions
-  \item the singular support of a convolution
+  \item what a fundamental solution is and how it solves $P(\partial)u=f$;
+  \item fundamental solutions of ordinary differential operators with
+        constant coefficients;
+  \item the fundamental solutions $\frac1{2\pi}\ln\abs x$ and
+        $-\frac{\abs x^{2-n}}{(n-2)\omega_{n-1}}$ of the Laplacian;
+  \item the fundamental solutions of the heat operator, of the wave
+        operator in dimension one, and of $\partial_{\bar z}$;
+  \item that $\singsupp(S*T)\subset\singsupp S+\singsupp T$;
+  \item hypoellipticity, and Weyl's lemma.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:convergence,ch:operations,ch:support,ch:convolution};
+polar coordinates and the area $\omega_{n-1}$ of the unit sphere
+(\cref{integration:thm:polar,integration:prop:sphere}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Fundamental solutions}
+\label{fundamental-solutions:sec:definition}
+% =====================================================================
+
+A \emph{linear differential operator with constant coefficients} on $\R^n$
+is $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$ with
+$a_\alpha\in\C$. It acts on distributions.
+
+\begin{definition}[Fundamental solution]
+\label{fundamental-solutions:def:fundamental}
+A \emph{fundamental solution} of $P(\partial)$ is a distribution
+$E\in\Dpr(\R^n)$ with $P(\partial)E=\delta$.
+\end{definition}
+
+\begin{proposition}[Solving with a fundamental solution]
+\label{fundamental-solutions:prop:solve}
+Let $E$ be a fundamental solution of $P(\partial)$.
+\begin{enumerate}
+  \item For every $f\in\Epr(\R^n)$, $u=E*f$ solves $P(\partial)u=f$.
+  \item If $u\in\Epr(\R^n)$ and $P(\partial)u=f$, then $u=E*f$. In
+        particular the equation $P(\partial)u=f$ has at most one compactly
+        supported solution.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. By \cref{convolution:thm:rules} (part~4, applied to each term and summed),
+$P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f$.
+
+2. If $u$ has compact support, then $u=u*\delta=u*P(\partial)E=
+(P(\partial)u)*E=f*E$, by the same rules (all convolutions have a
+compactly supported factor).
+\end{proof}
+
+A fundamental solution is not unique: $E+h$ is another one for every $h$ with
+$P(\partial)h=0$. Every non-zero operator with constant coefficients has a
+fundamental solution (the Malgrange--Ehrenpreis theorem; see
+Duistermaat \& Kolk, Chapter~17, for a proof based on the Fourier
+transform). We do not need this general result: we compute the fundamental
+solutions of the operators we use.
+
+% =====================================================================
+\section{Ordinary differential operators}
+\label{fundamental-solutions:sec:ode}
+% =====================================================================
+
+\begin{theorem}[Causal fundamental solution in dimension one]
+\label{fundamental-solutions:thm:ode}
+Let $P(D)=(D-\lambda_1)\cdots(D-\lambda_m)$ with $D=\frac{\dd}{\dd x}$ and
+$\lambda_j\in\C$. Put $E_\lambda=\Heav(x)\e^{\lambda x}$. Then
+\[
+  E=E_{\lambda_1}*E_{\lambda_2}*\cdots*E_{\lambda_m}
+\]
+(convolution in $\Dpr_+$, \cref{convolution:prop:half-line}) is a
+fundamental solution of $P(D)$ supported in $[0,\infty)$, and
+$E=\Heav\,y$ for a function $y\in C^\infty(\R)$ with $P(D)y=0$,
+$y(0)=\dots=y^{(m-2)}(0)=0$ and $y^{(m-1)}(0)=1$.
+\end{theorem}
+
+\begin{proof}
+\emph{First order.} By the jump formula, $E_\lambda'=\lambda\Heav\e^{\lambda
+x}+\delta$, so $(D-\lambda)E_\lambda=\delta$.
+
+\emph{Product.} In $\Dpr_+$, $(D-\lambda)(S*T)=((D-\lambda)S)*T$, by the
+derivative rule of \cref{convolution:prop:half-line} and bilinearity. Hence
+\[
+  P(D)E=\bigl((D-\lambda_1)E_{\lambda_1}\bigr)*\cdots*\bigl((D-\lambda_m)
+  E_{\lambda_m}\bigr)=\delta*\cdots*\delta=\delta,
+\]
+using commutativity to bring each factor $D-\lambda_j$ next to
+$E_{\lambda_j}$.
+
+\emph{Form of $E$.} We show by induction on $m$ that $E=\Heav y$ with
+$y\in C^\infty(\R)$, $P(D)y=0$ on $\R$, $y^{(k)}(0)=0$ for $k\le m-2$ and
+$y^{(m-1)}(0)=1$. For $m=1$, $y=\e^{\lambda_1x}$. Let $m\ge2$, put
+$Q(D)=(D-\lambda_1)\cdots(D-\lambda_{m-1})$, and assume
+$E_{\lambda_1}*\dots*E_{\lambda_{m-1}}=\Heav z$ with $z$ smooth, $Q(D)z=0$,
+$z^{(k)}(0)=0$ for $k\le m-3$ and $z^{(m-2)}(0)=1$. By
+\cref{convolution:ex:functions} (after truncation, as in
+\cref{convolution:exr:beta}), $E=\Heav z*\Heav\e^{\lambda_mx}$ vanishes for
+$x<0$ and, for $x\ge0$,
+\[
+  E(x)=\int_0^xz(s)\e^{\lambda_m(x-s)}\dd s=y(x),\qquad
+  y(x)=\e^{\lambda_mx}\int_0^xz(s)\e^{-\lambda_ms}\dd s\quad(x\in\R).
+\]
+The function $y$ is smooth on $\R$, $y(0)=0$, and by the fundamental theorem
+of calculus $y'=\lambda_my+z$, that is $(D-\lambda_m)y=z$ on $\R$. Hence
+$P(D)y=Q(D)(D-\lambda_m)y=Q(D)z=0$ (the factors commute). Differentiating
+$y'=\lambda_my+z$ gives $y^{(k)}=\lambda_my^{(k-1)}+z^{(k-1)}$ for $k\ge1$,
+so, by induction on $k$, $y^{(k)}(0)=0$ for $k\le m-2$ and
+$y^{(m-1)}(0)=\lambda_m\cdot0+z^{(m-2)}(0)=1$.
+\end{proof}
+
+\begin{example}
+\label{fundamental-solutions:ex:oscillator}
+For $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$: the
+function $y$ with $y''+\omega^2y=0$, $y(0)=0$, $y'(0)=1$ is
+$y=\sin(\omega x)/\omega$, so $E=\Heav(x)\sin(\omega x)/\omega$. This is
+the motion of an oscillator at rest that receives a unit impulse at time
+$0$; for $\omega=1$ it is \cref{derivatives:exr:hsin}.
+\end{example}
+
+% =====================================================================
+\section{The Laplacian}
+\label{fundamental-solutions:sec:laplace}
+% =====================================================================
+
+$\Delta=\partial_1^2+\dots+\partial_n^2$. In dimension one, $\Delta=D^2$ and
+$\frac12\abs x$ is a fundamental solution ($\abs x''=2\delta$,
+\cref{derivatives:prop:basic}); the causal one of
+\cref{fundamental-solutions:thm:ode} is $x_+$. In higher dimensions we
+compute $\Delta$ of a regularised version of the candidate and pass to the
+limit.
+
+\begin{lemma}[Two radial integrals]
+\label{fundamental-solutions:lem:integrals}
+For $n\ge1$, $\displaystyle\int_{\R^n}(1+\abs y^2)^{-(n+2)/2}\dd y=
+\frac{\omega_{n-1}}n$.
+\end{lemma}
+
+\begin{proof}
+By polar coordinates (\cref{integration:thm:polar}) the integral is
+$\omega_{n-1}\int_0^\infty r^{n-1}(1+r^2)^{-(n+2)/2}\dd r$. The function
+$F(r)=r^n(1+r^2)^{-n/2}$ has derivative
+\[
+  F'(r)=nr^{n-1}(1+r^2)^{-n/2}-nr^{n+1}(1+r^2)^{-n/2-1}
+  =nr^{n-1}(1+r^2)^{-(n+2)/2}\bigl((1+r^2)-r^2\bigr),
+\]
+so the integral in $r$ is $\frac1n\bigl(\lim_{r\to\infty}F(r)-F(0)\bigr)=
+\frac1n(1-0)$.
+\end{proof}
+
+\begin{theorem}[Fundamental solution of the Laplacian]
+\label{fundamental-solutions:thm:laplace}
+In $\Dpr(\R^n)$,
+\[
+  \Delta\ln\abs x=2\pi\,\delta\quad(n=2),\qquad
+  \Delta\abs x^{2-n}=-(n-2)\,\omega_{n-1}\,\delta\quad(n\ge3).
+\]
+So $E_2=\frac1{2\pi}\ln\abs x$ and $E_n=-\dfrac{\abs x^{2-n}}{(n-2)
+\omega_{n-1}}$ ($n\ge3$) are fundamental solutions of $\Delta$. For $n=3$,
+$E_3=-\dfrac1{4\pi\abs x}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$n\ge3$.} For $\eps>0$ put $s=\abs x^2+\eps^2$, $a=\frac{n-2}2$ and
+$u_\eps=s^{-a}$, a smooth function. Since $\partial_js=2x_j$,
+\[
+  \partial_ju_\eps=-2a\,x_js^{-a-1},\qquad
+  \partial_j^2u_\eps=-2a\,s^{-a-1}+4a(a+1)x_j^2s^{-a-2},
+\]
+and summing over $j$ with $\abs x^2=s-\eps^2$,
+\[
+  \Delta u_\eps=s^{-a-2}\bigl(-2an\,s+4a(a+1)(s-\eps^2)\bigr)
+  =s^{-a-2}\bigl(2a(2a+2-n)s-4a(a+1)\eps^2\bigr).
+\]
+As $2a+2-n=0$ and $4a(a+1)=(n-2)n$, $\Delta u_\eps=-(n-2)n\,\eps^2
+(\abs x^2+\eps^2)^{-(n+2)/2}$. Put $g(y)=\frac n{\omega_{n-1}}(1+\abs y^2)^{
+-(n+2)/2}$, which has integral $1$ by \cref{fundamental-solutions:lem:integrals},
+and $g_\eps(x)=\eps^{-n}g(x/\eps)$. Then
+$\eps^2(\abs x^2+\eps^2)^{-(n+2)/2}=\eps^{-n}(1+\abs{x/\eps}^2)^{-(n+2)/2}=
+\frac{\omega_{n-1}}ng_\eps(x)$, so
+\[
+  \Delta u_\eps=-(n-2)\,\omega_{n-1}\,g_\eps\longrightarrow-(n-2)\,
+  \omega_{n-1}\,\delta
+\]
+by \cref{convergence:thm:approx-identity}. On the other hand,
+$0<u_\eps(x)\le\abs x^{2-n}$ and $u_\eps(x)\to\abs x^{2-n}$ for $x\ne0$, and
+$\abs x^{2-n}$ is locally integrable ($2-n>-n$,
+\cref{integration:cor:powers}); by \cref{convergence:prop:functions}
+(part~4), $u_\eps\to\abs x^{2-n}$ in $\Dpr$, and by
+\cref{convergence:prop:derivatives} $\Delta u_\eps\to\Delta\abs x^{2-n}$.
+(The classical $\Delta u_\eps$ is the distributional one, by
+\cref{derivatives:prop:consistency}.) Comparing the two limits gives the
+formula.
+
+\emph{$n=2$.} Put $u_\eps=\frac12\ln(\abs x^2+\eps^2)=\frac12\ln s$. Then
+$\partial_ju_\eps=x_j/s$, $\partial_j^2u_\eps=1/s-2x_j^2/s^2$, and
+$\Delta u_\eps=2/s-2\abs x^2/s^2=2\eps^2/s^2$. With
+$g(y)=\frac1\pi(1+\abs y^2)^{-2}$, which has integral $1$ by
+\cref{fundamental-solutions:lem:integrals} ($n=2$, $\omega_1=2\pi$:
+$\int(1+\abs y^2)^{-2}=\pi$), we get $2\eps^2s^{-2}=2\pi g_\eps$, so
+$\Delta u_\eps\to2\pi\delta$. For $\abs x\le R$ and $\eps\le1$,
+$\ln\abs x\le u_\eps\le\frac12\ln(R^2+1)$, so $\abs{u_\eps}\le\abs{\ln\abs x}
++\frac12\ln(R^2+1)$, locally integrable (\cref{distributions:exr:log}); and
+$u_\eps\to\ln\abs x$ for $x\ne0$. As before, $\Delta\ln\abs x=2\pi\delta$.
+
+For $n=3$, $\omega_2=4\pi$ (\cref{integration:prop:sphere}) and
+$(n-2)\omega_{n-1}=4\pi$.
+\end{proof}
+
+\begin{intuition}
+Away from $0$, $\abs x^{2-n}$ and $\ln\abs x$ are harmonic (the computation
+with $\eps=0$ gives $\Delta=0$ there). All of their Laplacian is
+concentrated at $0$, with total mass $-(n-2)\omega_{n-1}$ or $2\pi$; this
+is the flux of the gradient field $\nabla\abs x^{2-n}=(2-n)x\abs x^{-n}$
+through any sphere around the origin. The physical meaning: $-E_3$ is the
+potential of a unit point charge, $\frac1{4\pi\abs x}$, and Gauss's law says
+that the flux of its field through a sphere is the enclosed charge.
+\end{intuition}
+
+\begin{corollary}[Poisson's equation]
+\label{fundamental-solutions:cor:poisson}
+Let $n\ge2$ and $f\in L^1(\R^n)$ vanish outside a compact set. Then
+$u=E_n*f$, that is $u(x)=\int E_n(x-y)f(y)\dd y$, is locally integrable and
+solves $\Delta u=f$ in $\Dpr(\R^n)$.
+\end{corollary}
+
+\begin{proof}
+By \cref{convolution:ex:functions} $E_n*T_f$ is the locally integrable
+function $E_n*f$, and by \cref{fundamental-solutions:prop:solve} it solves
+$\Delta u=f$.
+\end{proof}
+
+% =====================================================================
+\section{The heat operator}
+\label{fundamental-solutions:sec:heat}
+% =====================================================================
+
+On $\R^{1+n}$ with variables $(t,x)$, the heat operator is $\partial_t-
+\Delta_x$, where $\Delta_x$ acts on $x$. Recall the heat kernel
+$G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$ of \cref{convergence:ex:heat}.
+
+\begin{theorem}[Fundamental solution of the heat operator]
+\label{fundamental-solutions:thm:heat}
+The function $E(t,x)=\Heav(t)\,G_t(x)$ (equal to $0$ for $t\le0$) is locally
+integrable on $\R^{1+n}$ and $(\partial_t-\Delta_x)E=\delta$.
+\end{theorem}
+
+\begin{proof}
+\emph{Local integrability.} $E\ge0$ is measurable, and by Tonelli,
+for $T>0$, $\int_0^T\int G_t(x)\dd x\dd t=T$ (each $G_t$ has integral $1$).
+
+\emph{$G$ solves the heat equation for $t>0$.} Write $G=G_t(x)$. Then
+$\partial_tG=G\bigl(-\frac n{2t}+\frac{\abs x^2}{4t^2}\bigr)$,
+$\partial_{x_j}G=-\frac{x_j}{2t}G$, $\partial_{x_j}^2G=\bigl(\frac{x_j^2}
+{4t^2}-\frac1{2t}\bigr)G$, so $\Delta_xG=\bigl(\frac{\abs x^2}{4t^2}-
+\frac n{2t}\bigr)G=\partial_tG$.
+
+\emph{The computation.} Let $\varphi$ be a test function on $\R^{1+n}$.
+By definition and dominated convergence (in $t$),
+\[
+  \pair{(\partial_t-\Delta_x)E}\varphi=\int_0^\infty\!\!\int G\,(-\partial_t
+  \varphi-\Delta_x\varphi)\dd x\dd t=\lim_{\eps\to0^+}\int_\eps^\infty\!\!
+  \int G\,(-\partial_t\varphi-\Delta_x\varphi)\dd x\dd t .
+\]
+For fixed $t\ge\eps$, $G_t$ is smooth and $\varphi(t,\cdot)$ has compact
+support, so integrating by parts twice in $x$
+(\cref{derivatives:lem:ibp}) gives $\int G\Delta_x\varphi\dd x=\int
+\Delta_xG\,\varphi\dd x$. For fixed $x$, integrating by parts in $t$ on
+$[\eps,\infty)$ ($\varphi$ vanishes for large $t$) gives
+$-\int_\eps^\infty G\partial_t\varphi\dd t=G_\eps(x)\varphi(\eps,x)+
+\int_\eps^\infty\partial_tG\,\varphi\dd t$. All integrands are continuous
+and bounded with compact support in $t\ge\eps$, so Fubini applies, and
+\[
+  \int_\eps^\infty\!\!\int G\,(-\partial_t\varphi-\Delta_x\varphi)
+  =\int G_\eps(x)\varphi(\eps,x)\dd x+\int_\eps^\infty\!\!\int(\partial_tG
+  -\Delta_xG)\varphi=\int G_\eps(x)\varphi(\eps,x)\dd x .
+\]
+Finally, $\abs{\int G_\eps(x)(\varphi(\eps,x)-\varphi(0,x))\dd x}\le
+\sup_x\abs{\varphi(\eps,x)-\varphi(0,x)}\to0$ (as $\int G_\eps=1$), and
+$\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ by
+\cref{convergence:ex:heat}. So the limit is $\varphi(0,0)$.
+\end{proof}
+
+% =====================================================================
+\section{The wave operator in dimension one}
+\label{fundamental-solutions:sec:wave}
+% =====================================================================
+
+\begin{theorem}[Fundamental solution of the wave operator]
+\label{fundamental-solutions:thm:wave}
+On $\R^2$ with variables $(t,x)$, the function $E(t,x)=\frac12\Heav(t-
+\abs x)$, equal to $\frac12$ in the forward cone $\{t>\abs x\}$ and $0$
+elsewhere, satisfies $(\partial_t^2-\partial_x^2)E=\delta$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ be a test function and change variables by $\xi=t+x$,
+$\eta=t-x$, that is $t=\frac{\xi+\eta}2$, $x=\frac{\xi-\eta}2$; the
+Jacobian determinant of $(\xi,\eta)\mapsto(t,x)$ has absolute value
+$\frac12$. Put $\tilde\varphi(\xi,\eta)=\varphi(t,x)$. By the chain rule,
+$\partial_\xi=\frac12(\partial_t+\partial_x)$, $\partial_\eta=\frac12
+(\partial_t-\partial_x)$, so $\partial_\xi\partial_\eta\tilde\varphi=\frac14
+(\partial_t^2-\partial_x^2)\varphi$. The cone $t>\abs x$ is the quadrant
+$\xi>0$, $\eta>0$. Hence
+\[
+  \pair{(\partial_t^2-\partial_x^2)E}\varphi
+  =\frac12\iint_{t>\abs x}(\partial_t^2-\partial_x^2)\varphi\dd x\dd t
+  =\frac12\iint_{\xi,\eta>0}4\,\partial_\xi\partial_\eta\tilde\varphi\,
+  \frac12\dd\xi\dd\eta=\iint_{\xi,\eta>0}\partial_\xi\partial_\eta
+  \tilde\varphi\dd\xi\dd\eta,
+\]
+which is $\tilde\varphi(0,0)=\varphi(0,0)$ by the computation of
+\cref{derivatives:exr:quadrant}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \fill[bookaccent!15] (0,0) -- (2.4,2.4) -- (-2.4,2.4) -- cycle;
+  \draw[-{Stealth}] (-2.7,0) -- (2.8,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,2.8) node[above] {$t$};
+  \draw[thick, bookpitfall] (0,0) -- (2.4,2.4) node[right, font=\small]
+    {$x=t$};
+  \draw[thick, bookpitfall] (0,0) -- (-2.4,2.4) node[left, font=\small]
+    {$x=-t$};
+  \node[font=\small] at (0.05,1.6) {$E=\tfrac12$};
+  \node[font=\small] at (1.9,0.6) {$E=0$};
+  \node[font=\small] at (-1.9,0.6) {$E=0$};
+\end{tikzpicture}
+\caption{The fundamental solution $E=\frac12\Heav(t-\abs x)$ of the wave
+operator $\partial_t^2-\partial_x^2$ (\cref{fundamental-solutions:thm:wave}).
+It equals $\frac12$ in the shaded forward cone and jumps across the two
+characteristic lines $x=\pm t$: a disturbance at the origin at time $0$ is
+felt at the point $x$ from time $\abs x$ on (finite speed of
+propagation, speed $1$). Its singular support is the whole boundary of the
+cone, not just the origin.}
+\label{fundamental-solutions:fig:wave}
+\end{figure}
+
+% =====================================================================
+\section{The Cauchy--Riemann operator}
+\label{fundamental-solutions:sec:cauchy-riemann}
+% =====================================================================
+
+Identify $\R^2$ with $\C$ by $z=x+\iu y$, and put
+$\partial_{\bar z}=\frac12(\partial_x+\iu\partial_y)$,
+$\partial_z=\frac12(\partial_x-\iu\partial_y)$. A $C^1$ function $f$ is
+holomorphic exactly when $\partial_{\bar z}f=0$ (the Cauchy--Riemann
+equations). For smooth functions, $\partial_{\bar z}$ satisfies the product
+and quotient rules (it is a combination of derivations), and
+$\partial_{\bar z}z=0$, $\partial_{\bar z}\bar z=1$.
+
+\begin{theorem}[Fundamental solution of $\partial_{\bar z}$]
+\label{fundamental-solutions:thm:cauchy-riemann}
+The function $\frac1{\pi z}$ is locally integrable on $\R^2$ and
+$\partial_{\bar z}\frac1{\pi z}=\delta$.
+\end{theorem}
+
+\begin{proof}
+For $\eps>0$ put $E_\eps=\frac{\bar z}{\pi(\abs z^2+\eps^2)}=\frac{\bar z}
+{\pi(z\bar z+\eps^2)}$, a smooth function. By the quotient rule,
+\[
+  \partial_{\bar z}E_\eps=\frac1\pi\,\frac{(z\bar z+\eps^2)\cdot1-\bar z
+  \cdot z}{(z\bar z+\eps^2)^2}=\frac1\pi\,\frac{\eps^2}{(\abs z^2+\eps^2)^2}
+  =g_\eps,\qquad g(w)=\frac1\pi\,\frac1{(1+\abs w^2)^2},
+\]
+with $g_\eps(z)=\eps^{-2}g(z/\eps)$; $\int g=1$ by
+\cref{fundamental-solutions:lem:integrals}. So $\partial_{\bar z}E_\eps\to
+\delta$. Moreover $\abs{E_\eps}=\frac{\abs z}{\pi(\abs z^2+\eps^2)}\le
+\frac1{\pi\abs z}$, which is locally integrable on $\R^2$
+(\cref{integration:cor:powers}, $-1>-2$), and $E_\eps\to\frac{\bar z}
+{\pi\abs z^2}=\frac1{\pi z}$ for $z\ne0$. By
+\cref{convergence:prop:functions,convergence:prop:derivatives},
+$\partial_{\bar z}\frac1{\pi z}=\lim\partial_{\bar z}E_\eps=\delta$.
+\end{proof}
+
+For $f$ a test function, $u=\frac1{\pi z}*f$ solves $\partial_{\bar z}u=f$;
+this is the Cauchy--Pompeiu formula of complex analysis.
+
+% =====================================================================
+\section{Singularities of solutions}
+\label{fundamental-solutions:sec:hypoellipticity}
+% =====================================================================
+
+\begin{theorem}[Singular support of a convolution]
+\label{fundamental-solutions:thm:singsupp}
+Let $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$. Then
+\[
+  \singsupp(S*T)\subset\singsupp S+\singsupp T .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $A=\singsupp S$ (closed) and $B=\singsupp T$ (compact), and let
+$x_0\notin A+B$. The set $A+B$ is closed (proof of
+\cref{test-functions:prop:conv-smooth}), so there is $d>0$ with
+$B(x_0,d)\cap(A+B)=\emptyset$. Let $A_r$, $B_r$ denote the sets of points
+within distance $r$ of $A$, $B$, and $r=d/4$. Choose $\theta\in
+\Cc^\infty(\R^n)$ equal to $1$ near $B$ and supported in $B_r$
+(\cref{test-functions:prop:cutoff}), and $\psi\in C^\infty(\R^n)$ equal to
+$1$ near $A$ and vanishing outside $A_r$ (the function
+$\ind_{A_{r/2}}*\rho_{r/4}$ works, by \cref{test-functions:prop:conv-smooth},
+as in the proof of \cref{test-functions:prop:cutoff}). Decompose
+\[
+  S*T=S*\bigl((1-\theta)T\bigr)+\bigl((1-\psi)S\bigr)*(\theta T)
+  +(\psi S)*(\theta T).
+\]
+\emph{First term.} $(1-\theta)T$ vanishes near $B$ and is smooth away from
+$B$, so it is a smooth function; it has compact support, so it is a test
+function, and $S*((1-\theta)T)$ is smooth by \cref{convolution:thm:test}.
+
+\emph{Second term.} $(1-\psi)S$ vanishes near $A$ and is smooth away from
+$A$: it is a smooth function $h$. Then $(h*\theta T)(x)=\pair{(\theta T)_y}
+{h(x-y)}$ (\cref{convolution:def:two}, with the extension of
+\cref{support:def:compact}), and this is smooth in $x$ by
+\cref{convolution:thm:diff-bracket} applied to $(y,x)\mapsto\chi(y)h(x-y)$,
+with $\chi$ a cut-off equal to $1$ near $\supp T$. (That this smooth function
+is the distribution $h*(\theta T)$ of \cref{convolution:def:two} follows by
+integrating under the bracket, \cref{convolution:thm:int-bracket}: both
+$\int\pair{(\theta T)_y}{h(x-y)}\varphi(x)\dd x$ and $\pair h{(\theta T)
+\check{}*\varphi}=\int h(x)\pair{(\theta T)_y}{\varphi(x+y)}\dd x$ equal
+$\pair{(\theta T)_y}{\int h(x-y)\varphi(x)\dd x}$.)
+
+\emph{Third term.} By \cref{convolution:thm:rules} (part~5) its support lies
+in $A_r+B_r$, which does not meet $B(x_0,d/2)$: if $a'+b'$ with
+$a'\in A_r$, $b'\in B_r$ were within $d/2$ of $x_0$, there would be $a\in A$,
+$b\in B$ with $\abs{(a+b)-x_0}<d/2+2r=d$, a contradiction.
+
+So $S*T$ is smooth on $B(x_0,d/2)$, and $x_0\notin\singsupp(S*T)$.
+\end{proof}
+
+\begin{definition}[Hypoelliptic operator]
+\label{fundamental-solutions:def:hypoelliptic}
+$P(\partial)$ is \emph{hypoelliptic} if for every open $\Omega$ and every
+$u\in\Dpr(\Omega)$, $\singsupp u=\singsupp P(\partial)u$.
+\end{definition}
+
+The inclusion $\singsupp P(\partial)u\subset\singsupp u$ always holds (on an
+open set where $u$ is smooth, so is $P(\partial)u$). Hypoellipticity is the
+converse: wherever $P(\partial)u$ is smooth, so is $u$.
+
+\begin{theorem}[Fundamental solutions smooth away from $0$]
+\label{fundamental-solutions:thm:hypoelliptic}
+If $P(\partial)$ has a fundamental solution $E$ with $\singsupp E=\{0\}$,
+then $P(\partial)$ is hypoelliptic.
+\end{theorem}
+
+\begin{proof}
+Let $u\in\Dpr(\Omega)$ and $x_0\in\Omega\setminus\singsupp P(\partial)u$:
+$P(\partial)u$ is smooth on a ball $V=B(x_0,2r)\subset\Omega$. Let
+$\chi\in\Cc^\infty(V)$ be equal to $1$ on $B(x_0,r)$; then $\chi u\in
+\Epr(\R^n)$ (extended by $0$). By Leibniz's rule,
+$P(\partial)(\chi u)=\chi P(\partial)u+w$, where $w$ is a sum of terms
+$(\partial^\beta\chi)\,\partial^\gamma u$ with $\abs\beta\ge1$, which vanish
+on $B(x_0,r)$. So $g=P(\partial)(\chi u)$ is in $\Epr(\R^n)$ and smooth on
+$B(x_0,r)$: $\singsupp g\cap B(x_0,r)=\emptyset$. By
+\cref{fundamental-solutions:prop:solve} (part~2), $\chi u=E*g$, and by
+\cref{fundamental-solutions:thm:singsupp}, $\singsupp(\chi u)\subset
+\{0\}+\singsupp g$, which does not meet $B(x_0,r)$. Since $u=\chi u$ on
+$B(x_0,r)$, $u$ is smooth near $x_0$.
+\end{proof}
+
+\begin{corollary}[Weyl's lemma, and two more]
+\label{fundamental-solutions:cor:weyl}
+The Laplacian, the heat operator and the Cauchy--Riemann operator are
+hypoelliptic. In particular:
+\begin{enumerate}
+  \item (Weyl's lemma) every $u\in\Dpr(\Omega)$ with $\Delta u=0$ is a
+        $C^\infty$ harmonic function;
+  \item every $u\in\Dpr(\Omega)$, $\Omega\subset\C$, with
+        $\partial_{\bar z}u=0$ is a holomorphic function.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The fundamental solutions found above are smooth away from the origin:
+$\ln\abs x$, $\abs x^{2-n}$, $\frac1{\pi z}$ obviously; $\Heav(t)G_t(x)$
+because for $(t,x)\ne(0,0)$ either $t>0$ (where it is smooth), or $t<0$
+(where it is $0$), or $t=0$ and $x\ne0$, near which all its derivatives
+tend to $0$ as $t\to0^+$ (each is a polynomial in $1/t$, $x$ times
+$\e^{-\abs x^2/(4t)}$, and $\abs x$ stays away from $0$), so that it is
+smooth across $t=0$ by the argument of \cref{test-functions:prop:h}. Their
+singular support is $\{0\}$ (it is not empty, since $P(\partial)E=\delta$
+is not smooth at $0$). Apply \cref{fundamental-solutions:thm:hypoelliptic}.
+For~1 and~2: $\singsupp u=\singsupp0=\emptyset$, so $u$ is a smooth
+function, and it satisfies the equation classically.
+\end{proof}
+
+\begin{pitfall}[The wave operator is not hypoelliptic]
+$u(t,x)=\Heav(x-t)$ satisfies $(\partial_t^2-\partial_x^2)u=0$
+(\cref{why-distributions:exr:wave}) but is not smooth across the line
+$x=t$. Correspondingly, the fundamental solution of
+\cref{fundamental-solutions:thm:wave} is singular on the whole boundary of
+the cone. Singularities of solutions of the wave equation travel along
+characteristic lines; they are not smoothed out.
+\end{pitfall}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 2.5, 5.1 \\
-Duistermaat \& Kolk & 12, 13 \\
-Bony & 8 \\
-Other sources & G 7--8; H 6.C, 7.E; W 2.4.1
+Strichartz & \S2.5, \S5.1 \\
+Duistermaat \& Kolk & Chapters~12, 13 \\
+Bony & Chapter~8 \\
+Other sources & Golse, Chapters~7--8; Hulin \S6.C, \S7.E; Warnick \S2.4.1
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $P(\partial)E=\delta$; then $u=E*f$ solves $P(\partial)u=f$ for
+        $f\in\Epr$, and it is the only compactly supported solution.
+  \item $P(D)=\prod(D-\lambda_j)$: $E=\Heav y$, with $y$ the solution of
+        $P(D)y=0$ with $y^{(m-1)}(0)=1$ and lower derivatives $0$.
+  \item $\Delta\ln\abs x=2\pi\delta$ ($n=2$), $\Delta\abs x^{2-n}=
+        -(n-2)\omega_{n-1}\delta$ ($n\ge3$).
+  \item Heat: $\Heav(t)(4\pi t)^{-n/2}\e^{-\abs x^2/4t}$; wave (1D):
+        $\frac12\Heav(t-\abs x)$; Cauchy--Riemann: $\frac1{\pi z}$.
+  \item $\singsupp(S*T)\subset\singsupp S+\singsupp T$; a fundamental
+        solution smooth away from $0$ makes the operator hypoelliptic:
+        harmonic and holomorphic distributions are smooth.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:double-root}
+Find the causal fundamental solution of $(D-1)^2=D^2-2D+1$ on $\R$, and
+check it with the jump formula.
+\end{exercise}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:all-derivative}
+Find all fundamental solutions of $D=\frac{\dd}{\dd x}$ on $\R$, and all
+fundamental solutions of $D^2$.
+\end{exercise}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:helmholtz-1d}
+Show, using \cref{derivatives:cor:jump-second}, that $\frac12\e^{-\abs x}$
+is a fundamental solution of $-D^2+1$ (compare
+\cref{why-distributions:exr:helmholtz}), and that it is the only one that
+is a bounded function.
+\end{exercise}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:bilaplace}
+In $\R^3$, show that $\Delta\abs x=2/\abs x$ in $\Dpr(\R^3)$, and deduce
+a fundamental solution of $\Delta^2=\Delta\Delta$.
+\hint{regularise with $(\abs x^2+\eps^2)^{1/2}$.}
+\end{exercise}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:holomorphic}
+Let $\Omega\subset\C$ be open and $u\in\Lloc(\Omega)$ with
+$\int_\Omega u\,\partial_{\bar z}\varphi\dd x\dd y=0$ for every test function
+$\varphi$. Show that $u$ coincides almost everywhere with a holomorphic
+function.
+\end{exercise}
+
+\begin{exercise}
+\label{fundamental-solutions:exr:wave-solution}
+Let $f\in\Cc(\R^2)$. Using \cref{fundamental-solutions:thm:wave}, write the
+solution $u=E*f$ of $\partial_t^2u-\partial_x^2u=f$ as an integral of $f$
+over a region of the $(s,y)$ plane, and describe that region (the
+\emph{backward cone} of $(t,x)$).
+\end{exercise}

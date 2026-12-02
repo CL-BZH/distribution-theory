@@ -58,7 +58,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 
 7. Localisation and Support *(drafted)*
 8. Tensor Products and Convolution *(drafted)*
-9. Fundamental Solutions
+9. Fundamental Solutions *(drafted)*
 10. Jump Formulas and Green's Formula
 
 **Part III — Fourier Analysis**
