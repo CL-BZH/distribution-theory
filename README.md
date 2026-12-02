@@ -63,7 +63,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 
 **Part III — Fourier Analysis**
 
-11. The Fourier Transform of Functions
+11. The Fourier Transform of Functions *(drafted)*
 12. Tempered Distributions
 13. Compact Support and the Paley–Wiener Theorems
 14. Periodic Distributions and Fourier Series

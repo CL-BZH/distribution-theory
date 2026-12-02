@@ -1,0 +1,102 @@
+% Solutions to the exercises of Chapter 11 (The Fourier Transform of
+% Functions)
+\solchapter{ch:fourier-schwartz}{The Fourier Transform of Functions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:cauchy}
+By Example~\ref*{book-fourier-schwartz:ex:three} with $a=1$,
+$f(x)=\e^{-\abs x}$ has $\hat f(\xi)=\frac2{1+\xi^2}$, which is integrable.
+$f$ is continuous and integrable, so by
+Theorem~\ref*{book-fourier-schwartz:thm:inversion}, for every $x$,
+\[
+  \e^{-\abs x}=\frac1{2\pi}\int_\R\frac{2}{1+\xi^2}\e^{\iu x\xi}\dd\xi,
+  \qquad\text{that is}\qquad
+  \int_\R\frac{\e^{\iu x\xi}}{1+\xi^2}\dd\xi=\pi\e^{-\abs x}.
+\]
+Replacing $x$ by $-x$ (the right side is even) gives
+$\Four\bigl(\frac1{1+\xi^2}\bigr)(x)=\int\frac{\e^{-\iu x\xi}}{1+\xi^2}
+\dd\xi=\pi\e^{-\abs x}$; renaming the variables, $\Four\bigl(\frac1{1+x^2}
+\bigr)(\xi)=\pi\e^{-\abs\xi}$.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:sinc}
+\emph{Not integrable.} On $[k\pi,(k+1)\pi]$, $k\ge1$,
+$\abs{\sin\xi}/\xi\ge\abs{\sin\xi}/((k+1)\pi)$, and $\int_{k\pi}^{(k+1)\pi}
+\abs{\sin\xi}\dd\xi=2$. So $\int_\pi^{(N+1)\pi}\frac{\abs{\sin\xi}}\xi\dd\xi
+\ge\sum_{k=1}^N\frac2{(k+1)\pi}\to\infty$ (harmonic series).
+
+\emph{The improper integral exists.} The integrand is even and continuous
+(with value $1$ at $0$), so it suffices to show that $\int_1^R\frac{\sin\xi}
+\xi\dd\xi$ has a limit. Integrating by parts,
+$\int_1^R\frac{\sin\xi}\xi\dd\xi=\Bigl[-\frac{\cos\xi}\xi\Bigr]_1^R
+-\int_1^R\frac{\cos\xi}{\xi^2}\dd\xi$; as $R\to\infty$ the bracket tends to
+$\cos1$ and the last integral converges absolutely ($\abs{\cos\xi}/\xi^2\le
+1/\xi^2$).
+
+\emph{No contradiction.} The inversion theorem assumes $\hat f\in L^1$. For
+$f=\ind_{[-1,1]}$, $\hat f(\xi)=2\sin\xi/\xi$ is not integrable; consistently,
+$f$ is not continuous, while a function with integrable transform is
+continuous (it equals a.e.\ the continuous function given by the inversion
+integral). The transform of $\ind_{[-1,1]}$ is in $L^2$, and inversion holds
+in the $L^2$ sense of Theorem~\ref*{book-fourier-schwartz:thm:plancherel}.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:radial}
+Let $R$ be orthogonal: $R^\top R=I$, so $\abs{\det R}=1$ and
+$R^{-\top}=R$. By part~3 of Proposition~\ref*{book-fourier-schwartz:prop:l1},
+$\widehat{f\circ R}(\xi)=\hat f(R\xi)$. Since $f\circ R=f$,
+$\hat f(R\xi)=\hat f(\xi)$ for every $\xi$ and every rotation $R$: $\hat f$
+is radial.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:equality}
+In the proof of Theorem~\ref*{book-fourier-schwartz:thm:heisenberg} the only
+inequality is the Cauchy--Schwarz inequality
+$\abs{\int x\bar ff'}\le\norm{xf}_2\norm{f'}_2$ (together with
+$\abs{\operatorname{Re}z}\le\abs z$). For $f=\e^{-ax^2}$, real,
+$f'=-2axf$, so $f'$ is a negative multiple of $xf$: then
+$\int xff'=-2a\norm{xf}_2^2$ is real and negative, and
+$\abs{\int xff'}=2a\norm{xf}_2^2=\norm{xf}_2\norm{f'}_2$. Both inequalities
+are equalities, and so is Heisenberg's.
+
+\emph{Check by computation.} With $\int x^2\e^{-bx^2}\dd x=\frac1{2b}
+\sqrt{\pi/b}$ (differentiate $\int\e^{-bx^2}=\sqrt{\pi/b}$ in $b$) and
+$\hat f(\xi)=\sqrt{\pi/a}\,\e^{-\xi^2/(4a)}$:
+$\norm f_2^2=\sqrt{\pi/(2a)}$, $\norm{xf}_2^2=\frac1{4a}\sqrt{\pi/(2a)}$,
+$\norm{\xi\hat f}_2^2=\frac\pi a\cdot a\sqrt{2\pi a}=\pi\sqrt{2\pi a}$. The
+product $\norm{xf}^2\norm{\xi\hat f}^2=\frac{\pi}{4a}\sqrt{\pi/(2a)}\sqrt{2
+\pi a}=\frac{\pi^2}{4a}$, and $\frac\pi2\norm f_2^4=\frac\pi2\cdot\frac\pi{2a}
+=\frac{\pi^2}{4a}$.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:not-schwartz}
+$f$ is a composition and product of smooth functions, so it is smooth, and
+$\abs{f(x)}\le\e^{-x^2}$, which decreases faster than every power. But
+\[
+  f'(x)=-2x\e^{-x^2}\sin\bigl(\e^{x^2}\bigr)+\e^{-x^2}\cos\bigl(\e^{x^2}\bigr)
+  \cdot2x\e^{x^2}=-2x\e^{-x^2}\sin\bigl(\e^{x^2}\bigr)+2x\cos\bigl(\e^{x^2}
+  \bigr).
+\]
+The first term tends to $0$, while the second takes the value $2x$ at the
+points where $\e^{x^2}=2\pi k$, that is $x_k=\sqrt{\ln(2\pi k)}\to\infty$.
+So $f'$ is unbounded, and $f\notin\Ssp(\R)$.
+
+% ---------------------------------------------------------------------
+\solution{fourier-schwartz:exr:convention}
+By definition $\Four_{2\pi}\varphi(\xi)=\Four\varphi(2\pi\xi)$.
+\begin{itemize}
+  \item By Proposition~\ref*{book-fourier-schwartz:prop:gaussian} with
+        $a=\pi$, $\Four(\e^{-\pi\abs x^2})(\eta)=\e^{-\abs\eta^2/(4\pi)}$;
+        at $\eta=2\pi\xi$ this is $\e^{-4\pi^2\abs\xi^2/(4\pi)}=
+        \e^{-\pi\abs\xi^2}$.
+  \item $\Four(\partial_j\varphi)(\eta)=\iu\eta_j\Four\varphi(\eta)$
+        (Theorem~\ref*{book-fourier-schwartz:thm:schwartz}); at
+        $\eta=2\pi\xi$: $\Four_{2\pi}(\partial_j\varphi)(\xi)=2\pi\iu\xi_j
+        \Four_{2\pi}\varphi(\xi)$.
+  \item By the change of variables $\eta=2\pi\xi$, $\dd\eta=(2\pi)^n\dd\xi$,
+        and Plancherel,
+        $\norm{\Four_{2\pi}\varphi}_2^2=\int\abs{\Four\varphi(2\pi\xi)}^2
+        \dd\xi=(2\pi)^{-n}\norm{\Four\varphi}_2^2=\norm\varphi_2^2$.
+\end{itemize}

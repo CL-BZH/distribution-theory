@@ -1,27 +1,593 @@
-% Chapter 11: The Fourier Transform of Functions -- not written yet
+% Chapter 11: The Fourier Transform of Functions
 \chapter{The Fourier Transform of Functions}
 \label{ch:fourier-schwartz}
 \chaptersubtitle{From $L^1$ to the Schwartz space and to $L^2$}
 
-\begin{chapterplan}
+\begin{chapterintro}
+The Fourier transform decomposes a function into oscillations
+$\e^{\iu x\cdot\xi}$ of all frequencies $\xi$. It turns derivatives into
+multiplications by $\iu\xi_j$ and convolutions into products, which is why
+it solves linear equations with constant coefficients. This chapter
+develops the transform for functions: on $L^1$, where it is defined by an
+integral; on the Schwartz space $\Ssp$ of rapidly decreasing smooth
+functions, which it maps onto itself and where it can be inverted; and on
+$L^2$, where it is, up to a constant, an isometry (Plancherel's theorem).
+\Cref{ch:tempered} then extends it to tempered distributions by
+transposition. The chapter also explains how to translate between the
+conventions in use, and proves the uncertainty principle.
+
+You will learn:
 \begin{itemize}
-  \item the Fourier transform on $L^1(\R^n)$; the Riemann--Lebesgue lemma
-  \item the Schwartz space $\Ssp(\R^n)$ and its seminorms; $\Four$ maps $\Ssp$
-        to $\Ssp$
-  \item derivatives become multiplications; the Gaussian
-  \item the inversion formula on $\Ssp$ and on $L^1$
-  \item Plancherel's theorem and the Fourier transform on $L^2(\R^n)$
-  \item conventions: $\e^{-\iu x\cdot\xi}$ versus $\e^{-2\pi\iu x\cdot\xi}$,
-        and how to convert
-  \item the Heisenberg uncertainty principle
+  \item the Fourier transform on $L^1(\R^n)$, its rules, and the
+        Riemann--Lebesgue lemma;
+  \item the transform of the Gaussian;
+  \item the Schwartz space $\Ssp(\R^n)$ and why $\Four$ maps it onto itself;
+  \item the inversion formula, on $\Ssp$ and on $L^1$;
+  \item Plancherel's theorem and the Fourier transform on $L^2$;
+  \item how to convert between the conventions $\e^{-\iu x\cdot\xi}$,
+        $\e^{\iu x\cdot\xi}$ and $\e^{-2\pi\iu x\cdot\xi}$;
+  \item the Heisenberg uncertainty principle.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:integration}, especially dominated convergence,
+integrals depending on a parameter and Fubini; mollifiers and density
+(\cref{ch:test-functions}); approximate identities
+(\cref{convergence:thm:approx-identity}).}
+\end{chapterintro}
+
+Throughout, $x\cdot\xi=x_1\xi_1+\dots+x_n\xi_n$, and $\norm\cdot_p$ is the
+norm of $L^p(\R^n)$.
+
+% =====================================================================
+\section{The Fourier transform on \texorpdfstring{$L^1$}{L1}}
+\label{fourier-schwartz:sec:l1}
+% =====================================================================
+
+\begin{definition}[Fourier transform]
+\label{fourier-schwartz:def:fourier}
+For $f\in L^1(\R^n)$, the \emph{Fourier transform} of $f$ is the function
+\[
+  \hat f(\xi)=\Four f(\xi)=\int_{\R^n}f(x)\,\e^{-\iu x\cdot\xi}\dd x,
+  \qquad\xi\in\R^n .
+\]
+\end{definition}
+
+The integral exists because $\abs{f(x)\e^{-\iu x\cdot\xi}}=\abs{f(x)}$.
+
+\begin{proposition}[First properties]
+\label{fourier-schwartz:prop:l1}
+Let $f,g\in L^1(\R^n)$.
+\begin{enumerate}
+  \item $\hat f$ is bounded and continuous, with $\sup\abs{\hat f}\le
+        \norm f_1$.
+  \item (Translation, modulation) For $a,\eta\in\R^n$,
+        $\widehat{f(\cdot-a)}(\xi)=\e^{-\iu a\cdot\xi}\hat f(\xi)$ and
+        $\widehat{\e^{\iu\eta\cdot x}f}(\xi)=\hat f(\xi-\eta)$.
+  \item (Linear changes of variables) For an invertible matrix $A$,
+        $\widehat{f\circ A}(\xi)=\abs{\det A}^{-1}\hat f(A^{-\top}\xi)$, where
+        $A^{-\top}$ is the inverse of the transpose; in particular
+        $\widehat{f(\lambda\cdot)}(\xi)=\abs\lambda^{-n}\hat f(\xi/\lambda)$ and
+        $\widehat{\check f}=\check{\hat f}$.
+  \item (Conjugation) $\widehat{\bar f}(\xi)=\overline{\hat f(-\xi)}$.
+  \item (Convolution) $f*g\in L^1$ and $\widehat{f*g}=\hat f\,\hat g$.
+  \item (Multiplication formula) $\int\hat f\,g=\int f\,\hat g$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The bound is $\abs{\int f\e^{-\iu x\cdot\xi}}\le\int\abs f$. Continuity
+follows from \cref{integration:thm:continuity}: the integrand is continuous
+in $\xi$ and dominated by $\abs{f(x)}$.
+
+2. By the change of variables $y=x-a$:
+$\int f(x-a)\e^{-\iu x\cdot\xi}\dd x=\int f(y)\e^{-\iu(y+a)\cdot\xi}\dd y=
+\e^{-\iu a\cdot\xi}\hat f(\xi)$. The second identity is
+$\int f(x)\e^{-\iu x\cdot(\xi-\eta)}\dd x$.
+
+3. With $y=Ax$, $\dd x=\abs{\det A}^{-1}\dd y$, and $x\cdot\xi=(A^{-1}y)
+\cdot\xi=y\cdot(A^{-\top}\xi)$, we get $\int f(Ax)\e^{-\iu x\cdot\xi}\dd x=
+\abs{\det A}^{-1}\hat f(A^{-\top}\xi)$. For $A=\lambda I$, $A^{-\top}=
+\lambda^{-1}I$; for $A=-I$, $\abs{\det A}=1$ and $A^{-\top}\xi=-\xi$.
+
+4. $\int\bar f\e^{-\iu x\cdot\xi}=\overline{\int f\e^{\iu x\cdot\xi}}=
+\overline{\hat f(-\xi)}$.
+
+5. $f*g\in L^1$ by \cref{test-functions:prop:young}. The function
+$(x,y)\mapsto f(x-y)g(y)\e^{-\iu x\cdot\xi}$ is integrable on $\R^{2n}$
+(Tonelli, as in that proposition), so by Fubini and the substitution
+$z=x-y$,
+\[
+  \widehat{f*g}(\xi)=\int g(y)\Bigl(\int f(x-y)\e^{-\iu x\cdot\xi}\dd x\Bigr)
+  \dd y=\int g(y)\e^{-\iu y\cdot\xi}\hat f(\xi)\dd y=\hat f(\xi)\hat g(\xi).
+\]
+6. $(x,\xi)\mapsto f(x)g(\xi)\e^{-\iu x\cdot\xi}$ is integrable on
+$\R^{2n}$ (its absolute value is $\abs{f(x)}\abs{g(\xi)}$), and Fubini in the
+two orders gives $\int\hat f(\xi)g(\xi)\dd\xi=\int f(x)\hat g(x)\dd x$.
+\end{proof}
+
+\begin{intuition}
+Translation in $x$ becomes a phase factor in $\xi$; compressing a function
+spreads out its transform. The convolution formula is the reason the
+Fourier transform is so useful: smoothing by convolution, or solving a
+convolution equation, becomes multiplication or division of transforms.
+\end{intuition}
+
+\begin{example}[Three transforms in dimension one]
+\label{fourier-schwartz:ex:three}
+\begin{enumerate}
+  \item $f=\ind_{[-a,a]}$, $a>0$: $\hat f(\xi)=\int_{-a}^a\e^{-\iu x\xi}\dd
+        x=\frac{\e^{\iu a\xi}-\e^{-\iu a\xi}}{\iu\xi}=\frac{2\sin(a\xi)}\xi$
+        for $\xi\ne0$, and $\hat f(0)=2a$. This function is not integrable
+        (\cref{fourier-schwartz:exr:sinc}).
+  \item $f(x)=\e^{-a\abs x}$, $a>0$: $\hat f(\xi)=\int_0^\infty
+        \e^{-(a+\iu\xi)x}\dd x+\int_0^\infty\e^{-(a-\iu\xi)x}\dd x=
+        \frac1{a+\iu\xi}+\frac1{a-\iu\xi}=\frac{2a}{a^2+\xi^2}$.
+  \item $f(x)=\Heav(x)\e^{-ax}$, $a>0$: $\hat f(\xi)=\frac1{a+\iu\xi}$.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[The Gaussian]
+\label{fourier-schwartz:prop:gaussian}
+For $a>0$, $\displaystyle\Four\bigl(\e^{-a\abs x^2}\bigr)(\xi)=
+\Bigl(\frac\pi a\Bigr)^{n/2}\e^{-\abs\xi^2/(4a)}$. In particular
+$\Four\bigl(\e^{-\abs x^2/2}\bigr)=(2\pi)^{n/2}\e^{-\abs\xi^2/2}$.
+\end{proposition}
+
+\begin{proof}
+\emph{$n=1$, $a=\frac12$.} Let $F(\xi)=\int\e^{-x^2/2}\e^{-\iu x\xi}\dd x$.
+The $\xi$-derivative of the integrand, $-\iu x\e^{-x^2/2}\e^{-\iu x\xi}$, is
+dominated by $\abs x\e^{-x^2/2}$, integrable; by
+\cref{integration:thm:differentiation},
+$F'(\xi)=\int-\iu x\e^{-x^2/2}\e^{-\iu x\xi}\dd x$. Since
+$-x\e^{-x^2/2}=\frac{\dd}{\dd x}\e^{-x^2/2}$, integration by parts (the
+boundary terms vanish as $\e^{-x^2/2}\to0$) gives
+\[
+  F'(\xi)=\iu\int\frac{\dd}{\dd x}\bigl(\e^{-x^2/2}\bigr)\e^{-\iu x\xi}\dd x
+  =-\iu\int\e^{-x^2/2}(-\iu\xi)\e^{-\iu x\xi}\dd x=-\xi F(\xi).
+\]
+So $(\e^{\xi^2/2}F)'=0$ and $F(\xi)=F(0)\e^{-\xi^2/2}$, with
+$F(0)=\sqrt{2\pi}$ (\cref{integration:prop:gaussian}).
+
+\emph{General $n$, $a=\frac12$.} $\e^{-\abs x^2/2}\e^{-\iu x\cdot\xi}=
+\prod_j\e^{-x_j^2/2}\e^{-\iu x_j\xi_j}$, and Fubini gives the product of the
+one-dimensional transforms, $(2\pi)^{n/2}\e^{-\abs\xi^2/2}$.
+
+\emph{General $a$.} $\e^{-a\abs x^2}=g(\lambda x)$ with
+$g(y)=\e^{-\abs y^2/2}$ and $\lambda=\sqrt{2a}$. By part~3 of
+\cref{fourier-schwartz:prop:l1},
+$\Four(\e^{-a\abs x^2})(\xi)=\lambda^{-n}(2\pi)^{n/2}\e^{-\abs\xi^2/(2
+\lambda^2)}=(2a)^{-n/2}(2\pi)^{n/2}\e^{-\abs\xi^2/(4a)}$, which is the
+formula.
+\end{proof}
+
+\begin{lemma}[Riemann--Lebesgue]
+\label{fourier-schwartz:lem:riemann-lebesgue}
+For $f\in L^1(\R^n)$, $\hat f(\xi)\to0$ as $\abs\xi\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For a test function $\varphi$ and $\xi\neq0$, choose $j$ with
+$\abs{\xi_j}\ge\abs\xi/\sqrt n$. Integration by parts in $x_j$
+(\cref{derivatives:lem:ibp}) gives $\iu\xi_j\hat\varphi(\xi)=
+\widehat{\partial_j\varphi}(\xi)$, so $\abs{\hat\varphi(\xi)}\le\sqrt n\,
+\norm{\partial_j\varphi}_1/\abs\xi\to0$. For $f\in L^1$ and $\eps>0$ choose a
+test function $\varphi$ with $\norm{f-\varphi}_1<\eps$
+(\cref{test-functions:cor:density}); then $\abs{\hat f(\xi)}\le\eps+
+\abs{\hat\varphi(\xi)}<2\eps$ for $\abs\xi$ large.
+\end{proof}
+
+% =====================================================================
+\section{The Schwartz space}
+\label{fourier-schwartz:sec:schwartz}
+% =====================================================================
+
+\begin{definition}[Schwartz space]
+\label{fourier-schwartz:def:schwartz}
+$\Ssp(\R^n)$ is the set of $\varphi\in C^\infty(\R^n)$ such that, for every
+$k\ge0$,
+\[
+  q_k(\varphi)=\sum_{\abs\alpha\le k}\ \sup_{x\in\R^n}(1+\abs x)^k
+  \abs{\partial^\alpha\varphi(x)}<\infty .
+\]
+A sequence $\varphi_j\to\varphi$ \emph{in $\Ssp(\R^n)$} if
+$q_k(\varphi_j-\varphi)\to0$ for every $k$.
+\end{definition}
+
+So $\varphi$ and all its derivatives decrease faster than every power of
+$1/\abs x$. Each $q_k$ is a norm, and $q_0\le q_1\le\cdots$. Since
+$\abs{x^\beta}\le\abs x^{\abs\beta}\le(1+\abs x)^{\abs\beta}$ and
+$(1+\abs x)^k\le2^k\max(1,\abs x^k)\le2^k(1+\sum_j\abs{x_j}^k)n^{k}$ (each
+$\abs{x}\le n\max_j\abs{x_j}$), a smooth $\varphi$ is in $\Ssp$ if and only if
+$x^\beta\partial^\alpha\varphi$ is bounded for all $\alpha,\beta$.
+
+\begin{example}
+\label{fourier-schwartz:ex:schwartz}
+Test functions are in $\Ssp$, and convergence in $\Dsp$ implies convergence
+in $\Ssp$ (on a fixed compact set, $(1+\abs x)^k$ is bounded). The Gaussian
+$\e^{-a\abs x^2}$ is in $\Ssp$: its derivatives are polynomials times
+$\e^{-a\abs x^2}$, and $(1+\abs x)^k\abs{P(x)}\e^{-a\abs x^2}$ is bounded
+(\cref{test-functions:lem:exp-powers}, with $s=a\abs x^2$). The functions
+$\e^{-\abs x}$ (not smooth at $0$) and $(1+\abs x^2)^{-1}$ (decreasing only
+like $\abs x^{-2}$) are not in $\Ssp$.
+\end{example}
+
+\begin{proposition}[Operations on $\Ssp$]
+\label{fourier-schwartz:prop:schwartz-operations}
+Let $\varphi\in\Ssp(\R^n)$.
+\begin{enumerate}
+  \item $\partial^\alpha\varphi$ and $x^\beta\varphi$ are in $\Ssp$, and the
+        maps $\varphi\mapsto\partial^\alpha\varphi$, $\varphi\mapsto x^\beta
+        \varphi$ are continuous: $q_k(\partial^\alpha\varphi)\le
+        q_{k+\abs\alpha}(\varphi)$, $q_k(x^\beta\varphi)\le C\,q_{k+
+        \abs\beta}(\varphi)$.
+  \item $\Ssp(\R^n)\subset L^p(\R^n)$ for $1\le p\le\infty$, with
+        $\norm\varphi_1\le C_n\,q_{n+1}(\varphi)$.
+  \item $\Cc^\infty(\R^n)$ is dense in $\Ssp(\R^n)$: if $\chi$ is a test
+        function equal to $1$ on $B(0,1)$, then $\chi(\cdot/j)\varphi\to\varphi$
+        in $\Ssp$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The first bound holds because every $\partial^\gamma\partial^\alpha
+\varphi$ with $\abs\gamma\le k$ is a $\partial^{\gamma'}\varphi$ with
+$\abs{\gamma'}\le k+\abs\alpha$, and $(1+\abs x)^k\le(1+\abs x)^{k+
+\abs\alpha}$. For the second, Leibniz's formula gives
+$\partial^\gamma(x^\beta\varphi)=\sum_{\mu\le\gamma}\binom\gamma\mu
+\partial^\mu(x^\beta)\partial^{\gamma-\mu}\varphi$, and each
+$\abs{\partial^\mu(x^\beta)}\le c\,(1+\abs x)^{\abs\beta}$.
+
+2. $\abs{\varphi(x)}\le q_{n+1}(\varphi)(1+\abs x)^{-n-1}$ and
+$(1+\abs x)^{-n-1}$ is integrable (\cref{integration:cor:powers}); so
+$\norm\varphi_1\le C_nq_{n+1}(\varphi)$ with
+$C_n=\int(1+\abs x)^{-n-1}\dd x$. Bounded integrable functions are in every
+$L^p$.
+
+3. Put $\chi_j(x)=\chi(x/j)$. By Leibniz's formula,
+\[
+  \partial^\alpha(\varphi-\chi_j\varphi)=(1-\chi_j)\partial^\alpha\varphi-
+  \sum_{0\ne\mu\le\alpha}\binom\alpha\mu j^{-\abs\mu}(\partial^\mu\chi)
+  (x/j)\,\partial^{\alpha-\mu}\varphi .
+\]
+Every term vanishes for $\abs x<j$. For
+$\abs x\ge j$, $(1+\abs x)^k\abs{\partial^\beta\varphi(x)}\le q_{k+1}(\varphi)
+(1+\abs x)^{-1}\le q_{k+1}(\varphi)/j$, and the coefficients
+$\abs{1-\chi_j}$, $j^{-\abs\mu}\abs{\partial^\mu\chi(x/j)}$ are bounded
+independently of $j$. So $q_k(\varphi-\chi_j\varphi)\le C_k\,q_{k+1}
+(\varphi)/j\to0$.
+\end{proof}
+
+\begin{theorem}[$\Four$ maps $\Ssp$ to $\Ssp$]
+\label{fourier-schwartz:thm:schwartz}
+For $\varphi\in\Ssp(\R^n)$, $\hat\varphi\in\Ssp(\R^n)$, and for all
+multi-indices,
+\[
+  \widehat{\partial^\alpha\varphi}(\xi)=(\iu\xi)^\alpha\hat\varphi(\xi),
+  \qquad
+  \partial^\beta\hat\varphi(\xi)=\widehat{(-\iu x)^\beta\varphi}(\xi),
+\]
+with $(\iu\xi)^\alpha=\iu^{\abs\alpha}\xi^\alpha$. Moreover, for every $k$
+there is $C$ with $q_k(\hat\varphi)\le C\,q_{k+n+1}(\varphi)$; so
+$\varphi_j\to\varphi$ in $\Ssp$ implies $\hat\varphi_j\to\hat\varphi$ in
+$\Ssp$.
+\end{theorem}
+
+\begin{proof}
+\emph{Derivatives of $\hat\varphi$.} The $\xi$-derivatives of
+$\varphi(x)\e^{-\iu x\cdot\xi}$ are $(-\iu x)^\beta\varphi(x)
+\e^{-\iu x\cdot\xi}$, dominated by $\abs{x^\beta\varphi(x)}$, which is
+integrable by \cref{fourier-schwartz:prop:schwartz-operations}. By
+\cref{integration:cor:smooth}, $\hat\varphi\in C^\infty$ with the second
+formula.
+
+\emph{Transform of derivatives.} Integrating by parts in $x_j$ over $\R$
+(the boundary terms vanish because $\varphi(x)\to0$ as $\abs{x_j}\to\infty$),
+$\widehat{\partial_j\varphi}(\xi)=-\int\varphi\,\partial_{x_j}
+\e^{-\iu x\cdot\xi}\dd x=\iu\xi_j\hat\varphi(\xi)$; iterate.
+
+\emph{Decay.} Combining both, $\xi^\gamma\partial^\beta\hat\varphi=
+\iu^{-\abs\gamma}\Four\bigl(\partial^\gamma((-\iu x)^\beta\varphi)\bigr)$, so
+by part~1 of \cref{fourier-schwartz:prop:l1} and part~2 of
+\cref{fourier-schwartz:prop:schwartz-operations},
+\[
+  \sup_\xi\abs{\xi^\gamma\partial^\beta\hat\varphi(\xi)}\le
+  \norm{\partial^\gamma(x^\beta\varphi)}_1\le C_n\,q_{n+1}\bigl(
+  \partial^\gamma(x^\beta\varphi)\bigr)\le C\,q_{n+1+\abs\gamma+\abs\beta}
+  (\varphi).
+\]
+Hence $\hat\varphi\in\Ssp$, and the estimate for $q_k(\hat\varphi)$ follows
+(with $\abs\gamma,\abs\beta\le k$, using the equivalence of $q_k$ with the
+suprema of $\abs{\xi^\gamma\partial^\beta\cdot}$ noted after
+\cref{fourier-schwartz:def:schwartz}).
+\end{proof}
+
+\begin{keyidea}
+Under the Fourier transform, smoothness of $\varphi$ becomes decay of
+$\hat\varphi$, and decay of $\varphi$ becomes smoothness of $\hat\varphi$.
+The Schwartz space, where both hold to every order, is mapped onto itself.
+\end{keyidea}
+
+% =====================================================================
+\section{Inversion}
+\label{fourier-schwartz:sec:inversion}
+% =====================================================================
+
+\begin{theorem}[Fourier inversion]
+\label{fourier-schwartz:thm:inversion}
+\begin{enumerate}
+  \item If $f\in L^1(\R^n)$ and $\hat f\in L^1(\R^n)$, then
+        $f(x)=(2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\dd\xi$ for almost
+        every $x$, and for every $x$ at which $f$ is continuous (if $f$ is
+        continuous, for every $x$).
+  \item For $\varphi\in\Ssp(\R^n)$, $\varphi(x)=(2\pi)^{-n}\int
+        \hat\varphi(\xi)\e^{\iu x\cdot\xi}\dd\xi$ for every $x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $x$ and $\eps>0$, and put $g(\xi)=\e^{\iu x\cdot\xi}\e^{-\eps^2
+\abs\xi^2/2}$. By \cref{fourier-schwartz:prop:gaussian} and part~2 of
+\cref{fourier-schwartz:prop:l1} (modulation by $\eta=x$),
+\[
+  \hat g(y)=\Bigl(\frac{2\pi}{\eps^2}\Bigr)^{n/2}\e^{-\abs{y-x}^2/(2\eps^2)},
+  \qquad (2\pi)^{-n}\hat g(y)=\gamma_\eps(y-x),
+\]
+where $\gamma_\eps(z)=(2\pi\eps^2)^{-n/2}\e^{-\abs z^2/(2\eps^2)}=
+\eps^{-n}\gamma_1(z/\eps)$ is an approximate identity
+(\cref{convergence:thm:approx-identity}; $\int\gamma_1=1$ by the Gaussian
+integral). The multiplication formula (part~6 of
+\cref{fourier-schwartz:prop:l1}) gives
+\begin{equation}
+  \label{fourier-schwartz:eq:inversion-reg}
+  (2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\e^{-\eps^2\abs\xi^2/2}\dd\xi
+  =\int f(y)\gamma_\eps(y-x)\dd y=(f*\gamma_\eps)(x),
+\end{equation}
+using that $\gamma_\eps$ is even. As $\eps\to0$ the left side tends to
+$(2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\dd\xi$ by dominated convergence
+(domination by $\abs{\hat f}$, integrable). On the right,
+$f*\gamma_\eps\to f$ in $L^1$ (the proof of part~2 of
+\cref{test-functions:thm:mollify} applies to $\gamma_\eps$, which is $\ge0$
+with integral $1$, using $\int_{\abs y>\eta}\gamma_\eps\to0$ for each
+$\eta>0$ to handle the tails), so a subsequence converges a.e.\ to $f$
+(\cref{integration:thm:lp}); this gives the formula a.e. At a point $x$
+where $f$ is continuous, $(f*\gamma_\eps)(x)\to f(x)$ by the argument of
+\cref{convergence:thm:approx-identity} (split the integral into
+$\abs{y-x}<\eta$, where $f$ is close to $f(x)$, and the rest, where the
+integral is at most $\sup_{\abs z\ge\eta}\gamma_\eps(z)\norm f_1+
+\abs{f(x)}\int_{\abs z\ge\eta}\gamma_\eps\to0$). For $\varphi\in\Ssp$, both
+$\varphi$ and $\hat\varphi$ are integrable and $\varphi$ is continuous.
+\end{proof}
+
+The inverse transform is $\Four^{-1}g(x)=(2\pi)^{-n}\int g(\xi)\e^{\iu x\cdot
+\xi}\dd\xi=(2\pi)^{-n}(\Four g)(-x)$.
+
+\begin{corollary}[$\Four$ is a bijection of $\Ssp$]
+\label{fourier-schwartz:cor:bijection}
+$\Four\colon\Ssp(\R^n)\to\Ssp(\R^n)$ is a linear bijection, with inverse
+$\Four^{-1}\varphi=(2\pi)^{-n}\check{\hat\varphi}$; equivalently
+$\Four^2\varphi=(2\pi)^n\check\varphi$ and $\Four^4=(2\pi)^{2n}I$. For
+$\varphi,\psi\in\Ssp$, $\varphi*\psi\in\Ssp$, $\widehat{\varphi*\psi}=
+\hat\varphi\hat\psi$ and $\widehat{\varphi\psi}=(2\pi)^{-n}\hat\varphi*
+\hat\psi$.
+\end{corollary}
+
+\begin{proof}
+By \cref{fourier-schwartz:thm:inversion}, $\varphi=(2\pi)^{-n}
+(\Four\hat\varphi)\check{}$, so $\Four$ is injective, and every
+$\psi\in\Ssp$ is $\Four$ of $(2\pi)^{-n}\check{\hat\psi}\in\Ssp$ (apply the
+same identity to $\check\psi$ and use $\widehat{\check\psi}=\check{\hat\psi}$).
+For products: $\hat\varphi\hat\psi\in\Ssp$, and it is the transform of
+$\varphi*\psi\in L^1$ (\cref{fourier-schwartz:prop:l1}); by injectivity on
+$L^1$-functions with integrable transform (part~1 of the theorem),
+$\varphi*\psi=\Four^{-1}(\hat\varphi\hat\psi)\in\Ssp$. Applying this to
+$\hat\varphi,\hat\psi$ gives $\Four(\hat\varphi*\hat\psi)=\Four\hat\varphi
+\cdot\Four\hat\psi=(2\pi)^{2n}(\varphi\psi)\check{}$, and applying $\Four$
+once more (with $\Four^2=(2\pi)^n\,\check{}$) gives $(2\pi)^n
+(\hat\varphi*\hat\psi)\check{}=(2\pi)^{2n}\Four(\varphi\psi)\check{}$.
+\end{proof}
+
+% =====================================================================
+\section{Plancherel's theorem}
+\label{fourier-schwartz:sec:plancherel}
+% =====================================================================
+
+\begin{theorem}[Plancherel]
+\label{fourier-schwartz:thm:plancherel}
+\begin{enumerate}
+  \item For $\varphi,\psi\in\Ssp(\R^n)$,
+        $\int\hat\varphi\,\overline{\hat\psi}\dd\xi=(2\pi)^n\int\varphi\,
+        \bar\psi\dd x$; in particular $\norm{\hat\varphi}_2=(2\pi)^{n/2}
+        \norm\varphi_2$.
+  \item There is a unique bounded linear map $\Four\colon L^2(\R^n)\to
+        L^2(\R^n)$ that agrees with the Fourier transform on $\Ssp$. It
+        satisfies $\norm{\Four f}_2=(2\pi)^{n/2}\norm f_2$, it is
+        bijective, and it agrees with \cref{fourier-schwartz:def:fourier} on
+        $L^1\cap L^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. Put $g=\overline{\hat\psi}$. By part~4 of \cref{fourier-schwartz:prop:l1}
+and \cref{fourier-schwartz:cor:bijection},
+$\hat g(x)=\overline{\Four\hat\psi(-x)}=(2\pi)^n\overline{\psi(x)}$. The
+multiplication formula gives $\int\hat\varphi g=\int\varphi\hat g$, which is
+the claim.
+
+2. $\Ssp$ is dense in $L^2$ (it contains $\Cc^\infty$,
+\cref{test-functions:cor:density}). For $f\in L^2$ take $\varphi_j\in\Ssp$
+with $\varphi_j\to f$ in $L^2$; by part~1, $(\hat\varphi_j)$ is Cauchy in
+$L^2$, hence converges (\cref{integration:thm:lp}); put $\Four f=
+\lim\hat\varphi_j$. The limit does not depend on the sequence (interleave
+two sequences), $\Four$ is linear, and $\norm{\Four f}_2=\lim\norm{\hat
+\varphi_j}_2=(2\pi)^{n/2}\norm f_2$. Uniqueness: a bounded map is determined
+by its values on a dense set. The map $f\mapsto(2\pi)^{-n}(\Four f)\check{}$
+is defined in the same way and inverts $\Four$ (it does on $\Ssp$, and both
+sides are continuous), so $\Four$ is bijective.
+
+On $L^1\cap L^2$: let $f\in L^1\cap L^2$. The functions $f_R=f\ind_{B(0,R)}$
+tend to $f$ in $L^1$ and in $L^2$ as $R\to\infty$ (dominated convergence),
+and $f_R*\rho_\eps$ is a test function that tends to $f_R$ in $L^1$ and $L^2$
+as $\eps\to0$ (\cref{test-functions:thm:mollify}). So there are test
+functions $\varphi_j\to f$ in both norms. Then $\hat\varphi_j\to\hat f$
+uniformly (part~1 of \cref{fourier-schwartz:prop:l1}) and $\hat\varphi_j\to
+\Four f$ in $L^2$, hence a.e.\ along a subsequence; so $\Four f=\hat f$ a.e.
+\end{proof}
+
+\begin{example}
+\label{fourier-schwartz:ex:plancherel-box}
+For $f=\ind_{[-1,1]}$, $\hat f(\xi)=2\sin\xi/\xi$
+(\cref{fourier-schwartz:ex:three}), and Plancherel gives
+$\int_\R\frac{4\sin^2\xi}{\xi^2}\dd\xi=2\pi\int\ind_{[-1,1]}=4\pi$, that is
+$\int_\R\frac{\sin^2\xi}{\xi^2}\dd\xi=\pi$.
+\end{example}
+
+% =====================================================================
+\section{Conventions}
+\label{fourier-schwartz:sec:conventions}
+% =====================================================================
+
+Four conventions are common. Writing $\Four_\bullet$ for the transform in
+each and $\Four$ for ours:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Convention & Transform & Inverse \\
+\midrule
+this book; D \& K, Bony, Golse, Hulin &
+  $\int f(x)\e^{-\iu x\cdot\xi}\dd x$ &
+  $(2\pi)^{-n}\int g(\xi)\e^{\iu x\cdot\xi}\dd\xi$ \\
+Strichartz &
+  $\int f(x)\e^{\iu x\cdot\xi}\dd x=\Four f(-\xi)$ &
+  $(2\pi)^{-n}\int g(\xi)\e^{-\iu x\cdot\xi}\dd\xi$ \\
+unitary, angular &
+  $(2\pi)^{-n/2}\int f(x)\e^{-\iu x\cdot\xi}\dd x$ &
+  $(2\pi)^{-n/2}\int g(\xi)\e^{\iu x\cdot\xi}\dd\xi$ \\
+signal processing, ML &
+  $\int f(x)\e^{-2\pi\iu x\cdot\xi}\dd x=\Four f(2\pi\xi)$ &
+  $\int g(\xi)\e^{2\pi\iu x\cdot\xi}\dd\xi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last convention $\xi$ is a frequency in cycles per unit (hertz)
+rather than an angular frequency, Plancherel reads $\norm{\Four_{2\pi}f}_2
+=\norm f_2$ without constants, $\e^{-\pi\abs x^2}$ is its own transform
+(\cref{fourier-schwartz:exr:convention}), and derivatives become
+multiplication by $2\pi\iu\xi_j$. To convert a formula from a source, write
+the source's transform in terms of $\Four$ using the second column, then
+simplify.
+
+% =====================================================================
+\section{The uncertainty principle}
+\label{fourier-schwartz:sec:uncertainty}
+% =====================================================================
+
+\begin{theorem}[Heisenberg's inequality]
+\label{fourier-schwartz:thm:heisenberg}
+For $f\in\Ssp(\R)$,
+\[
+  \Bigl(\int_\R x^2\abs{f(x)}^2\dd x\Bigr)\Bigl(\int_\R\xi^2
+  \abs{\hat f(\xi)}^2\dd\xi\Bigr)\ge\frac\pi2\Bigl(\int_\R\abs{f(x)}^2
+  \dd x\Bigr)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Integrating by parts (the boundary terms vanish, as $x\abs f^2\to0$ at
+$\pm\infty$), $\int\abs f^2\dd x=-\int x\,\frac{\dd}{\dd x}\abs f^2\dd x=
+-2\operatorname{Re}\int x\,\bar f f'\dd x$, since
+$\frac{\dd}{\dd x}\abs f^2=2\operatorname{Re}(\bar ff')$. By the
+Cauchy--Schwarz inequality, $\norm f_2^2\le2\norm{xf}_2\norm{f'}_2$. By
+Plancherel and $\widehat{f'}=\iu\xi\hat f$, $\norm{f'}_2^2=\frac1{2\pi}
+\norm{\xi\hat f}_2^2$. Squaring, $\norm f_2^4\le4\norm{xf}_2^2\cdot
+\frac1{2\pi}\norm{\xi\hat f}_2^2$, which is the claim.
+\end{proof}
+
+\begin{intuition}
+If $\abs f^2/\norm f_2^2$ and $\abs{\hat f}^2/\norm{\hat f}_2^2$ are seen as
+probability densities, the inequality says that the product of their
+variances (about $0$) is at least $\frac14$: a function and its transform
+cannot both be concentrated near $0$. Compressing $f$ spreads $\hat f$
+(part~3 of \cref{fourier-schwartz:prop:l1}). In quantum mechanics this is
+the uncertainty relation between position and momentum.
+\end{intuition}
+
+\begin{mlthread}[Spectral views of signals and networks]
+The convolution formula is behind fast convolution with the FFT, and the
+inversion formula behind spectral methods: filtering a signal multiplies
+its transform by a function of $\xi$. Gaussian smoothing ($f*\gamma_\eps$,
+as in the proof of \cref{fourier-schwartz:thm:inversion}) multiplies the
+transform by $\e^{-\eps^2\abs\xi^2/2}$, damping high frequencies; diffusion
+models add noise by exactly this operation. The uncertainty principle is the
+reason a filter cannot be sharp both in time and in frequency.
+\end{mlthread}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 3.1--3.5, 7.1, 7.5 \\
-Duistermaat \& Kolk & 14 \\
-Bony & 9 \\
-Other sources & G 5.1--5.2; H 8.B--8.C, 8.G; W 3.1--3.2
+Strichartz & \S\S3.1--3.5, \S7.1 (Riemann--Lebesgue), \S7.5 (Heisenberg) \\
+Duistermaat \& Kolk & Chapter~14 \\
+Bony & Chapter~9 \\
+Other sources & Golse \S\S5.1--5.2; Hulin \S\S8.B--8.C, 8.G;
+  Warnick \S\S3.1--3.2
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\hat f(\xi)=\int f\e^{-\iu x\cdot\xi}$; for $f\in L^1$, $\hat f$ is
+        continuous, bounded by $\norm f_1$, tends to $0$ at infinity;
+        $\widehat{f*g}=\hat f\hat g$; $\int\hat fg=\int f\hat g$.
+  \item $\Four(\e^{-a\abs x^2})=(\pi/a)^{n/2}\e^{-\abs\xi^2/4a}$.
+  \item $\Ssp$: smooth functions decreasing with all derivatives faster than
+        every power; $\widehat{\partial^\alpha\varphi}=(\iu\xi)^\alpha
+        \hat\varphi$, $\partial^\beta\hat\varphi=\widehat{(-\iu x)^\beta
+        \varphi}$; $\Four$ is a continuous bijection of $\Ssp$.
+  \item Inversion: $f=(2\pi)^{-n}\int\hat f\e^{\iu x\cdot\xi}$ when $f,\hat f
+        \in L^1$.
+  \item Plancherel: $\norm{\hat f}_2=(2\pi)^{n/2}\norm f_2$; $\Four$
+        extends to a bijection of $L^2$.
+  \item Heisenberg: $\norm{xf}_2\norm{\xi\hat f}_2\ge\sqrt{\pi/2}\,
+        \norm f_2^2$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:cauchy}
+Using \cref{fourier-schwartz:ex:three} and the inversion theorem, show that
+$\Four\bigl(\frac1{1+x^2}\bigr)(\xi)=\pi\e^{-\abs\xi}$ on $\R$.
+\end{exercise}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:sinc}
+Show that $\xi\mapsto\sin\xi/\xi$ is not integrable on $\R$, although the
+improper integral $\lim_{R\to\infty}\int_{-R}^R\frac{\sin\xi}\xi\dd\xi$
+exists. Why does this not contradict \cref{fourier-schwartz:thm:inversion}?
+\end{exercise}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:radial}
+Let $f\in L^1(\R^n)$ be radial: $f(Rx)=f(x)$ for every rotation $R$
+(orthogonal matrix). Show that $\hat f$ is radial.
+\end{exercise}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:equality}
+Show that the Gaussian $f(x)=\e^{-ax^2}$, $a>0$, gives equality in
+\cref{fourier-schwartz:thm:heisenberg}.
+\end{exercise}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:not-schwartz}
+Show that $f(x)=\e^{-x^2}\sin\bigl(\e^{x^2}\bigr)$ is smooth and decreases
+faster than every power of $1/\abs x$, but is not in $\Ssp(\R)$.
+\end{exercise}
+
+\begin{exercise}
+\label{fourier-schwartz:exr:convention}
+With $\Four_{2\pi}f(\xi)=\int f(x)\e^{-2\pi\iu x\cdot\xi}\dd x$, show that
+$\Four_{2\pi}(\e^{-\pi\abs x^2})=\e^{-\pi\abs\xi^2}$, that
+$\Four_{2\pi}(\partial_j\varphi)=2\pi\iu\xi_j\Four_{2\pi}\varphi$, and that
+$\norm{\Four_{2\pi}\varphi}_2=\norm\varphi_2$ for $\varphi\in\Ssp$.
+\end{exercise}
