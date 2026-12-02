@@ -1,0 +1,81 @@
+% Solutions to the exercises of Chapter 10 (Jump Formulas and Green's
+% Formula)
+\solchapter{ch:jump-green}{Jump Formulas and Green's Formula}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{jump-green:exr:abs-xn}
+Take $\Sigma=\Sigma_0$ ($h=0$), so $\nu=e_n$, $\partial_\nu=\partial_n$ and
+$\sigma=\sigma_0$. On $\R^n_+$, $f_+=x_n$; on $\R^n_-$, $f_-=-x_n$; both are
+$C^2$ up to $\Sigma_0$. The jumps are $[f]=0-0=0$ and
+$[\partial_nf]=1-(-1)=2$, and $\{\Delta f\}=0$. By
+Theorem~\ref*{book-jump-green:thm:green},
+$\Delta\abs{x_n}=0+2\sigma_0+D_0=2\sigma_0$.
+
+% ---------------------------------------------------------------------
+\solution{jump-green:exr:one-dimension}
+For $n=1$ the ``surface'' $\Sigma=\{0\}$ carries the counting measure, so
+$\pair{g\sigma}\varphi=g\varphi(0)$: $g\sigma=g\delta$. With $\nu=1$,
+$\partial_\nu\varphi=\varphi'$, so $\pair{D_g}\varphi=-g\varphi'(0)=
+g\pair{\delta'}\varphi$: $D_g=g\delta'$. Green's formula then reads
+$f''=\{f''\}+[f']\delta+[f]\delta'$, which is
+Corollary~\ref*{book-derivatives:cor:jump-second} with one jump at $0$.
+
+% ---------------------------------------------------------------------
+\solution{jump-green:exr:disc}
+Here $n=2$, $x'=x_1$, $h(x_1)=x_1^2$, $\nabla h=2x_1$, and
+$\nu=(-2x_1,1)/\sqrt{1+4x_1^2}$ points into $\Omega=\Omega_+$. For
+$f=\ind_\Omega$, $f_+=1$, $f_-=0$, $[f]=1$, and $\{\partial_jf\}=0$. By
+Theorem~\ref*{book-jump-green:thm:graph}, $\partial_j\ind_\Omega=\nu_j\sigma$,
+and with Definition~\ref*{book-jump-green:def:graph} the factor
+$\sqrt{1+4x_1^2}$ cancels:
+\[
+  \pair{\partial_1\ind_\Omega}\varphi=-\int_\R2x_1\,\varphi(x_1,x_1^2)\dd x_1,
+  \qquad
+  \pair{\partial_2\ind_\Omega}\varphi=\int_\R\varphi(x_1,x_1^2)\dd x_1 .
+\]
+\emph{Check of the second formula.} $\pair{\partial_2\ind_\Omega}\varphi=
+-\int_\R\int_{x_1^2}^\infty\partial_2\varphi\dd x_2\dd x_1=\int_\R\varphi(x_1,
+x_1^2)\dd x_1$ by the fundamental theorem of calculus in $x_2$.
+
+% ---------------------------------------------------------------------
+\solution{jump-green:exr:burgers}
+Let $\Omega_-=\{(t,x):x<ct\}$ (graph of $h(t)=ct$), and $u=\ind_{\Omega_-}$,
+so $u=1$ for $x<ct$ and $0$ for $x>ct$; $F(u)=u^2/2=u/2$. A test function
+$\varphi$ gives
+\[
+  \iint\bigl(u\partial_t\varphi+F(u)\partial_x\varphi\bigr)
+  =\int_{\Omega_-}\Bigl(\partial_t\varphi+\frac12\partial_x\varphi\Bigr)
+  \dd t\dd x .
+\]
+By Theorem~\ref*{book-jump-green:thm:divergence-graph} for $\Omega_-$ (with
+$x$ in the role of $x_n$, $h(t)=ct$, $\nu=(-c,1)/\sqrt{1+c^2}$ and
+$\dd\sigma=\sqrt{1+c^2}\dd t$),
+$\int_{\Omega_-}\partial_t\varphi=\int\varphi(t,ct)(-c)\dd t$ and
+$\int_{\Omega_-}\partial_x\varphi=\int\varphi(t,ct)\dd t$. So the integral is
+\[
+  \Bigl(\frac12-c\Bigr)\int_\R\varphi(t,ct)\dd t .
+\]
+For $c=\frac12$ it vanishes for every $\varphi$: $u$ is a weak solution. For
+$c=1$ it is $-\frac12\int\varphi(t,t)\dd t$, which is non-zero for any
+$\varphi\ge0$ that is positive at some point of the line $x=t$: $u$ is not a
+weak solution.
+
+% ---------------------------------------------------------------------
+\solution{jump-green:exr:mean-value}
+In $\R^3$, $E(z)=-\frac1{4\pi\abs z}$. On the sphere $\abs{y-x_0}=R$:
+\begin{itemize}
+  \item $E(x_0-y)=-\frac1{4\pi R}$ is constant, so
+        $\int_{\partial B}E(x_0-y)\partial_\nu u\dd\sigma=-\frac1{4\pi R}
+        \int_{\partial B}\partial_\nu u\dd\sigma=0$ by the assumed fact;
+  \item $\nabla E(z)=\frac{z}{4\pi\abs z^3}$, so $\nabla_y[E(x_0-y)]=
+        -\nabla E(x_0-y)=\frac{y-x_0}{4\pi R^3}$, and with
+        $\nu=(y-x_0)/R$,
+        $\partial_{\nu_y}[E(x_0-y)]=\frac{\abs{y-x_0}^2}{4\pi R^4}=
+        \frac1{4\pi R^2}$.
+\end{itemize}
+Since $\Delta u=0$, the volume term vanishes, and
+Theorem~\ref*{book-jump-green:thm:representation} gives
+$u(x_0)=\frac1{4\pi R^2}\int_{\partial B(x_0,R)}u\dd\sigma$: the value at
+the centre is the average over the sphere ($4\pi R^2$ is its area).

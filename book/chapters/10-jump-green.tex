@@ -1,26 +1,519 @@
-% Chapter 10: Jump Formulas and Green's Formula -- not written yet
+% Chapter 10: Jump Formulas and Green's Formula
 \chapter{Jump Formulas and Green's Formula}
 \label{ch:jump-green}
 \chaptersubtitle{Distributions carried by surfaces}
 
-\begin{chapterplan}
+\begin{chapterintro}
+In dimension one, the derivative of a function with a jump contains a
+point mass at the jump (\cref{derivatives:thm:jump}). In several
+variables, a function that jumps across a surface has derivatives that
+contain a measure spread over the surface, weighted by the size of the jump
+and by the normal to the surface. This chapter proves this jump formula,
+first across a hyperplane and then across the graph of a $C^1$ function,
+where everything reduces to Fubini's theorem and a change of variables. For
+bounded open sets with $C^1$ boundary we quote the divergence theorem and
+obtain the same formula. Applying it twice gives Green's formula in the
+language of distributions, with single and double layers, and Green's
+representation of a function by its Laplacian and its boundary values. As
+an application to non-linear equations we derive the Rankine--Hugoniot
+condition, which gives the speed of a shock wave.
+
+You will learn:
 \begin{itemize}
-  \item regular open sets, the outward unit normal, surface measure
-  \item the Gauss--Green (divergence) theorem
-  \item the jump formula in $\R^n$: derivative of a function that is smooth on
-        both sides of a surface
-  \item single and double layers
-  \item Green's representation formula for the Laplacian
-  \item applications: the Rankine--Hugoniot condition for shocks; the wave
-        equation in dimension three
+  \item the jump formula across a hyperplane and across a graph;
+  \item surface measure and the unit normal of a graph;
+  \item the divergence theorem (proved for graphs, quoted in general);
+  \item single and double layers, and Green's formula
+        $\Delta f=\{\Delta f\}+[\partial_\nu f]\sigma+D_{[f]}$;
+  \item Green's representation formula for the Laplacian;
+  \item the Rankine--Hugoniot condition for shocks.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:derivatives,ch:support,ch:convolution,%
+ch:fundamental-solutions}; the change of variables formula
+(\cref{integration:thm:change}).}
+\end{chapterintro}
+
+% =====================================================================
+\section{Functions that are \texorpdfstring{$C^1$}{C1} up to the boundary}
+\label{jump-green:sec:c1-boundary}
+% =====================================================================
+
+For an open set $U\subset\R^n$ we write $C^1(\cl U)$ for the set of
+functions $u\in C^1(U)$ such that $u$ and its first partial derivatives
+extend continuously to $\cl U$; the extensions are still written $u$,
+$\partial_ju$. For $C^2(\cl U)$ the same is required of the second
+derivatives. In this chapter, for $x\in\R^n$ we write $x=(x',x_n)$ with
+$x'\in\R^{n-1}$.
+
+% =====================================================================
+\section{The jump formula across a hyperplane}
+\label{jump-green:sec:hyperplane}
+% =====================================================================
+
+Let $\R^n_\pm=\{x:\pm x_n>0\}$ and $\Sigma_0=\{x_n=0\}$. For a continuous
+function $g$ on $\Sigma_0$, identified with a function of $x'\in\R^{n-1}$,
+let $g\,\sigma_0$ be the distribution
+\[
+  \pair{g\sigma_0}\varphi=\int_{\R^{n-1}}g(x')\varphi(x',0)\dd x' .
+\]
+It is a distribution of order $0$ supported in $\Sigma_0$ (for $\varphi$
+supported in a compact $K$, $\abs{\pair{g\sigma_0}\varphi}\le
+\int_{K'}\abs g\,p_0(\varphi)$, with $K'$ the projection of $K$ on
+$\R^{n-1}$). For $g=1$ it is \emph{surface measure} on the hyperplane:
+$\sigma_0=\delta(x_n)$, the tensor product $1\otimes\delta$.
+
+\begin{theorem}[Jump formula across a hyperplane]
+\label{jump-green:thm:hyperplane}
+Let $f\colon\R^n\setminus\Sigma_0\to\C$ with $f|_{\R^n_\pm}=f_\pm$, where
+$f_\pm\in C^1(\cl{\R^n_\pm})$. Then, with $[f]=f_+-f_-$ on $\Sigma_0$ and
+$\{\partial_jf\}$ the pointwise derivative on $\R^n\setminus\Sigma_0$,
+\[
+  \partial_jT_f=\{\partial_jf\}\quad(j<n),\qquad
+  \partial_nT_f=\{\partial_nf\}+[f]\,\sigma_0 .
+\]
+\end{theorem}
+
+\begin{proof}
+$f$ and $\{\partial_jf\}$ are bounded on bounded sets, hence locally
+integrable. Let $\varphi$ be a test function. For $j<n$, by Fubini integrate
+first in $x_j$ over $\R$, for fixed values of the other variables with
+$x_n\ne0$: $x_j\mapsto f(x)$ is $C^1$ on all of $\R$, and
+\cref{why-distributions:lem:ibp} gives $-\int f\partial_j\varphi\dd x_j=\int
+\partial_jf\,\varphi\dd x_j$. For $j=n$, integrate first in $x_n$, for fixed
+$x'$: $x_n\mapsto f(x',x_n)$ is piecewise $C^1$ with one jump at $0$, of
+size $f_+(x',0)-f_-(x',0)$, and \cref{derivatives:thm:jump} gives
+$-\int f\partial_n\varphi\dd x_n=\int\partial_nf\,\varphi\dd x_n+[f](x')
+\varphi(x',0)$. Integrating over the remaining variables gives the
+formulas.
+\end{proof}
+
+% =====================================================================
+\section{Graphs: surface measure, normal, divergence theorem}
+\label{jump-green:sec:graph}
+% =====================================================================
+
+Let $h\in C^1(\R^{n-1})$ be real-valued, $\Sigma=\{(x',h(x')):x'\in
+\R^{n-1}\}$ its graph, and $\Omega_\pm=\{x:\pm(x_n-h(x'))>0\}$ the regions
+above and below it.
+
+\begin{definition}[Surface measure and normal of a graph]
+\label{jump-green:def:graph}
+For a continuous function $g$ on $\Sigma$ vanishing outside a bounded set,
+\[
+  \int_\Sigma g\dd\sigma=\int_{\R^{n-1}}g(x',h(x'))\sqrt{1+\abs{\nabla h
+  (x')}^2}\dd x' .
+\]
+The \emph{unit normal} of $\Sigma$ pointing into $\Omega_+$ is
+\[
+  \nu(x',h(x'))=\frac{(-\nabla h(x'),1)}{\sqrt{1+\abs{\nabla h(x')}^2}} .
+\]
+For a continuous function $g$ on $\Sigma$, $g\sigma$ is the distribution
+$\varphi\mapsto\int_\Sigma g\varphi\dd\sigma$ (of order $0$, supported in
+$\Sigma$).
+\end{definition}
+
+The factor $\sqrt{1+\abs{\nabla h}^2}$ is the ratio between the area of a
+small piece of $\Sigma$ and the area of its projection on $\R^{n-1}$ (for
+$n=2$, it is the arc-length element $\sqrt{1+h'(x)^2}\dd x$). The vector
+$\nu$ has length $1$, is orthogonal to the tangent vectors
+$(e_j,\partial_jh)$ of $\Sigma$ ($j<n$; their inner product with
+$(-\nabla h,1)$ is $-\partial_jh+\partial_jh=0$), and has positive last
+component, so it points upwards, into $\Omega_+$. For $h=0$ we recover
+$\sigma_0$ and $\nu=e_n$.
+
+\begin{lemma}[Change to a half-space]
+\label{jump-green:lem:flatten}
+The map $\Psi(x',x_n)=(x',x_n-h(x'))$ is a $C^1$ diffeomorphism of $\R^n$
+with $\abs{\det D\Psi}=1$, mapping $\Omega_\pm$ onto $\R^n_\pm$ and $\Sigma$
+onto $\Sigma_0$. If $u\in C^1(\cl{\Omega_\pm})$ and $\tilde u=u\circ\Psi^{-1}$,
+that is $\tilde u(y',y_n)=u(y',y_n+h(y'))$, then $\tilde u\in
+C^1(\cl{\R^n_\pm})$ and
+\[
+  \partial_nu=(\partial_{n}\tilde u)\circ\Psi,\qquad
+  \partial_ju=(\partial_j\tilde u)\circ\Psi-\partial_jh\,(\partial_n\tilde u)
+  \circ\Psi\quad(j<n).
+\]
+\end{lemma}
+
+\begin{proof}
+$\Psi$ is $C^1$ with $C^1$ inverse $(y',y_n)\mapsto(y',y_n+h(y'))$; its
+Jacobian matrix is triangular with $1$ on the diagonal. It maps the sets as
+stated by definition. The formulas are the chain rule applied to
+$u(x)=\tilde u(x',x_n-h(x'))$, first on the open sets and then on the
+closures by continuity.
+\end{proof}
+
+\begin{theorem}[Divergence theorem for a graph domain]
+\label{jump-green:thm:divergence-graph}
+Let $u\in C^1(\cl{\Omega_+})$ vanish outside a bounded set. Then for
+$j=1,\dots,n$,
+\[
+  \int_{\Omega_+}\partial_ju\dd x=-\int_\Sigma u\,\nu_j\dd\sigma ,
+\]
+and for $u\in C^1(\cl{\Omega_-})$ vanishing outside a bounded set,
+$\int_{\Omega_-}\partial_ju\dd x=\int_\Sigma u\,\nu_j\dd\sigma$.
+\end{theorem}
+
+\begin{proof}
+We treat $\Omega_+$; the proof for $\Omega_-$ is the same with the signs
+changed. With $\tilde u$ as in \cref{jump-green:lem:flatten}, $\tilde u$
+vanishes outside a bounded set. By the change of variables
+$y=\Psi(x)$ (\cref{integration:thm:change}),
+\[
+  \int_{\Omega_+}\partial_nu\dd x=\int_{\R^n_+}\partial_n\tilde u\dd y
+  =\int_{\R^{n-1}}\Bigl(\int_0^\infty\partial_n\tilde u(y',y_n)\dd y_n\Bigr)
+  \dd y'=-\int_{\R^{n-1}}\tilde u(y',0)\dd y',
+\]
+by Fubini and the fundamental theorem of calculus on $[0,\infty)$. Since
+$\tilde u(y',0)=u(y',h(y'))$ and $\nu_n\sqrt{1+\abs{\nabla h}^2}=1$, this is
+$-\int_\Sigma u\nu_n\dd\sigma$. For $j<n$,
+\[
+  \int_{\Omega_+}\partial_ju\dd x=\int_{\R^n_+}\bigl(\partial_j\tilde u-
+  \partial_jh(y')\,\partial_n\tilde u\bigr)\dd y .
+\]
+The first term vanishes: for fixed $y_n\ge0$ and the other variables,
+$y_j\mapsto\tilde u$ is $C^1$ with compact support on $\R$, so its
+derivative has integral $0$. The second is, as above,
+$-\int\partial_jh(y')\bigl(\int_0^\infty\partial_n\tilde u\dd y_n\bigr)\dd y'
+=\int\partial_jh(y')u(y',h(y'))\dd y'$, and since
+$\nu_j\sqrt{1+\abs{\nabla h}^2}=-\partial_jh$, this is
+$-\int_\Sigma u\nu_j\dd\sigma$.
+\end{proof}
+
+\begin{intuition}
+The vector $-\nu$ is the outward normal of $\Omega_+$ (it points down, out
+of the region above the graph). So the theorem says
+$\int_{\Omega_+}\partial_ju=\int_\Sigma u\,n_j\dd\sigma$, with $n$ the outward
+normal of the region: the integral of a derivative over a region is the
+boundary integral of the function times the corresponding component of the
+outward normal. Applied to the components of a vector field $F$ and summed,
+this is $\int\operatorname{div}F=\int F\cdot n\dd\sigma$, the total flux of
+$F$ out of the region.
+\end{intuition}
+
+\begin{theorem}[Jump formula across a graph]
+\label{jump-green:thm:graph}
+Let $f\colon\R^n\setminus\Sigma\to\C$ with $f|_{\Omega_\pm}=f_\pm\in
+C^1(\cl{\Omega_\pm})$, and put $[f]=f_+-f_-$ on $\Sigma$. Then
+\[
+  \partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\,\sigma\qquad(j=1,\dots,n).
+\]
+\end{theorem}
+
+\begin{proof}
+For a test function $\varphi$, $f_\pm\varphi\in C^1(\cl{\Omega_\pm})$
+vanishes outside a bounded set, and $\partial_j(f_\pm\varphi)=
+\partial_jf_\pm\,\varphi+f_\pm\partial_j\varphi$. Since $\Sigma$ has measure
+zero ($\Psi(\Sigma)=\Sigma_0$ does, and $\Psi$ preserves measure),
+\[
+  -\int f\partial_j\varphi=-\int_{\Omega_+}f_+\partial_j\varphi-\int_{\Omega_-}
+  f_-\partial_j\varphi=\int\{\partial_jf\}\varphi-\int_{\Omega_+}\partial_j
+  (f_+\varphi)-\int_{\Omega_-}\partial_j(f_-\varphi),
+\]
+and by \cref{jump-green:thm:divergence-graph} the last two terms are
+$\int_\Sigma f_+\varphi\nu_j\dd\sigma-\int_\Sigma f_-\varphi\nu_j\dd\sigma=
+\int_\Sigma[f]\varphi\nu_j\dd\sigma$.
+\end{proof}
+
+% =====================================================================
+\section{Bounded open sets with \texorpdfstring{$C^1$}{C1} boundary}
+\label{jump-green:sec:bounded}
+% =====================================================================
+
+A bounded open set $\Omega\subset\R^n$ has \emph{$C^1$ boundary} if every
+point $a\in\partial\Omega$ has a neighbourhood $W$ in which, after a
+rotation of the coordinates, $\Omega\cap W=\{x\in W:x_n>h(x')\}$ for some
+$h\in C^1(\R^{n-1})$. Such a set has a surface measure $\sigma$ on
+$\partial\Omega$ and an outward unit normal $\nu$, continuous on
+$\partial\Omega$, which in each such neighbourhood are those of
+\cref{jump-green:def:graph} (with $\nu$ replaced by $-\nu$, as the normal
+must point out of $\Omega$). That these local definitions agree on overlaps,
+and the following theorem, are quoted: see Hulin, Chapter~11
+(\emph{Formule de Green}), or Golse, Appendix (\emph{Intégration sur les
+surfaces}). For balls and half-spaces everything can be checked directly;
+for graphs it is \cref{jump-green:thm:divergence-graph}.
+
+\begin{theorem}[Divergence theorem, quoted]
+\label{jump-green:thm:divergence}
+Let $U\subset\R^n$ be an open set with $C^1$ boundary (bounded, or the
+complement of the closure of a bounded open set with $C^1$ boundary), $\nu$
+its outward unit normal and $\sigma$ the surface measure of $\partial U$.
+For every $u\in C^1(\cl U)$ vanishing outside a bounded set,
+$\int_U\partial_ju\dd x=\int_{\partial U}u\,\nu_j\dd\sigma$.
+\end{theorem}
+
+The proof of \cref{jump-green:thm:graph}, with this theorem in place of
+\cref{jump-green:thm:divergence-graph}, gives the following.
+
+\begin{corollary}[Jump formula across a $C^1$ boundary]
+\label{jump-green:cor:jump}
+Let $\Omega$ be a bounded open set with $C^1$ boundary, outward normal
+$\nu$, and $\Omega'=\R^n\setminus\cl\Omega$. Let $f$ be a function on
+$\R^n\setminus\partial\Omega$ with $f|_\Omega=f_{\mathrm{in}}\in C^1(\cl\Omega)$
+and $f|_{\Omega'}=f_{\mathrm{out}}\in C^1(\cl{\Omega'})$, and put
+$[f]=f_{\mathrm{out}}-f_{\mathrm{in}}$ on $\partial\Omega$ (the jump in the
+direction of $\nu$). Then $\partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\sigma$.
+\end{corollary}
+
+\begin{proof}
+As in \cref{jump-green:thm:graph}: the outward normal of $\Omega'$ is $-\nu$,
+so $-\int f\partial_j\varphi=\int\{\partial_jf\}\varphi-\int_{\partial
+\Omega}f_{\mathrm{in}}\varphi\nu_j\dd\sigma+\int_{\partial\Omega}
+f_{\mathrm{out}}\varphi\nu_j\dd\sigma$.
+\end{proof}
+
+\begin{example}[The gradient of an indicator]
+\label{jump-green:ex:indicator}
+For $f=\ind_\Omega$: $f_{\mathrm{in}}=1$, $f_{\mathrm{out}}=0$, so $[f]=-1$
+and $\nabla\ind_\Omega=-\nu\,\sigma$. The gradient of the indicator of a
+region is the surface measure of its boundary, times the inward normal.
+Testing with a vector field shows again the divergence theorem.
+\end{example}
+
+% =====================================================================
+\section{Layers and Green's formula}
+\label{jump-green:sec:layers}
+% =====================================================================
+
+Let $\Sigma$ be a graph as in \cref{jump-green:sec:graph} or the boundary of
+a bounded open set with $C^1$ boundary, $\nu$ the corresponding unit normal
+(pointing into $\Omega_+$, respectively out of $\Omega$), and $g$ continuous
+on $\Sigma$ (with bounded support in the graph case).
+
+\begin{definition}[Single and double layers]
+\label{jump-green:def:layers}
+The \emph{single layer} with density $g$ is $g\sigma$:
+$\pair{g\sigma}\varphi=\int_\Sigma g\varphi\dd\sigma$. The \emph{double layer}
+with density $g$ is $D_g=\sum_{j=1}^n\partial_j(g\nu_j\sigma)$, that is
+\[
+  \pair{D_g}\varphi=-\int_\Sigma g\,\partial_\nu\varphi\dd\sigma,\qquad
+  \partial_\nu\varphi=\nu\cdot\nabla\varphi .
+\]
+\end{definition}
+
+Both are distributions supported in $\Sigma$, of order $0$ and $1$. In
+dimension one, with $\Sigma=\{0\}$ and $\nu=1$, the single layer is
+$g\delta$ and the double layer is $g\delta'$
+(\cref{jump-green:exr:one-dimension}). Physically, $g\sigma$ is a charge
+density on the surface, and $D_g$ a layer of dipoles oriented along $\nu$.
+
+\begin{theorem}[Green's formula for distributions]
+\label{jump-green:thm:green}
+Let $\Sigma$, $\nu$ be as above, and $f$ a function on $\R^n\setminus\Sigma$
+whose restrictions to the two sides are $C^2$ up to $\Sigma$. Let
+$[f]$ and $[\partial_\nu f]$ be the jumps of $f$ and of
+$\partial_\nu f=\nu\cdot\nabla f$ across $\Sigma$, in the direction of $\nu$.
+Then
+\[
+  \Delta T_f=\{\Delta f\}+[\partial_\nu f]\,\sigma+D_{[f]} .
+\]
+\end{theorem}
+
+\begin{proof}
+By the jump formula, $\partial_jT_f=\{\partial_jf\}+[f]\nu_j\sigma$. Apply
+the jump formula again to the function $\{\partial_jf\}$, whose restrictions
+to the two sides are $C^1$ up to $\Sigma$, with jump $[\partial_jf]$:
+$\partial_j\{\partial_jf\}=\{\partial_j^2f\}+[\partial_jf]\nu_j\sigma$.
+Summing over $j$, $\Delta T_f=\{\Delta f\}+\sum_j[\partial_jf]\nu_j\sigma+
+\sum_j\partial_j([f]\nu_j\sigma)$. The middle sum is $[\nu\cdot\nabla f]=
+[\partial_\nu f]$ ($\nu$ is the same on both sides), and the last is
+$D_{[f]}$ by definition.
+\end{proof}
+
+\begin{lemma}[Convolving a layer with the fundamental solution]
+\label{jump-green:lem:layer-potential}
+Let $\Omega$ be a bounded open set with $C^1$ boundary, $S\in\Epr(\R^n)$
+with $\supp S\subset\partial\Omega$, and $E$ a function in $\Lloc(\R^n)$
+that is smooth on $\R^n\setminus\{0\}$. Then $E*S$ is smooth on
+$\R^n\setminus\partial\Omega$, and for $x\notin\partial\Omega$,
+$(E*S)(x)=\pair{S_y}{E(x-y)}$, the value of $S$ (extended to smooth
+functions near its support, \cref{support:def:compact}) on any smooth
+function equal to $E(x-\cdot)$ near $\partial\Omega$.
+\end{lemma}
+
+\begin{proof}
+Fix $x_0\notin\partial\Omega$, $r>0$ with $\cl{B(x_0,3r)}\cap\partial
+\Omega=\emptyset$, and $\theta\in\Cc^\infty(B(0,r))$ equal to $1$ near $0$.
+Split $E=\theta E+(1-\theta)E$. The first part has support in
+$\cl{B(0,r)}$, so $(\theta E)*S$ is supported in $\partial\Omega+
+\cl{B(0,r)}$, which does not meet $B(x_0,2r)$. The second part $h=(1-\theta)
+E$ is smooth on $\R^n$, and, as in the second term of the proof of
+\cref{fundamental-solutions:thm:singsupp}, $h*S$ is the smooth function
+$x\mapsto\pair{S_y}{h(x-y)}$. For $x\in B(x_0,r)$ and $y$ near
+$\partial\Omega$, $\abs{x-y}>r$, so $h(x-y)=E(x-y)$ there.
+\end{proof}
+
+\begin{theorem}[Green's representation formula]
+\label{jump-green:thm:representation}
+Let $n\ge2$, $\Omega$ a bounded open set with $C^1$ boundary, outward
+normal $\nu$, $E=E_n$ the fundamental solution of the Laplacian of
+\cref{fundamental-solutions:thm:laplace}, and $u\in C^2(\cl\Omega)$. Then
+for every $x\in\Omega$,
+\[
+  u(x)=\int_\Omega E(x-y)\Delta u(y)\dd y
+  +\int_{\partial\Omega}\Bigl(u(y)\,\partial_{\nu_y}\bigl[E(x-y)\bigr]
+  -E(x-y)\,\partial_\nu u(y)\Bigr)\dd\sigma(y),
+\]
+where $\partial_{\nu_y}[E(x-y)]$ is the derivative in $y$ along $\nu(y)$.
+\end{theorem}
+
+\begin{proof}
+Let $f=u$ on $\Omega$ and $f=0$ on $\R^n\setminus\cl\Omega$. Then $[f]=-u$
+and $[\partial_\nu f]=-\partial_\nu u$ on $\partial\Omega$ (outside minus
+inside), and Green's formula gives
+\[
+  \Delta T_f=\ind_\Omega\Delta u-(\partial_\nu u)\sigma-D_u .
+\]
+$T_f$ has compact support, so $T_f=E*\Delta T_f$
+(\cref{fundamental-solutions:prop:solve}). For $x\in\Omega$:
+$(E*\ind_\Omega\Delta u)(x)=\int_\Omega E(x-y)\Delta u(y)\dd y$
+(\cref{convolution:ex:functions}; this function is continuous on $\R^n$,
+by dominated convergence, as $E$ is locally integrable and $\Delta u$
+bounded); by \cref{jump-green:lem:layer-potential},
+$(E*(\partial_\nu u)\sigma)(x)=\int_{\partial\Omega}E(x-y)\partial_\nu u(y)
+\dd\sigma(y)$ and $(E*D_u)(x)=\pair{(D_u)_y}{E(x-y)}=-\int_{\partial\Omega}
+u(y)\,\partial_{\nu_y}[E(x-y)]\dd\sigma(y)$. All three are continuous on
+$\Omega$, and so is $u$; the distributions $T_f$ and $E*\Delta T_f$ agree on
+$\Omega$, so the continuous functions agree at every point of $\Omega$.
+\end{proof}
+
+\begin{intuition}
+A function on $\Omega$ is the potential of three sources: the charge
+density $\Delta u$ inside, a single layer of charges $-\partial_\nu u$ on
+the boundary, and a double layer of dipoles of strength $u$ on the boundary.
+If $u$ is harmonic, only the boundary terms remain: a harmonic function is
+determined by its boundary values and normal derivative, and is smooth
+inside (the boundary integrals are smooth functions of $x\in\Omega$), as
+Weyl's lemma said.
+\end{intuition}
+
+% =====================================================================
+\section{Shocks: the Rankine--Hugoniot condition}
+\label{jump-green:sec:shocks}
+% =====================================================================
+
+A scalar \emph{conservation law} in one space dimension is
+\begin{equation}
+  \label{jump-green:eq:conservation}
+  \partial_tu+\partial_x\bigl(F(u)\bigr)=0,
+\end{equation}
+with a smooth flux $F$; for Burgers' equation $F(u)=u^2/2$. Its solutions
+develop discontinuities (shocks) in finite time even from smooth data, so
+the equation has to be understood in $\Dpr$: a locally bounded measurable
+$u$ is a \emph{weak solution} if $\partial_tT_u+\partial_xT_{F(u)}=0$, that
+is $\iint\bigl(u\,\partial_t\varphi+F(u)\,\partial_x\varphi\bigr)=0$ for all
+test functions $\varphi$ on $\R^2$.
+
+\begin{theorem}[Rankine--Hugoniot]
+\label{jump-green:thm:rankine-hugoniot}
+Let $s\in C^1(\R)$ and let $u$ be a function on $\R^2$ minus the curve
+$\Gamma=\{x=s(t)\}$ whose restrictions $u_-$ (on $x<s(t)$) and $u_+$ (on
+$x>s(t)$) are $C^1$ up to $\Gamma$. Then $u$ is a weak solution of
+\eqref{jump-green:eq:conservation} if and only if $u_\pm$ are classical
+solutions on their sides and, along $\Gamma$,
+\[
+  s'(t)\,\bigl(u_+-u_-\bigr)=F(u_+)-F(u_-) .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply \cref{jump-green:thm:graph} in the plane with coordinates $(t,x)$,
+$x$ playing the role of $x_n$ and $h=s$: $\Omega_+=\{x>s(t)\}$, and the
+normal pointing into $\Omega_+$ is $\nu=(\nu_t,\nu_x)=(-s'(t),1)/
+\sqrt{1+s'(t)^2}$. The functions $u$ and $F(u)$ are $C^1$ up to $\Gamma$ on
+each side, so
+\[
+  \partial_tT_u+\partial_xT_{F(u)}=\{\partial_tu+\partial_xF(u)\}
+  +\bigl([u]\nu_t+[F(u)]\nu_x\bigr)\sigma .
+\]
+The first term is a locally integrable function and the second a
+distribution supported on $\Gamma$, which has measure zero. If the sum is
+$0$, the function vanishes a.e.\ off $\Gamma$ (test with $\varphi$ supported
+off $\Gamma$), hence everywhere off $\Gamma$ by continuity; then the layer
+vanishes, which forces its density $[u]\nu_t+[F(u)]\nu_x$ to vanish at every
+point of $\Gamma$ (a continuous density with $\int_\Gamma g\varphi\dd\sigma=0$
+for all $\varphi$ is zero, as one sees in the coordinates $t$ by
+\cref{why-distributions:cor:determined}). Multiplying by
+$\sqrt{1+s'^2}$, $-s'[u]+[F(u)]=0$. The converse is the same computation
+read backwards.
+\end{proof}
+
+\begin{example}[A Burgers shock]
+\label{jump-green:ex:burgers}
+For Burgers' equation, $F(u_+)-F(u_-)=\frac12(u_+^2-u_-^2)=\frac12(u_++u_-)
+(u_+-u_-)$, so a shock between the states $u_-$ and $u_+$ moves with the
+average speed $s'=\frac12(u_-+u_+)$. With $u_-=1$, $u_+=0$: the function
+equal to $1$ for $x<t/2$ and $0$ for $x>t/2$ is a weak solution (constant
+states are classical solutions), while the same jump moving with speed $1$
+is not.
+\end{example}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & (to check) \\
-Duistermaat \& Kolk & (to check) \\
-Bony & (to check) \\
-Other sources & G 3.5; H 10--11
+Strichartz & --- \\
+Duistermaat \& Kolk & --- \\
+Bony & --- \\
+Other sources & Golse \S3.5 and Appendix; Hulin, Chapters~10--11
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Across a hyperplane or a $C^1$ graph,
+        $\partial_jT_f=\{\partial_jf\}+[f]\nu_j\sigma$, with surface measure
+        $\sqrt{1+\abs{\nabla h}^2}\dd x'$ and normal
+        $(-\nabla h,1)/\sqrt{1+\abs{\nabla h}^2}$; the same holds across
+        the boundary of a bounded $C^1$ domain (divergence theorem quoted).
+  \item $\nabla\ind_\Omega=-\nu\sigma$.
+  \item Green's formula: $\Delta f=\{\Delta f\}+[\partial_\nu f]\sigma+
+        D_{[f]}$, with the double layer $\pair{D_g}\varphi=-\int g
+        \partial_\nu\varphi\dd\sigma$.
+  \item Green's representation: $u$ is the potential of $\Delta u$ in
+        $\Omega$, of a single layer $-\partial_\nu u$ and of a double layer
+        $u$ on $\partial\Omega$.
+  \item Rankine--Hugoniot: a shock moves with speed
+        $s'=[F(u)]/[u]$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{jump-green:exr:abs-xn}
+Show that $\Delta\abs{x_n}=2\sigma_0$ in $\Dpr(\R^n)$, where $\sigma_0$ is
+surface measure on the hyperplane $\{x_n=0\}$.
+\end{exercise}
+
+\begin{exercise}
+\label{jump-green:exr:one-dimension}
+For $n=1$, $\Sigma=\{0\}$ and $\nu=1$, show that $g\sigma=g\delta$ and
+$D_g=g\delta'$ for a constant $g$, and that Green's formula
+(\cref{jump-green:thm:green}) is \cref{derivatives:cor:jump-second}.
+\end{exercise}
+
+\begin{exercise}
+\label{jump-green:exr:disc}
+Let $\Omega$ be the half-plane $\{x_2>h(x_1)\}$ with $h(x_1)=x_1^2$. Write
+$\nabla\ind_\Omega$ explicitly as a distribution: give the formula for
+$\pair{\partial_j\ind_\Omega}\varphi$ as an integral over $x_1\in\R$.
+\end{exercise}
+
+\begin{exercise}
+\label{jump-green:exr:burgers}
+Check directly, from the definition of a weak solution, that the function
+of \cref{jump-green:ex:burgers} is a weak solution of Burgers' equation,
+and that the jump moving with speed $1$ is not.
+\end{exercise}
+
+\begin{exercise}
+\label{jump-green:exr:mean-value}
+Let $u$ be harmonic on a neighbourhood of the closed ball
+$\cl{B(x_0,R)}\subset\R^3$. Apply \cref{jump-green:thm:representation} to
+the ball $B(x_0,R)$ and $x=x_0$ to show the mean value property
+$u(x_0)=\frac1{4\pi R^2}\int_{\partial B(x_0,R)}u\dd\sigma$, assuming the
+following two facts about the sphere: its outward normal at $y$ is
+$(y-x_0)/R$, and $\int_{\partial B(x_0,R)}\partial_\nu u\dd\sigma=0$ for
+harmonic $u$ (which follows from \cref{jump-green:thm:divergence} applied
+to $\partial_ju$).
+\end{exercise}
