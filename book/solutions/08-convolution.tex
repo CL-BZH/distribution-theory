@@ -1,0 +1,94 @@
+% Solutions to the exercises of Chapter 8 (Tensor Products and Convolution)
+\solchapter{ch:convolution}{Tensor Products and Convolution}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:deltas}
+By Theorem~\ref*{book-convolution:thm:rules} (part~3), $\delta_a*\delta_b=
+\tau_b\delta_a$, and $\pair{\tau_b\delta_a}\varphi=\pair{\delta_a}
+{\tau_{-b}\varphi}=\varphi(a+b)$, so $\delta_a*\delta_b=\delta_{a+b}$. By
+part~4, $\partial^\alpha\delta*T=T*\partial^\alpha\delta=\partial^\alpha(T*
+\delta)=\partial^\alpha T$ (using commutativity in the sense of
+Definition~\ref*{book-convolution:def:two} and part~3); for $n=1$ and
+$\alpha=1$ this is $\delta'*T=T'$.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:associativity}
+$\delta'$ has compact support, so $1*\delta'$ is defined, and by part~4 of
+Theorem~\ref*{book-convolution:thm:rules}, $1*\delta'=1'*\delta=0*\delta=0$
+(the derivative of a constant is $0$). Hence $(1*\delta')*\Heav=0*\Heav=0$
+(defined: $0$ convolved with anything is $0$). On the other side,
+$\delta'*\Heav=\Heav'=\delta$, and $1*\delta=1$, so $1*(\delta'*\Heav)=1$.
+
+Part~6 of the theorem assumes that the second and third factors have
+compact support. Here the factors are $1$, $\delta'$, $\Heav$: the first and
+the last have non-compact supports, so only one of the three is compactly
+supported, and the theorem does not apply.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:quadrant}
+By Proposition~\ref*{book-convolution:prop:tensor-properties} (part~2, with
+$\alpha=\beta=1$ in one variable each),
+$\partial_1\partial_2(\Heav\otimes\Heav)=\Heav'\otimes\Heav'=\delta\otimes
+\delta$, and by part~1, $\delta\otimes\delta=\delta_{(0,0)}$. Since
+$\Heav\otimes\Heav$ is the function $\Heav(x_1)\Heav(x_2)$ (part~1 again),
+this is the result of Exercise~\ref*{book-derivatives:exr:quadrant}.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:beta}
+\emph{The convolution of the functions.} For $x\le0$, the integrand
+$Y_a(x-y)Y_b(y)$ vanishes unless $y>0$ and $x-y>0$, which is impossible;
+so $(Y_a*Y_b)(x)=0$. For $x>0$, substituting $y=xt$, $t\in(0,1)$,
+\[
+  (Y_a*Y_b)(x)=\frac1{\Gamma(a)\Gamma(b)}\int_0^x(x-y)^{a-1}y^{b-1}\dd y
+  =\frac{x^{a+b-1}}{\Gamma(a)\Gamma(b)}\int_0^1(1-t)^{a-1}t^{b-1}\dd t
+  =\frac{x^{a+b-1}B(b,a)}{\Gamma(a)\Gamma(b)} ,
+\]
+where $B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}\dd t$ (finite since $a,b>0$; and
+$B(b,a)=B(a,b)$ by $t\mapsto1-t$).
+
+\emph{The Beta function.} By Tonelli,
+$\Gamma(a)\Gamma(b)=\iint_{(0,\infty)^2}u^{a-1}v^{b-1}\e^{-u-v}\dd u\dd v$.
+The map $(s,t)\mapsto(u,v)=(st,s(1-t))$ is a $C^1$ diffeomorphism from
+$(0,\infty)\times(0,1)$ onto $(0,\infty)^2$ (inverse $s=u+v$, $t=u/(u+v)$),
+with Jacobian determinant $\det\begin{pmatrix}t&s\\1-t&-s\end{pmatrix}
+=-ts-s(1-t)=-s$. By Theorem~\ref*{book-integration:thm:change} and Tonelli,
+\[
+  \Gamma(a)\Gamma(b)=\int_0^\infty\!\!\int_0^1(st)^{a-1}\bigl(s(1-t)
+  \bigr)^{b-1}\e^{-s}\,s\dd t\dd s=\int_0^\infty s^{a+b-1}\e^{-s}\dd s
+  \int_0^1t^{a-1}(1-t)^{b-1}\dd t=\Gamma(a+b)B(a,b).
+\]
+So $(Y_a*Y_b)(x)=x^{a+b-1}/\Gamma(a+b)=Y_{a+b}(x)$ for $x>0$.
+
+\emph{As distributions.} On test functions supported in $(-\infty,R]$, the
+convolution in $\Dpr_+$ is $Y_a*(\chi_RY_b)$, which by
+Example~\ref*{book-convolution:ex:functions} is the function $Y_a*
+(\chi_RY_b)$; for $x\le R$ this equals $(Y_a*Y_b)(x)$, since only $y\in[0,x]$
+contributes and $\chi_R=1$ there. So $Y_a*Y_b=Y_{a+b}$ in $\Dpr_+$.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:regularise}
+By Theorem~\ref*{book-convolution:thm:test} (part~1),
+$\delta'*\rho_\eps=(\delta*\rho_\eps)'=\rho_\eps'$. Next,
+$(\pv\frac1x*\rho_\eps)(0)=\pair{\pv\frac1x}{\rho_\eps(0-\cdot)}=
+\pair{\pv\frac1x}{\check\rho_\eps}=\pair{\pv\frac1x}{\rho_\eps}$, and by
+Lemma~\ref*{book-distributions:lem:pv} this is
+$\int_0^\infty(\rho_\eps(x)-\rho_\eps(-x))/x\dd x=0$, because $\rho_\eps$ is
+even.
+
+% ---------------------------------------------------------------------
+\solution{convolution:exr:invariant}
+\emph{Hypotheses.} $A$ is linear and maps test functions to smooth
+functions. For $a\in\R$, $A(\tau_a\varphi)(x)=\varphi'(x-1-a)+3\varphi(x+2
+-a)=(A\varphi)(x-a)$, so $A\tau_a=\tau_aA$. If $\varphi_j\to\varphi$ in
+$\Dsp(\R)$, then $\varphi_j'(-1)\to\varphi'(-1)$ and $\varphi_j(2)\to
+\varphi(2)$ (uniform convergence of $\varphi_j$ and $\varphi_j'$), so
+$(A\varphi_j)(0)\to(A\varphi)(0)$.
+
+\emph{Kernel.} By the proof of Theorem~\ref*{book-convolution:thm:invariant},
+$\pair T\varphi=(A\check\varphi)(0)=\check\varphi'(-1)+3\check\varphi(2)$.
+Since $\check\varphi'(x)=-\varphi'(-x)$, this is $-\varphi'(1)+3\varphi(-2)
+=\pair{\delta_1'+3\delta_{-2}}\varphi$. So $T=\delta_1'+3\delta_{-2}$.
+Check: $\delta_1'*\varphi=(\tau_1\varphi)'=\varphi'(\cdot-1)$ and
+$3\delta_{-2}*\varphi=3\tau_{-2}\varphi=3\varphi(\cdot+2)$.
