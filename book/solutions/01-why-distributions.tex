@@ -1,0 +1,250 @@
+% Solutions to the exercises of Chapter 1 (Why Distributions?)
+\solchapter{ch:why-distributions}{Why Distributions?}
+
+Results quoted as ``Proposition~1.4'', ``Lemma~1.1'', and so on are those
+of Chapter~1 of the book. Throughout, $\varphi$ vanishes outside
+$[-R,R]$ (or outside $[-R,R]^2$ in the plane), with $R>0$.
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:abs-second}
+\emph{Idea.} One derivative is moved by the formula already proved for
+$\abs{x}$, the second by the fundamental theorem of calculus.
+
+Since $\varphi\in\Cc^2(\R)$, its derivative $\varphi'$ is in $\Cc^1(\R)$.
+Formula \eqref{book-why-distributions:eq:abs} of
+Proposition~\ref*{book-why-distributions:prop:three}, applied to
+$\varphi'$, gives
+\[
+  -\int_{\R}\abs{x}\,\varphi''(x)\dd x=\int_{\R}\sgn(x)\,\varphi'(x)\dd x
+  =\int_0^R\varphi'\dd x-\int_{-R}^0\varphi'\dd x .
+\]
+By the fundamental theorem of calculus, with $\varphi(R)=\varphi(-R)=0$,
+\[
+  \int_0^R\varphi'\dd x-\int_{-R}^0\varphi'\dd x
+  =\bigl(0-\varphi(0)\bigr)-\bigl(\varphi(0)-0\bigr)=-2\varphi(0).
+\]
+Hence $\int\abs{x}\varphi''\dd x=2\varphi(0)$.
+
+Two integrations by parts move two derivatives with the sign
+$(-1)^2=+1$, so in the integrated sense the second derivative of
+$\abs{x}$ is the rule $\varphi\mapsto2\varphi(0)$, that is, $2\delta$.
+The first derivative of $\abs{x}$ is $\sgn$, which jumps from $-1$ to $1$
+at $0$: a jump of height $2$. The Heaviside function jumps by $1$ and its
+derivative is $\delta$ (formula \eqref{book-why-distributions:eq:H});
+the jump of height $2$ gives $2\delta$.
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:relu}
+Since $\mathrm{ReLU}(x)=0$ for $x\le0$ and $\mathrm{ReLU}(x)=x$ for
+$x\ge0$,
+\[
+  \int_{\R}\mathrm{ReLU}(x)\,\varphi''(x)\dd x=\int_0^Rx\,\varphi''(x)\dd x .
+\]
+Integrating by parts on $[0,R]$ with $u=x$, $v'=\varphi''$, and using
+$\varphi'(R)=0$, then the fundamental theorem of calculus with
+$\varphi(R)=0$:
+\[
+  \int_0^Rx\varphi''\dd x=\bigl[x\varphi'(x)\bigr]_0^R
+  -\int_0^R\varphi'\dd x
+  =\bigl(R\cdot0-0\bigr)-\bigl(\varphi(R)-\varphi(0)\bigr)=\varphi(0).
+\]
+As in the previous solution, two derivatives are moved with the sign
+$+1$, so the second derivative of the ReLU is the rule
+$\varphi\mapsto\varphi(0)$: it is $\delta$. This agrees with
+$\mathrm{ReLU}'=\Heav$ (formula \eqref{book-why-distributions:eq:relu})
+and $\Heav'=\delta$ (formula \eqref{book-why-distributions:eq:H}).
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:dipole}
+\emph{Idea.} The constant term of the Taylor expansion of $\varphi$ is
+killed by $\int d_j=0$, the linear term gives exactly $\varphi'(0)$, and
+the remainder is too small to matter.
+
+\begin{enumerate}
+  \item If $x>0$, then $x\ge1/j$ as soon as $j\ge1/x$, and then
+        $d_j(x)=0$; if $x<0$, the same holds with $\abs{x}$; and
+        $d_j(0)=0$ for every $j$. So $d_j(x)\to0$ for every $x$. The
+        integral is
+        \[
+          \int_{\R}d_j\dd x=j^2\cdot\frac1j-j^2\cdot\frac1j=j-j=0 .
+        \]
+  \item Let $M=\sup\abs{\varphi''}$. Taylor's formula with Lagrange
+        remainder, applied to the real and imaginary parts of $\varphi$,
+        gives $\varphi(x)=\varphi(0)+x\varphi'(0)+r(x)$ with
+        $\abs{r(x)}\le Mx^2$ (each part contributes at most $\frac12Mx^2$).
+        Then
+        \[
+          \int_{\R}d_j\varphi\dd x
+          =\varphi(0)\int_{\R}d_j\dd x+\varphi'(0)\int_{\R}x\,d_j(x)\dd x
+          +\int_{\R}d_j\,r\dd x .
+        \]
+        The first term is $0$ by part~1. For the second,
+        \[
+          \int_{\R}x\,d_j(x)\dd x
+          =j^2\int_0^{1/j}x\dd x-j^2\int_{-1/j}^0x\dd x
+          =j^2\cdot\frac{1}{2j^2}-j^2\cdot\Bigl(-\frac{1}{2j^2}\Bigr)=1 .
+        \]
+        For the third, $\abs{d_j}=j^2$ on $(-1/j,1/j)$ and $0$ elsewhere,
+        so
+        \[
+          \Bigl|\int_{\R}d_j\,r\dd x\Bigr|
+          \le j^2\int_{-1/j}^{1/j}Mx^2\dd x
+          =j^2M\cdot\frac{2}{3j^3}=\frac{2M}{3j}\longrightarrow0 .
+        \]
+        Hence $\int d_j\varphi\to\varphi'(0)$.
+\end{enumerate}
+The functions $d_j$ tend to $0$ at every point, yet their averages tend to
+$\varphi'(0)$: a physicist's dipole of moment $1$. By
+Exercise~\ref*{book-why-distributions:exr:no-dipole} no function has these averages;
+in the language of Chapter~\ref*{book-ch:derivatives} the limit is $-\delta'$, since
+$\pair{\delta'}{\varphi}=-\varphi'(0)$.
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:no-dipole}
+\emph{Idea.} As in Proposition~\ref*{book-why-distributions:prop:no-dirac}:
+a test function with $\varphi'(0)=1$ can be made small and concentrated
+near $0$, and then $\int f\varphi$ is small.
+
+First, $\psi\in\Cc^1(\R)$. On $(-1,1)$, $\psi(x)=x(1-x^2)^2$ is a
+polynomial, with
+\[
+  \psi'(x)=(1-x^2)^2-4x^2(1-x^2)=(1-x^2)(1-5x^2).
+\]
+At $x=\pm1$ both $\psi$ and $\psi'$ vanish, so the function equal to
+$\psi$ on $[-1,1]$ and to $0$ outside is continuously differentiable on
+$\R$; it vanishes outside $[-1,1]$, and $\psi'(0)=1$. On $[-1,1]$,
+$\abs{\psi(x)}\le\abs{x}\le1$.
+
+Suppose $f\in\Lloc(\R)$ satisfies $\int f\varphi=\varphi'(0)$ for every
+$\varphi\in\Cc^1(\R)$. For $0<\eps\le1$ put
+$\varphi_\eps(x)=\eps\,\psi(x/\eps)$. Then $\varphi_\eps\in\Cc^1(\R)$,
+it vanishes outside $[-\eps,\eps]$, $\abs{\varphi_\eps}\le\eps$, and
+$\varphi_\eps'(x)=\psi'(x/\eps)$, so $\varphi_\eps'(0)=1$. Hence
+\[
+  1=\varphi_\eps'(0)=\Bigl|\int_{\R}f\varphi_\eps\dd x\Bigr|
+  \le\eps\int_{-\eps}^{\eps}\abs{f}\dd x\le\eps\int_{-1}^{1}\abs{f}\dd x .
+\]
+The right-hand side tends to $0$ as $\eps\to0$, because
+$\int_{-1}^1\abs f<\infty$: a contradiction. So no such $f$ exists.
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:pv}
+\emph{Idea.} Pairing $x$ with $-x$ cancels the part of $\varphi$ that
+makes $1/x$ non-integrable, namely $\varphi(0)$.
+
+Let $0<\eps<R$. In the integral over $(-\infty,-\eps]$ substitute
+$x=-y$:
+\[
+  \int_{-\infty}^{-\eps}\frac{\varphi(x)}{x}\dd x
+  =\int_{\eps}^{\infty}\frac{\varphi(-y)}{-y}\dd y .
+\]
+Hence
+\[
+  \int_{\abs{x}\ge\eps}\frac{\varphi(x)}{x}\dd x
+  =\int_{\eps}^{\infty}h(x)\dd x,
+  \qquad h(x)=\frac{\varphi(x)-\varphi(-x)}{x}\quad(x>0).
+\]
+By the fundamental theorem of calculus,
+$\varphi(x)-\varphi(-x)=\int_{-x}^{x}\varphi'(s)\dd s$, so
+\[
+  \abs{h(x)}\le\frac{1}{x}\cdot2x\sup\abs{\varphi'}=2\sup\abs{\varphi'}
+  \qquad(x>0).
+\]
+Moreover $h(x)=0$ for $x>R$. So $h$ is bounded and vanishes outside
+$(0,R]$; it is integrable on $(0,\infty)$, and
+$\int_\eps^\infty h=\int_0^\infty h\,\ind_{[\eps,\infty)}\to\int_0^\infty h$
+as $\eps\to0^+$, by dominated convergence (dominating function
+$\abs{h}$). The limit therefore exists, and
+\[
+  \Bigl|\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac{\varphi(x)}{x}\dd x\Bigr|
+  =\Bigl|\int_0^R h(x)\dd x\Bigr|\le R\cdot2\sup\abs{\varphi'}
+  =2R\sup\abs{\varphi'} .
+\]
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:wave}
+\emph{Idea.} The wave operator factors into two transport operators, and
+Proposition~\ref*{book-why-distributions:prop:transport} handles each.
+
+Since $\varphi\in\Cc^2(\R^2)$, its mixed partial derivatives are equal
+(Schwarz's theorem), so
+\[
+  (\partial_t+\partial_x)(\partial_t-\partial_x)\varphi
+  =\partial_t^2\varphi-\partial_x^2\varphi
+  =(\partial_t-\partial_x)(\partial_t+\partial_x)\varphi .
+\]
+\emph{The term $F(x-t)$.} Put $\theta=\partial_t\varphi-\partial_x\varphi$,
+which is in $\Cc^1(\R^2)$. Proposition~\ref*{book-why-distributions:prop:transport}
+with $g=F$ and $c=1$ gives
+\[
+  \iint F(x-t)\,\bigl(\partial_t\theta+\partial_x\theta\bigr)\dd x\dd t=0,
+  \quad\text{that is}\quad
+  \iint F(x-t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
+  \dd x\dd t=0 .
+\]
+\emph{The term $G(x+t)$.} Write $G(x+t)=G(x-ct)$ with $c=-1$ and put
+$\tilde\theta=\partial_t\varphi+\partial_x\varphi\in\Cc^1(\R^2)$. The
+proposition with $g=G$ and $c=-1$ gives
+\[
+  \iint G(x+t)\,\bigl(\partial_t\tilde\theta-\partial_x\tilde\theta\bigr)
+  \dd x\dd t=0,
+  \quad\text{that is}\quad
+  \iint G(x+t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
+  \dd x\dd t=0 .
+\]
+Adding the two identities gives the result.
+
+% ---------------------------------------------------------------------
+\solution{why-distributions:exr:helmholtz}
+\emph{Idea.} As in Proposition~\ref*{book-why-distributions:prop:green}:
+integrate by parts on each half-line, where $E$ is smooth; only the
+corner of $E$ at $0$ leaves a boundary term.
+
+\emph{The identity.} On $[0,R]$, $E(x)=\frac12\e^{-x}$. Integrating by
+parts twice, with $\varphi(R)=\varphi'(R)=0$,
+\begin{align*}
+  \int_0^R\e^{-x}\varphi''\dd x
+  &=\bigl[\e^{-x}\varphi'(x)\bigr]_0^R+\int_0^R\e^{-x}\varphi'\dd x\\
+  &=-\varphi'(0)+\bigl[\e^{-x}\varphi(x)\bigr]_0^R
+    +\int_0^R\e^{-x}\varphi\dd x
+   =-\varphi'(0)-\varphi(0)+\int_0^R\e^{-x}\varphi\dd x ,
+\end{align*}
+so $\int_0^R\e^{-x}(-\varphi''+\varphi)\dd x=\varphi'(0)+\varphi(0)$. On
+$[-R,0]$, $E(x)=\frac12\e^{x}$ and, with $\varphi(-R)=\varphi'(-R)=0$,
+\begin{align*}
+  \int_{-R}^0\e^{x}\varphi''\dd x
+  &=\bigl[\e^{x}\varphi'(x)\bigr]_{-R}^0-\int_{-R}^0\e^{x}\varphi'\dd x\\
+  &=\varphi'(0)-\bigl[\e^{x}\varphi(x)\bigr]_{-R}^0
+    +\int_{-R}^0\e^{x}\varphi\dd x
+   =\varphi'(0)-\varphi(0)+\int_{-R}^0\e^{x}\varphi\dd x ,
+\end{align*}
+so $\int_{-R}^0\e^{x}(-\varphi''+\varphi)\dd x=-\varphi'(0)+\varphi(0)$.
+Adding and multiplying by $\frac12$:
+\[
+  \int_{\R}E\,(-\varphi''+\varphi)\dd x
+  =\frac12\Bigl(\bigl(\varphi'(0)+\varphi(0)\bigr)
+  +\bigl(-\varphi'(0)+\varphi(0)\bigr)\Bigr)=\varphi(0).
+\]
+
+\emph{The equation $-u''+u=f$.} Split the integral at $y=x$:
+\[
+  u(x)=\frac12\int_{\R}\e^{-\abs{x-y}}f(y)\dd y
+  =\frac12\Bigl(\e^{-x}P(x)+\e^{x}Q(x)\Bigr),
+\]
+where
+\[
+  P(x)=\int_{-\infty}^{x}\e^{y}f(y)\dd y,\qquad
+  Q(x)=\int_{x}^{\infty}\e^{-y}f(y)\dd y .
+\]
+Both integrals are over bounded intervals since $f$ has compact support,
+and the fundamental theorem of calculus gives $P'(x)=\e^{x}f(x)$ and
+$Q'(x)=-\e^{-x}f(x)$. Hence
+\[
+  u'(x)=\frac12\Bigl(-\e^{-x}P(x)+\e^{-x}\e^{x}f(x)+\e^{x}Q(x)
+  -\e^{x}\e^{-x}f(x)\Bigr)=\frac12\Bigl(-\e^{-x}P(x)+\e^{x}Q(x)\Bigr),
+\]
+which is $C^1$, and
+\[
+  u''(x)=\frac12\Bigl(\e^{-x}P(x)-f(x)+\e^{x}Q(x)-f(x)\Bigr)=u(x)-f(x).
+\]
+So $u\in C^2(\R)$ and $-u''+u=f$.

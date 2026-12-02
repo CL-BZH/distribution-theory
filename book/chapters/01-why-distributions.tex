@@ -1,0 +1,890 @@
+% Chapter 1: Why Distributions?
+\chapter{Why Distributions?}
+\label{ch:why-distributions}
+\chaptersubtitle{Derivatives that do not exist, and a function that
+cannot exist}
+
+\begin{chapterintro}
+Many functions met in practice have jumps or kinks: the Heaviside
+function, the absolute value, the ReLU of neural networks, a shock wave.
+They have no derivative at the bad points, yet the equations that model
+them (Newton's law with an impulse, Poisson's equation with a point
+charge, the wave equation with a jump) are perfectly meaningful to a
+physicist. This chapter shows, with complete proofs on simple examples,
+that all these situations become clear as soon as a function is known by
+its \emph{averages} $\int f\varphi$ against smooth functions $\varphi$
+rather than by its values, and that derivatives are then defined by
+integration by parts. It also proves that the Dirac ``function''
+$\delta$ cannot be a function, while the map $\varphi\mapsto\varphi(0)$
+it stands for is the limit of perfectly ordinary functions. These are the
+two ideas from which the whole theory is built, starting in
+\cref{ch:test-functions}.
+
+You will learn:
+\begin{itemize}
+  \item why the Heaviside function, $\abs{x}$ and the ReLU have
+        ``derivatives'' $\delta$, $\sgn$ and $\Heav$ once derivatives are
+        tested against smooth functions;
+  \item that a continuous function is determined by its averages against
+        continuous functions with compact support;
+  \item that no locally integrable function can play the role of
+        $\delta$, while the functions $k\,g(kx)$ converge to it in
+        average;
+  \item how a function with a kink, $-\abs{x}/2$, solves $-u''=\delta$
+        and so produces the solution of $-u''=f$ for every continuous
+        $f$ with compact support;
+  \item that a travelling jump is a solution of the transport equation in
+        an integrated sense.
+\end{itemize}
+\prerequisites{integration by parts and the fundamental theorem of
+calculus; the dominated convergence theorem and Fubini's theorem for the
+Lebesgue integral (\cref{ch:integration}); the change of variables
+$y=x-ct$ in a double integral.}
+\end{chapterintro}
+
+\paragraph{Notation used in this chapter.} For $k\in\{0,1,2,\dots\}$,
+$\Cc^k(\R)$ is the set of functions $\varphi\colon\R\to\C$ that are $k$
+times continuously differentiable and vanish outside a bounded interval
+($\Cc^0(\R)=\Cc(\R)$ is the set of continuous functions with compact
+support); $\Cc^k(\R^2)$ is defined in the same way, with a bounded
+rectangle. A function $f$ is \emph{locally integrable}, $f\in\Lloc(\R)$,
+if $\int_a^b\abs{f}\dd x<\infty$ for every bounded interval $[a,b]$. The
+\emph{Heaviside function} is $\Heav=\ind_{[0,\infty)}$, the \emph{sign
+function} is $\sgn x=1$ for $x>0$, $\sgn x=-1$ for $x<0$, $\sgn0=0$, and
+$\mathrm{ReLU}(x)=\max(x,0)=x\Heav(x)$.
+
+% =====================================================================
+\section{Derivatives that do not exist}
+\label{why-distributions:sec:derivatives}
+% =====================================================================
+
+The three functions $\Heav$, $\abs{x}$ and $\mathrm{ReLU}$ are drawn in
+\cref{why-distributions:fig:kinks}. Each is differentiable at every
+$x\neq0$, and not at $0$: $\Heav$ jumps there, $\abs{x}$ and
+$\mathrm{ReLU}$ have a corner. The pointwise derivative, where it exists,
+loses the most interesting information: the derivative of $\Heav$ is $0$
+at every $x\neq0$, exactly like the derivative of a constant, although
+$\Heav$ is not constant.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=H, width=5cm, height=4.2cm, axis lines=middle,
+  xmin=-2, xmax=2, ymin=-1.3, ymax=1.6, xtick=\empty, ytick={1},
+  title={$\Heav$}, title style={yshift=-4pt}]
+  \addplot[thick, bookaccent, domain=-2:0] {0};
+  \addplot[thick, bookaccent, domain=0:2] {1};
+  \addplot[only marks, mark=*, mark size=1.5pt, bookaccent]
+    coordinates {(0,1)};
+  \addplot[only marks, mark=o, mark size=1.5pt, bookaccent]
+    coordinates {(0,0)};
+\end{axis}
+\begin{axis}[name=A, at={(H.east)}, anchor=west, xshift=0.6cm,
+  width=5cm, height=4.2cm, axis lines=middle,
+  xmin=-2, xmax=2, ymin=-1.3, ymax=1.6, xtick=\empty, ytick={1},
+  title={$\abs{x}$, and its slope $\sgn x$}, title style={yshift=-4pt}]
+  \addplot[thick, bookaccent, domain=-2:2, samples=41] {abs(x)};
+  \addplot[thick, dashed, bookexample, domain=-2:-0.03] {-1};
+  \addplot[thick, dashed, bookexample, domain=0.03:2] {1};
+\end{axis}
+\begin{axis}[name=R, at={(A.east)}, anchor=west, xshift=0.6cm,
+  width=5cm, height=4.2cm, axis lines=middle,
+  xmin=-2, xmax=2, ymin=-1.3, ymax=1.6, xtick=\empty, ytick={1},
+  title={$\mathrm{ReLU}$, and its slope $\Heav$},
+  title style={yshift=-4pt}]
+  \addplot[thick, bookaccent, domain=-2:2, samples=41] {max(x,0)};
+  \addplot[thick, dashed, bookexample, domain=-2:-0.03] {0};
+  \addplot[thick, dashed, bookexample, domain=0.03:2] {1};
+\end{axis}
+\end{tikzpicture}
+\caption{Three functions (solid) that are differentiable everywhere except
+at $0$. Dashed: the pointwise derivative of $\abs{x}$ (which is $\sgn x$)
+and of $\mathrm{ReLU}$ (which is $\Heav(x)$), defined for $x\neq0$. The
+pointwise derivative of $\Heav$ is $0$ for $x\ne0$ and is not drawn: it
+does not see the jump.}
+\label{why-distributions:fig:kinks}
+\end{figure}
+
+There is a way of speaking of a derivative that does not need values at
+points. It comes from integration by parts.
+
+\begin{lemma}[Integration by parts against a function with compact
+support]
+\label{why-distributions:lem:ibp}
+Let $f\in C^1(\R)$ and $\varphi\in\Cc^1(\R)$. Then
+\begin{equation}
+  \label{why-distributions:eq:ibp}
+  \int_{\R}f'(x)\,\varphi(x)\dd x=-\int_{\R}f(x)\,\varphi'(x)\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $a<b$ such that $\varphi$ vanishes outside $[a,b]$; then
+$\varphi(a)=\varphi(b)=0$, and both integrands of
+\eqref{why-distributions:eq:ibp} vanish outside $[a,b]$, so both
+integrals are integrals over $[a,b]$ of continuous functions. The product
+$f\varphi$ is $C^1$ with $(f\varphi)'=f'\varphi+f\varphi'$. By the
+fundamental theorem of calculus,
+\[
+  \int_a^b\bigl(f'\varphi+f\varphi'\bigr)\dd x
+  =f(b)\varphi(b)-f(a)\varphi(a)=0-0=0 ,
+\]
+which is \eqref{why-distributions:eq:ibp}.
+\end{proof}
+
+\begin{intuition}
+The right-hand side of \eqref{why-distributions:eq:ibp} involves $f$ but
+not $f'$. So it still makes sense when $f$ is not differentiable, and it
+can be used to say what $f'$ ``should be'': a function $g$ deserves to be
+called a derivative of $f$ if $\int g\varphi=-\int f\varphi'$ for every
+$\varphi\in\Cc^1(\R)$. The boundary terms disappear because $\varphi$
+vanishes outside a bounded interval; this is why the test functions
+$\varphi$ are required to have compact support.
+\end{intuition}
+
+Let us compute the right-hand side of \eqref{why-distributions:eq:ibp}
+for our three functions.
+
+\begin{proposition}
+\label{why-distributions:prop:three}
+For every $\varphi\in\Cc^1(\R)$,
+\begin{align}
+  -\int_{\R}\Heav(x)\,\varphi'(x)\dd x&=\varphi(0),
+  \label{why-distributions:eq:H}\\
+  -\int_{\R}\abs{x}\,\varphi'(x)\dd x&=\int_{\R}\sgn(x)\,\varphi(x)\dd x,
+  \label{why-distributions:eq:abs}\\
+  -\int_{\R}\mathrm{ReLU}(x)\,\varphi'(x)\dd x
+    &=\int_{\R}\Heav(x)\,\varphi(x)\dd x .
+  \label{why-distributions:eq:relu}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ vanish outside $[-R,R]$, with $R>0$.
+
+For \eqref{why-distributions:eq:H}: $\Heav=0$ on $(-\infty,0)$ and
+$\Heav=1$ on $[0,\infty)$, so by the fundamental theorem of calculus
+\[
+  -\int_{\R}\Heav\varphi'\dd x=-\int_0^R\varphi'(x)\dd x
+  =-\bigl(\varphi(R)-\varphi(0)\bigr)=\varphi(0).
+\]
+
+For \eqref{why-distributions:eq:abs}: on $[0,R]$ the function $x\mapsto
+x$ is $C^1$, so integrating by parts on $[0,R]$,
+\[
+  \int_0^R x\,\varphi'(x)\dd x
+  =\bigl[x\varphi(x)\bigr]_0^R-\int_0^R\varphi(x)\dd x
+  =\bigl(R\varphi(R)-0\bigr)-\int_0^R\varphi\dd x
+  =-\int_0^R\varphi\dd x ,
+\]
+and in the same way on $[-R,0]$,
+\[
+  \int_{-R}^0 x\,\varphi'(x)\dd x
+  =\bigl[x\varphi(x)\bigr]_{-R}^0-\int_{-R}^0\varphi\dd x
+  =-\int_{-R}^0\varphi\dd x .
+\]
+Since $\abs{x}=x$ on $[0,R]$ and $\abs{x}=-x$ on $[-R,0]$,
+\[
+  -\int_{\R}\abs{x}\varphi'\dd x
+  =-\int_0^R x\varphi'\dd x+\int_{-R}^0 x\varphi'\dd x
+  =\int_0^R\varphi\dd x-\int_{-R}^0\varphi\dd x
+  =\int_{\R}\sgn(x)\,\varphi(x)\dd x .
+\]
+(The value $\sgn0$ does not matter: a single point does not change an
+integral.)
+
+For \eqref{why-distributions:eq:relu}: $\mathrm{ReLU}=0$ on
+$(-\infty,0]$ and $\mathrm{ReLU}(x)=x$ on $[0,R]$, so by the computation
+on $[0,R]$ above,
+$-\int_{\R}\mathrm{ReLU}\,\varphi'\dd x=-\int_0^Rx\varphi'\dd x
+=\int_0^R\varphi\dd x=\int_{\R}\Heav\varphi\dd x$.
+\end{proof}
+
+\begin{intuition}
+Read with the previous box in mind, \eqref{why-distributions:eq:abs} says
+that $\sgn$ is the derivative of $\abs{x}$, and
+\eqref{why-distributions:eq:relu} that $\Heav$ is the derivative of
+$\mathrm{ReLU}$, in the integrated sense: the corner at $0$ causes no
+trouble, and the answer is the pointwise derivative wherever it exists.
+Formula \eqref{why-distributions:eq:H} is different. If $\Heav$ had a
+derivative $g$ in the integrated sense, we would need
+$\int g\varphi=\varphi(0)$ for every $\varphi$: the derivative of the
+jump would be something that, tested against $\varphi$, returns the
+value of $\varphi$ at the jump. \Cref{why-distributions:sec:dirac} shows
+that no function does that.
+\end{intuition}
+
+\begin{mlthread}[ReLU networks]
+A network built from ReLU units is a piecewise linear function of its
+input and of its weights, and gradient descent uses its derivative,
+which is the Heaviside function and is undefined at the kinks;
+frameworks such as PyTorch simply choose the value $0$ there.
+Formula \eqref{why-distributions:eq:relu} shows why this choice is
+harmless for anything that is integrated: a single point does not change
+an integral. The second derivative is another matter: by
+\cref{why-distributions:exr:relu}, the second derivative of
+$\mathrm{ReLU}$ in the integrated sense is the Dirac $\delta$ of
+\cref{why-distributions:sec:dirac}, concentrated at the kink. This is why
+the Hessian of a ReLU network with respect to its input is zero almost
+everywhere, and yet the network is not affine: all its curvature sits on
+the kinks.
+\end{mlthread}
+
+% =====================================================================
+\section{Knowing a function by its averages}
+\label{why-distributions:sec:averages}
+% =====================================================================
+
+A thermometer placed at a point $a$ does not measure the temperature
+$f(a)$ at that point. It measures an average of $f$ over the small region
+occupied by its bulb, with weights that depend on how the bulb is made:
+a quantity of the form $\int f(x)\,w(x)\dd x$, where $w\ge0$ vanishes
+outside a small interval around $a$ and $\int w=1$. A smaller bulb gives
+a better approximation of $f(a)$, at least when $f$ is continuous. The
+following definition and proposition make this precise.
+
+\begin{definition}[Approximate identity]
+\label{why-distributions:def:approx-identity}
+Let $g\in L^1(\R)$ with $\int_{\R}g(x)\dd x=1$. For $k=1,2,3,\dots$
+put
+\[
+  g_k(x)=k\,g(kx),\qquad x\in\R .
+\]
+The sequence $(g_k)$ is the \emph{approximate identity} built from $g$.
+\end{definition}
+
+The function $g_k$ is $g$ compressed horizontally by the factor $k$ and
+stretched vertically by the same factor. By the change of variables
+$y=kx$, $\dd y=k\dd x$,
+\begin{equation}
+  \label{why-distributions:eq:mass-one}
+  \int_{\R}g_k(x)\dd x=\int_{\R}g(kx)\,k\dd x=\int_{\R}g(y)\dd y=1,
+\end{equation}
+so every $g_k$ has total integral $1$. If $g$ vanishes outside $[-1,1]$,
+then $g_k$ vanishes outside $[-1/k,1/k]$.
+
+\begin{proposition}[Approximate identities recover point values]
+\label{why-distributions:prop:approx-identity}
+Let $(g_k)$ be the approximate identity built from $g$, and let
+$\varphi\colon\R\to\C$ be bounded and continuous at $0$. Then
+\[
+  \int_{\R}g_k(x)\,\varphi(x)\dd x\longrightarrow\varphi(0)
+  \qquad(k\to\infty).
+\]
+\end{proposition}
+
+\begin{proof}
+The change of variables $y=kx$ gives
+\[
+  \int_{\R}g_k(x)\varphi(x)\dd x=\int_{\R}k\,g(kx)\,\varphi(x)\dd x
+  =\int_{\R}g(y)\,\varphi\Bigl(\frac yk\Bigr)\dd y .
+\]
+For each fixed $y$, $y/k\to0$, so $g(y)\varphi(y/k)\to g(y)\varphi(0)$
+because $\varphi$ is continuous at $0$. Moreover
+$\abs{g(y)\varphi(y/k)}\le M\abs{g(y)}$, where $M=\sup\abs{\varphi}$, and
+$M\abs{g}$ is integrable. By the dominated convergence theorem,
+\[
+  \int_{\R}g(y)\,\varphi\Bigl(\frac yk\Bigr)\dd y
+  \longrightarrow\int_{\R}g(y)\,\varphi(0)\dd y=\varphi(0)\int_{\R}g
+  =\varphi(0). \qedhere
+\]
+\end{proof}
+
+\begin{intuition}
+Averaging $\varphi$ with weights $g_k$ that have total weight $1$ and are
+concentrated more and more near $0$ gives, in the limit, the value of
+$\varphi$ at $0$. Nothing is assumed about the sign of $g$: the weights
+may be negative somewhere, as long as they are integrable and add up
+to~$1$.
+\end{intuition}
+
+\begin{example}[Two approximate identities, with numbers]
+\label{why-distributions:ex:two-approx}
+\begin{enumerate}
+  \item The \emph{box}: $g=\ind_{[-1/2,1/2]}$, so
+        $g_k=k\,\ind_{[-1/(2k),1/(2k)]}$, a rectangle of width $1/k$ and
+        height $k$. Take $\varphi(x)=\cos x$. Then
+        \[
+          \int_{\R}g_k\varphi\dd x=k\int_{-1/(2k)}^{1/(2k)}\cos x\dd x
+          =k\Bigl[\sin x\Bigr]_{-1/(2k)}^{1/(2k)}
+          =2k\sin\frac1{2k}.
+        \]
+        For $k=1$ this is $2\sin(0.5)\approx0.9589$; for $k=10$ it is
+        $20\sin(0.05)\approx0.99958$. The limit is $\cos0=1$, since
+        $\sin t/t\to1$ as $t\to0$.
+  \item The \emph{Gaussian}: $g(x)=\frac{1}{\sqrt{2\pi}}\e^{-x^2/2}$, so
+        $g_k(x)=\frac{k}{\sqrt{2\pi}}\e^{-k^2x^2/2}$. That $\int g=1$ is
+        the Gaussian integral $\int_{\R}\e^{-ax^2}\dd x=\sqrt{\pi/a}$
+        for $a>0$, with $a=1/2$. Take
+        $\varphi(x)=\e^{-x^2/2}$, which is bounded and continuous. With
+        $a=(k^2+1)/2$,
+        \[
+          \int_{\R}g_k\varphi\dd x
+          =\frac{k}{\sqrt{2\pi}}\int_{\R}\e^{-(k^2+1)x^2/2}\dd x
+          =\frac{k}{\sqrt{2\pi}}\sqrt{\frac{2\pi}{k^2+1}}
+          =\frac{k}{\sqrt{k^2+1}} .
+        \]
+        For $k=1$ this is $1/\sqrt2\approx0.7071$; for $k=10$ it is
+        $10/\sqrt{101}\approx0.99504$. The limit is $\varphi(0)=1$.
+\end{enumerate}
+\Cref{why-distributions:fig:approx} shows $g_1$, $g_2$ and $g_4$ in both
+cases.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=box, width=7cm, height=5cm, axis lines=left,
+  xmin=-1.6, xmax=1.6, ymin=0, ymax=4.6, xtick={-1,-0.5,0,0.5,1},
+  ytick={1,2,4}, title={box: $g_k=k\,\ind_{[-1/(2k),\,1/(2k)]}$}]
+  \addplot[thick, bookaccent!35, const plot] coordinates
+    {(-1.6,0) (-0.5,1) (0.5,0) (1.6,0)};
+  \addplot[thick, bookaccent!65, const plot] coordinates
+    {(-1.6,0) (-0.25,2) (0.25,0) (1.6,0)};
+  \addplot[thick, bookaccent, const plot] coordinates
+    {(-1.6,0) (-0.125,4) (0.125,0) (1.6,0)};
+\end{axis}
+\begin{axis}[name=gauss, at={(box.east)}, anchor=west, xshift=0.8cm,
+  width=7cm, height=5cm, axis lines=left, xmin=-1.6, xmax=1.6, ymin=0,
+  ymax=1.8, xtick={-1,-0.5,0,0.5,1}, ytick={0.5,1,1.5},
+  title={Gaussian: $g_k(x)=\frac{k}{\sqrt{2\pi}}\e^{-k^2x^2/2}$}]
+  \addplot[thick, bookexample!35, domain=-1.6:1.6, samples=121]
+    {1/sqrt(2*pi)*exp(-x^2/2)};
+  \addplot[thick, bookexample!65, domain=-1.6:1.6, samples=121]
+    {2/sqrt(2*pi)*exp(-4*x^2/2)};
+  \addplot[thick, bookexample, domain=-1.6:1.6, samples=161]
+    {4/sqrt(2*pi)*exp(-16*x^2/2)};
+\end{axis}
+\end{tikzpicture}
+\caption{The approximate identities of
+\cref{why-distributions:ex:two-approx}, for $k=1,2,4$ (from the lightest
+curve to the darkest). Every $g_k$ has total area $1$, and the area is squeezed towards $0$ as $k$ grows. The
+values $g_k(0)$ tend to $\infty$, and $g_k(x)\to0$ for every $x\neq0$.}
+\label{why-distributions:fig:approx}
+\end{figure}
+
+Applied at every point, \cref{why-distributions:prop:approx-identity}
+shows that the averages of a continuous function determine it.
+
+\begin{corollary}[A continuous function is determined by its averages]
+\label{why-distributions:cor:determined}
+Let $f,h\colon\R\to\C$ be continuous, and suppose that
+\[
+  \int_{\R}f(x)\,\varphi(x)\dd x=\int_{\R}h(x)\,\varphi(x)\dd x
+  \qquad\text{for every }\varphi\in\Cc(\R).
+\]
+Then $f=h$.
+\end{corollary}
+
+\begin{proof}
+Put $u=f-h$, which is continuous, with $\int u\varphi=0$ for every
+$\varphi\in\Cc(\R)$. Fix $a\in\R$. Let $g$ be the \emph{tent}
+$g(x)=\max(1-\abs{x},0)$, which is continuous, vanishes outside $[-1,1]$
+and has integral $1$ (a triangle of base $2$ and height $1$). Let $(g_k)$
+be the approximate identity built from $g$ and put
+$\varphi_k(x)=g_k(a-x)$; then $\varphi_k\in\Cc(\R)$, so
+$\int u\varphi_k=0$. The change of variables $y=a-x$ gives
+\[
+  0=\int_{\R}u(x)\,g_k(a-x)\dd x=\int_{\R}g_k(y)\,u(a-y)\dd y .
+\]
+The function $\psi(y)=u(a-y)$ is continuous at $0$ but perhaps not
+bounded; since $g_k$ vanishes outside $[-1,1]$, nothing changes if $\psi$
+is replaced by the bounded continuous function equal to $\psi$ on $[-1,1]$
+and to $\psi(-1)$, $\psi(1)$ to the left and right of this interval. By
+\cref{why-distributions:prop:approx-identity}, the right-hand side tends
+to $\psi(0)=u(a)$. Hence $u(a)=0$. Since $a$ is arbitrary, $f=h$.
+\end{proof}
+
+\begin{intuition}
+For continuous functions, nothing is lost by replacing the values $f(a)$
+by the collection of averages $\int f\varphi$: the values can be
+recovered from the averages. For a function that is only locally
+integrable, the values are not even well defined (changing $f$ on a set
+of measure zero changes no average), and the averages are all there is.
+\Cref{ch:test-functions} proves that two locally integrable functions
+with the same averages against smooth functions with compact support are
+equal almost everywhere.
+\end{intuition}
+
+% =====================================================================
+\section{The Dirac delta is not a function}
+\label{why-distributions:sec:dirac}
+% =====================================================================
+
+Physicists describe a unit mass placed at the origin by a ``density''
+$\delta(x)$ that vanishes for $x\neq0$ and has total integral $1$, so
+that the mass in an interval $[a,b]$ is $\int_a^b\delta(x)\dd x$, equal to
+$1$ when $0\in(a,b)$ and to $0$ when $0\notin[a,b]$, and more generally
+\begin{equation}
+  \label{why-distributions:eq:dirac-formal}
+  \int_{\R}\delta(x)\,\varphi(x)\dd x=\varphi(0).
+\end{equation}
+\Cref{why-distributions:sec:derivatives} met the same requirement: the
+derivative of $\Heav$ in the integrated sense would have to satisfy
+\eqref{why-distributions:eq:dirac-formal}. No function does.
+
+\begin{proposition}[No function is a Dirac delta]
+\label{why-distributions:prop:no-dirac}
+There is no $f\in\Lloc(\R)$ such that
+\[
+  \int_{\R}f(x)\,\varphi(x)\dd x=\varphi(0)
+  \qquad\text{for every }\varphi\in\Cc(\R).
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose such an $f$ exists. For $0<\eps\le1$ let $\tau_\eps$ be the tent
+$\tau_\eps(x)=\max(1-\abs{x}/\eps,0)$, which is continuous, vanishes
+outside $[-\eps,\eps]$, satisfies $0\le\tau_\eps\le1$ and
+$\tau_\eps(0)=1$. Then
+\[
+  1=\tau_\eps(0)=\Bigl|\int_{\R}f\tau_\eps\dd x\Bigr|
+  \le\int_{-\eps}^{\eps}\abs{f(x)}\dd x
+  =\int_{\R}\abs{f(x)}\,\ind_{[-\eps,\eps]}(x)\dd x .
+\]
+As $\eps\to0$, $\abs{f}\ind_{[-\eps,\eps]}\to\abs{f}\ind_{\{0\}}$
+pointwise, and this limit is $0$ except at the single point $0$, so
+almost everywhere. All these functions are bounded by
+$\abs{f}\ind_{[-1,1]}$, which is integrable because $f$ is locally
+integrable. By the dominated convergence theorem (along
+$\eps=1/m$, $m\to\infty$) the right-hand side tends to $0$, which
+contradicts $1\le\int_{-\eps}^{\eps}\abs{f}$.
+\end{proof}
+
+\begin{intuition}
+The integral of a locally integrable function over a very short interval
+is very small. A ``density'' that puts mass $1$ on the single point $0$
+would have to defeat this, and no function can. The proof only uses
+test functions that are tents; \cref{ch:test-functions} builds smooth
+tents (bump functions), so the result stays true when $\varphi$ is only
+allowed to be smooth.
+\end{intuition}
+
+And yet \cref{why-distributions:prop:approx-identity} says that the
+functions $g_k$ of \cref{why-distributions:fig:approx}, which are
+perfectly ordinary, satisfy \eqref{why-distributions:eq:dirac-formal} in
+the limit:
+\[
+  \int_{\R}g_k\varphi\dd x\longrightarrow\varphi(0)
+  \quad\text{for every bounded continuous }\varphi .
+\]
+They do not converge to a function: $g_k(x)\to0$ for every $x\neq0$ (for
+the box and the Gaussian), and $g_k(0)\to\infty$. What they converge to
+is the \emph{rule} $\varphi\mapsto\varphi(0)$. This rule is linear in
+$\varphi$, and it is what \eqref{why-distributions:eq:dirac-formal}
+really describes.
+
+\begin{keyidea}
+Replace a function $f$ by the linear map $\varphi\mapsto\int f\varphi$
+that it defines on test functions $\varphi$. By
+\cref{why-distributions:cor:determined} nothing is lost. Something is
+gained: linear maps on test functions that come from no function, such as
+$\delta\colon\varphi\mapsto\varphi(0)$, appear as limits of maps that do.
+These linear maps (with a continuity condition) are the
+\emph{distributions} of \cref{ch:distributions}, and the integration by
+parts of \cref{why-distributions:lem:ibp} becomes the definition of their
+derivatives in \cref{ch:derivatives}. In that language,
+\eqref{why-distributions:eq:H} says $\Heav'=\delta$.
+\end{keyidea}
+
+\begin{pitfall}[The notation $\delta(x)$]
+Formula \eqref{why-distributions:eq:dirac-formal} is a convenient
+shorthand for ``$\delta$ applied to $\varphi$ gives $\varphi(0)$'', and
+it is used in physics and engineering texts, including some of the
+sources of this book. Taken literally it is false, by
+\cref{why-distributions:prop:no-dirac}. Computations with $\delta(x)$
+that only use linearity, changes of variables and integration by parts
+can always be justified; computations that use the ``values'' of
+$\delta$, such as $\delta(x)^2$, cannot (\cref{ch:operations} shows that
+there is no reasonable product of distributions).
+\end{pitfall}
+
+% =====================================================================
+\section{A point source in one dimension}
+\label{why-distributions:sec:green}
+% =====================================================================
+
+The electric potential $u$ created in space by a charge density $f$
+solves Poisson's equation $-\Delta u=f$ (in suitable units). For a unit
+point charge at the origin the density is $\delta$, and the potential is
+$u(x)=1/(4\pi\abs{x})$, which satisfies $\Delta u=0$ at every $x\neq0$ and
+is not defined at $0$. The potential of a general density is then obtained
+by superposing point charges:
+$u(x)=\int f(y)\,\frac{1}{4\pi\abs{x-y}}\dd y$. \Cref{ch:fundamental-solutions}
+proves all this in $\R^n$. In dimension one the same mechanism can be
+checked completely by hand, and this is what this section does.
+
+Put
+\[
+  G(x)=-\frac{\abs{x}}{2},\qquad x\in\R .
+\]
+Its second derivative is $0$ at every $x\neq0$, and $G$ has a corner at
+$0$, where its slope jumps from $\tfrac12$ to $-\tfrac12$
+(\cref{why-distributions:fig:green}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7cm, height=4.6cm, axis lines=middle, xmin=-2.4,
+  xmax=2.4, ymin=-1.35, ymax=0.75, xtick={-2,-1,1,2}, ytick={-1},
+  title={$G(x)=-\abs{x}/2$}]
+  \addplot[thick, bookaccent, domain=-2.4:2.4, samples=49] {-abs(x)/2};
+  \node[font=\small, anchor=south] at (axis cs:-1.3,0.08)
+    {slope $\tfrac12$};
+  \node[font=\small, anchor=south] at (axis cs:1.3,0.08)
+    {slope $-\tfrac12$};
+\end{axis}
+\end{tikzpicture}
+\caption{The function $G$ of \cref{why-distributions:sec:green}. Its slope
+drops by $1$ at the origin, from $\tfrac12$ to $-\tfrac12$; this drop of
+the slope is the unit source that makes $-G''=\delta$
+(\cref{why-distributions:prop:green}).}
+\label{why-distributions:fig:green}
+\end{figure}
+
+\begin{proposition}[$G$ solves $-u''=\delta$]
+\label{why-distributions:prop:green}
+For every $\varphi\in\Cc^2(\R)$,
+\[
+  \int_{\R}G(x)\,\bigl(-\varphi''(x)\bigr)\dd x=\varphi(0).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ vanish outside $[-R,R]$. Since $G(x)=-\abs{x}/2$,
+\[
+  \int_{\R}G\,(-\varphi'')\dd x=\frac12\int_{\R}\abs{x}\varphi''(x)\dd x
+  =\frac12\Bigl(\int_0^R x\varphi''\dd x-\int_{-R}^0 x\varphi''\dd x\Bigr).
+\]
+Integrate by parts on $[0,R]$, using $\varphi(R)=\varphi'(R)=0$:
+\[
+  \int_0^R x\varphi''\dd x=\bigl[x\varphi'(x)\bigr]_0^R
+  -\int_0^R\varphi'\dd x
+  =0-\bigl(\varphi(R)-\varphi(0)\bigr)=\varphi(0),
+\]
+and on $[-R,0]$, using $\varphi(-R)=\varphi'(-R)=0$:
+\[
+  \int_{-R}^0 x\varphi''\dd x=\bigl[x\varphi'(x)\bigr]_{-R}^0
+  -\int_{-R}^0\varphi'\dd x
+  =0-\bigl(\varphi(0)-\varphi(-R)\bigr)=-\varphi(0).
+\]
+Hence $\int G(-\varphi'')=\frac12\bigl(\varphi(0)-(-\varphi(0))\bigr)
+=\varphi(0)$.
+\end{proof}
+
+\begin{intuition}
+Twice integrating by parts would move the two derivatives from $\varphi$
+to $G$, so the proposition says that ``$-G''$ tested against $\varphi$
+gives $\varphi(0)$'': in the language of the key idea above, $-G''=\delta$.
+Away from $0$, $G''=0$; all of $-G''$ sits at the corner, where the slope
+drops by $1$.
+\end{intuition}
+
+Superposing translated copies of $G$ with weights $f(y)$ solves the
+equation with a general right-hand side.
+
+\begin{proposition}[Solving $-u''=f$ by superposition]
+\label{why-distributions:prop:superposition}
+Let $f\in\Cc(\R)$ and put
+\[
+  u(x)=\int_{\R}G(x-y)\,f(y)\dd y
+  =-\frac12\int_{\R}\abs{x-y}\,f(y)\dd y,\qquad x\in\R .
+\]
+Then $u\in C^2(\R)$ and $-u''=f$.
+\end{proposition}
+
+\begin{proof}
+Split the integral at $y=x$, where $\abs{x-y}$ changes formula:
+\[
+  -2u(x)=\int_{-\infty}^{x}(x-y)f(y)\dd y+\int_{x}^{\infty}(y-x)f(y)\dd y
+  =x\,A(x)-B(x)+C(x)-x\,D(x),
+\]
+with
+\[
+  A(x)=\int_{-\infty}^{x}f,\quad B(x)=\int_{-\infty}^{x}yf(y)\dd y,\quad
+  C(x)=\int_{x}^{\infty}yf(y)\dd y,\quad D(x)=\int_{x}^{\infty}f .
+\]
+These integrals are over bounded intervals, because $f$ vanishes outside a
+bounded interval. Since $f$ and $y\mapsto yf(y)$ are continuous, the
+fundamental theorem of calculus gives $A'=f$, $B'(x)=xf(x)$,
+$C'(x)=-xf(x)$ and $D'=-f$. Hence
+\[
+  -2u'(x)=A(x)+xf(x)-xf(x)-xf(x)-D(x)+xf(x)=A(x)-D(x),
+\]
+which is $C^1$, with derivative $-2u''(x)=A'(x)-D'(x)=f(x)+f(x)=2f(x)$.
+So $u\in C^2(\R)$ and $-u''=f$.
+\end{proof}
+
+\begin{remark}
+The solution is not unique: $u+\alpha+\beta x$ is another solution for
+any constants $\alpha,\beta$, since affine functions have zero second
+derivative. Among all solutions, $u=G*f$ is the one obtained by
+superposing the responses to point sources. The integral
+$\int G(x-y)f(y)\dd y$ is the \emph{convolution} $G*f$ of
+\cref{ch:convolution}, and $G$ is a \emph{fundamental solution} of
+$-\frac{\dd^2}{\dd x^2}$ (\cref{ch:fundamental-solutions}).
+\end{remark}
+
+% =====================================================================
+\section{A travelling jump}
+\label{why-distributions:sec:transport}
+% =====================================================================
+
+The \emph{transport equation}
+\begin{equation}
+  \label{why-distributions:eq:transport}
+  \partial_t u+c\,\partial_x u=0,\qquad c\in\R,
+\end{equation}
+describes a profile carried at speed $c$ without change of shape. For
+$g\in C^1(\R)$, the function $u(t,x)=g(x-ct)$ is a solution: by the chain
+rule, $\partial_t u=-c\,g'(x-ct)$ and $\partial_x u=g'(x-ct)$. For the
+profile $g=\Heav$ (a front, or a shock) the function
+$u(t,x)=\Heav(x-ct)$ jumps along the line $x=ct$
+(\cref{why-distributions:fig:transport}) and has no partial derivatives
+there, although it is the physically correct solution.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \fill[bookaccent!15] (-0.4,0) -- (3,0) -- (3,2.6) -- (2.6,2.6) -- cycle;
+  \draw[-{Stealth}] (-2.6,0) -- (3.3,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,0) -- (0,2.9) node[above] {$t$};
+  \draw[thick, bookpitfall] (0,0) -- (2.6,2.6)
+    node[above, font=\small] {$x=ct$};
+  \node[font=\small] at (-1.3,1.4) {$u=0$};
+  \node[font=\small] at (2.2,0.8) {$u=1$};
+\end{tikzpicture}
+\caption{The travelling jump $u(t,x)=\Heav(x-ct)$ of
+\cref{why-distributions:sec:transport}, drawn for $c=1$ and $t\ge0$. It
+equals $1$ in the shaded region $x\ge ct$ and $0$ elsewhere, and jumps
+along the line $x=ct$, where it has no partial derivatives.}
+\label{why-distributions:fig:transport}
+\end{figure}
+
+As in \cref{why-distributions:sec:derivatives}, integration by parts
+gives a meaning to \eqref{why-distributions:eq:transport} that does not
+use derivatives of $u$. If $u\in C^1(\R^2)$ and $\varphi\in\Cc^1(\R^2)$,
+integrating by parts in $t$ and in $x$ (\cref{why-distributions:lem:ibp}
+in each variable, with Fubini's theorem) gives
+\[
+  \iint_{\R^2}\bigl(\partial_tu+c\,\partial_xu\bigr)\varphi\dd x\dd t
+  =-\iint_{\R^2}u\,\bigl(\partial_t\varphi+c\,\partial_x\varphi\bigr)
+  \dd x\dd t ,
+\]
+so a classical solution satisfies
+$\iint u\,(\partial_t\varphi+c\,\partial_x\varphi)=0$ for every
+$\varphi\in\Cc^1(\R^2)$. Every travelling profile does, smooth or not.
+
+\begin{proposition}[Travelling profiles are integrated solutions]
+\label{why-distributions:prop:transport}
+Let $g\in\Lloc(\R)$, $c\in\R$, and $u(t,x)=g(x-ct)$. For every
+$\varphi\in\Cc^1(\R^2)$,
+\[
+  \iint_{\R^2}u(t,x)\,\bigl(\partial_t\varphi(t,x)
+  +c\,\partial_x\varphi(t,x)\bigr)\dd x\dd t=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ vanish outside the rectangle $[-R,R]\times[-R,R]$ (in the
+variables $(t,x)$), and put $\theta=\partial_t\varphi+c\,\partial_x\varphi$,
+which is continuous and vanishes outside the same rectangle. Change
+variables by $(s,y)=(t,x-ct)$, whose inverse is $(t,x)=(s,y+cs)$; this
+linear map has determinant $1$, so $\dd x\dd t=\dd y\dd s$:
+\[
+  \iint_{\R^2}g(x-ct)\,\theta(t,x)\dd x\dd t
+  =\iint_{\R^2}g(y)\,\theta(s,y+cs)\dd y\dd s .
+\]
+The integrand on the right vanishes unless $\abs{s}\le R$ and
+$\abs{y+cs}\le R$, hence unless $\abs{s}\le R$ and $\abs{y}\le
+R(1+\abs{c})$; it is bounded there by $\sup\abs{\theta}\,\abs{g(y)}$, which
+is integrable on this rectangle since $g$ is locally integrable. So
+Fubini's theorem applies, and we may integrate in $s$ first. Put
+$\psi(s,y)=\varphi(s,y+cs)$. By the chain rule,
+\[
+  \partial_s\psi(s,y)=\partial_t\varphi(s,y+cs)
+  +c\,\partial_x\varphi(s,y+cs)=\theta(s,y+cs).
+\]
+For fixed $y$, $s\mapsto\psi(s,y)$ is $C^1$ and vanishes for
+$\abs{s}>R$, so
+$\int_{\R}\theta(s,y+cs)\dd s=\int_{-R}^{R}\partial_s\psi(s,y)\dd s
+=\psi(R,y)-\psi(-R,y)=0$. Hence
+\[
+  \iint_{\R^2}g(y)\,\theta(s,y+cs)\dd y\dd s
+  =\int_{\R}g(y)\Bigl(\int_{\R}\theta(s,y+cs)\dd s\Bigr)\dd y=0 .
+  \qedhere
+\]
+\end{proof}
+
+\begin{intuition}
+Along each line $x-ct=y$ the profile $u$ is constant, and
+$\partial_t\varphi+c\,\partial_x\varphi$ is the derivative of $\varphi$
+along that line. Integrating a derivative along a whole line gives $0$
+because $\varphi$ vanishes far away. So the identity holds line by line,
+and what $u$ does \emph{across} the lines (jumping, for instance) does not
+matter.
+\end{intuition}
+
+% =====================================================================
+\section{What comes next}
+\label{why-distributions:sec:next}
+% =====================================================================
+
+The examples of this chapter all follow one pattern: replace a function
+by its averages against test functions, and move derivatives onto the
+test functions by integration by parts. To turn this into a theory, three
+choices must be made.
+\begin{itemize}
+  \item \emph{Which test functions?} The more derivatives the test
+        functions have, the more derivatives can be moved onto them. In
+        this chapter we needed $\Cc^1$ for one derivative and $\Cc^2$ for
+        two. To differentiate as often as we like, the test functions
+        will be $\Cc^\infty$, smooth with compact support. That such
+        functions exist, and are plentiful, is the subject of
+        \cref{ch:test-functions}.
+  \item \emph{Which linear maps?} Not every linear map on test functions
+        should count: we want limits such as
+        $\int g_k\varphi\to\varphi(0)$ to make sense, which requires a
+        form of continuity. \Cref{ch:distributions} defines distributions
+        as the linear maps that satisfy a simple estimate, and shows it is
+        the right continuity condition.
+  \item \emph{Which operations?} Derivatives
+        (\cref{ch:derivatives}), limits (\cref{ch:convergence}),
+        multiplication by smooth functions and changes of variables
+        (\cref{ch:operations}), convolution (\cref{ch:convolution}) and
+        the Fourier transform (\cref{ch:tempered}) are all defined by the
+        same principle: what the operation does to $\varphi$ decides what
+        it does to the distribution.
+\end{itemize}
+
+\begin{remark}[A preview: series that diverge]
+The Fourier series $\sum_{k\in\Z}\e^{\iu kx}$ diverges at every $x$
+(its terms do not tend to $0$). Yet the averages of its partial sums
+against a smooth function $\varphi$ with compact support converge, to
+$2\pi\sum_{m\in\Z}\varphi(2\pi m)$: the series converges, in average, to
+the \emph{Dirac comb} $2\pi\sum_{m\in\Z}\delta_{2\pi m}$, a sum of point
+masses.
+This is the Poisson summation formula, proved in \cref{ch:periodic}; it
+is behind the sampling theorem of signal processing. Distributions give a
+meaning to many divergent series and integrals in this way.
+\end{remark}
+
+\begin{sources}
+\begin{tabular}{@{}ll@{}}
+Strichartz & \S1.1 (averages, test functions); \S1.3 (uses) \\
+Duistermaat \& Kolk & Chapter~1 (motivation) \\
+Bony & \S4.1 (point mass and dipole as limits) \\
+Other sources & Warnick, Introduction; Golse \S3.1; Hulin \S1.A
+\end{tabular}
+\end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item For $f\in C^1(\R)$ and $\varphi\in\Cc^1(\R)$,
+        $\int f'\varphi=-\int f\varphi'$; the right-hand side makes sense
+        without $f'$.
+  \item In this integrated sense, $\abs{x}'=\sgn$,
+        $\mathrm{ReLU}'=\Heav$, and $\Heav'$ is the rule
+        $\varphi\mapsto\varphi(0)$.
+  \item If $\int g=1$ and $g_k(x)=kg(kx)$, then
+        $\int g_k\varphi\to\varphi(0)$ for every bounded $\varphi$
+        continuous at $0$; a continuous function is determined by its
+        averages against $\Cc(\R)$.
+  \item No locally integrable function $f$ satisfies
+        $\int f\varphi=\varphi(0)$ for all $\varphi\in\Cc(\R)$: the Dirac
+        $\delta$ is a linear map on test functions, not a function.
+  \item $G(x)=-\abs{x}/2$ satisfies $\int G(-\varphi'')=\varphi(0)$, and
+        $u=G*f$ solves $-u''=f$ for every $f\in\Cc(\R)$.
+  \item Every travelling profile $g(x-ct)$ with $g\in\Lloc(\R)$ solves
+        the transport equation in the integrated sense.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{why-distributions:exr:abs-second}
+Show that $\int_{\R}\abs{x}\,\varphi''(x)\dd x=2\varphi(0)$ for every
+$\varphi\in\Cc^2(\R)$. In the language of the key idea of
+\cref{why-distributions:sec:dirac}, what is the second derivative of
+$\abs{x}$, and how does the factor $2$ relate to the graph of $\sgn$?
+\hint{use \eqref{why-distributions:eq:abs} with $\varphi'$ in place of
+$\varphi$.}
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:relu}
+Show that $\int_{\R}\mathrm{ReLU}(x)\,\varphi''(x)\dd x=\varphi(0)$ for
+every $\varphi\in\Cc^2(\R)$, so that the second derivative of the ReLU,
+in the integrated sense, is the Dirac $\delta$.
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:dipole}
+For $j=1,2,\dots$ let $d_j(x)=j^2$ for $0<x<1/j$, $d_j(x)=-j^2$ for
+$-1/j<x<0$, and $d_j(x)=0$ otherwise: a positive and a negative mass of
+size $j$ placed side by side, closer and closer to $0$.
+\begin{enumerate}
+  \item Show that $d_j(x)\to0$ for every $x\in\R$, and that
+        $\int d_j=0$.
+  \item Show that $\int_{\R}d_j\varphi\dd x\to\varphi'(0)$ for every
+        $\varphi\in\Cc^2(\R)$.
+\end{enumerate}
+\hint{write $\varphi(x)=\varphi(0)+x\varphi'(0)+r(x)$ with
+$\abs{r(x)}\le\sup\abs{\varphi''}\,x^2$ (Taylor's formula, applied to
+the real and imaginary parts).}
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:no-dipole}
+Show that there is no $f\in\Lloc(\R)$ such that
+$\int_{\R}f\varphi\dd x=\varphi'(0)$ for every $\varphi\in\Cc^1(\R)$.
+\hint{the function $\psi(x)=x(1-x^2)^2$ for $\abs{x}\le1$, $\psi(x)=0$
+otherwise, is in $\Cc^1(\R)$ with $\psi'(0)=1$; test against
+$\eps\,\psi(x/\eps)$.}
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:pv}
+The function $1/x$ is not integrable on any interval $(0,a)$, $a>0$, so
+$\int_{\R}\varphi(x)/x\dd x$ makes no sense for a general
+$\varphi\in\Cc^1(\R)$. Show that nevertheless the limit
+\[
+  \lim_{\eps\to0^+}\int_{\abs{x}\ge\eps}\frac{\varphi(x)}{x}\dd x
+\]
+exists for every $\varphi\in\Cc^1(\R)$, and that its absolute value is at
+most $2R\sup\abs{\varphi'}$ when $\varphi$ vanishes outside $[-R,R]$.
+(This limit is the \emph{principal value} $\pv\frac1x$ of
+\cref{ch:distributions}.)
+\hint{write the integral as $\int_\eps^\infty
+\bigl(\varphi(x)-\varphi(-x)\bigr)/x\dd x$ and bound
+$\varphi(x)-\varphi(-x)=\int_{-x}^{x}\varphi'(s)\dd s$.}
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:wave}
+Let $F,G\in\Lloc(\R)$ and $u(t,x)=F(x-t)+G(x+t)$. Show that
+\[
+  \iint_{\R^2}u\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
+  \dd x\dd t=0
+  \qquad\text{for every }\varphi\in\Cc^2(\R^2),
+\]
+so that $u$ solves the wave equation $\partial_t^2u-\partial_x^2u=0$ in
+the integrated sense, even when $F$ and $G$ have jumps.
+\hint{$\partial_t^2-\partial_x^2=(\partial_t+\partial_x)(\partial_t
+-\partial_x)$; apply \cref{why-distributions:prop:transport} with
+$c=\pm1$ to suitable first derivatives of $\varphi$.}
+\end{exercise}
+
+\begin{exercise}
+\label{why-distributions:exr:helmholtz}
+Let $E(x)=\frac12\e^{-\abs{x}}$. Show that
+\[
+  \int_{\R}E(x)\,\bigl(-\varphi''(x)+\varphi(x)\bigr)\dd x=\varphi(0)
+  \qquad\text{for every }\varphi\in\Cc^2(\R),
+\]
+that is, $-E''+E=\delta$ in the integrated sense. Deduce, as in
+\cref{why-distributions:prop:superposition}, that for $f\in\Cc(\R)$ the
+function $u(x)=\int_{\R}E(x-y)f(y)\dd y$ is $C^2$ and solves $-u''+u=f$.
+\end{exercise}
