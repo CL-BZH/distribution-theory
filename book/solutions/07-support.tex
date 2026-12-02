@@ -1,0 +1,111 @@
+% Solutions to the exercises of Chapter 7 (Localisation and Support)
+\solchapter{ch:support}{Localisation and Support}
+
+Results quoted by number are those of the book. We use repeatedly that a
+distribution equal to a continuous function on an open set $U$ determines
+that function on $U$ (two continuous functions equal a.e.\ are equal), and
+that a smooth function is bounded near each point and has continuous
+derivatives.
+
+% ---------------------------------------------------------------------
+\solution{support:exr:supports}
+\begin{enumerate}
+  \item $x_+$: it vanishes exactly on $(-\infty,0]$ and on no open set
+        meeting $(0,\infty)$, so $\supp x_+=[0,\infty)$. It is smooth on
+        $\R\setminus\{0\}$. Near $0$ it is not smooth: if $x_+=f$ a.e.\ on
+        an interval $(-\eta,\eta)$ with $f$ smooth, then $f=x_+$ there (both
+        continuous), and $x_+$ would be differentiable at $0$, which it is
+        not (one-sided slopes $0$ and $1$). So $\singsupp x_+=\{0\}$.
+  \item $\ln\abs x$ vanishes only at $\pm1$, hence a.e.\ on no open set:
+        $\supp=\R$. It is smooth on $\R\setminus\{0\}$. If it were equal
+        a.e.\ to a smooth $f$ near $0$, $f$ would be bounded near $0$ while
+        $\abs{\ln\abs x}\to\infty$; so $\singsupp=\{0\}$.
+  \item $T=\sum_{k\ge1}\delta_{1/k}$. On the open set
+        $\R\setminus(\{0\}\cup\{1/k:k\ge1\})$, $T$ vanishes. Every
+        neighbourhood of a point $1/k$ or of $0$ contains a point $1/j$,
+        near which $T$ is $\delta_{1/j}\ne0$; so
+        $\supp T=\{0\}\cup\{1/k:k\ge1\}$ (which is closed). On a small
+        interval around $1/j$, $T=\delta_{1/j}$, which is not a function
+        (Proposition~\ref*{book-distributions:prop:dirac-not-function}), so
+        not smooth; the same holds on every neighbourhood of $0$. So
+        $\singsupp T=\supp T$.
+  \item $\ind_{[0,1]}$: support $[0,1]$; it is smooth (locally constant) on
+        $\R\setminus\{0,1\}$, and not continuous at $0$ and $1$, so
+        $\singsupp=\{0,1\}$.
+  \item $\delta'$: support and singular support $\{0\}$ (part~3 of
+        Proposition~\ref*{book-support:prop:properties}; $\delta'$ is not a
+        function near $0$, since a function $f$ with $T_f=\delta'$ near $0$
+        would be $0$ a.e.\ near $0$, as $\delta'$ vanishes away from $0$,
+        and then $\delta'=0$ there).
+  \item $x\delta'=-\delta$ (Example~\ref*{book-operations:ex:delta}): support
+        and singular support $\{0\}$.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\solution{support:exr:strict}
+Take $a(x)=x$ and $T=\delta$ on $\R$. Then $aT=x\delta=0$ has empty
+support, while $\supp a\cap\supp T=\R\cap\{0\}=\{0\}$. For derivatives,
+take $T=\Heav$: $\supp\Heav=[0,\infty)$ but $\supp\Heav'=\supp\delta=\{0\}$.
+(Even more simply, a non-zero constant has support $\R$ and derivative
+$0$.)
+
+% ---------------------------------------------------------------------
+\solution{support:exr:x-derivative}
+If $xT'=0$, then by Theorem~\ref*{book-operations:thm:division} (part~1,
+applied to $T'$), $T'=c\delta$ for a constant $c$. Since $\Heav'=\delta$,
+$(T-c\Heav)'=0$, so $T-c\Heav=d$ is a constant
+(Theorem~\ref*{book-derivatives:thm:constant}). Conversely, for
+$T=c\Heav+d$, $xT'=cx\delta=0$. So the solutions are $c\Heav+d$,
+$c,d\in\C$.
+
+% ---------------------------------------------------------------------
+\solution{support:exr:total-mass}
+\emph{$\pair{T'}1=0$.} By Proposition~\ref*{book-support:prop:properties},
+$\supp T'\subset\supp T$, which is compact, so $T'\in\Epr(\R)$. Let $\chi$
+be a test function equal to $1$ on a neighbourhood $V$ of $\supp T$; it is
+also equal to $1$ near $\supp T'$. By Definition~\ref*{book-support:def:compact},
+\[
+  \pair{T'}1=\pair{T'}\chi=-\pair T{\chi'}.
+\]
+The test function $\chi'$ vanishes on $V$, a neighbourhood of $\supp T$, so
+$\pair T{\chi'}=0$.
+
+\emph{Consequence.} $\pair\delta1=1\ne0$, so $\delta$ is not $T'$ for any
+$T\in\Epr(\R)$.
+
+\emph{All primitives of $\delta$.} $\Heav'=\delta$, so the solutions of
+$S'=\delta$ are $S=\Heav+c$ (Theorem~\ref*{book-derivatives:thm:constant}).
+None has compact support: $\Heav+c$ equals $1+c$ for $x>0$ and $c$ for
+$x<0$, which cannot both vanish. This agrees with the first part.
+
+% ---------------------------------------------------------------------
+\solution{support:exr:point-order}
+\emph{Order $0$.} By Theorem~\ref*{book-support:thm:point}, if $T\ne0$ it is
+$\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha\delta$ with $m$ the order of
+$T$, here $m=0$: $T=c_0\delta$.
+
+\emph{Homogeneous of degree $-n-2$.} Write $T=\sum_{\abs\alpha\le m}c_\alpha
+\partial^\alpha\delta$. By Exercise~\ref*{book-operations:exr:homogeneous},
+$(\partial^\alpha\delta)(tx)=t^{-n-\abs\alpha}\partial^\alpha\delta$, so
+\[
+  T(tx)=\sum_\alpha c_\alpha t^{-n-\abs\alpha}\partial^\alpha\delta,\qquad
+  t^{-n-2}T=\sum_\alpha c_\alpha t^{-n-2}\partial^\alpha\delta .
+\]
+By the uniqueness of the coefficients in Theorem~\ref*{book-support:thm:point},
+$T(tx)=t^{-n-2}T$ for all $t>0$ gives $c_\alpha t^{-\abs\alpha}=c_\alpha
+t^{-2}$ for all $t>0$, so $c_\alpha=0$ unless $\abs\alpha=2$.
+
+% ---------------------------------------------------------------------
+\solution{support:exr:moments}
+By Definition~\ref*{book-support:def:compact}, $\pair{\partial^\alpha\delta}
+{x^\beta}=(-1)^{\abs\alpha}\partial^\alpha(x^\beta)(0)$. Now
+$\partial^\alpha(x^\beta)=\prod_j\partial_j^{\alpha_j}x_j^{\beta_j}$, and
+$\partial_j^{\alpha_j}x_j^{\beta_j}$ at $0$ equals $\beta_j!$ if
+$\alpha_j=\beta_j$ and $0$ otherwise. So
+$\pair{\partial^\alpha\delta}{x^\beta}=(-1)^{\abs\beta}\beta!$ if
+$\alpha=\beta$, and $0$ otherwise. Hence, for $\abs\beta\le m$,
+\[
+  \pair T{x^\beta}=\sum_{\abs\alpha\le m}c_\alpha\pair{\partial^\alpha\delta}
+  {x^\beta}=c_\beta(-1)^{\abs\beta}\beta!,\qquad
+  c_\beta=\frac{(-1)^{\abs\beta}}{\beta!}\pair T{x^\beta}.
+\]
