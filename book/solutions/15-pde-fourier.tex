@@ -1,0 +1,105 @@
+% Solutions to the exercises of Chapter 15 (Solving PDEs with the Fourier Transform)
+\solchapter{ch:pde-fourier}{Solving PDEs with the Fourier Transform}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{pde-fourier:exr:yukawa-1d}
+The function $\e^{-\mu\abs x}$ is integrable, and
+\[
+  \int_\R\e^{-\mu\abs x}\e^{-\iu x\xi}\dd x
+  =\int_0^\infty\e^{-(\mu+\iu\xi)x}\dd x+\int_0^\infty\e^{-(\mu-\iu\xi)x}\dd x
+  =\frac1{\mu+\iu\xi}+\frac1{\mu-\iu\xi}=\frac{2\mu}{\mu^2+\xi^2} .
+\]
+So $E=\frac1{2\mu}\e^{-\mu\abs x}$ has $\hat E=1/(\mu^2+\xi^2)$. The symbol of
+$\mu^2-\frac{\dd^2}{\dd x^2}$ is $\mu^2-(\iu\xi)^2=\mu^2+\xi^2$; the operator
+is elliptic (principal part $-\frac{\dd^2}{\dd x^2}$, with $-(\xi)^2\ne0$ for
+$\xi\ne0$) and the symbol has no real zeros. By
+Theorem~\ref*{book-pde-fourier:thm:unique}, $\Four^{-1}(1/(\mu^2+\xi^2))=E$ is
+the only tempered fundamental solution.
+
+(Directly: $E$ is piecewise $C^1$ with $E'=-\frac12\sgn(x)\e^{-\mu\abs x}$,
+which jumps by $-1$ at $0$, so $E''=\mu^2E-\delta$ by the jump formula.)
+
+% ---------------------------------------------------------------------
+\solution{pde-fourier:exr:position}
+Let $u_f$ be the solution of Theorem~\ref*{book-pde-fourier:thm:wave} with
+$g=f$; by Theorem~\ref*{book-pde-fourier:thm:finite-speed}, $u_f(t,\cdot)=E_t*f$,
+so $v=\partial_tu_f$. Since $u_f$ is smooth,
+$\partial_t^2v=\partial_t(\partial_t^2u_f)=\partial_t\Delta u_f=\Delta v$.
+Next $v(0,\cdot)=\partial_tu_f(0,\cdot)=f$, and
+$\partial_tv(0,\cdot)=\partial_t^2u_f(0,\cdot)=\Delta_xu_f(0,\cdot)=0$,
+because $u_f(0,x)=0$ for all $x$.
+
+For the formula, Kirchhoff's formula
+(Proposition~\ref*{book-pde-fourier:prop:kirchhoff}) gives, for $t>0$,
+$u_f(t,x)=\frac t{4\pi}\int_{S^2}f(x+t\omega)\dd\sigma(\omega)$. The measure
+$\sigma$ is finite and $\partial_t[f(x+t\omega)]=\omega\cdot\nabla f(x+t\omega)$
+is bounded by $\sup\abs{\nabla f}$, so we may differentiate under the integral
+(Theorem~\ref*{book-integration:thm:differentiation}):
+\[
+  v(t,x)=\frac1{4\pi}\int_{S^2}f(x+t\omega)\dd\sigma
+  +\frac t{4\pi}\int_{S^2}\omega\cdot\nabla f(x+t\omega)\dd\sigma .
+\]
+
+% ---------------------------------------------------------------------
+\solution{pde-fourier:exr:no-huygens}
+By Proposition~\ref*{book-pde-fourier:prop:kirchhoff}, $u(t,x)=\frac12
+\int_{x-t}^{x+t}g$. If $t>\abs x+\rho$, then $x-t<-\rho$ and $x+t>\rho$, so
+$[x-t,x+t]\supset[-\rho,\rho]$ and $u(t,x)=\frac12\int_{-\rho}^\rho g=
+\frac12\int g$. Unless $\int g=0$, the solution does not return to $0$ after
+the wave has passed. In dimension three
+(Corollary~\ref*{book-pde-fourier:cor:huygens}), $u(t,x)=0$ as soon as
+$\abs x<t-\rho$: the wave leaves no trace behind it.
+
+% ---------------------------------------------------------------------
+\solution{pde-fourier:exr:gaussian-packet}
+By Proposition~\ref*{book-fourier-schwartz:prop:gaussian},
+$\hat u_0(\xi)=(2\pi)^{n/2}\e^{-\abs\xi^2/2}$. With $b=\frac12+\iu t$
+($\operatorname{Re}b>0$),
+\begin{align*}
+  u(t,x)&=(2\pi)^{-n}(2\pi)^{n/2}\int\e^{-b\abs\xi^2}\e^{\iu x\cdot\xi}\dd\xi
+  =(2\pi)^{-n/2}\,\Four(\e^{-b\abs\cdot^2})(-x)\\
+  &=(2\pi)^{-n/2}\Bigl(\frac\pi b\Bigr)^{n/2}\e^{-\abs x^2/(4b)},
+\end{align*}
+by part~1 of Lemma~\ref*{book-pde-fourier:lem:complex-gaussian}. Since
+$\operatorname{Log}(cz)=\ln c+\operatorname{Log}z$ for $c>0$,
+\[
+  (2\pi)^{-n/2}(\pi/b)^{n/2}=\exp\Bigl(\frac n2\operatorname{Log}\frac1{2b}
+  \Bigr)=(2b)^{-n/2}=(1+2\iu t)^{-n/2},
+\]
+and $4b=2(1+2\iu t)$. So
+$u(t,x)=(1+2\iu t)^{-n/2}\e^{-\abs x^2/(2(1+2\iu t))}$.
+
+For the modulus, $\abs{1+2\iu t}=(1+4t^2)^{1/2}$ and $\operatorname{Re}
+\frac1{1+2\iu t}=\frac1{1+4t^2}$, so
+\[
+  \abs{u(t,x)}=(1+4t^2)^{-n/4}\exp\Bigl(-\frac{\abs x^2}{2(1+4t^2)}\Bigr).
+\]
+The packet keeps its Gaussian shape, its width grows like $(1+4t^2)^{1/2}$,
+and its height decays like $\abs t^{-n/2}$, in agreement with the dispersive
+estimate.
+
+% ---------------------------------------------------------------------
+\solution{pde-fourier:exr:not-elliptic}
+\emph{Heat.} In the variables $(t,x)$ the heat operator has order $2$ and
+principal part $-\Delta_x$, whose polynomial $-\abs\xi^2$ (in the dual
+variables $(\tau,\xi)$) vanishes at $(\tau,\xi)=(1,0)\ne0$. So it is not
+elliptic. It is hypoelliptic by Corollary~\ref*{book-fundamental-solutions:cor:weyl}:
+ellipticity is sufficient, not necessary, for hypoellipticity.
+
+\emph{Wave.} The principal part $\partial_t^2-\partial_x^2$ has polynomial
+$\tau^2-\xi^2$, which vanishes at $(1,1)$: not elliptic. Let $u(t,x)=
+\Heav(t-x)$, locally integrable. For a test function $\varphi$, with the
+change of variables $s=t-x$, $y=x$ (Jacobian $1$) and $\tilde\varphi(s,y)=
+\varphi(s+y,y)$, we have $\partial_y\tilde\varphi=(\partial_t\varphi+
+\partial_x\varphi)(s+y,y)$, so
+\[
+  \pair{(\partial_t+\partial_x)u}\varphi=-\iint_{t>x}(\partial_t\varphi+
+  \partial_x\varphi)\dd t\dd x=-\int_0^\infty\Bigl(\int_\R\partial_y\tilde
+  \varphi(s,y)\dd y\Bigr)\dd s=0 .
+\]
+Hence $(\partial_t^2-\partial_x^2)u=(\partial_t-\partial_x)(\partial_t+
+\partial_x)u=0$, a smooth function, while $u$ is not smooth (not even
+continuous) near any point of the line $t=x$. So the wave operator is not
+hypoelliptic.
