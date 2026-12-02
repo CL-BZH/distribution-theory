@@ -1,0 +1,83 @@
+% Solutions to the exercises of Chapter 12 (Tempered Distributions)
+\solchapter{ch:tempered}{Tempered Distributions}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:oscillating}
+$\frac{\dd}{\dd x}\sin(\e^x)=\e^x\cos(\e^x)$ classically, hence in $\Dpr$
+(Proposition~\ref*{book-derivatives:prop:consistency}). The function
+$\sin(\e^x)$ is bounded, hence tempered (Proposition~\ref*{book-tempered:prop:examples},
+part~1), and so is its derivative (part~6). So $\e^x\cos(\e^x)$, as a
+distribution, is tempered, although it is not polynomially bounded.
+
+$\e^x$ times a bounded function need not be tempered: $\e^x\cdot1$ is not
+(Example~\ref*{book-tempered:ex:exp}). What makes $\e^x\cos(\e^x)$ tempered is
+the oscillation, which makes it a derivative of a bounded function.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:abs}
+$\abs x=x\sgn x$. By part~3 of Theorem~\ref*{book-tempered:thm:rules} and
+Proposition~\ref*{book-tempered:prop:heaviside},
+\[
+  \Four(\abs x)=\iu\frac{\dd}{\dd\xi}\Four(\sgn)=\iu\frac{\dd}{\dd\xi}
+  \Bigl(-2\iu\pv\frac1\xi\Bigr)=2\Bigl(\pv\frac1\xi\Bigr)' .
+\]
+By Exercise~\ref*{book-derivatives:exr:pv-derivative}, $-(\pv\frac1\xi)'$ is
+the finite part of $1/\xi^2$, given by
+$\varphi\mapsto\lim_{\eps\to0}\bigl(\int_{\abs\xi\ge\eps}\varphi/\xi^2-
+2\varphi(0)/\eps\bigr)$. So $\Four(\abs x)=-2\fp\frac1{\xi^2}$.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:trig}
+By Proposition~\ref*{book-tempered:prop:basic},
+$\widehat{\cos x}=\pi(\delta_1+\delta_{-1})$.
+\begin{itemize}
+  \item $\widehat{x\cos x}=\iu\frac{\dd}{\dd\xi}\widehat{\cos x}=
+        \iu\pi(\delta_1'+\delta_{-1}')$.
+  \item $\Heav\cos x=\frac12(\e^{\iu x}\Heav+\e^{-\iu x}\Heav)$, and by
+        part~4 of Theorem~\ref*{book-tempered:thm:rules},
+        $\widehat{\e^{\pm\iu x}\Heav}=\tau_{\pm1}\hat\Heav$. With
+        $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$,
+        \[
+          \widehat{\Heav\cos x}=\frac\pi2(\delta_1+\delta_{-1})-\frac\iu2
+          \Bigl(\pv\frac1{\xi-1}+\pv\frac1{\xi+1}\Bigr),
+        \]
+        where $\pv\frac1{\xi\mp1}=\tau_{\pm1}\pv\frac1\xi$.
+  \item $\sin^2x=\frac12-\frac12\cos2x$, so
+        $\widehat{\sin^2x}=\pi\delta-\frac\pi2(\delta_2+\delta_{-2})$.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:coulomb}
+By Theorem~\ref*{book-tempered:thm:power}, $\Four(1/\abs x)=4\pi/\abs\xi^2$ in
+$\R^3$, so $\hat u=1/\abs\xi^2$ and $\abs\xi^2\hat u=1$ (as functions, and
+hence as tempered distributions; $\abs\xi^2$ is a polynomial). By part~3 of
+Theorem~\ref*{book-tempered:thm:rules}, $\widehat{-\Delta u}=\abs\xi^2\hat u=
+1=\hat\delta$, and since $\Four$ is injective on $\Spr$, $-\Delta u=\delta$.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:liouville}
+The fundamental solution $E_n$ of Theorem~\ref*{book-fundamental-solutions:thm:laplace}
+is tempered: it is locally integrable and polynomially bounded outside the
+unit ball ($\abs{\ln\abs x}\le\abs x$ for $\abs x\ge1$, and $\abs x^{2-n}\le1$
+there), so $\abs{\int E_n\varphi}$ is bounded by $C\,q_{n+2}(\varphi)$ as in
+part~1 of Proposition~\ref*{book-tempered:prop:examples} (splitting at the
+unit ball). If $u\in\Spr$ and $\Delta u=\delta$, then $\Delta(u-E_n)=0$ with
+$u-E_n\in\Spr$, so $u-E_n$ is a polynomial $P$, harmonic
+(Corollary~\ref*{book-tempered:cor:liouville}). Conversely $E_n+P$ works for
+every harmonic polynomial $P$. So the tempered solutions are $E_n+P$, and
+$\frac1{2\pi}\ln\abs x$ ($n=2$) is one of them.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:heat-uniqueness}
+By part~3 of Theorem~\ref*{book-tempered:thm:rules},
+$\widehat{(\Delta-1)u}=-(1+\abs\xi^2)\hat u$. The function
+$a(\xi)=(1+\abs\xi^2)^{-1}$ is smooth and all its derivatives are bounded
+(each is a polynomial divided by a power of $1+\abs\xi^2$ of higher degree),
+so multiplication by $a$ maps $\Spr$ to itself (part~6 of
+Proposition~\ref*{book-tempered:prop:examples}). If $(\Delta-1)u=0$, then
+$\hat u=a\cdot(1+\abs\xi^2)\hat u=0$, so $u=0$. For $f\in\Spr$, the tempered
+distribution $u=\Four^{-1}(-a\hat f)$ satisfies
+$\widehat{(\Delta-1)u}=-(1+\abs\xi^2)(-a\hat f)=\hat f$, so it is a solution,
+and it is unique by the first part.

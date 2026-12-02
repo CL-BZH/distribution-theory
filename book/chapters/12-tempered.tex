@@ -1,28 +1,507 @@
-% Chapter 12: Tempered Distributions -- not written yet
+% Chapter 12: Tempered Distributions
 \chapter{Tempered Distributions}
 \label{ch:tempered}
-\chaptersubtitle{The space on which the Fourier transform acts on everything}
+\chaptersubtitle{The space on which the Fourier transform acts on
+everything}
 
-\begin{chapterplan}
+\begin{chapterintro}
+The Fourier transform of a test function is not a test function (a
+compactly supported $\hat\varphi$ forces $\varphi=0$, by
+\cref{ch:paley-wiener}), so the transposition principle cannot define
+$\hat T$ for every $T\in\Dpr$. It can on the Schwartz space, which
+$\Four$ maps onto itself. The distributions that extend to $\Ssp$, the
+\emph{tempered} distributions, are those that grow at most polynomially in
+a suitable sense; they include $L^p$ functions, polynomials, measures of
+polynomial growth, compactly supported distributions and their
+derivatives. On them the Fourier transform is defined by
+$\pair{\hat T}\varphi=\pair T{\hat\varphi}$, is a bijection, and obeys the
+same rules as on functions. This chapter computes the transforms of the
+basic distributions ($\delta$, constants, polynomials, $\Heav$, $\sgn$,
+$\pv\frac1x$, $\abs x^\lambda$) and proves the convolution theorem.
+
+You will learn:
 \begin{itemize}
-  \item $\Spr(\R^n)$: definition, examples, non-examples ($\e^{x}$)
-  \item polynomially bounded functions, $L^p$ functions and finite measures
-        are tempered
-  \item the Fourier transform on $\Spr$; inversion
-  \item transforms of $\delta$, $1$, polynomials, $\Heav$, $\sgn$,
-        $\pv\frac1x$, $|x|^{\lambda}$
-  \item the convolution theorem $\Four(S*T)=\Four S\,\Four T$ for $S\in\Spr$,
-        $T\in\Epr$
-  \item structure: a tempered distribution is a derivative of a polynomially
-        bounded continuous function
+  \item the definition of $\Spr(\R^n)$, examples and non-examples;
+  \item the Fourier transform on $\Spr$, its inversion and its rules;
+  \item the transforms $\hat\delta=1$, $\hat1=(2\pi)^n\delta$,
+        $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$, $\widehat{\pv\frac1x}=-\iu\pi
+        \sgn\xi$, and that of $\abs x^\lambda$;
+  \item that the Fourier transform of a compactly supported distribution is
+        a smooth function of polynomial growth, and
+        $\widehat{S*T}=\hat T\,\hat S$;
+  \item that harmonic tempered distributions are polynomials.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:fourier-schwartz}; \cref{ch:distributions,%
+ch:derivatives,ch:convergence,ch:support,ch:convolution}.}
+\end{chapterintro}
+
+Recall the norms $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup(1+\abs x)^k
+\abs{\partial^\alpha\varphi}$ of $\Ssp(\R^n)$
+(\cref{fourier-schwartz:def:schwartz}).
+
+% =====================================================================
+\section{Definition}
+\label{tempered:sec:definition}
+% =====================================================================
+
+\begin{definition}[Tempered distribution]
+\label{tempered:def:tempered}
+A \emph{tempered distribution} on $\R^n$ is a linear map
+$T\colon\Ssp(\R^n)\to\C$ for which there are $C\ge0$ and $k\ge0$ with
+\begin{equation}
+  \label{tempered:eq:estimate}
+  \abs{\pair T\varphi}\le C\,q_k(\varphi)\qquad\text{for every }\varphi\in
+  \Ssp(\R^n).
+\end{equation}
+The space of tempered distributions is written $\Spr(\R^n)$. A sequence
+$T_j\to T$ \emph{in $\Spr$} if $\pair{T_j}\varphi\to\pair T\varphi$ for every
+$\varphi\in\Ssp$.
+\end{definition}
+
+As in \cref{distributions:prop:sequential}, the estimate is equivalent to:
+$\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in
+$\Ssp$ (the proof is the same, with $q_j$ in place of $p_j$ and no
+support condition).
+
+\begin{proposition}[$\Spr\subset\Dpr$]
+\label{tempered:prop:inclusion}
+The restriction of $T\in\Spr(\R^n)$ to $\Cc^\infty(\R^n)$ is a distribution,
+and $T$ is determined by this restriction. A distribution $T\in\Dpr(\R^n)$
+is (the restriction of) a tempered distribution if and only if there are
+$C,k$ with $\abs{\pair T\varphi}\le C\,q_k(\varphi)$ for all test functions
+$\varphi$.
+\end{proposition}
+
+\begin{proof}
+For $\varphi\in C^\infty_K$, $q_k(\varphi)\le(1+R)^kp_k(\varphi)$ if
+$K\subset\cl{B(0,R)}$, so the restriction satisfies the estimate of
+\cref{distributions:def:distribution}. If two tempered distributions agree on
+test functions, they agree on $\Ssp$, because test functions are dense in
+$\Ssp$ (\cref{fourier-schwartz:prop:schwartz-operations}) and both are
+continuous for the convergence of $\Ssp$. Conversely, if
+$\abs{\pair T\varphi}\le C\,q_k(\varphi)$ on test functions, define
+$\pair T\psi$ for $\psi\in\Ssp$ as $\lim\pair T{\varphi_j}$ for test
+functions $\varphi_j\to\psi$ in $\Ssp$; the limit exists (the sequence is
+Cauchy by the estimate) and does not depend on the sequence; the extension
+is linear and satisfies the estimate.
+\end{proof}
+
+We therefore regard $\Spr(\R^n)$ as a subspace of $\Dpr(\R^n)$.
+
+% =====================================================================
+\section{Examples}
+\label{tempered:sec:examples}
+% =====================================================================
+
+\begin{proposition}[Tempered distributions]
+\label{tempered:prop:examples}
+The following are tempered.
+\begin{enumerate}
+  \item A measurable $f$ with $\abs{f(x)}\le C(1+\abs x)^N$ a.e.\
+        (\emph{polynomially bounded}); in particular polynomials.
+  \item Every $f\in L^p(\R^n)$, $1\le p\le\infty$.
+  \item A Radon measure $\mu$ with $\int(1+\abs x)^{-N}\dd\mu<\infty$ for
+        some $N$; in particular finite measures and the Dirac comb
+        $\sum_{k\in\Z^n}\delta_k$.
+  \item Every $T\in\Epr(\R^n)$.
+  \item $\pv\frac1x$ on $\R$.
+  \item $\partial^\alpha T$, $x^\beta T$, and $aT$ for $T\in\Spr$ and $a\in
+        C^\infty$ with all derivatives polynomially bounded.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. $\abs{\int f\varphi}\le C\int(1+\abs x)^{N}(1+\abs x)^{-N-n-1}\dd x\;
+q_{N+n+1}(\varphi)$, and $(1+\abs x)^{-n-1}$ is integrable
+(\cref{integration:cor:powers}).
+
+2. With $q$ the conjugate exponent, $\abs{\int f\varphi}\le\norm f_p\norm
+\varphi_q$, and $\norm\varphi_q\le\norm\varphi_1^{1/q}\norm\varphi_\infty^{1-1/q}
+\le C\,q_{n+1}(\varphi)$ (for $q=\infty$ directly; part~2 of
+\cref{fourier-schwartz:prop:schwartz-operations} for $\norm\varphi_1$).
+
+3. $\abs{\int\varphi\dd\mu}\le\int(1+\abs x)^{-N}\dd\mu\;q_N(\varphi)$. For
+the comb we need $\sum_{k\in\Z^n}(1+\abs k)^{-n-1}<\infty$. The cubes
+$k+[-\frac12,\frac12)^n$ are disjoint and have volume $1$; those with
+$N\le\abs k<N+1$ lie in the shell $\{N-\sqrt n\le\abs x\le N+1+\sqrt n\}$,
+whose volume is at most $C_n(N+1)^{n-1}$ (\cref{integration:cor:powers}
+gives the volume of balls). So there are at most $C_n(N+1)^{n-1}$ such $k$,
+and the sum is at most $\sum_{N\ge0}C_n(N+1)^{n-1}(1+N)^{-n-1}=C_n
+\sum_N(N+1)^{-2}<\infty$.
+
+4. By \cref{support:thm:compact}, $\abs{\pair T\varphi}\le C\sum_{\abs\alpha
+\le m}\sup_L\abs{\partial^\alpha\varphi}\le C\,q_m(\varphi)$ for test
+functions.
+
+5. By \cref{distributions:lem:pv} split at $1$:
+$\abs{\pair{\pv\frac1x}\varphi}\le\int_0^1\frac{\abs{\varphi(x)-\varphi(-x)}}x
+\dd x+\int_{\abs x\ge1}\frac{\abs\varphi}{\abs x}\dd x\le2\sup\abs{\varphi'}
++2q_1(\varphi)\int_1^\infty\frac{\dd x}{x(1+x)}$.
+
+6. $q_k(\partial^\alpha\varphi)\le q_{k+\abs\alpha}(\varphi)$ and
+$q_k(x^\beta\varphi)\le Cq_{k+\abs\beta}(\varphi)$
+(\cref{fourier-schwartz:prop:schwartz-operations}); for $a$, Leibniz's
+formula gives $q_k(a\varphi)\le Cq_{k+N}(\varphi)$ when
+$\abs{\partial^\gamma a}\le C(1+\abs x)^N$ for $\abs\gamma\le k$.
+\end{proof}
+
+\begin{example}[Not tempered]
+\label{tempered:ex:exp}
+$\e^x$ is not tempered on $\R$. Let $\chi\ge0$ be a non-zero test function
+supported in $[0,1]$ and $\varphi_j=\chi(\cdot-j)$. Then
+$\int\e^x\varphi_j\dd x=\e^j\int\e^y\chi(y)\dd y\ge c\,\e^j$ with $c>0$, while
+$q_k(\varphi_j)\le(2+j)^kq_k(\chi)$; no estimate $c\e^j\le C(2+j)^k$ can hold
+for all $j$.
+\end{example}
+
+\begin{pitfall}[Tempered is not about the size of a function]
+$\e^x\cos(\e^x)$ grows exponentially in absolute value at some points, but
+it is the derivative of the bounded function $\sin(\e^x)$, so it is tempered
+(part~6). Being tempered is a property of the distribution, which can hide
+growth in oscillation (\cref{tempered:exr:oscillating}).
+\end{pitfall}
+
+% =====================================================================
+\section{The Fourier transform on \texorpdfstring{$\Spr$}{S'}}
+\label{tempered:sec:fourier}
+% =====================================================================
+
+\begin{definition}[Fourier transform of a tempered distribution]
+\label{tempered:def:fourier}
+For $T\in\Spr(\R^n)$, $\hat T=\Four T\in\Spr(\R^n)$ is defined by
+$\pair{\hat T}\varphi=\pair T{\hat\varphi}$.
+\end{definition}
+
+$\hat T$ is tempered: by \cref{fourier-schwartz:thm:schwartz},
+$\abs{\pair T{\hat\varphi}}\le C\,q_k(\hat\varphi)\le C'q_{k+n+1}(\varphi)$.
+For $f\in L^1$, $\Four T_f=T_{\hat f}$ by the multiplication formula
+(\cref{fourier-schwartz:prop:l1}); for $f\in L^2$, $\Four T_f=T_{\Four f}$
+with the $L^2$ transform of \cref{fourier-schwartz:thm:plancherel} (both
+sides are continuous in $f\in L^2$ and agree on $\Ssp$). So the definition
+extends the earlier ones.
+
+\begin{theorem}[Inversion and rules on $\Spr$]
+\label{tempered:thm:rules}
+Let $T\in\Spr(\R^n)$.
+\begin{enumerate}
+  \item $\Four$ is a bijection of $\Spr$, with
+        $\Four^{-1}T=(2\pi)^{-n}\check{\hat T}$; $\Four^2T=(2\pi)^n\check T$.
+  \item $\Four$ is continuous: $T_j\to T$ in $\Spr$ implies
+        $\hat T_j\to\hat T$.
+  \item $\widehat{\partial^\alpha T}=(\iu\xi)^\alpha\hat T$ and
+        $\widehat{x^\beta T}=(\iu\partial_\xi)^\beta\hat T$.
+  \item $\widehat{\tau_aT}=\e^{-\iu a\cdot\xi}\hat T$,
+        $\widehat{\e^{\iu\eta\cdot x}T}=\tau_\eta\hat T$,
+        $\widehat{T\circ A}=\abs{\det A}^{-1}\hat T\circ A^{-\top}$,
+        $\widehat{\check T}=\check{\hat T}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each statement is the transpose of the corresponding statement for
+Schwartz functions. 1: $\pair{\Four^2T}\varphi=\pair T{\Four^2\varphi}=
+(2\pi)^n\pair T{\check\varphi}=(2\pi)^n\pair{\check T}\varphi$, by
+\cref{fourier-schwartz:cor:bijection}; so $(2\pi)^{-n}\check{}\circ\Four$ is a
+two-sided inverse (reflection commutes with $\Four$). 2:
+$\pair{\hat T_j}\varphi=\pair{T_j}{\hat\varphi}$. 3: by
+\cref{fourier-schwartz:thm:schwartz},
+$\pair{\widehat{\partial^\alpha T}}\varphi=(-1)^{\abs\alpha}\pair T{\partial^
+\alpha\hat\varphi}=(-1)^{\abs\alpha}\pair T{\widehat{(-\iu x)^\alpha\varphi}}
+=\pair{\hat T}{(\iu x)^\alpha\varphi}$; and $\pair{\widehat{x^\beta T}}
+\varphi=\pair T{x^\beta\hat\varphi}=\pair T{\widehat{(-\iu\partial)^\beta
+\varphi}}$, using $\widehat{\partial^\beta\varphi}=(\iu x)^\beta\hat\varphi$,
+so $x^\beta\hat\varphi=\iu^{-\abs\beta}\widehat{\partial^\beta\varphi}$; then
+$\pair{\hat T}{(-\iu)^{\abs\beta}\partial^\beta\varphi}=\pair{(\iu\partial)^
+\beta\hat T}\varphi$. 4: transposes of part~2--3 of
+\cref{fourier-schwartz:prop:l1}, by the multiplication formula on $\Ssp$.
+\end{proof}
+
+% =====================================================================
+\section{Basic transforms}
+\label{tempered:sec:basic}
+% =====================================================================
+
+\begin{proposition}[Dirac, constants, polynomials, exponentials]
+\label{tempered:prop:basic}
+$\hat\delta=1$, $\hat1=(2\pi)^n\delta$, $\widehat{\partial^\alpha\delta}=
+(\iu\xi)^\alpha$, $\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$,
+$\widehat{\e^{\iu\eta\cdot x}}=(2\pi)^n\delta_\eta$, and on $\R$,
+$\widehat{\cos ax}=\pi(\delta_a+\delta_{-a})$,
+$\widehat{\sin ax}=-\iu\pi(\delta_a-\delta_{-a})$.
+\end{proposition}
+
+\begin{proof}
+$\pair{\hat\delta}\varphi=\hat\varphi(0)=\int\varphi$. Then $\hat1=\Four^2
+\delta=(2\pi)^n\check\delta=(2\pi)^n\delta$. The others follow from parts~3
+and~4 of \cref{tempered:thm:rules}, and $\cos ax=\frac12(\e^{\iu ax}+
+\e^{-\iu ax})$, $\sin ax=\frac1{2\iu}(\e^{\iu ax}-\e^{-\iu ax})$.
+\end{proof}
+
+\begin{intuition}
+$\delta$ contains all frequencies with equal weight, and the constant $1$
+contains only the frequency $0$. A pure oscillation $\e^{\iu\eta\cdot x}$,
+which is not in any $L^p$ with $p<\infty$, has a transform concentrated at
+the single frequency $\eta$: this is what the Fourier transform was meant to
+say, and only distributions can say it.
+\end{intuition}
+
+\begin{proposition}[Heaviside, sign, principal value]
+\label{tempered:prop:heaviside}
+On $\R$:
+\[
+  \hat\Heav=\pi\delta-\iu\,\pv\frac1\xi,\qquad
+  \widehat{\sgn}=-2\iu\,\pv\frac1\xi,\qquad
+  \widehat{\pv\frac1x}=-\iu\pi\sgn\xi .
+\]
+\end{proposition}
+
+\begin{proof}
+For $\eps>0$, $\Heav(x)\e^{-\eps x}\to\Heav$ in $\Spr$ as $\eps\to0$, by
+dominated convergence ($\int\Heav\e^{-\eps x}\varphi\to\int\Heav\varphi$,
+domination by $\Heav\abs\varphi$). By \cref{fourier-schwartz:ex:three},
+$\Four(\Heav\e^{-\eps x})(\xi)=\frac1{\eps+\iu\xi}=\frac{-\iu}{\xi-\iu\eps}$.
+By part~2 of \cref{tempered:thm:rules}, these functions converge in $\Spr$ to
+$\hat\Heav$; restricted to test functions they converge in $\Dpr$, by the
+Sokhotski--Plemelj formula (\cref{convergence:thm:plemelj}), to
+$-\iu\bigl(\pv\frac1\xi+\iu\pi\delta\bigr)=\pi\delta-\iu\pv\frac1\xi$. Both
+$\hat\Heav$ and $\pi\delta-\iu\pv\frac1\xi$ are tempered and agree on test
+functions, hence are equal (\cref{tempered:prop:inclusion}). Next,
+$\sgn=2\Heav-1$ a.e., so $\widehat\sgn=2\pi\delta-2\iu\pv\frac1\xi-2\pi\delta$.
+Finally, $\Four^2\sgn=2\pi\check\sgn=-2\pi\sgn$, so $\Four(\pv\frac1\xi)=
+\frac{\iu}{2}\Four(\widehat{\sgn})=\frac\iu2(-2\pi\sgn)=-\iu\pi\sgn$.
+\end{proof}
+
+\begin{proposition}[Homogeneity and the Fourier transform]
+\label{tempered:prop:homogeneous}
+If $T\in\Spr(\R^n)$ is homogeneous of degree $\lambda$
+(\cref{operations:def:homogeneous}), then $\hat T$ is homogeneous of degree
+$-n-\lambda$. If $T$ is invariant under all rotations, so is $\hat T$.
+\end{proposition}
+
+\begin{proof}
+By part~4 of \cref{tempered:thm:rules} with $A=tI$:
+$\widehat{T(t\cdot)}=t^{-n}\hat T(\cdot/t)$. If $T(tx)=t^\lambda T$, then
+$t^\lambda\hat T=t^{-n}\hat T(\cdot/t)$, that is $\hat T(s\cdot)=s^{-n-\lambda}
+\hat T$ with $s=1/t$. For a rotation $R$, $R^{-\top}=R$ and
+$\abs{\det R}=1$, so $\widehat{T\circ R}=\hat T\circ R$.
+\end{proof}
+
+\begin{theorem}[Transform of $\abs x^\lambda$]
+\label{tempered:thm:power}
+For $-n<\lambda<0$,
+\[
+  \Four\bigl(\abs x^\lambda\bigr)=c_{n,\lambda}\abs\xi^{-n-\lambda},\qquad
+  c_{n,\lambda}=\frac{2^{\lambda+n}\pi^{n/2}\,\Gamma\bigl(\frac{n+\lambda}2
+  \bigr)}{\Gamma\bigl(-\frac\lambda2\bigr)} .
+\]
+In particular, in $\R^3$, $\Four\bigl(\frac1{\abs x}\bigr)=\frac{4\pi}
+{\abs\xi^2}$.
+\end{theorem}
+
+\begin{proof}
+Both $\abs x^\lambda$ and $\abs\xi^{-n-\lambda}$ are locally integrable (the
+exponents are $>-n$) and bounded outside the unit ball, hence tempered. For
+$a>0$ and $r>0$, the substitution $u=tr$ in the definition of $\Gamma$
+gives $\int_0^\infty t^{a-1}\e^{-tr}\dd t=\Gamma(a)r^{-a}$. With
+$a=-\lambda/2>0$ and $r=\abs x^2$:
+\[
+  \abs x^\lambda=\frac1{\Gamma(-\lambda/2)}\int_0^\infty t^{-\lambda/2-1}
+  \e^{-t\abs x^2}\dd t\qquad(x\ne0).
+\]
+Let $\varphi\in\Ssp$. The function $(t,x)\mapsto t^{-\lambda/2-1}
+\e^{-t\abs x^2}\abs{\hat\varphi(x)}$ is integrable on $(0,\infty)\times\R^n$
+(by Tonelli its integral is $\Gamma(-\lambda/2)\int\abs x^\lambda\abs{\hat
+\varphi}<\infty$). By Fubini, the multiplication formula, and
+\cref{fourier-schwartz:prop:gaussian},
+\[
+  \pair{\Four\abs x^\lambda}\varphi=\int\abs x^\lambda\hat\varphi
+  =\frac1{\Gamma(-\lambda/2)}\int_0^\infty t^{-\lambda/2-1}\Bigl(\int\Bigl(
+  \frac\pi t\Bigr)^{n/2}\e^{-\abs\xi^2/(4t)}\varphi(\xi)\dd\xi\Bigr)\dd t .
+\]
+The integrand is again absolutely integrable in $(t,\xi)$ (see the
+computation below with $\abs\varphi$), so we may integrate in $t$ first.
+With $s=\abs\xi^2/(4t)$, $t=\abs\xi^2/(4s)$, $\dd t=\abs\xi^2/(4s^2)\dd s$,
+for $\xi\ne0$,
+\[
+  \int_0^\infty t^{-\lambda/2-1-n/2}\e^{-\abs\xi^2/(4t)}\dd t
+  =\Bigl(\frac{\abs\xi^2}4\Bigr)^{-\frac{\lambda+n}2}\int_0^\infty
+  s^{\frac{\lambda+n}2-1}\e^{-s}\dd s
+  =2^{\lambda+n}\abs\xi^{-\lambda-n}\,\Gamma\Bigl(\frac{n+\lambda}2\Bigr).
+\]
+So $\pair{\Four\abs x^\lambda}\varphi=c_{n,\lambda}\int\abs\xi^{-n-\lambda}
+\varphi(\xi)\dd\xi$. For $n=3$, $\lambda=-1$:
+$c=2^2\pi^{3/2}\Gamma(1)/\Gamma(\frac12)=4\pi$.
+\end{proof}
+
+\begin{intuition}
+The case $n=3$, $\lambda=-1$ says that the Fourier transform of the
+Coulomb potential $\frac1{4\pi\abs x}$ is $\frac1{\abs\xi^2}$. Since
+$-\Delta$ becomes multiplication by $\abs\xi^2$, this is the Fourier form of
+$-\Delta\frac1{4\pi\abs x}=\delta$ (\cref{fundamental-solutions:thm:laplace}):
+$\abs\xi^2\cdot\frac1{\abs\xi^2}=1=\hat\delta$.
+\end{intuition}
+
+% =====================================================================
+\section{Compact support and the convolution theorem}
+\label{tempered:sec:convolution}
+% =====================================================================
+
+\begin{proposition}[Transform of a compactly supported distribution]
+\label{tempered:prop:compact}
+Let $T\in\Epr(\R^n)$, of order $m$, satisfying
+\eqref{support:eq:compact-estimate} on a compact $L$. Then $\hat T$ is the
+function
+\[
+  \hat T(\xi)=\pair{T_x}{\e^{-\iu x\cdot\xi}},
+\]
+which is $C^\infty$, with $\partial^\beta\hat T(\xi)=\pair{T_x}{(-\iu x)^\beta
+\e^{-\iu x\cdot\xi}}$ and $\abs{\partial^\beta\hat T(\xi)}\le C_\beta
+(1+\abs\xi)^m$.
+\end{proposition}
+
+\begin{proof}
+Let $u(\xi)=\pair{T_x}{\chi(x)\e^{-\iu x\cdot\xi}}$ with $\chi$ a test
+function equal to $1$ near $L$. By \cref{convolution:thm:diff-bracket} it is
+smooth with the stated derivatives. By \eqref{support:eq:compact-estimate},
+$\abs{\partial^\beta u(\xi)}\le C\sum_{\abs\alpha\le m}\sup_{x\in L}
+\abs{\partial_x^\alpha(x^\beta\e^{-\iu x\cdot\xi})}\le C_\beta(1+\abs\xi)^m$.
+For a test function $\varphi$, the function $(x,\xi)\mapsto\chi(x)\varphi(\xi)
+\e^{-\iu x\cdot\xi}$ is a test function on $\R^{2n}$, and integrating under
+the bracket (\cref{convolution:thm:int-bracket}),
+\[
+  \int u\varphi\dd\xi=\Bigl\langle T_x,\chi(x)\int\varphi(\xi)\e^{-\iu x\cdot
+  \xi}\dd\xi\Bigr\rangle=\pair T{\chi\hat\varphi}=\pair T{\hat\varphi}
+  =\pair{\hat T}\varphi .
+\]
+So $\hat T=u$ on test functions, hence in $\Spr$ (both sides are tempered:
+$u$ is polynomially bounded).
+\end{proof}
+
+For example, $\hat\delta_a(\xi)=\e^{-\iu a\cdot\xi}$, and $\widehat{\delta'}
+(\xi)=\pair{\delta'}{\e^{-\iu x\xi}}=\iu\xi$, in agreement with
+\cref{tempered:prop:basic}.
+
+\begin{theorem}[Convolution theorem]
+\label{tempered:thm:convolution}
+Let $S\in\Spr(\R^n)$ and $T\in\Epr(\R^n)$. Then $S*T\in\Spr(\R^n)$ and
+$\widehat{S*T}=\hat T\,\hat S$, where $\hat T$ is the smooth function of
+\cref{tempered:prop:compact}.
+\end{theorem}
+
+\begin{proof}
+\emph{$S*T$ is tempered.} For $\psi\in\Ssp$, $(\check T*\psi)(x)=\pair{T_y}
+{\psi(x+y)}$ is smooth (\cref{convolution:thm:diff-bracket} with a cut-off),
+and its derivatives are $\pair{T_y}{\partial^\alpha\psi(x+y)}$, bounded by
+$C\sum_{\abs\beta\le m}\sup_{y\in L}\abs{\partial^{\alpha+\beta}\psi(x+y)}$.
+Since $1+\abs x\le(1+\abs{x+y})(1+\abs y)$ and $L$ is bounded,
+$q_k(\check T*\psi)\le C'q_{k+m}(\psi)$. So $\psi\mapsto\pair S{\check T*\psi}$
+is a tempered distribution, which on test functions is $S*T$
+(\cref{convolution:def:two}).
+
+\emph{The transform.} By \cref{tempered:prop:compact}, $\hat T$ and its
+derivatives are polynomially bounded, so $\hat T\varphi\in\Ssp$ and
+$\hat T\hat S$ is tempered (part~6 of \cref{tempered:prop:examples}). For
+$\varphi\in\Ssp$ we show $\check T*\hat\varphi=\Four(\hat T\varphi)$.
+At a point $y$, integrating under the bracket (first for $\varphi$ a test
+function, as in the proof of \cref{tempered:prop:compact}),
+\[
+  \Four(\hat T\varphi)(y)=\int\pair{T_x}{\e^{-\iu x\cdot\xi}}\varphi(\xi)
+  \e^{-\iu y\cdot\xi}\dd\xi=\Bigl\langle T_x,\int\varphi(\xi)\e^{-\iu(x+y)
+  \cdot\xi}\dd\xi\Bigr\rangle=\pair{T_x}{\hat\varphi(x+y)},
+\]
+which is $(\check T*\hat\varphi)(y)$. Both sides are continuous in
+$\varphi\in\Ssp$ (for the convergence of $\Ssp$, pointwise in $y$), and test
+functions are dense, so the identity holds for $\varphi\in\Ssp$. Hence
+$\pair{\widehat{S*T}}\varphi=\pair S{\check T*\hat\varphi}=\pair S
+{\Four(\hat T\varphi)}=\pair{\hat S}{\hat T\varphi}=\pair{\hat T\hat S}
+\varphi$.
+\end{proof}
+
+\begin{corollary}[Liouville's theorem for harmonic tempered distributions]
+\label{tempered:cor:liouville}
+If $u\in\Spr(\R^n)$ and $\Delta u=0$, then $u$ is a polynomial.
+\end{corollary}
+
+\begin{proof}
+By part~3 of \cref{tempered:thm:rules}, $\widehat{\Delta u}=-\abs\xi^2\hat u=0$.
+On the open set $\R^n\setminus\{0\}$ the function $\abs\xi^{-2}$ is smooth,
+so $\hat u=\abs\xi^{-2}(\abs\xi^2\hat u)=0$ there: $\supp\hat u\subset\{0\}$.
+By \cref{support:thm:point}, $\hat u=\sum c_\alpha\partial^\alpha\delta$, and by
+\cref{tempered:prop:basic}, $u=\Four^{-1}\hat u$ is a polynomial.
+\end{proof}
+
+\begin{remark}[Structure of tempered distributions]
+Every $T\in\Spr(\R^n)$ is a finite sum of derivatives of continuous functions
+of polynomial growth: $T=\sum_{\abs\alpha\le k}\partial^\alpha f_\alpha$ with
+$\abs{f_\alpha(x)}\le C(1+\abs x)^N$. We quote this (see
+van Dijk, \S6.7); its proof needs the Hahn--Banach
+theorem, which this book does not develop.
+\end{remark}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 4.1--4.4 \\
-Duistermaat \& Kolk & 14 \\
-Bony & 9 \\
-Other sources & G 5.3--5.4; H 8.D--8.F; W 3.3
+Strichartz & \S\S4.1--4.4 \\
+Duistermaat \& Kolk & Chapter~14 \\
+Bony & Chapter~9 \\
+Other sources & Golse \S\S5.3--5.4; Hulin \S\S8.D--8.F; Warnick \S3.3
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item $\Spr$: linear forms on $\Ssp$ with $\abs{\pair T\varphi}\le
+        Cq_k(\varphi)$; contains polynomially bounded functions, $L^p$,
+        tempered measures, $\Epr$, $\pv\frac1x$, and is stable under
+        derivatives and multiplication by polynomials; $\e^x$ is not
+        tempered.
+  \item $\pair{\hat T}\varphi=\pair T{\hat\varphi}$: a continuous bijection
+        of $\Spr$ with the same rules as on $\Ssp$.
+  \item $\hat\delta=1$, $\hat1=(2\pi)^n\delta$, $\widehat{\e^{\iu\eta x}}=
+        (2\pi)^n\delta_\eta$, $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$,
+        $\widehat{\pv\frac1x}=-\iu\pi\sgn$,
+        $\Four\abs x^\lambda=c_{n,\lambda}\abs\xi^{-n-\lambda}$.
+  \item For $T\in\Epr$, $\hat T(\xi)=\pair T{\e^{-\iu x\cdot\xi}}$ is smooth
+        of polynomial growth, and $\widehat{S*T}=\hat T\hat S$.
+  \item Harmonic tempered distributions are polynomials.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{tempered:exr:oscillating}
+Show that $\e^x\cos(\e^x)$ is tempered on $\R$, by writing it as a
+derivative. Is $\e^x$ times a bounded function always tempered?
+\end{exercise}
+
+\begin{exercise}
+\label{tempered:exr:abs}
+Compute $\Four(\abs x)$ on $\R$ in terms of $(\pv\frac1\xi)'$, and of the
+finite part of \cref{derivatives:exr:pv-derivative}.
+\end{exercise}
+
+\begin{exercise}
+\label{tempered:exr:trig}
+Compute the Fourier transforms of $x\cos x$, of $\Heav(x)\cos x$, and of
+$\sin^2x$ on $\R$.
+\end{exercise}
+
+\begin{exercise}
+\label{tempered:exr:coulomb}
+Use \cref{tempered:thm:power} to check that $u=\frac1{4\pi\abs x}$ satisfies
+$\abs\xi^2\hat u=1$ in $\R^3$, and deduce again $-\Delta u=\delta$.
+\end{exercise}
+
+\begin{exercise}
+\label{tempered:exr:liouville}
+Find all $u\in\Spr(\R^n)$ with $\Delta u=\delta$. Is $\frac1{2\pi}\ln\abs x$
+(for $n=2$) one of them?
+\end{exercise}
+
+\begin{exercise}
+\label{tempered:exr:heat-uniqueness}
+Show that the only $u\in\Spr(\R^n)$ with $(\Delta-1)u=0$ is $u=0$, and that
+$(\Delta-1)u=f$ has a unique tempered solution for every $f\in\Spr$, given by
+$\hat u=-\hat f/(1+\abs\xi^2)$.
+\end{exercise}
