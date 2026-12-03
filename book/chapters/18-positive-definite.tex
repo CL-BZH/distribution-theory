@@ -308,6 +308,12 @@ on $X$ whose reproducing kernel is $k$. It contains the functions
 $k_y=k(\cdot,y)$, and their linear span is dense in it.
 \end{theorem}
 
+Paulsen and Raghupathi call the existence part \emph{Moore's theorem} (their
+Theorem~2.14). Their proof completes the pre-Hilbert space of Step~1 below
+abstractly, by Cauchy sequences, and then identifies its elements with
+functions; the proof below builds the completion directly as a space of
+functions, which makes Step~2 necessary.
+
 \begin{proof}
 We build the space in five steps; the uniqueness is the sixth.
 
@@ -780,8 +786,15 @@ over a compact set of points $x,y$.
 Strichartz & \S7.4 (positive definite functions, Bochner) \\
 Duistermaat \& Kolk & --- \\
 Bony & --- \\
-Other sources & Aronszajn (1950); Paulsen \& Raghupathi, Chapters~1--2; \\
- & Rahimi \& Recht (2007); Rasmussen \& Williams, \S4.2.1
+Other sources & Aronszajn (1950); Rahimi \& Recht (2007); \\
+ & Rasmussen \& Williams, \S4.2.1; Paulsen \& Raghupathi: \\
+ & \quad \S1.1 (RKHS), \S1.2.2 ($L^2$ is not an RKHS), \\
+ & \quad \S1.3.1 (a Sobolev space and its Green's function), \\
+ & \quad \S\S2.2--2.3 (kernel functions; Moore's theorem, \\
+ & \quad Thm.~2.14; the min kernel, \S2.3.2), \\
+ & \quad \S4.2 (Schur products), \S4.4 (polynomial kernels), \\
+ & \quad \S8.2 (kernel method), \S8.6 (representer theorem), \\
+ & \quad \S10.2 (Bochner, Thm.~10.4; converse not proved there)
 \end{tabular}
 \end{sources}
 
@@ -841,6 +854,32 @@ Show that $\Four(\e^{-\abs x})=\frac{8\pi}{(1+\abs\xi^2)^2}$ on $\R^3$.
 Deduce that the Laplace kernel $\e^{-\abs{x-y}}$ is positive definite on
 $\R^3$, and that $\frac1{8\pi}\e^{-\abs{x-y}}$ is the reproducing kernel of
 $H^2(\R^3)$.
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:dirichlet-kernel}
+Show that $H^1_0(0,1)$ with $\langle u,v\rangle=\int_0^1u'\,\overline{v'}$
+(\cref{sobolev:sec:dirichlet}) is an RKHS on $[0,1]$ with kernel
+$k(t,x)=\min(t,x)-tx$, and that $-k_x''=\delta_x$ on $(0,1)$ with
+$k_x(0)=k_x(1)=0$: the kernel is the Green's function of the Dirichlet problem
+of \cref{sobolev:thm:dirichlet} with $c=0$. Deduce the sharp bound
+$\abs{u(x)}\le\sqrt{x(1-x)}\,\norm{u'}_2$. (Compare Paulsen and Raghupathi,
+\S1.3.1.)
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:paley-wiener}
+Let $\Omega>0$, $h=\pi/\Omega$, and let $B_\Omega$ be the space of continuous
+band-limited functions with band $[-\Omega,\Omega]$
+(\cref{paley-wiener:def:band-limited,paley-wiener:prop:band-limited}), with
+the inner product of $L^2(\R)$. Show that $B_\Omega$ is an RKHS with kernel
+\[
+  k(x,y)=\frac{\sin(\Omega(x-y))}{\pi(x-y)}\quad(x\ne y),\qquad
+  k(x,x)=\frac\Omega\pi ,
+\]
+that the functions $\sqrt h\,k_{mh}$, $m\in\Z$, are orthonormal, and that
+the sampling theorem (\cref{periodic:thm:sampling}) is the expansion of $f$
+in this orthonormal family. (Compare Paulsen and Raghupathi, \S1.3.2.)
 \end{exercise}
 
 \begin{exercise}
