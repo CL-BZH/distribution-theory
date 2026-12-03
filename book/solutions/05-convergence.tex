@@ -92,9 +92,11 @@ gives
 \]
 As $N\to\infty$, $A_Nb_N\to A\varphi(0)$. By the mean value theorem
 (applied to the real and imaginary parts),
-$\abs{b_{k+1}-b_k}\le2\sup\abs{\varphi'}\bigl(\frac1k-\frac1{k+1}\bigr)
-=\frac{2\sup\abs{\varphi'}}{k(k+1)}$, so
-$\sum_k\abs{A_k(b_{k+1}-b_k)}\le2M\sup\abs{\varphi'}\sum_k\frac1{k(k+1)}
+\[
+  \abs{b_{k+1}-b_k}\le2\sup\abs{\varphi'}\Bigl(\frac1k-\frac1{k+1}\Bigr)
+  =\frac{2\sup\abs{\varphi'}}{k(k+1)},
+\]
+so $\sum_k\abs{A_k(b_{k+1}-b_k)}\le2M\sup\abs{\varphi'}\sum_k\frac1{k(k+1)}
 <\infty$ and the last series converges. So
 $\sum_ka_k\varphi(1/k)$ converges for every test function, and by
 Corollary~\ref*{book-convergence:cor:series} (or directly, as the limit is
@@ -109,7 +111,10 @@ $x<0$; so $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ for every $x\ne0$.
 
 \emph{Domination.} For $\abs x\le R$ and $0<\eps\le1$,
 $\ln\abs x\le\frac12\ln(x^2+\eps^2)\le\frac12\ln(R^2+1)$, so
-$\abs{\frac12\ln(x^2+\eps^2)}\le\abs{\ln\abs x}+\frac12\ln(R^2+1)$, which is
+\[
+  \Bigl|\tfrac12\ln(x^2+\eps^2)\Bigr|\le\abs{\ln\abs x}+\tfrac12\ln(R^2+1),
+\]
+which is
 integrable on $[-R,R]$ (Exercise~\ref*{book-distributions:exr:log}); and
 $\abs{\arg}\le\pi$. By Proposition~\ref*{book-convergence:prop:functions}
 (part~4), $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in $\Dpr(\R)$.

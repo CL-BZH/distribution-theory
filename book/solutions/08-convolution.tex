@@ -54,11 +54,12 @@ The map $(s,t)\mapsto(u,v)=(st,s(1-t))$ is a $C^1$ diffeomorphism from
 $(0,\infty)\times(0,1)$ onto $(0,\infty)^2$ (inverse $s=u+v$, $t=u/(u+v)$),
 with Jacobian determinant $\det\begin{pmatrix}t&s\\1-t&-s\end{pmatrix}
 =-ts-s(1-t)=-s$. By Theorem~\ref*{book-integration:thm:change} and Tonelli,
-\[
-  \Gamma(a)\Gamma(b)=\int_0^\infty\!\!\int_0^1(st)^{a-1}\bigl(s(1-t)
-  \bigr)^{b-1}\e^{-s}\,s\dd t\dd s=\int_0^\infty s^{a+b-1}\e^{-s}\dd s
-  \int_0^1t^{a-1}(1-t)^{b-1}\dd t=\Gamma(a+b)B(a,b).
-\]
+\begin{align*}
+  \Gamma(a)\Gamma(b)&=\int_0^\infty\!\!\int_0^1(st)^{a-1}\bigl(s(1-t)
+  \bigr)^{b-1}\e^{-s}\,s\dd t\dd s\\
+  &=\int_0^\infty s^{a+b-1}\e^{-s}\dd s\int_0^1t^{a-1}(1-t)^{b-1}\dd t
+  =\Gamma(a+b)B(a,b).
+\end{align*}
 So $(Y_a*Y_b)(x)=x^{a+b-1}/\Gamma(a+b)=Y_{a+b}(x)$ for $x>0$.
 
 \emph{As distributions.} On test functions supported in $(-\infty,R]$, the

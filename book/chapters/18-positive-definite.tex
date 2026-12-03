@@ -114,10 +114,11 @@ write $m=P_Mf$.
 Let $d$ be the infimum and $m_j\in M$ with $\norm{f-m_j}\to d$. The
 \emph{parallelogram law} $\norm{a+b}^2+\norm{a-b}^2=2\norm a^2+2\norm b^2$
 (expand both sides) with $a=f-m_j$, $b=f-m_l$ gives
-\[
-  \norm{m_l-m_j}^2=2\norm{f-m_j}^2+2\norm{f-m_l}^2-4\Bigl\|f-\frac{m_j+m_l}2
-  \Bigr\|^2\le2\norm{f-m_j}^2+2\norm{f-m_l}^2-4d^2,
-\]
+\begin{align*}
+  \norm{m_l-m_j}^2&=2\norm{f-m_j}^2+2\norm{f-m_l}^2-4\Bigl\|f-\frac{m_j+m_l}2
+  \Bigr\|^2\\
+  &\le2\norm{f-m_j}^2+2\norm{f-m_l}^2-4d^2,
+\end{align*}
 since $\frac{m_j+m_l}2\in M$. The right side tends to $0$, so $(m_j)$ is
 Cauchy; it converges to some $m$, which is in $M$ because $M$ is closed, and
 $\norm{f-m}=d$. If $m'$ is another minimiser, the same identity with $m_j=m$,
@@ -181,8 +182,11 @@ of $k$ and $\Phi(x)=k_x$, \cref{positive-definite:thm:moore-aronszajn}).
 
 \begin{proof}
 $k(y,x)=\langle\Phi(y),\Phi(x)\rangle=\overline{k(x,y)}$, and
-$\sum c_i\bar c_jk(x_i,x_j)=\langle\sum_ic_i\Phi(x_i),\sum_jc_j\Phi(x_j)
-\rangle=\norm{\sum_ic_i\Phi(x_i)}^2\ge0$. The converse is proved in
+\[
+  \sum_{i,j}c_i\bar c_jk(x_i,x_j)=\Bigl\langle\sum_ic_i\Phi(x_i),\sum_jc_j
+  \Phi(x_j)\Bigr\rangle=\Bigl\|\sum_ic_i\Phi(x_i)\Bigr\|^2\ge0 .
+\]
+The converse is proved in
 \cref{positive-definite:sec:moore-aronszajn}.
 \end{proof}
 

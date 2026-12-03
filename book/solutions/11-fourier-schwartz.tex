@@ -87,10 +87,13 @@ So $f'$ is unbounded, and $f\notin\Ssp(\R)$.
 \solution{fourier-schwartz:exr:convention}
 By definition $\Four_{2\pi}\varphi(\xi)=\Four\varphi(2\pi\xi)$.
 \begin{itemize}
-  \item By Proposition~\ref*{book-fourier-schwartz:prop:gaussian} with
-        $a=\pi$, $\Four(\e^{-\pi\abs x^2})(\eta)=\e^{-\abs\eta^2/(4\pi)}$;
-        at $\eta=2\pi\xi$ this is $\e^{-4\pi^2\abs\xi^2/(4\pi)}=
-        \e^{-\pi\abs\xi^2}$.
+  \item Proposition~\ref*{book-fourier-schwartz:prop:gaussian}, with
+        $a=\pi$, gives
+        \[
+          \Four(\e^{-\pi\abs x^2})(\eta)=\e^{-\abs\eta^2/(4\pi)};
+        \]
+        at $\eta=2\pi\xi$ this is
+        $\e^{-4\pi^2\abs\xi^2/(4\pi)}=\e^{-\pi\abs\xi^2}$.
   \item $\Four(\partial_j\varphi)(\eta)=\iu\eta_j\Four\varphi(\eta)$
         (Theorem~\ref*{book-fourier-schwartz:thm:schwartz}); at
         $\eta=2\pi\xi$: $\Four_{2\pi}(\partial_j\varphi)(\xi)=2\pi\iu\xi_j

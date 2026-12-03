@@ -24,11 +24,13 @@ The book is written to be read alongside three main sources:
 
 Freely available lecture notes by Golse, Hulin and Warnick, the books
 of van Dijk and Zemanian for the Laplace transform, and Aronszajn,
-Paulsen & Raghupathi and Rahimi & Recht for kernels, are cited where they
-are followed. See [`references/`](references/README.md).
+Paulsen & Raghupathi, Rahimi & Recht and Rasmussen & Williams for kernels,
+are cited where they are followed. See [`references/`](references/README.md).
 
-**Status: plan complete, Chapter 1 drafted.** Every other chapter holds
-its planned contents and the matching parts of the sources.
+**Status: first complete draft.** All eighteen chapters and both
+appendices are written, each with exercises and complete solutions. The
+draft has not yet been read through by the author; the concordance below
+was checked against the sources chapter by chapter.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
@@ -86,9 +88,10 @@ Where each chapter's material is in the sources: sections or chapters of
 Strichartz and of Duistermaat & Kolk, chapters of Bony, and chapters or
 sections of the lecture notes of Golse (G), Hulin (H) and Warnick (W), and of
 the books of van Dijk (vD) and Zemanian (Z).
-A dash means that the source does not treat the topic. This first mapping
-was made from the tables of contents; it is checked, and refined, as each
-chapter is drafted.
+A dash means that the source does not treat the topic. The mapping was
+made from the tables of contents and then checked against the sources as
+each chapter was drafted; the box *In the sources* at the end of each
+chapter gives the details.
 
 | Chapter | Strichartz | Duistermaat & Kolk | Bony | Lecture notes, other books |
 |---|---|---|---|---|

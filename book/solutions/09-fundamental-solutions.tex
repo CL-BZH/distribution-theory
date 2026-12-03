@@ -85,11 +85,11 @@ holomorphic function $f$; then $T_u=T_f$, so $u=f$ almost everywhere
 $f$ is continuous with compact support, so $T_f\in\Epr(\R^2)$ and
 $u=E*f$ solves the equation (Proposition~\ref*{book-fundamental-solutions:prop:solve}).
 By Example~\ref*{book-convolution:ex:functions}, $u$ is the function
-\[
-  u(t,x)=\iint E(t-s,x-y)f(s,y)\dd s\dd y
-  =\frac12\iint_{\{t-s>\abs{x-y}\}}f(s,y)\dd s\dd y
-  =\frac12\int_{-\infty}^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\dd y\dd s .
-\]
+\begin{align*}
+  u(t,x)&=\iint E(t-s,x-y)f(s,y)\dd s\dd y
+  =\frac12\iint_{\{t-s>\abs{x-y}\}}f(s,y)\dd s\dd y\\
+  &=\frac12\int_{-\infty}^t\int_{x-(t-s)}^{x+(t-s)}f(s,y)\dd y\dd s .
+\end{align*}
 The region of integration is $\{(s,y):s<t,\ \abs{y-x}<t-s\}$: the cone with
 vertex $(t,x)$ opening towards the past, bounded by the two characteristic
 lines $y-x=\pm(t-s)$ through $(t,x)$. The value of $u$ at $(t,x)$ depends

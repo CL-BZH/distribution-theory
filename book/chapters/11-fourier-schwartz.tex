@@ -84,8 +84,10 @@ $\int f(x-a)\e^{-\iu x\cdot\xi}\dd x=\int f(y)\e^{-\iu(y+a)\cdot\xi}\dd y=
 $\int f(x)\e^{-\iu x\cdot(\xi-\eta)}\dd x$.
 
 3. With $y=Ax$, $\dd x=\abs{\det A}^{-1}\dd y$, and $x\cdot\xi=(A^{-1}y)
-\cdot\xi=y\cdot(A^{-\top}\xi)$, we get $\int f(Ax)\e^{-\iu x\cdot\xi}\dd x=
-\abs{\det A}^{-1}\hat f(A^{-\top}\xi)$. For $A=\lambda I$, $A^{-\top}=
+\cdot\xi=y\cdot(A^{-\top}\xi)$, we get
+\[
+  \int f(Ax)\e^{-\iu x\cdot\xi}\dd x=\abs{\det A}^{-1}\hat f(A^{-\top}\xi).
+\] For $A=\lambda I$, $A^{-\top}=
 \lambda^{-1}I$; for $A=-I$, $\abs{\det A}=1$ and $A^{-\top}\xi=-\xi$.
 
 4. $\int\bar f\e^{-\iu x\cdot\xi}=\overline{\int f\e^{\iu x\cdot\xi}}=
@@ -137,7 +139,9 @@ $\Four\bigl(\e^{-\abs x^2/2}\bigr)=(2\pi)^{n/2}\e^{-\abs\xi^2/2}$.
 The $\xi$-derivative of the integrand, $-\iu x\e^{-x^2/2}\e^{-\iu x\xi}$, is
 dominated by $\abs x\e^{-x^2/2}$, integrable; by
 \cref{integration:thm:differentiation},
-$F'(\xi)=\int-\iu x\e^{-x^2/2}\e^{-\iu x\xi}\dd x$. Since
+\[
+  F'(\xi)=\int-\iu x\e^{-x^2/2}\e^{-\iu x\xi}\dd x .
+\] Since
 $-x\e^{-x^2/2}=\frac{\dd}{\dd x}\e^{-x^2/2}$, integration by parts (the
 boundary terms vanish as $\e^{-x^2/2}\to0$) gives
 \[
