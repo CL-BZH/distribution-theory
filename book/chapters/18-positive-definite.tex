@@ -1,51 +1,847 @@
-% Chapter 18: Kernels, Reproducing Kernel Hilbert Spaces and Bochner's
-% Theorem -- not written yet
+% Chapter 18: Kernels, Reproducing Kernel Hilbert Spaces and Bochner's Theorem
 \chapter{Kernels, Reproducing Kernel Hilbert Spaces and Bochner's
   Theorem}
 \label{ch:positive-definite}
 \chaptersubtitle{Positive definite kernels, the Hilbert spaces they define,
   and their Fourier transforms}
 
-\begin{chapterplan}
+\begin{chapterintro}
+A distribution is defined by how it acts on test functions; the Dirac
+distribution $\delta_x$ is the functional ``evaluate at $x$''. In $L^2$ this
+functional is not continuous, and there is no function $g$ with $\int f\bar
+g=f(x)$: this is the statement that $\delta$ is not a function
+(\cref{why-distributions:prop:no-dirac}). In some Hilbert spaces of functions,
+however, evaluation at every point is continuous. The Riesz representation
+theorem then gives, for each $x$, an element $k_x$ of the space with
+$\langle f,k_x\rangle=f(x)$: the Dirac distribution is represented inside the
+space. The function $k(y,x)=k_x(y)$ is the \emph{reproducing kernel}. For the
+Sobolev space $H^1(\R)$ it is $\frac12\e^{-\abs{x-y}}$, the fundamental
+solution of $-E''+E=\delta$ found in \cref{why-distributions:exr:helmholtz}:
+reproducing kernels of Sobolev spaces are fundamental solutions.
+
+Kernel methods in machine learning start from the other end: from a
+similarity $k(x,y)$ between data points that behaves like an inner product
+of features. The Moore--Aronszajn theorem builds the Hilbert space from the
+kernel, the representer theorem reduces learning in that space to linear
+algebra, and Bochner's theorem identifies the translation-invariant kernels on
+$\R^n$ as Fourier transforms of positive measures, which leads to random
+Fourier features.
+
+You will learn:
 \begin{itemize}
-  \item what a kernel method needs: a similarity $k(x,y)$ that is an inner
-        product $\langle\Phi(x),\Phi(y)\rangle$ of features
-  \item Hilbert spaces recalled, with proofs: inner product, Cauchy--Schwarz,
-        completeness, orthogonal projection, the Riesz representation theorem
-  \item positive definite kernels on a set $X$: every Gram matrix
-        $[k(x_i,x_j)]$ is positive semidefinite; the linear, polynomial,
-        Gaussian and Laplace kernels, and how to check each one
-  \item reproducing kernel Hilbert spaces (RKHS): Hilbert spaces of functions
-        in which every evaluation $f\mapsto f(x)$ is continuous; the kernel
-        $k_x$ given by the Riesz theorem; the reproducing property
-        $f(x)=\langle f,k_x\rangle$
-  \item why $L^2(\R)$ is not an RKHS: evaluation at a point is not continuous,
-        which is the statement that $\delta$ is not a function
-        (\cref{why-distributions:prop:no-dirac})
-  \item the Moore--Aronszajn theorem, with every step of the construction
-        written out: from a positive definite kernel to its RKHS
-  \item a complete worked example: $H^1(\R)$ with $\langle
-        u,v\rangle=\int(u'\bar v'+u\bar v)$ has kernel
-        $\frac12\e^{-\abs{x-y}}$, the solution of $-E''+E=\delta$ of
-        \cref{why-distributions:exr:helmholtz}
-  \item the Sobolev spaces $H^s(\R^n)$, $s>n/2$, are RKHS; their kernels,
-        computed by the Fourier transform, are the Mat\'ern kernels
-  \item positive definite functions; Bochner's theorem, with proof; the
-        Gaussian kernel and its Gaussian spectral measure; characteristic
-        functions of probability measures
-  \item the representer theorem; kernel ridge regression, with a small example
-        computed with numbers
-  \item random Fourier features: approximating a translation-invariant kernel
-        by sampling its spectral measure, with an error estimate
+  \item the Hilbert space facts needed, with proofs: Cauchy--Schwarz,
+        orthogonal projection, the Riesz representation theorem;
+  \item what positive definite kernels are, and how to check that the
+        linear, polynomial, Gaussian and Laplace kernels are positive
+        definite;
+  \item what a reproducing kernel Hilbert space (RKHS) is, why $L^2$ is not
+        one, and how a kernel determines its RKHS (Moore--Aronszajn);
+  \item that $H^s(\R^n)$, $s>\frac n2$, is an RKHS whose kernel is computed by
+        the Fourier transform;
+  \item Bochner's theorem, the representer theorem, kernel ridge regression
+        and random Fourier features.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:distributions,ch:convergence,ch:fourier-schwartz,%
+ch:tempered,ch:sobolev}; finite-dimensional linear algebra (Hermitian
+matrices are diagonalisable in an orthonormal basis); for
+\cref{positive-definite:sec:random}, expectations, independence and variances
+of random variables.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Kernels as inner products of features}
+\label{positive-definite:sec:features}
+% =====================================================================
+
+Many learning algorithms (least squares, support vector machines, principal
+component analysis) use the data points $x_1,\dots,x_N$ only through the
+inner products $\langle x_i,x_j\rangle$. Replacing each point $x$ by a
+\emph{feature vector} $\Phi(x)$ in some inner product space $F$, possibly of
+infinite dimension, and $\langle x_i,x_j\rangle$ by $k(x_i,x_j)=\langle
+\Phi(x_i),\Phi(x_j)\rangle_F$, gives a non-linear method that still only needs
+the numbers $k(x_i,x_j)$. This is the \emph{kernel trick}. Two questions
+arise: which functions $k$ are of this form, and in which space of functions
+does the method then work? The first is answered by
+\cref{positive-definite:thm:feature} below: exactly the positive definite
+kernels. The second is answered by the RKHS of $k$.
+
+% =====================================================================
+\section{Hilbert spaces}
+\label{positive-definite:sec:hilbert}
+% =====================================================================
+
+\begin{definition}[Inner product, Hilbert space]
+\label{positive-definite:def:hilbert}
+Let $V$ be a complex vector space. A \emph{semi-inner product} on $V$ is a map
+$\langle\cdot,\cdot\rangle\colon V\times V\to\C$ that is linear in the first
+variable, satisfies $\langle g,f\rangle=\overline{\langle f,g\rangle}$, and
+$\langle f,f\rangle\ge0$. It is an \emph{inner product} if moreover
+$\langle f,f\rangle=0$ only for $f=0$. Then $\norm f=\langle f,f\rangle^{1/2}$.
+A \emph{Hilbert space} is an inner product space that is complete for the
+distance $\norm{f-g}$.
+\end{definition}
+
+The map is then conjugate-linear in the second variable:
+$\langle f,ag+bh\rangle=\bar a\langle f,g\rangle+\bar b\langle f,h\rangle$.
+
+\begin{proposition}[Cauchy--Schwarz]
+\label{positive-definite:prop:cauchy-schwarz}
+For a semi-inner product, $\abs{\langle f,g\rangle}^2\le\langle f,f\rangle
+\langle g,g\rangle$. For an inner product, $\norm\cdot$ is a norm.
+\end{proposition}
+
+\begin{proof}
+For $t\in\C$, $0\le\langle f-tg,f-tg\rangle=\langle f,f\rangle-2
+\operatorname{Re}\bigl(\bar t\langle f,g\rangle\bigr)+\abs t^2\langle g,g
+\rangle$. If $\langle g,g\rangle>0$, take $t=\langle f,g\rangle/\langle g,g
+\rangle$: this gives $0\le\langle f,f\rangle-\abs{\langle f,g\rangle}^2/
+\langle g,g\rangle$. If $\langle g,g\rangle=0$, take $t=r\langle f,g\rangle$
+with $r>0$: $0\le\langle f,f\rangle-2r\abs{\langle f,g\rangle}^2$ for all $r$,
+so $\langle f,g\rangle=0$. For the triangle inequality,
+$\norm{f+g}^2=\norm f^2+2\operatorname{Re}\langle f,g\rangle+\norm g^2\le
+(\norm f+\norm g)^2$.
+\end{proof}
+
+\begin{theorem}[Orthogonal projection]
+\label{positive-definite:thm:projection}
+Let $H$ be a Hilbert space, $M\subset H$ a closed subspace and $f\in H$.
+There is a unique $m\in M$ with $\norm{f-m}=\inf_{v\in M}\norm{f-v}$, and
+$f-m$ is orthogonal to $M$: $\langle f-m,v\rangle=0$ for every $v\in M$. We
+write $m=P_Mf$.
+\end{theorem}
+
+\begin{proof}
+Let $d$ be the infimum and $m_j\in M$ with $\norm{f-m_j}\to d$. The
+\emph{parallelogram law} $\norm{a+b}^2+\norm{a-b}^2=2\norm a^2+2\norm b^2$
+(expand both sides) with $a=f-m_j$, $b=f-m_l$ gives
+\[
+  \norm{m_l-m_j}^2=2\norm{f-m_j}^2+2\norm{f-m_l}^2-4\Bigl\|f-\frac{m_j+m_l}2
+  \Bigr\|^2\le2\norm{f-m_j}^2+2\norm{f-m_l}^2-4d^2,
+\]
+since $\frac{m_j+m_l}2\in M$. The right side tends to $0$, so $(m_j)$ is
+Cauchy; it converges to some $m$, which is in $M$ because $M$ is closed, and
+$\norm{f-m}=d$. If $m'$ is another minimiser, the same identity with $m_j=m$,
+$m_l=m'$ gives $\norm{m-m'}^2\le0$. For $v\in M$ and $t\in\C$,
+$m+tv\in M$, so $\norm{f-m-tv}^2\ge d^2$, that is $-2\operatorname{Re}(\bar t
+\langle f-m,v\rangle)+\abs t^2\norm v^2\ge0$. With $t=r\langle f-m,v\rangle$,
+$r>0$: $\abs{\langle f-m,v\rangle}^2(-2r+r^2\norm v^2)\ge0$ for all small
+$r>0$, so $\langle f-m,v\rangle=0$.
+\end{proof}
+
+\begin{theorem}[Riesz representation theorem]
+\label{positive-definite:thm:riesz}
+Let $H$ be a Hilbert space and $\Lambda\colon H\to\C$ a linear map with
+$\abs{\Lambda(f)}\le C\norm f$ for all $f$. There is exactly one $z\in H$
+with $\Lambda(f)=\langle f,z\rangle$ for every $f\in H$, and $\norm z\le C$.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness.} If $\langle f,z\rangle=\langle f,z'\rangle$ for all $f$,
+take $f=z-z'$.
+
+\emph{Existence.} If $\Lambda=0$ take $z=0$. Otherwise $M=\ker\Lambda$ is a
+closed subspace (by the bound, $\Lambda$ is continuous) different from $H$.
+Pick $w\notin M$ and put $z_0=w-P_Mw$; it is non-zero and orthogonal to $M$
+(\cref{positive-definite:thm:projection}), and $\Lambda(z_0)\ne0$ (otherwise
+$z_0\in M$ and $\langle z_0,z_0\rangle=0$). Let $u=z_0/\Lambda(z_0)$, so
+$\Lambda(u)=1$. For $f\in H$, $f-\Lambda(f)u\in M$, hence
+$\langle f-\Lambda(f)u,u\rangle=0$, that is $\langle f,u\rangle=\Lambda(f)
+\norm u^2$. So $z=u/\norm u^2$ works. Finally $\norm z^2=\Lambda(z)\le
+C\norm z$.
+\end{proof}
+
+% =====================================================================
+\section{Positive definite kernels}
+\label{positive-definite:sec:kernels}
+% =====================================================================
+
+\begin{definition}[Positive definite kernel]
+\label{positive-definite:def:kernel}
+Let $X$ be a set. A function $k\colon X\times X\to\C$ is a \emph{positive
+definite kernel} if for every $N\ge1$ and all $x_1,\dots,x_N\in X$ the
+\emph{Gram matrix} $G=[k(x_i,x_j)]_{i,j}$ is Hermitian and positive
+semidefinite:
+\[
+  k(x_j,x_i)=\overline{k(x_i,x_j)}\quad\text{and}\quad
+  \sum_{i,j=1}^Nc_i\bar c_j\,k(x_i,x_j)\ge0\quad\text{for all }c\in\C^N .
+\]
+\end{definition}
+
+The name is traditional; ``positive semidefinite'' would be more precise.
+With $N=1$: $k(x,x)\ge0$. With $N=2$, the determinant of the Gram matrix is
+$\ge0$: $\abs{k(x,y)}^2\le k(x,x)k(y,y)$.
+
+\begin{theorem}[Feature maps]
+\label{positive-definite:thm:feature}
+If $F$ is an inner product space and $\Phi\colon X\to F$ any map, then
+$k(x,y)=\langle\Phi(x),\Phi(y)\rangle_F$ is a positive definite kernel.
+Conversely, every positive definite kernel is of this form (with $F$ the RKHS
+of $k$ and $\Phi(x)=k_x$, \cref{positive-definite:thm:moore-aronszajn}).
+\end{theorem}
+
+\begin{proof}
+$k(y,x)=\langle\Phi(y),\Phi(x)\rangle=\overline{k(x,y)}$, and
+$\sum c_i\bar c_jk(x_i,x_j)=\langle\sum_ic_i\Phi(x_i),\sum_jc_j\Phi(x_j)
+\rangle=\norm{\sum_ic_i\Phi(x_i)}^2\ge0$. The converse is proved in
+\cref{positive-definite:sec:moore-aronszajn}.
+\end{proof}
+
+\begin{proposition}[Building positive definite kernels]
+\label{positive-definite:prop:closure}
+Let $k_1,k_2$ be positive definite kernels on $X$.
+\begin{enumerate}
+  \item $ak_1+bk_2$ is positive definite for $a,b\ge0$; a pointwise limit of
+        positive definite kernels is positive definite.
+  \item (Schur) The product $k_1k_2$ is positive definite.
+  \item For any $f\colon X\to\C$, $f(x)k_1(x,y)\overline{f(y)}$ is positive
+        definite.
+  \item If $k_1$ is real-valued and $\sum_ra_rt^r$ is a power series with
+        $a_r\ge0$ converging for all real $t$, then $\sum_ra_rk_1(x,y)^r$ is
+        positive definite; in particular $\e^{k_1}$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The two conditions are preserved by these operations.
+
+2. Fix $x_1,\dots,x_N$, $G_1=[k_1(x_i,x_j)]$, $G_2=[k_2(x_i,x_j)]$. $G_2$ is
+Hermitian positive semidefinite, so $G_2=\sum_r\lambda_rv_rv_r^*$ with
+$\lambda_r\ge0$ and $v_r\in\C^N$ (an orthonormal eigenbasis); entrywise,
+$k_2(x_i,x_j)=\sum_r\lambda_rv_r(i)\overline{v_r(j)}$. Then
+\[
+  \sum_{i,j}c_i\bar c_jk_1(x_i,x_j)k_2(x_i,x_j)=\sum_r\lambda_r\sum_{i,j}
+  \bigl(c_iv_r(i)\bigr)\overline{\bigl(c_jv_r(j)\bigr)}k_1(x_i,x_j)\ge0 .
+\]
+Hermitian symmetry of the product is clear.
+
+3. $\sum c_i\bar c_jf(x_i)k_1(x_i,x_j)\overline{f(x_j)}=\sum d_i\bar d_j
+k_1(x_i,x_j)$ with $d_i=c_if(x_i)$.
+
+4. By part~2, each $k_1^r$ is positive definite ($k_1^0=1$ is: its Gram
+matrix has all entries $1$, and $\sum c_i\bar c_j=\abs{\sum c_i}^2$); by
+part~1, so are the partial sums and their limit.
+\end{proof}
+
+\begin{example}[Standard kernels on $\R^n$]
+\label{positive-definite:ex:kernels}
+\begin{enumerate}
+  \item \emph{Linear}: $x\cdot y$ (feature map $\Phi(x)=x\in\R^n$).
+  \item \emph{Polynomial}: $(1+x\cdot y)^d$, $d\ge1$: $1+x\cdot y$ is a sum of
+        positive definite kernels, and products are positive definite.
+  \item \emph{Gaussian}: $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
+        \,\e^{x\cdot y/\sigma^2}\,\e^{-\abs y^2/(2\sigma^2)}$: positive definite by
+        parts~3 and~4 of \cref{positive-definite:prop:closure}.
+  \item \emph{Laplace}: $\e^{-\abs{x-y}}$ on $\R$. Here no algebraic trick is
+        at hand; it follows from Bochner's theorem
+        (\cref{positive-definite:ex:spectral}).
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{Reproducing kernel Hilbert spaces}
+\label{positive-definite:sec:rkhs}
+% =====================================================================
+
+\begin{definition}[RKHS]
+\label{positive-definite:def:rkhs}
+Let $X$ be a set. A \emph{reproducing kernel Hilbert space} on $X$ is a
+Hilbert space $H$ whose elements are functions $X\to\C$, with the pointwise
+operations, such that for every $x\in X$ the evaluation $f\mapsto f(x)$
+satisfies $\abs{f(x)}\le C_x\norm f$ for some $C_x$.
+\end{definition}
+
+\begin{theorem}[The reproducing kernel]
+\label{positive-definite:thm:rkhs-kernel}
+Let $H$ be an RKHS on $X$. For each $x$ there is exactly one $k_x\in H$ with
+\[
+  f(x)=\langle f,k_x\rangle\qquad\text{for every }f\in H
+\]
+(the \emph{reproducing property}). The function $k(y,x)=k_x(y)=\langle k_x,
+k_y\rangle$ is a positive definite kernel, the \emph{reproducing kernel} of
+$H$, and the linear span of $\{k_x:x\in X\}$ is dense in $H$.
+\end{theorem}
+
+\begin{proof}
+$k_x$ is given by \cref{positive-definite:thm:riesz}, applied to the bounded
+linear map $f\mapsto f(x)$. Applying the reproducing property to $f=k_x$ at
+the point $y$: $k_x(y)=\langle k_x,k_y\rangle$. So $k(x,y)=k_y(x)=\langle
+k_y,k_x\rangle$, $k(y,x)=\langle k_x,k_y\rangle=\overline{k(x,y)}$, and
+\[
+  \sum_{i,j}c_i\bar c_jk(x_i,x_j)=\sum_{i,j}c_i\bar c_j\langle k_{x_j},
+  k_{x_i}\rangle=\Bigl\langle\sum_j\bar c_jk_{x_j},\sum_i\bar c_ik_{x_i}
+  \Bigr\rangle=\Bigl\|\sum_i\bar c_ik_{x_i}\Bigr\|^2\ge0 .
+\]
+Let $M$ be the closure of the span. If $f\in H$, then
+$g=f-P_Mf$ is orthogonal to every $k_x$, so $g(x)=\langle g,k_x\rangle=0$
+for all $x$: $g=0$ and $f\in M$.
+\end{proof}
+
+\begin{proposition}[$L^2$ is not an RKHS]
+\label{positive-definite:prop:l2}
+On $\Cc(\R)\subset L^2(\R)$, evaluation at $0$ is not bounded for the
+$L^2$ norm: there is no $C$ with $\abs{f(0)}\le C\norm f_2$. Hence no Hilbert
+space of functions on $\R$ that contains $\Cc(\R)$ with the $L^2$ norm is an
+RKHS.
+\end{proposition}
+
+\begin{proof}
+Let $f_\eps(x)=(1-\abs x/\eps)_+$. Then $f_\eps(0)=1$ and $\norm{f_\eps}_2^2=
+2\int_0^\eps(1-x/\eps)^2\dd x=\frac{2\eps}3\to0$. (Were evaluation bounded,
+\cref{positive-definite:thm:riesz} on the closure of $\Cc$, which is $L^2$,
+would give $g\in L^2$ with $\int f\bar g=f(0)$ for all $f\in\Cc(\R)$,
+contradicting \cref{why-distributions:prop:no-dirac}.)
+\end{proof}
+
+% =====================================================================
+\section{The Moore--Aronszajn theorem}
+\label{positive-definite:sec:moore-aronszajn}
+% =====================================================================
+
+\begin{theorem}[Moore--Aronszajn]
+\label{positive-definite:thm:moore-aronszajn}
+Let $k$ be a positive definite kernel on a set $X$. There is exactly one RKHS
+on $X$ whose reproducing kernel is $k$. It contains the functions
+$k_y=k(\cdot,y)$, and their linear span is dense in it.
+\end{theorem}
+
+\begin{proof}
+We build the space in five steps; the uniqueness is the sixth.
+
+\emph{Step 1: the pre-Hilbert space.} Let $H_0$ be the set of finite linear
+combinations $f=\sum_ia_ik_{x_i}$, functions on $X$. For $f=\sum_ia_ik_{x_i}$
+and $g=\sum_jb_jk_{y_j}$ put
+\[
+  \langle f,g\rangle_0=\sum_{i,j}a_i\bar b_j\,k(y_j,x_i).
+\]
+This depends only on the functions $f,g$, not on how they are written:
+since $f(y_j)=\sum_ia_ik(y_j,x_i)$, $\langle f,g\rangle_0=\sum_j\bar b_jf(y_j)$
+depends on $g$'s coefficients only through $f$; since $\overline{g(x_i)}=
+\sum_j\bar b_j\overline{k(x_i,y_j)}=\sum_j\bar b_jk(y_j,x_i)$, also
+$\langle f,g\rangle_0=\sum_ia_i\overline{g(x_i)}$, which depends on $f$'s
+coefficients only through $g$. It is linear in $f$, satisfies
+$\langle g,f\rangle_0=\overline{\langle f,g\rangle_0}$ (Hermitian symmetry of
+$k$), and $\langle f,f\rangle_0=\sum_{i,j}a_i\bar a_jk(x_j,x_i)=\sum_{i,j}c_i\bar
+c_jk(x_i,x_j)\ge0$ with $c_i=\bar a_i$ (exchange the names of $i$ and $j$).
+Taking $g=k_x$ ($b=1$, $y=x$):
+\begin{equation}
+  \label{positive-definite:eq:reproducing-0}
+  \langle f,k_x\rangle_0=f(x)\qquad(f\in H_0,\ x\in X).
+\end{equation}
+By Cauchy--Schwarz for the semi-inner product
+(\cref{positive-definite:prop:cauchy-schwarz}),
+\begin{equation}
+  \label{positive-definite:eq:pointwise}
+  \abs{f(x)}\le\norm f_0\,k(x,x)^{1/2},
+\end{equation}
+so $\norm f_0=0$ implies $f=0$: $\langle\cdot,\cdot\rangle_0$ is an inner
+product on $H_0$.
+
+\emph{Step 2: a key lemma.} \emph{If $(f_n)$ is Cauchy in $H_0$ and
+$f_n(x)\to0$ for every $x$, then $\norm{f_n}_0\to0$.} Indeed, a Cauchy sequence
+is bounded, $\norm{f_n}_0\le B$. Let $\eps>0$ and $N$ with $\norm{f_n-f_m}_0<\eps$
+for $n,m\ge N$. Write $f_N=\sum_ia_ik_{x_i}$. For $n\ge N$,
+\[
+  \norm{f_n}_0^2=\langle f_n,f_n-f_N\rangle_0+\langle f_n,f_N\rangle_0
+  \le B\eps+\Bigl|\sum_i\bar a_if_n(x_i)\Bigr| ,
+\]
+by Cauchy--Schwarz and \eqref{positive-definite:eq:reproducing-0}. The last
+sum is finite and tends to $0$, so $\limsup\norm{f_n}_0^2\le B\eps$.
+
+\emph{Step 3: the space $H$.} By \eqref{positive-definite:eq:pointwise}, a
+Cauchy sequence $(f_n)$ in $H_0$ is Cauchy at each point, so $f(x)=\lim
+f_n(x)$ exists. Let $H$ be the set of functions $f$ obtained in this way. For
+$f,g\in H$, limits of Cauchy sequences $(f_n),(g_n)$ in $H_0$, the limit
+$\langle f,g\rangle=\lim_n\langle f_n,g_n\rangle_0$ exists, since
+$\abs{\langle f_n,g_n\rangle_0-\langle f_m,g_m\rangle_0}\le\norm{f_n-f_m}_0
+\norm{g_n}_0+\norm{f_m}_0\norm{g_n-g_m}_0$. It does not depend on the sequences:
+if $(f_n')$ is another Cauchy sequence with the same pointwise limit, then
+$f_n-f_n'$ is Cauchy with pointwise limit $0$, so $\norm{f_n-f_n'}_0\to0$ by
+Step~2, and the limits agree (same estimate). $H$ is a vector space
+(add the sequences), $\langle\cdot,\cdot\rangle$ is a semi-inner product on it,
+and it extends $\langle\cdot,\cdot\rangle_0$ (constant sequences).
+
+\emph{Step 4: the reproducing property and definiteness.} For $f\in H$ as
+above, $\langle f,k_x\rangle=\lim\langle f_n,k_x\rangle_0=\lim f_n(x)=f(x)$.
+If $\langle f,f\rangle=0$, then $\abs{f(x)}=\abs{\langle f,k_x\rangle}\le
+\langle f,f\rangle^{1/2}k(x,x)^{1/2}=0$, so $f=0$. So $H$ is an inner product
+space in which evaluation is bounded, $\abs{f(x)}\le k(x,x)^{1/2}\norm f$, and
+$\langle f,k_x\rangle=f(x)$.
+
+\emph{Step 5: density and completeness.} For $f\in H$ and its sequence
+$(f_n)$, $f-f_n$ is the pointwise limit of $(f_m-f_n)_m$, so $\norm{f-f_n}^2=
+\lim_m\norm{f_m-f_n}_0^2$, which is small for large $n$: $H_0$ is dense in $H$.
+Let $(g_j)$ be Cauchy in $H$. Choose $h_j\in H_0$ with $\norm{g_j-h_j}<1/j$.
+Then $(h_j)$ is Cauchy in $H_0$, so it has a pointwise limit $g\in H$, and
+$\norm{g-h_j}^2=\lim_l\norm{h_l-h_j}_0^2$ is small for large $j$. Hence
+$\norm{g-g_j}\le\norm{g-h_j}+1/j\to0$: $H$ is complete.
+
+So $H$ is an RKHS on $X$; by Step~4 and the uniqueness in
+\cref{positive-definite:thm:rkhs-kernel}, its reproducing kernel is $k$.
+
+\emph{Step 6: uniqueness.} Let $H'$ be an RKHS on $X$ with reproducing kernel
+$k$. Then $k_x\in H'$ and $\langle k_y,k_x\rangle'=k_y(x)=\langle k_y,k_x
+\rangle_0$, so $H_0\subset H'$ with the same inner product; and $H_0$ is
+dense in $H'$ (\cref{positive-definite:thm:rkhs-kernel}). If $f\in H'$, take
+$f_n\in H_0$ with $f_n\to f$ in $H'$: $(f_n)$ is Cauchy in $H_0$ and, by the
+reproducing property in $H'$, $f_n(x)\to f(x)$; so $f\in H$ and
+$\norm f=\lim\norm{f_n}_0=\norm f'$. Conversely, if $f\in H$ is the pointwise
+limit of a Cauchy sequence $(f_n)$ of $H_0$, then $(f_n)$ converges in the
+complete space $H'$ to some $f'$, and $f'(x)=\lim f_n(x)=f(x)$. So $H=H'$,
+with the same norm, hence (by the polarisation identity
+$4\langle f,g\rangle=\sum_{m=0}^3\iu^m\norm{f+\iu^mg}^2$) the same inner
+product.
+\end{proof}
+
+% =====================================================================
+\section{Sobolev spaces as reproducing kernel Hilbert spaces}
+\label{positive-definite:sec:sobolev}
+% =====================================================================
+
+By \cref{sobolev:thm:embedding}, for $s>\frac n2$ every element of
+$H^s(\R^n)$ is a continuous function, and two of them that are equal as
+distributions are equal as functions. So $H^s(\R^n)$ is a Hilbert space of
+functions, and $\abs{u(x)}\le C_{s,0}\norm u_s$.
+
+\begin{theorem}[The kernel of $H^s$]
+\label{positive-definite:thm:sobolev-kernel}
+Let $s>\frac n2$. Then $H^s(\R^n)$, with $\langle u,v\rangle_s=(2\pi)^{-n}
+\int(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$, is an RKHS. Its reproducing kernel
+is $k(x,y)=G_s(x-y)$, where
+\[
+  G_s(x)=(2\pi)^{-n}\int_{\R^n}\frac{\e^{\iu x\cdot\xi}}{(1+\abs\xi^2)^s}
+  \dd\xi
+\]
+is a bounded continuous real even function, the inverse Fourier transform of
+$(1+\abs\xi^2)^{-s}$. Equivalently, $k_y=G_s(\cdot-y)$ is the solution in
+$H^s$ of $(1-\Delta)^sk_y=\delta_y$, in the sense that $\widehat{k_y}=
+(1+\abs\xi^2)^{-s}\e^{-\iu y\cdot\xi}$.
+\end{theorem}
+
+\begin{proof}
+Evaluation is bounded, as recalled above, so $H^s$ is an RKHS. The function
+$(1+\abs\xi^2)^{-s}$ is integrable ($2s>n$), so $G_s$ is bounded and
+continuous; it is real and even because $(1+\abs\xi^2)^{-s}$ is real and even.
+Since the inverse transform of an integrable function is given by the
+integral, $G_s=\Four^{-1}\bigl((1+\abs\xi^2)^{-s}\bigr)$ in $\Spr$, so
+$\hat G_s=(1+\abs\xi^2)^{-s}$. Let $k_y=G_s(\cdot-y)=\tau_yG_s$. By part~4 of
+\cref{tempered:thm:rules}, its Fourier transform is $g_y(\xi)=(1+\abs\xi^2
+)^{-s}\e^{-\iu y\cdot\xi}$, and $\int(1+\abs\xi^2)^s\abs{g_y}^2=\int(1+
+\abs\xi^2)^{-s}<\infty$, so $k_y\in H^s$. For $u\in H^s$,
+\[
+  \langle u,k_y\rangle_s=(2\pi)^{-n}\int(1+\abs\xi^2)^s\hat u(\xi)\,
+  \frac{\e^{\iu y\cdot\xi}}{(1+\abs\xi^2)^s}\dd\xi=(2\pi)^{-n}\int\hat u(\xi)
+  \e^{\iu y\cdot\xi}\dd\xi=u(y),
+\]
+by \cref{sobolev:thm:embedding}. So $k_y$ is the element of
+\cref{positive-definite:thm:rkhs-kernel}, and $k(x,y)=k_y(x)=G_s(x-y)$.
+\end{proof}
+
+\begin{example}[$H^1(\R)$]
+\label{positive-definite:ex:h1}
+For $n=1$, $s=1$, the norm is $\norm u_1^2=\int(\abs{u'}^2+\abs u^2)$
+(\cref{sobolev:prop:hs}, part~6, where all coefficients are $1$). Since
+\[
+  \int_\R\e^{-\abs x}\e^{-\iu x\xi}\dd x=\frac1{1+\iu\xi}+\frac1{1-\iu\xi}
+  =\frac2{1+\xi^2}
+\]
+and $\Four$ is injective, $G_1(x)=\frac12\e^{-\abs x}$. So
+\[
+  k(x,y)=\tfrac12\e^{-\abs{x-y}},\qquad
+  u(y)=\int_\R\bigl(u'(x)\,\partial_xk(x,y)+u(x)\,k(x,y)\bigr)\dd x
+  \quad(u\in H^1(\R)) .
+\]
+The function $k_y$ is the fundamental solution of $-E''+E=\delta_y$
+(\cref{why-distributions:exr:helmholtz}), translated to $y$. Formally,
+integrating by parts,
+$\langle u,k_y\rangle=\int u\,\overline{(-k_y''+k_y)}=\int u\,\delta_y=u(y)$.
+This is why reproducing kernels of Sobolev spaces are Green's functions.
+The sharp bound $\sup\abs u\le\frac1{\sqrt2}\norm u_1$ of
+\cref{sobolev:exr:sharp-constant} is $k(y,y)^{1/2}=\frac1{\sqrt2}$.
+\end{example}
+
+\begin{remark}[Mat\'ern kernels]
+In Gaussian process regression these kernels are known as the
+\emph{Mat\'ern} covariance functions. Rasmussen and Williams
+(\emph{Gaussian Processes for Machine Learning}, \S4.2.1, eqs.~(4.14)--(4.15))
+give the Mat\'ern covariance with parameters $\nu,\ell$ in dimension $D$ and
+its spectral density, proportional to $(2\nu/\ell^2+4\pi^2\abs s^2)^{-(\nu+D/2)}$
+in their Fourier convention ($\xi=2\pi s$). Comparing with
+$(1+\abs\xi^2)^{-s}$: $G_s$ is, up to a constant factor, the Mat\'ern
+covariance with $\nu=s-\frac n2$ and $\ell=\sqrt{2\nu}$. The smoothness
+parameter $\nu$ of the Mat\'ern family is thus the number of derivatives
+beyond the threshold $\frac n2$ of the Sobolev embedding. For $n=1$, $s=1$
+($\nu=\frac12$) this is the exponential kernel of \cref{positive-definite:ex:h1}.
+\end{remark}
+
+% =====================================================================
+\section{Bochner's theorem}
+\label{positive-definite:sec:bochner}
+% =====================================================================
+
+\begin{definition}[Positive definite function]
+\label{positive-definite:def:function}
+A function $\varphi\colon\R^n\to\C$ is \emph{positive definite} if
+$k(x,y)=\varphi(x-y)$ is a positive definite kernel on $\R^n$.
+\end{definition}
+
+\begin{theorem}[Bochner]
+\label{positive-definite:thm:bochner}
+A continuous function $\varphi\colon\R^n\to\C$ is positive definite if and
+only if there is a finite positive Borel measure $\mu$ on $\R^n$ with
+\[
+  \varphi(x)=\int_{\R^n}\e^{\iu x\cdot\xi}\dd\mu(\xi)\qquad(x\in\R^n).
+\]
+The measure is unique, $\mu(\R^n)=\varphi(0)$, and $\mu=(2\pi)^{-n}\Four
+\varphi$ as tempered distributions. It is called the \emph{spectral measure}
+of $\varphi$ (or of the kernel $\varphi(x-y)$).
+\end{theorem}
+
+The ``if'' part is the easy one: $\varphi$ is continuous by dominated
+convergence, and
+\begin{equation}
+  \label{positive-definite:eq:bochner-easy}
+  \sum_{i,j}c_i\bar c_j\varphi(x_i-x_j)=\int\Bigl|\sum_ic_i\e^{\iu x_i\cdot
+  \xi}\Bigr|^2\dd\mu(\xi)\ge0,
+\end{equation}
+with Hermitian symmetry from $\overline{\e^{\iu(x_i-x_j)\cdot\xi}}=
+\e^{\iu(x_j-x_i)\cdot\xi}$. In other words,
+\[
+  \varphi(x-y)=\langle\Phi(x),\Phi(y)\rangle_{L^2(\mu)},\qquad
+  \Phi(x)=\bigl(\xi\mapsto\e^{\iu x\cdot\xi}\bigr).
+\]
+For the converse we need three lemmas. Let $\varphi$ be continuous and
+positive definite.
+
+\begin{lemma}[Boundedness]
+\label{positive-definite:lem:bounded}
+$\varphi(-x)=\overline{\varphi(x)}$ and $\abs{\varphi(x)}\le\varphi(0)$.
+\end{lemma}
+
+\begin{proof}
+The Gram matrix of the points $x,0$ is $\begin{pmatrix}\varphi(0)&\varphi(x)
+\\\varphi(-x)&\varphi(0)\end{pmatrix}$; it is Hermitian with non-negative
+determinant.
+\end{proof}
+
+\begin{lemma}[Integral form of positive definiteness]
+\label{positive-definite:lem:integral}
+For every $g\in\Ssp(\R^n)$, $\displaystyle\iint\varphi(x-y)g(x)\overline{
+g(y)}\dd x\dd y\ge0$.
+\end{lemma}
+
+\begin{proof}
+First let $g\in\Cc(\R^n)$, vanishing outside $[-A,A]^n$. The function
+$F(x,y)=\varphi(x-y)g(x)\overline{g(y)}$ is continuous on $\R^{2n}$ and
+vanishes outside $[-A,A]^{2n}$, hence is uniformly continuous. For $h>0$, the
+Riemann sum
+\[
+  h^{2n}\sum_{i,j\in\Z^n}F(hi,hj)=\sum_{i,j}c_i\bar c_j\varphi(hi-hj),
+  \qquad c_i=h^ng(hi),
+\]
+is a finite sum of the form in \cref{positive-definite:def:kernel}, hence
+$\ge0$. As in \cref{pde-fourier:lem:riemann}, but with the modulus of
+continuity $\omega(r)=\sup\{\abs{F(p)-F(q)}:\abs{p-q}\le r\}$ in place of
+$\sup\abs{\nabla F}\cdot r$, the difference between the Riemann sum and
+$\iint F$ is at most $(2A+3)^{2n}\omega(\sqrt{2n}\,h)$, which tends to $0$.
+So $\iint F\ge0$. For $g\in\Ssp$, let $g_m=\kappa(\cdot/m)g\in\Cc$ with
+$\kappa$ a test function equal to $1$ on $B(0,1)$, $0\le\kappa\le1$. Then
+$g_m\to g$ in $L^1$, and since $\abs\varphi\le\varphi(0)$,
+\[
+  \Bigl|\iint\varphi(x-y)\bigl(g(x)\overline{g(y)}-g_m(x)\overline{g_m(y)}
+  \bigr)\Bigr|\le\varphi(0)\bigl(\norm{g-g_m}_1\norm g_1+\norm{g_m}_1
+  \norm{g-g_m}_1\bigr)\to0 . \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Positivity of the transform]
+\label{positive-definite:lem:positive}
+The tempered distribution $T=(2\pi)^{-n}\Four\varphi$ is positive:
+$\pair T\psi\ge0$ for every test function $\psi\ge0$.
+\end{lemma}
+
+\begin{proof}
+$\varphi$ is bounded and continuous, hence tempered. \emph{Step 1: $\psi=
+\abs\chi^2$ with $\chi\in\Ssp$.} By \cref{fourier-schwartz:cor:bijection},
+$\Four(\chi\bar\chi)=(2\pi)^{-n}\hat\chi*\widehat{\bar\chi}$, and
+$\widehat{\bar\chi}(\xi)=\overline{\hat\chi(-\xi)}$ (part~4 of
+\cref{fourier-schwartz:prop:l1}). With $g=\hat\chi\in\Ssp$,
+\[
+  (\hat\chi*\widehat{\bar\chi})(z)=\int g(z-w)\overline{g(-w)}\dd w=\int
+  g(z+u)\overline{g(u)}\dd u .
+\]
+Hence, by the definition of $\Four$ on $\Spr$ and Fubini,
+\begin{align*}
+  \pair T{\abs\chi^2}&=(2\pi)^{-n}\pair\varphi{\Four(\abs\chi^2)}
+  =(2\pi)^{-2n}\iint\varphi(z)g(z+u)\overline{g(u)}\dd u\dd z\\
+  &=(2\pi)^{-2n}\iint\varphi(x-u)g(x)\overline{g(u)}\dd x\dd u ,
+\end{align*}
+which is $\ge0$ by \cref{positive-definite:lem:integral}.
+
+\emph{Step 2: general $\psi\ge0$.} For $\eps>0$, $\chi_\eps=(\psi+\eps^2
+\e^{-\abs x^2})^{1/2}$ is smooth (the square root of a smooth positive
+function), equals $\eps\e^{-\abs x^2/2}$ outside $\supp\psi$, and is a
+Schwartz function. Then $\abs{\chi_\eps}^2=\psi+\eps^2\e^{-\abs x^2}\to\psi$
+in $\Ssp$ as $\eps\to0$, so $\pair T\psi=\lim\pair T{\abs{\chi_\eps}^2}\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{positive-definite:thm:bochner}]
+\emph{The measure.} By \cref{positive-definite:lem:positive} and
+\cref{distributions:thm:positive}, there is a positive Radon measure $\mu$ on
+$\R^n$ with $\pair T\psi=\int\psi\dd\mu$ for test functions $\psi$.
+
+\emph{Finite mass.} Let $\kappa$ be a radial test function with
+$0\le\kappa\le1$, $\kappa=1$ on $B(0,1)$, and $\kappa(x)$ non-increasing in
+$\abs x$, so that $\kappa(\cdot/m)$ increases with $m$ to $1$. For $t>0$ let
+$\gamma_t(\xi)=\e^{-t\abs\xi^2}$. The test functions $\kappa(\cdot/m)
+\gamma_t$ converge to $\gamma_t$ in $\Ssp$
+(\cref{fourier-schwartz:prop:schwartz-operations}) and increase to $\gamma_t$,
+so by monotone convergence $\pair T{\gamma_t}=\int\gamma_t\dd\mu$. On the other
+hand, with $\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^nG_t$
+(\cref{fourier-schwartz:prop:gaussian}),
+\[
+  \pair T{\gamma_t}=(2\pi)^{-n}\pair\varphi{\hat\gamma_t}=\int\varphi(x)
+  G_t(x)\dd x\longrightarrow\varphi(0)\qquad(t\to0^+)
+\]
+by \cref{convergence:thm:approx-identity} ($\varphi$ is bounded and
+continuous). As $t\downarrow0$, $\gamma_t\uparrow1$, so by monotone
+convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
+
+\emph{The formula.} $\mu$ is finite, so $\abs{\int\psi\dd\mu}\le\mu(\R^n)
+\sup\abs\psi$: $\mu$ is tempered. $T$ and $\mu$ agree on test functions, so
+they agree on $\Ssp$ (\cref{tempered:prop:inclusion}). By Fubini, for $\psi\in\Ssp$,
+\[
+  \pair{\Four^{-1}\mu}\psi=\int\Four^{-1}\psi\dd\mu=\int\psi(x)\Bigl((2\pi)^{-n}
+  \int\e^{\iu x\cdot\xi}\dd\mu(\xi)\Bigr)\dd x .
+\]
+So $\Four^{-1}\mu$ is the bounded continuous function $x\mapsto(2\pi)^{-n}
+\int\e^{\iu x\cdot\xi}\dd\mu$. Since $\mu=T=(2\pi)^{-n}\Four\varphi$,
+$\varphi=(2\pi)^n\Four^{-1}\mu=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$, first as
+distributions, then everywhere because both sides are continuous.
+
+\emph{Uniqueness.} If $\varphi=\int\e^{\iu x\cdot\xi}\dd\nu$ for another finite
+positive measure $\nu$, the same Fubini computation gives $\Four\varphi=
+(2\pi)^n\nu$, so $\nu=\mu$ as distributions, hence as measures
+(\cref{distributions:prop:radon}).
+\end{proof}
+
+\begin{example}[Spectral measures]
+\label{positive-definite:ex:spectral}
+\begin{enumerate}
+  \item \emph{Gaussian.} By \cref{fourier-schwartz:prop:gaussian} and
+        inversion, $\e^{-\abs x^2/2}=\int\e^{\iu x\cdot\xi}(2\pi)^{-n/2}
+        \e^{-\abs\xi^2/2}\dd\xi$: the spectral measure of the Gaussian kernel
+        is the standard Gaussian distribution.
+  \item \emph{Laplace.} On $\R$, $\Four(\e^{-\abs x})=\frac2{1+\xi^2}$, which is
+        integrable, so by \cref{fourier-schwartz:thm:inversion}
+        $\e^{-\abs x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$: the spectral
+        measure is the Cauchy distribution, and the Laplace kernel is
+        positive definite.
+  \item \emph{Sobolev.} The kernel $G_s(x-y)$ of
+        \cref{positive-definite:thm:sobolev-kernel} has spectral density
+        $(2\pi)^{-n}(1+\abs\xi^2)^{-s}$.
+  \item \emph{Characteristic functions.} If $\mu$ is a probability measure,
+        $\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$ is its characteristic
+        function. Bochner's theorem says that the continuous positive definite
+        functions with $\varphi(0)=1$ are exactly the characteristic functions
+        of probability measures on $\R^n$.
+\end{enumerate}
+\end{example}
+
+% =====================================================================
+\section{The representer theorem and kernel ridge regression}
+\label{positive-definite:sec:representer}
+% =====================================================================
+
+\begin{theorem}[Representer theorem]
+\label{positive-definite:thm:representer}
+Let $H$ be an RKHS on $X$ with kernel $k$, $x_1,\dots,x_N\in X$, $\lambda>0$,
+and $L\colon\C^N\to[0,\infty)$ any function. Put
+\[
+  J(f)=L\bigl(f(x_1),\dots,f(x_N)\bigr)+\lambda\norm f^2\qquad(f\in H).
+\]
+For every $f\in H$, the projection $f_0$ of $f$ onto $V=\operatorname{span}
+\{k_{x_1},\dots,k_{x_N}\}$ satisfies $J(f_0)\le J(f)$, with strict inequality
+if $f\ne f_0$. In particular, every minimiser of $J$ lies in $V$:
+$f=\sum_j\alpha_jk_{x_j}$.
+\end{theorem}
+
+\begin{proof}
+$V$ is finite-dimensional, hence closed, and $f=f_0+f_\perp$ with $f_\perp$
+orthogonal to $V$ (\cref{positive-definite:thm:projection}). Then
+$f(x_i)=\langle f,k_{x_i}\rangle=\langle f_0,k_{x_i}\rangle=f_0(x_i)$, so the
+first term of $J$ is the same for $f$ and $f_0$, while
+$\norm f^2=\norm{f_0}^2+\norm{f_\perp}^2$.
+\end{proof}
+
+\begin{theorem}[Kernel ridge regression]
+\label{positive-definite:thm:krr}
+Let $y\in\C^N$, $\lambda>0$, and $K=[k(x_i,x_j)]$ the Gram matrix. The
+function $J(f)=\sum_i\abs{y_i-f(x_i)}^2+\lambda\norm f^2$ has a unique
+minimiser on $H$:
+\[
+  f^\star=\sum_j\alpha_jk_{x_j},\qquad(K+\lambda I)\alpha=y .
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{positive-definite:thm:representer} it suffices to minimise over
+$V$. For $f=\sum_j\beta_jk_{x_j}$, $f(x_i)=(K\beta)_i$ and $\norm f^2=
+\beta^*K\beta$ (\cref{positive-definite:thm:rkhs-kernel}: $\langle k_{x_j},
+k_{x_i}\rangle=k(x_i,x_j)$; we write $K\beta$ for the vector with entries
+$\sum_jk(x_i,x_j)\beta_j$ and $\beta^*K\beta=\sum_{i,j}\bar\beta_ik(x_i,x_j)
+\beta_j$). $K$ is Hermitian positive semidefinite, so $K+\lambda I$ is
+invertible; let $\alpha$ solve $(K+\lambda I)\alpha=y$. For $\beta=\alpha+
+\delta$,
+\[
+  J(\alpha+\delta)=J(\alpha)+\norm{K\delta}^2+\lambda\delta^*K\delta-2
+  \operatorname{Re}\bigl(\delta^*K(y-K\alpha-\lambda\alpha)\bigr)
+  =J(\alpha)+\norm{K\delta}^2+\lambda\delta^*K\delta
+\]
+(expand, using $K^*=K$), and $y-K\alpha-\lambda\alpha=0$. So $J(\alpha+
+\delta)\ge J(\alpha)$, with equality only if $\delta^*K\delta=0$, that is
+$\norm{\sum_j\delta_jk_{x_j}}=0$: the minimising function is unique.
+\end{proof}
+
+\begin{example}[A computation with numbers]
+\label{positive-definite:ex:krr}
+Take the Laplace kernel $k(x,y)=\e^{-\abs{x-y}}$ on $\R$, the points
+$x=(0,1,2)$, the values $y=(0,1,0)$ and $\lambda=0.1$. With $a=\e^{-1}\approx
+0.36788$ and $a^2\approx0.13534$,
+\[
+  K=\begin{pmatrix}1&a&a^2\\a&1&a\\a^2&a&1\end{pmatrix},\qquad
+  \alpha=(K+0.1\,I)^{-1}y\approx(-0.33806,\ 1.13521,\ -0.33806).
+\]
+The predictor $f^\star(t)=\sum_j\alpha_j\e^{-\abs{t-x_j}}$ takes the values
+$f^\star(0)\approx0.0338$, $f^\star(0.5)\approx0.4081$, $f^\star(1)\approx
+0.8865$: it follows the data, shrunk towards $0$ by the penalty, and it is a
+combination of three ``tents'' $\e^{-\abs{t-x_j}}$, with corners at the data
+points. (The numbers were computed by solving the $3\times3$ system; the
+reader can check them in a few lines of code.)
+\end{example}
+
+% =====================================================================
+\section{Random Fourier features}
+\label{positive-definite:sec:random}
+% =====================================================================
+
+Kernel ridge regression requires solving an $N\times N$ system, which is
+expensive for large $N$. If $k(x,y)=\varphi(x-y)$ with $\varphi$ continuous,
+positive definite and $\varphi(0)=1$, Bochner's theorem writes $k$ as an
+inner product in $L^2(\mu)$, with $\mu$ a probability measure:
+$k(x,y)=\int\e^{\iu x\cdot\xi}\overline{\e^{\iu y\cdot\xi}}\dd\mu(\xi)$. Replacing
+the integral by an average over random samples gives a finite-dimensional
+feature map.
+
+\begin{theorem}[Random Fourier features]
+\label{positive-definite:thm:random-features}
+Let $\varphi$ be continuous and positive definite with $\varphi(0)=1$, $\mu$
+its spectral measure, and $\xi_1,\dots,\xi_D$ independent random vectors with
+distribution $\mu$. Put $z(x)=D^{-1/2}\bigl(\e^{\iu x\cdot\xi_1},\dots,
+\e^{\iu x\cdot\xi_D}\bigr)\in\C^D$ and $k_D(x,y)=\langle z(x),z(y)
+\rangle_{\C^D}$. For fixed $x,y\in\R^n$,
+\[
+  \mathbb E\,k_D(x,y)=\varphi(x-y),\qquad
+  \mathbb E\abs{k_D(x,y)-\varphi(x-y)}^2=\frac{1-\abs{\varphi(x-y)}^2}D,
+\]
+and for every $\eps>0$, $\mathbb P\bigl(\abs{k_D(x,y)-\varphi(x-y)}\ge\eps
+\bigr)\le\frac1{D\eps^2}$.
+\end{theorem}
+
+\begin{proof}
+$k_D(x,y)=\frac1D\sum_jX_j$ with $X_j=\e^{\iu(x-y)\cdot\xi_j}$. The $X_j$ are
+independent, $\abs{X_j}=1$, and $\mathbb EX_j=\int\e^{\iu(x-y)\cdot\xi}\dd\mu=
+\varphi(x-y)=:c$. So $\mathbb Ek_D=c$, and
+\[
+  \mathbb E\abs{k_D-c}^2=\frac1{D^2}\sum_{j,l}\mathbb E\bigl[(X_j-c)
+  \overline{(X_l-c)}\bigr]=\frac1{D^2}\sum_j\mathbb E\abs{X_j-c}^2
+  =\frac{1-\abs c^2}D,
+\]
+since for $j\ne l$ independence gives $\mathbb E[(X_j-c)\overline{(X_l-c)}]=
+\mathbb E[X_j-c]\,\overline{\mathbb E[X_l-c]}=0$, and $\mathbb E\abs{X_j-c}^2=
+\mathbb E\abs{X_j}^2-\abs c^2$. The probability bound is Chebyshev's
+inequality: $\mathbb P(\abs{k_D-c}\ge\eps)\le\eps^{-2}\mathbb E\abs{k_D-c}^2$.
+\end{proof}
+
+For the Gaussian kernel $\e^{-\abs{x-y}^2/2}$ the $\xi_j$ are standard
+Gaussian vectors (\cref{positive-definite:ex:spectral}). For real-valued
+data one uses the real features $\cos(x\cdot\xi_j)$, $\sin(x\cdot\xi_j)$,
+whose inner products give $\operatorname{Re}k_D$, which has the same
+expectation when $\varphi$ is real. Ridge regression with the features $z$
+is a linear least-squares problem in dimension $D$ instead of $N$. Rahimi and
+Recht (2007) introduced this method and also prove a bound that is uniform
+over a compact set of points $x,y$.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
-Strichartz & 7.4 \\
+Strichartz & \S7.4 (positive definite functions, Bochner) \\
 Duistermaat \& Kolk & --- \\
 Bony & --- \\
-Other sources & Aronszajn (1950); Paulsen \& Raghupathi, Ch.~1--2; \\
- & Rahimi \& Recht (2007)
+Other sources & Aronszajn (1950); Paulsen \& Raghupathi, Chapters~1--2; \\
+ & Rahimi \& Recht (2007); Rasmussen \& Williams, \S4.2.1
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A positive definite kernel has Hermitian positive semidefinite Gram
+        matrices; these are exactly the kernels $\langle\Phi(x),\Phi(y)
+        \rangle$; sums, products and limits preserve them.
+  \item An RKHS is a Hilbert space of functions with bounded evaluations;
+        Riesz gives $k_x$ with $f(x)=\langle f,k_x\rangle$; $L^2$ is not an
+        RKHS.
+  \item Moore--Aronszajn: every positive definite kernel has exactly one
+        RKHS, the completion of $\operatorname{span}\{k_x\}$ as a space of
+        functions.
+  \item For $s>\frac n2$, $H^s(\R^n)$ is an RKHS with kernel $G_s(x-y)$,
+        $\hat G_s=(1+\abs\xi^2)^{-s}$ (Mat\'ern); for $H^1(\R)$, $\frac12
+        \e^{-\abs{x-y}}$.
+  \item Bochner: continuous positive definite functions are Fourier
+        transforms of finite positive measures.
+  \item Representer theorem: minimisers lie in $\operatorname{span}\{k_{x_i}
+        \}$; kernel ridge regression solves $(K+\lambda I)\alpha=y$; random
+        Fourier features approximate $k$ with error $O(D^{-1/2})$.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{positive-definite:exr:min}
+Show that $k(x,y)=\min(x,y)$ is a positive definite kernel on $(0,\infty)$,
+and that its RKHS is the space of functions $f(x)=\int_0^xg(t)\dd t$ with
+$g\in L^2(0,\infty)$, with $\langle f_1,f_2\rangle=\int_0^\infty g_1\bar g_2$.
+\hint{use the feature map $\Phi(x)=\ind_{(0,x]}\in L^2(0,\infty)$.}
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:metric}
+Let $k$ be a positive definite kernel with RKHS $H$. Show that
+$d(x,y)=\norm{k_x-k_y}=\bigl(k(x,x)+k(y,y)-2\operatorname{Re}k(x,y)
+\bigr)^{1/2}$ satisfies the triangle inequality, and that every $f\in H$
+satisfies $\abs{f(x)-f(y)}\le\norm f\,d(x,y)$.
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:matern}
+Show that $G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$ for $n=1$, and compare with the
+Mat\'ern kernel with $\nu=\frac32$, $k(r)=(1+\sqrt3r/\ell)\e^{-\sqrt3r/\ell}$
+(Rasmussen and Williams, eq.~(4.17)), with $\ell=\sqrt3$.
+\hint{$(1+\xi^2)^{-2}$ is the transform of $\frac12\e^{-\abs x}*\frac12
+\e^{-\abs x}$.}
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:laplace-3d}
+Show that $\Four(\e^{-\abs x})=\frac{8\pi}{(1+\abs\xi^2)^2}$ on $\R^3$.
+Deduce that the Laplace kernel $\e^{-\abs{x-y}}$ is positive definite on
+$\R^3$, and that $\frac1{8\pi}\e^{-\abs{x-y}}$ is the reproducing kernel of
+$H^2(\R^3)$.
+\end{exercise}
+
+\begin{exercise}
+\label{positive-definite:exr:krr-value}
+In \cref{positive-definite:thm:krr}, show that the minimum value is
+$J(f^\star)=\lambda\,y^*\alpha$, and check it on
+\cref{positive-definite:ex:krr} ($J\approx0.11352$).
+\end{exercise}

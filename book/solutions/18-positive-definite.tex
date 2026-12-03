@@ -1,0 +1,98 @@
+% Solutions to the exercises of Chapter 18 (Kernels, RKHS and Bochner's Theorem)
+\solchapter{ch:positive-definite}{Kernels, Reproducing Kernel Hilbert Spaces
+  and Bochner's Theorem}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{positive-definite:exr:min}
+\emph{Positive definite.} With $\Phi(x)=\ind_{(0,x]}\in L^2(0,\infty)$,
+$\langle\Phi(x),\Phi(y)\rangle=\int_0^\infty\ind_{(0,x]}\ind_{(0,y]}=
+\min(x,y)$; apply Theorem~\ref*{book-positive-definite:thm:feature}.
+
+\emph{The space.} Let $H$ be the set of functions $f(x)=\int_0^xg$ with
+$g\in L^2(0,\infty)$. The function $g$ is determined by $f$: the proof of
+Theorem~\ref*{book-sobolev:thm:h1-continuous} shows that $g$ is the weak
+derivative of $f$ on $(0,\infty)$, and weak derivatives are unique a.e. So
+$\langle f_1,f_2\rangle=\int g_1\bar g_2$ is well defined, and $g\mapsto f$ is
+a linear isometry of $L^2(0,\infty)$ onto $H$; hence $H$ is a Hilbert space
+of functions. Evaluation is bounded: $f(x)=\int g\,\ind_{(0,x]}$, so
+$\abs{f(x)}\le\sqrt x\,\norm f$ by Cauchy--Schwarz.
+
+\emph{The kernel.} $k_y(x)=\min(x,y)=\int_0^x\ind_{(0,y]}$, so $k_y\in H$ with
+$g=\ind_{(0,y]}$, and $\langle f,k_y\rangle=\int_0^\infty g\,\ind_{(0,y]}=
+\int_0^yg=f(y)$. So $H$ is an RKHS with kernel $\min(x,y)$, and by the
+uniqueness in Theorem~\ref*{book-positive-definite:thm:moore-aronszajn} it is
+\emph{the} RKHS of this kernel. (In probability, $\min(s,t)$ is the
+covariance of Brownian motion.)
+
+% ---------------------------------------------------------------------
+\solution{positive-definite:exr:metric}
+$d(x,y)=\norm{k_x-k_y}$ is the distance between two points of a normed space,
+so it satisfies the triangle inequality. Expanding,
+\[
+  \norm{k_x-k_y}^2=\langle k_x,k_x\rangle+\langle k_y,k_y\rangle-2
+  \operatorname{Re}\langle k_x,k_y\rangle=k(x,x)+k(y,y)-2\operatorname{Re}
+  k(y,x),
+\]
+using $\langle k_x,k_y\rangle=k_x(y)=k(y,x)$
+(Theorem~\ref*{book-positive-definite:thm:rkhs-kernel}), and $\operatorname{Re}
+k(y,x)=\operatorname{Re}\overline{k(x,y)}=\operatorname{Re}k(x,y)$. Finally
+$f(x)-f(y)=\langle f,k_x-k_y\rangle$, and Cauchy--Schwarz gives
+$\abs{f(x)-f(y)}\le\norm f\,d(x,y)$: functions in an RKHS are Lipschitz for
+the kernel distance.
+
+% ---------------------------------------------------------------------
+\solution{positive-definite:exr:matern}
+Let $e(x)=\frac12\e^{-\abs x}$, integrable with $\hat e=\frac1{1+\xi^2}$
+(Example~\ref*{book-positive-definite:ex:h1}). By part~5 of
+Proposition~\ref*{book-fourier-schwartz:prop:l1}, $\widehat{e*e}=
+(1+\xi^2)^{-2}$, so $G_2=e*e$ by injectivity of $\Four$. For $x\ge0$,
+\begin{align*}
+  \int_\R\e^{-\abs{x-y}-\abs y}\dd y&=\int_{-\infty}^0\e^{-x+2y}\dd y+
+  \int_0^x\e^{-x}\dd y+\int_x^\infty\e^{x-2y}\dd y\\
+  &=\frac{\e^{-x}}2+x\e^{-x}+\frac{\e^{-x}}2=(1+x)\e^{-x},
+\end{align*}
+and the function is even. So $G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$. The
+Mat\'ern kernel with $\nu=\frac32$ and $\ell=\sqrt3$ is $(1+r)\e^{-r}=4G_2(r)$,
+in agreement with $\nu=s-\frac n2=2-\frac12$ and $\ell=\sqrt{2\nu}$.
+
+% ---------------------------------------------------------------------
+\solution{positive-definite:exr:laplace-3d}
+$\e^{-\abs x}$ is integrable on $\R^3$. By part~3 of
+Proposition~\ref*{book-pde-fourier:prop:radial}, for $\rho=\abs\xi>0$,
+\[
+  \Four(\e^{-\abs x})(\xi)=\frac{4\pi}\rho\int_0^\infty r\e^{-r}\sin(r\rho)\dd r
+  =\frac{4\pi}\rho\operatorname{Im}\int_0^\infty r\e^{-(1-\iu\rho)r}\dd r
+  =\frac{4\pi}\rho\operatorname{Im}\frac1{(1-\iu\rho)^2},
+\]
+using $\int_0^\infty r\e^{-ar}\dd r=a^{-2}$ for $\operatorname{Re}a>0$
+(integrate by parts). Since $\frac1{(1-\iu\rho)^2}=\frac{(1+\iu\rho)^2}
+{(1+\rho^2)^2}$ has imaginary part $\frac{2\rho}{(1+\rho^2)^2}$, the transform
+is $\frac{8\pi}{(1+\rho^2)^2}$; at $\xi=0$ it is $\int\e^{-\abs x}=4\pi
+\int_0^\infty r^2\e^{-r}\dd r=8\pi$, the same formula.
+
+This transform is integrable, so by Theorem~\ref*{book-fourier-schwartz:thm:inversion}
+$\e^{-\abs x}=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$ with $\dd\mu=(2\pi)^{-3}8\pi
+(1+\abs\xi^2)^{-2}\dd\xi$, a finite positive measure; by the easy half of
+Bochner's theorem, \eqref{book-positive-definite:eq:bochner-easy}, the kernel
+$\e^{-\abs{x-y}}$ is positive definite on $\R^3$. Finally $s=2>\frac32$, and
+$G_2=\Four^{-1}((1+\abs\xi^2)^{-2})=\frac1{8\pi}\e^{-\abs x}$, so by
+Theorem~\ref*{book-positive-definite:thm:sobolev-kernel} the kernel of
+$H^2(\R^3)$ is $\frac1{8\pi}\e^{-\abs{x-y}}$. (Here $\nu=s-\frac n2=\frac12$:
+the exponential kernel is the Mat\'ern kernel with $\nu=\frac12$ in every
+dimension.)
+
+% ---------------------------------------------------------------------
+\solution{positive-definite:exr:krr-value}
+At the minimiser, $f^\star(x_i)=(K\alpha)_i$ and $y-K\alpha=\lambda\alpha$.
+So
+\[
+  J(f^\star)=\norm{y-K\alpha}^2+\lambda\alpha^*K\alpha=\lambda^2\alpha^*\alpha+
+  \lambda\alpha^*K\alpha=\lambda\alpha^*(K+\lambda I)\alpha=\lambda\alpha^*y ,
+\]
+which is real (it is $J(f^\star)$), hence equal to its conjugate $\lambda
+y^*\alpha$. In Example~\ref*{book-positive-definite:ex:krr},
+$y^*\alpha=\alpha_2\approx1.13521$, so $J(f^\star)\approx0.11352$, which is
+also what a direct evaluation of $\norm{y-K\alpha}^2+\lambda\alpha^\top
+K\alpha$ gives.

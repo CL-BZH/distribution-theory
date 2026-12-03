@@ -73,7 +73,7 @@ analysis is assumed: the little topology that is needed is in Appendix A.
 
 16. The Laplace Transform of Distributions *(drafted)*
 17. Sobolev Spaces *(drafted)*
-18. Kernels, Reproducing Kernel Hilbert Spaces and Bochner's Theorem
+18. Kernels, Reproducing Kernel Hilbert Spaces and Bochner's Theorem *(drafted)*
 
 **Appendices**
 
@@ -109,7 +109,7 @@ chapter is drafted.
 | 15 PDEs by Fourier | 5.1–5.4 | 17 | 8, 9 | G 9–11; H 9; W 4.2 |
 | 16 Laplace transform | — | — | 9 (§9.8) | vD 8; Z 8–9 |
 | 17 Sobolev spaces | 8.1–8.3 | 19 | 6 (§6.2), 10 | H 5, 14; W 4.1 |
-| 18 Kernels, RKHS, Bochner | 7.4 | — | — | Aronszajn (1950); Paulsen & Raghupathi 1–2; Rahimi & Recht (2007) |
+| 18 Kernels, RKHS, Bochner | 7.4 | — | — | Aronszajn (1950); Paulsen & Raghupathi 1–2; Rahimi & Recht (2007); Rasmussen & Williams 4.2.1 |
 | A Topological vector spaces | — | scattered | 2 | H 12; W B |
 | B Integration toolkit | — | 20 | 1 | W A.2 |
 
