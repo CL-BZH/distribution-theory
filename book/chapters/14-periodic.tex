@@ -5,7 +5,9 @@
 
 \begin{chapterintro}
 A periodic function has a Fourier series, but for a merely continuous
-function that series may fail to converge at some points, and the classical
+function that series may fail to converge at some points (a classical
+example of du Bois-Reymond, quoted here; see Katznelson, \emph{An
+Introduction to Harmonic Analysis}, Chapter~II), and the classical
 theory spends much effort on modes of convergence. For distributions the
 situation is simple: every periodic distribution is the sum, in $\Dpr$, of
 its Fourier series, and the Fourier coefficients that occur are exactly the
@@ -69,9 +71,9 @@ There is $\theta\in\Cc^\infty(\R^n)$ with $\theta\ge0$ and
 \[
   \sum_{l\in\Z^n}\theta(x-2\pi l)=1\qquad(x\in\R^n).
 \]
-For every compact set $K$, only finitely many terms of the sum are non-zero
-somewhere on $K$. We call such a $\theta$ a \emph{periodic partition of
-unity}.
+Moreover, for every $\theta\in\Cc^\infty(\R^n)$ and every compact set $K$,
+only finitely many of the functions $\theta(\cdot-2\pi l)$, $l\in\Z^n$, are
+non-zero somewhere on $K$.
 \end{lemma}
 
 \begin{proof}
@@ -84,9 +86,17 @@ is, near every point, a finite sum of smooth functions; it is smooth and
 periodic. Every $x$ lies in some $2\pi l+Q$, so $\Psi(x)\ge\psi(x-2\pi l)=1$.
 Put $\theta=\psi/\Psi$, smooth with compact support. Then $\sum_l\theta(x-
 2\pi l)=\sum_l\psi(x-2\pi l)/\Psi(x-2\pi l)=\Psi(x)/\Psi(x)=1$, using
-the periodicity of $\Psi$. The finiteness statement holds for $\theta$ since
-it holds for $\psi$.
+the periodicity of $\Psi$. The count made for $\psi$, with $r$ replaced by
+the radius of a ball containing $\supp\theta$, gives the finiteness
+statement for any $\theta\in\Cc^\infty(\R^n)$.
 \end{proof}
+
+\begin{definition}[Periodic partition of unity]
+\label{periodic:def:partition}
+A \emph{periodic partition of unity} is a function $\theta\in
+\Cc^\infty(\R^n)$ with $\sum_{l\in\Z^n}\theta(x-2\pi l)=1$ for every $x\in
+\R^n$.
+\end{definition}
 
 \begin{lemma}[Integrals over a period]
 \label{periodic:lem:period-integral}
@@ -109,7 +119,7 @@ finitely many of them meet $\supp\theta$. So
 \]
 by the substitution $x=y+2\pi l$, the periodicity of $g$, and
 $\sum_l\theta(y+2\pi l)=1$ (the sum over $-l$ in
-\cref{periodic:lem:partition}). For $e_k$: $\int_Qe_k=\prod_j\int_{-\pi}^\pi
+\cref{periodic:def:partition}). For $e_k$: $\int_Qe_k=\prod_j\int_{-\pi}^\pi
 \e^{\iu k_jt}\dd t$, and $\int_{-\pi}^\pi\e^{\iu mt}\dd t$ is $2\pi$ for $m=0$
 and $[\e^{\iu mt}/(\iu m)]_{-\pi}^\pi=0$ for $m\ne0$.
 \end{proof}
@@ -153,12 +163,16 @@ gives $\pair{T_g}\Phi_{\mathrm{per}}=\int_Qg\Phi$ and $c_k(T_g)=(2\pi)^{-n}
 
 \begin{example}[The Dirac comb]
 \label{periodic:ex:comb}
-The comb $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$ (\cref{convergence:ex:comb}
-in dimension one; the same argument works in $\R^n$) is periodic, since
+The comb $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$, that is $\pair\Sha\varphi=
+\sum_m\varphi(2\pi m)$, is a distribution: for $\varphi$ supported in
+$\cl{B(0,R)}$ only the finitely many $m$ with $2\pi\abs m\le R$ contribute,
+so the sum is finite and $\abs{\pair\Sha\varphi}\le\#\{m:2\pi\abs m\le R\}
+\sup\abs\varphi$ (for $n=1$ this is \cref{convergence:ex:comb}). It is
+periodic, since
 $\tau_{2\pi l}\delta_{2\pi m}=\delta_{2\pi(m+l)}$. Its coefficients are
 $c_k(\Sha)=(2\pi)^{-n}\sum_m\theta(2\pi m)\e^{-2\pi\iu k\cdot m}=(2\pi)^{-n}
 \sum_m\theta(2\pi m)=(2\pi)^{-n}$, the last sum being the identity of
-\cref{periodic:lem:partition} at $x=0$ (with $m=-l$).
+\cref{periodic:def:partition} at $x=0$ (with $m=-l$).
 \end{example}
 
 % =====================================================================
@@ -220,7 +234,13 @@ and $\sum_k(1+\abs k)^{N-2M}<\infty$ (\cref{periodic:lem:lattice}). So $F$ is
 continuous, bounded and periodic, and the partial sums $F_R=\sum_{\abs k\le
 R}a_k(1+\abs k^2)^{-M}e_k$ tend to $F$ uniformly. Put $T=(1-\Delta)^MF$.
 Then $S_R=(1-\Delta)^MF_R$ (classical derivatives,
-\cref{derivatives:prop:consistency}).
+\cref{derivatives:prop:consistency}). Both sides of this identity are
+tempered: $S_R$ is a bounded function, and $(1-\Delta)^MF_R$ is a derivative
+of one (\cref{tempered:prop:examples}, parts~1 and~6). They agree on test
+functions, hence on $\Ssp$ (\cref{tempered:prop:inclusion}), where the
+right side acts by $\varphi\mapsto\int F_R\,(1-\Delta)^M\varphi$ (the
+definition of derivatives in $\Spr$). Likewise $\pair T\varphi=\int F\,
+(1-\Delta)^M\varphi$ for $\varphi\in\Ssp$.
 
 For $\varphi\in\Ssp$: $\abs{\int(F_R-F)\varphi}\le\sup\abs{F_R-F}\,
 \norm\varphi_1\to0$, and $\pair{S_R}\varphi=\int F_R\,(1-\Delta)^M\varphi\to
@@ -253,8 +273,9 @@ e_{k-j}$ is $(2\pi)^n$ for $k=j$ and $0$ otherwise.
 \end{proof}
 
 \begin{intuition}
-$\sum_kk^{-2}e_k$ converges uniformly; differentiating twice in the sense of
-distributions gives $-\sum_ke_k$, which converges nowhere pointwise but
+For $n=1$, $\sum_{k\ne0}k^{-2}e_k$ converges uniformly; differentiating twice
+in the sense of distributions gives $-\sum_{k\ne0}e_k$, which converges
+nowhere pointwise but
 converges in $\Dpr$. Every polynomially bounded series is obtained in this
 way, by differentiating a uniformly convergent series finitely many times.
 This is the argument of \cref{convergence:prop:fourier-series}.
@@ -305,7 +326,7 @@ Let $\Phi_N^{(n)}(y)=\prod_j\Phi_N(y_j)$; expanding the product,
 $\Phi_N^{(n)}=\sum_k w_ke_k$ with the weights $w_k$ of the statement. For each
 $k$, substituting $z=x-y$ and using \cref{periodic:lem:period-integral}
 (for the periodic function $g\,e_{-k}$, and the cube $x-Q$, which is $x+Q$
-up to a null set),
+because $Q=-Q$),
 \[
   (2\pi)^{-n}\int_Qg(x-y)e_k(y)\dd y=e_k(x)(2\pi)^{-n}\int_{x-Q}g(z)e_{-k}(z)
   \dd z=b_ke_k(x).
@@ -335,8 +356,8 @@ So $\sup_x\abs{\sigma_Ng(x)-g(x)}\le\eps+\frac{2n\sup\abs g}{(N+1)
 \end{proof}
 
 \begin{proof}[Proof of part~3 of \cref{periodic:thm:series}]
-Let $T$ be periodic. By parts~1 and~2, $S=\sum_kc_k(T)e_k$ converges in
-$\Dpr$ to a periodic $S$ with $c_k(S)=c_k(T)$. Put $U=T-S$: it is periodic
+Let $T$ be periodic. By parts~1 and~2, the series $\sum_kc_k(T)e_k$
+converges in $\Dpr$ to a periodic distribution $S$ with $c_k(S)=c_k(T)$. Put $U=T-S$: it is periodic
 and all its coefficients vanish. We show $U=0$.
 
 \emph{Step 1: smooth periodic functions are sums of their Fourier series.}
@@ -394,10 +415,16 @@ coefficients $(\iu k)^\alpha c_k$ grow polynomially, and by part~2 of
 \cref{periodic:thm:series} the limit of this series has coefficients
 $(\iu k)^\alpha c_k$.
 
-2. If $T=T_\Phi$ with $\Phi$ smooth, this is Step~1 above. Conversely, if the
-coefficients decrease rapidly, $\Psi=\sum c_ke_k$ is smooth (Step~1), the
-series converges uniformly, hence in $\Dpr$, and $T=T_\Psi$ by part~3 of
-\cref{periodic:thm:series}. If $c_k=0$ for $k\ne0$, then $T=c_0e_0=c_0$.
+2. If $T=T_\Phi$ with $\Phi$ smooth, then $\Phi$ is periodic: $T_{\Phi(\cdot
+-2\pi l)}=\tau_{2\pi l}T_\Phi=T_\Phi$, and two continuous functions defining
+the same distribution are equal (\cref{distributions:prop:lloc}); so the
+estimate is Step~1 above. Conversely, if the coefficients decrease rapidly,
+$\Psi=\sum c_ke_k$ is smooth (Step~1), the series converges uniformly, hence
+in $\Dpr$, and $T=T_\Psi$ by part~3 of \cref{periodic:thm:series}. If
+$c_k=0$ for $k\ne0$, then $T=c_0e_0=c_0$. Conversely, if $T$ is the constant
+$c$, then for $k\ne0$, $c_k(T)=c\,(2\pi)^{-n}\int_Qe_{-k}=0$
+(\cref{periodic:lem:period-integral}; the integral factorises into
+$\int_{-\pi}^\pi\e^{-\iu k_jx_j}\dd x_j=0$ for a $j$ with $k_j\ne0$).
 
 3. $S_R\to T$ in $\Spr$ (part~2 of \cref{periodic:thm:series}, applied to the
 coefficients of $T$, whose limit is $T$ by part~3 and
@@ -465,10 +492,17 @@ $\sum_m\varphi(am)=a^{-n}\sum_k\hat\varphi(2\pi k/a)$.
 
 \begin{proof}
 By \cref{periodic:ex:comb}, $c_k(\Sha)=(2\pi)^{-n}$ for all $k$, so part~3 of
-\cref{periodic:thm:series} gives $\Sha=(2\pi)^{-n}\sum_ke_k$ in $\Dpr$. Both
-sides are tempered (\cref{tempered:prop:examples}, part~3, and
-\cref{periodic:thm:series}, part~2), so they agree on $\Ssp$
-(\cref{tempered:prop:inclusion}). Pairing with $\varphi\in\Ssp$ and using the
+\cref{periodic:thm:series} gives $\Sha=(2\pi)^{-n}\sum_ke_k$ in $\Dpr$.
+$\Sha$ is the measure $\mu=\sum_m\delta_{2\pi m}$, and
+\[
+  \int(1+\abs x)^{-n-1}\dd\mu=\sum_m(1+2\pi\abs m)^{-n-1}\le\sum_m(1+\abs
+  m)^{-n-1}<\infty
+\]
+(\cref{periodic:lem:lattice}); so by part~3 of \cref{tempered:prop:examples}
+it is tempered, and its extension to $\Ssp$ is $\varphi\mapsto\int\varphi
+\dd\mu=\sum_m\varphi(2\pi m)$, the series converging absolutely. The right
+side is tempered by part~2 of \cref{periodic:thm:series}. So the two sides
+agree on $\Ssp$ (\cref{tempered:prop:inclusion}). Pairing with $\varphi\in\Ssp$ and using the
 formula of part~2 of \cref{periodic:thm:series} with $a_k=1$:
 $\sum_k\hat\varphi(-k)=(2\pi)^n\sum_m\varphi(2\pi m)$; replace $k$ by $-k$.
 The left side converges absolutely because $\hat\varphi\in\Ssp$, the right
@@ -558,7 +592,7 @@ P_M}_2\to0$ by \cref{fourier-schwartz:thm:plancherel}.
 \end{proof}
 
 % =====================================================================
-\section{The heat equation on the circle}
+\section{The heat equation on the torus}
 \label{periodic:sec:heat}
 % =====================================================================
 
@@ -593,8 +627,9 @@ parts~2 and~3 of \cref{periodic:thm:series}.
 \end{proof}
 
 For $T=\Sha$ (a unit heat source at each point $2\pi m$), $u$ is the
-\emph{heat kernel of the circle}; \cref{periodic:exr:heat-kernel} shows that
-it is the periodisation of the Gaussian heat kernel of $\R^n$.
+\emph{heat kernel of the torus} (of the circle when $n=1$);
+\cref{periodic:exr:heat-kernel} shows, for $n=1$, that it is the
+periodisation of the Gaussian heat kernel of $\R$.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}

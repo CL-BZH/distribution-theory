@@ -277,6 +277,27 @@ the last step by the definition of $\hat T\circ A^{-\top}$
 \emph{Reflection:} the case $A=-I$.
 \end{proof}
 
+\begin{lemma}[Inverse transform of an integrable function]
+\label{tempered:lem:inverse-l1}
+Let $b\in L^1(\R^n)$. Then $\Four^{-1}T_b=T_\beta$, where
+\[
+  \beta(x)=(2\pi)^{-n}\int b(\xi)\e^{\iu x\cdot\xi}\dd\xi=(2\pi)^{-n}
+  \hat b(-x)
+\]
+is a bounded continuous function.
+\end{lemma}
+
+\begin{proof}
+$\hat b$ is bounded and continuous (part~1 of
+\cref{fourier-schwartz:prop:l1}), hence so is $\beta$. By the remark after
+\cref{tempered:def:fourier}, $\Four T_b=T_{\hat b}$, and by part~1 of
+\cref{tempered:thm:rules}, $\Four^{-1}T_b=(2\pi)^{-n}\check{(T_{\hat b})}$.
+For a test function $\varphi$, the substitution $x\mapsto-x$
+(\cref{integration:thm:change}) gives $\pair{\check{(T_{\hat b})}}\varphi=
+\int\hat b(x)\varphi(-x)\dd x=\int\hat b(-x)\varphi(x)\dd x$. So
+$\Four^{-1}T_b=T_\beta$.
+\end{proof}
+
 % =====================================================================
 \section{Basic transforms}
 \label{tempered:sec:basic}

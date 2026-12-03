@@ -75,7 +75,9 @@ is in $C^\infty(U)$, and $\partial^\beta F(y)=\pair S{\partial_y^\beta
 The proof of \cref{convolution:thm:diff-bracket} applies with the seminorms
 $q_k$ in place of $p_k$ and with no support condition. Fix $y_0\in U$ and
 $r>0$ with $M=\cl{B(y_0,2r)}\subset U$. By hypothesis, each $\Psi(y,\cdot)$
-is a Schwartz function. If $y_j\to y_0$, the mean value theorem in $y$ gives
+is a Schwartz function. If $y_j\to y_0$ (with $y_j\in M$), the mean value
+inequality in $y$ (integrate the derivative along the segment from $y_0$ to
+$y_j$, which lies in $M$; this works for complex-valued functions) gives
 $(1+\abs\xi)^k\abs{\partial_\xi^\gamma(\Psi(y_j,\xi)-\Psi(y_0,\xi))}\le
 \abs{y_j-y_0}\sup_{M\times\R^n}(1+\abs\xi)^k\abs{\nabla_y\partial_\xi^\gamma
 \Psi}$, so $\Psi(y_j,\cdot)\to\Psi(y_0,\cdot)$ in $\Ssp$ and $F$ is
@@ -95,7 +97,8 @@ proof.
 
 \begin{lemma}[Riemann sums]
 \label{pde-fourier:lem:riemann}
-Let $A\ge1$ and let $F\in C^1(\R^n)$ vanish outside $[-A,A]^n$. For
+Let $A\ge1$ and let $F\in C^1(\R^n)$, possibly complex-valued, vanish
+outside $[-A,A]^n$. For
 $0<h\le1$,
 \[
   \Bigl|h^n\sum_{j\in\Z^n}F(hj)-\int_{\R^n}F\Bigr|\le\sqrt n\,(2A+3)^n\,h\,
@@ -105,9 +108,15 @@ $0<h\le1$,
 
 \begin{proof}
 The cubes $C_j=hj+[0,h)^n$ are disjoint and cover $\R^n$, so $\int F=\sum_j
-\int_{C_j}F$. For $x\in C_j$, $\abs{F(x)-F(hj)}\le\abs{x-hj}\sup\abs{\nabla
-F}\le\sqrt n\,h\sup\abs{\nabla F}$, so $\abs{\int_{C_j}F-h^nF(hj)}\le h^n
-\sqrt n\,h\sup\abs{\nabla F}$. This difference is $0$ unless $C_j$ meets
+\int_{C_j}F$. For $x\in C_j$, writing
+\[
+  F(x)-F(hj)=\int_0^1\nabla F(hj+s(x-hj))\cdot(x-hj)\dd s ,
+\]
+we get $\abs{F(x)-F(hj)}\le\abs{x-hj}\sup\abs{\nabla F}\le\sqrt n\,h
+\sup\abs{\nabla F}$, so
+\[
+  \Bigl|\int_{C_j}F-h^nF(hj)\Bigr|\le h^n\sqrt n\,h\sup\abs{\nabla F} .
+\] This difference is $0$ unless $C_j$ meets
 $[-A,A]^n$, in which case $C_j\subset[-A-1,A+1]^n$; such cubes are disjoint
 with volume $h^n$, so there are at most $(2A+2)^n/h^n\le(2A+3)^n/h^n$ of them.
 Summing gives the bound.
@@ -325,9 +334,12 @@ $\widehat{E*f}=\hat f/p$ (\cref{tempered:thm:convolution}).
 \begin{pitfall}
 Without the assumption on real zeros, uniqueness fails: $\Delta u=0$ has
 the tempered solutions $u=$ harmonic polynomials, and by
-\cref{tempered:cor:liouville} only those. The fundamental solutions of
-\cref{fundamental-solutions:thm:laplace} are tempered, and any harmonic
-polynomial can be added to them.
+\cref{tempered:cor:liouville} only those. The fundamental solutions $E$ of
+\cref{fundamental-solutions:thm:laplace} are tempered ($E=E\ind_{B(0,1)}+
+E\ind_{\{\abs x\ge1\}}$, where the first term is integrable and the second
+polynomially bounded, as $\abs{\ln\abs x}\le\abs x$ and $\abs x^{2-n}\le1$
+for $\abs x\ge1$; parts~1 and~2 of \cref{tempered:prop:examples}), and any
+harmonic polynomial can be added to them.
 \end{pitfall}
 
 \begin{example}[The screened Poisson equation and the Yukawa potential]
@@ -347,7 +359,8 @@ and $\hat Y_\mu(0)=\mu^{-2}$ too. So $Y_\mu$ is the tempered fundamental
 solution $\Four^{-1}(1/(\mu^2+\abs\xi^2))$ of $\mu^2-\Delta$, and for every
 $f\in\Spr$ the unique tempered solution of $(\mu^2-\Delta)u=f$ is
 $\Four^{-1}(\hat f/(\mu^2+\abs\xi^2))$. As $\mu\to0^+$, $Y_\mu\to
-\frac1{4\pi\abs x}$ in $\Lloc$ (dominated convergence), and
+\frac1{4\pi\abs x}$ in $\Lloc$ (dominated convergence on each ball, with the
+bound $\frac1{4\pi\abs x}$; \cref{integration:cor:dct-continuous}), and
 $\frac1{4\pi\abs x}$ is the fundamental solution $-E_3$ of $-\Delta$ found in
 \cref{fundamental-solutions:thm:laplace}.
 \end{example}
@@ -356,8 +369,8 @@ $\frac1{4\pi\abs x}$ is the fundamental solution $-E_3$ of $-\Delta$ found in
 \label{pde-fourier:thm:elliptic-regularity}
 Let $P(\partial)$ be elliptic of order $m$.
 \begin{enumerate}
-  \item (Parametrix) There is $E'\in\Spr(\R^n)$, smooth on $\R^n\setminus
-        \{0\}$, with $P(\partial)E'=\delta-\omega$ for some $\omega\in
+  \item (Parametrix) There is $\widetilde E\in\Spr(\R^n)$, smooth on $\R^n\setminus
+        \{0\}$, with $P(\partial)\widetilde E=\delta-\kappa$ for some $\kappa\in
         \Ssp(\R^n)$.
   \item $P(\partial)$ is hypoelliptic: if $u\in\Dpr(\Omega)$ and
         $P(\partial)u$ is smooth on an open set $V\subset\Omega$, then $u$
@@ -378,36 +391,35 @@ Let $P(\partial)$ be elliptic of order $m$.
 \end{equation}
 (the derivatives of $1-\chi$ vanish outside a compact set, and on that set
 all terms are bounded). So $a$ is slowly increasing and bounded; put
-$E'=\Four^{-1}a\in\Spr$. Then $\widehat{P(\partial)E'}=pa=1-\chi$, so
-$P(\partial)E'=\delta-\omega$ with $\omega=\Four^{-1}\chi\in\Ssp$.
+$\widetilde E=\Four^{-1}a\in\Spr$. Then $\widehat{P(\partial)\widetilde E}=pa=1-\chi$, so
+$P(\partial)\widetilde E=\delta-\kappa$ with $\kappa=\Four^{-1}\chi\in\Ssp$.
 
 \emph{Smoothness away from $0$.} Fix $k\ge0$ and an integer $N$ with
 $2N>k+n-m$. For a multi-index $\gamma$ with $\abs\gamma=2N$, part~3 of
-\cref{tempered:thm:rules} gives $\Four(x^\gamma E')=(\iu\partial)^\gamma a$,
-so $x^\gamma E'=\Four^{-1}b_\gamma$ with $b_\gamma=(\iu\partial)^\gamma a$. By
+\cref{tempered:thm:rules} gives $\Four(x^\gamma \widetilde E)=(\iu\partial)^\gamma a$,
+so $x^\gamma \widetilde E=\Four^{-1}b_\gamma$ with $b_\gamma=(\iu\partial)^\gamma a$. By
 \eqref{pde-fourier:eq:parametrix-symbol}, $\abs{\xi^\beta b_\gamma(\xi)}\le
 C(1+\abs\xi)^{\abs\beta-m-2N}$, integrable for $\abs\beta\le k$
 (\cref{integration:cor:powers}). Hence the function $(2\pi)^{-n}\int b_\gamma
 (\xi)\e^{\iu x\cdot\xi}\dd\xi$ is $C^k$ (\cref{integration:cor:smooth}), and
-it is $x^\gamma E'$: for $b\in L^1$, $\Four^{-1}T_b$ is this integral (as in
-the proof of \cref{paley-wiener:thm:test}). Summing,
-$\abs x^{2N}E'=\sum_{\abs\gamma=N}\frac{N!}{\gamma!}x^{2\gamma}E'$ is a $C^k$
+it is $x^\gamma \widetilde E$ by \cref{tempered:lem:inverse-l1}. Summing,
+$\abs x^{2N}\widetilde E=\sum_{\abs\gamma=N}\frac{N!}{\gamma!}x^{2\gamma}\widetilde E$ is a $C^k$
 function $G_k$. On the open set $\R^n\setminus\{0\}$, $\abs x^{-2N}$ is
-smooth, so $E'=\abs x^{-2N}G_k$ there: $E'$ is a $C^k$ function on
+smooth, so $\widetilde E=\abs x^{-2N}G_k$ there: $\widetilde E$ is a $C^k$ function on
 $\R^n\setminus\{0\}$. Since $k$ is arbitrary (and two continuous functions
-equal as distributions are equal), $E'$ is smooth on $\R^n\setminus\{0\}$.
+equal as distributions are equal), $\widetilde E$ is smooth on $\R^n\setminus\{0\}$.
 
 2. Let $x_0\in V$, $B(x_0,2r)\subset V$, $\chi_0\in\Cc^\infty(B(x_0,2r))$
 equal to $1$ on $B(x_0,r)$, and $g=P(\partial)(\chi_0u)\in\Epr(\R^n)$. As in
 the proof of \cref{fundamental-solutions:thm:hypoelliptic}, $g$ is smooth on
 $B(x_0,r)$. By \cref{convolution:thm:rules} (parts~3 and~4),
 \[
-  E'*g=(P(\partial)E')*(\chi_0u)=\chi_0u-\omega*(\chi_0u) .
+  \widetilde E*g=(P(\partial)\widetilde E)*(\chi_0u)=\chi_0u-\kappa*(\chi_0u) .
 \]
 The last term is smooth (the second term in the proof of
-\cref{fundamental-solutions:thm:singsupp}, with $h=\omega$). By
-\cref{fundamental-solutions:thm:singsupp}, $\singsupp(E'*g)\subset\{0\}+
-\singsupp g$, which does not meet $B(x_0,r)$. So $\chi_0u=E'*g+\omega*
+\cref{fundamental-solutions:thm:singsupp}, with $h=\kappa$). By
+\cref{fundamental-solutions:thm:singsupp}, $\singsupp(\widetilde E*g)\subset\{0\}+
+\singsupp g$, which does not meet $B(x_0,r)$. So $\chi_0u=\widetilde E*g+\kappa*
 (\chi_0u)$ is smooth on $B(x_0,r)$, and so is $u$.
 \end{proof}
 
@@ -593,8 +605,9 @@ $N=0$, $R=\abs t$), $M_t=\hat E_t$ for some $E_t\in\Epr$ with $\supp E_t
 \subset\cl{B(0,\abs t)}$.
 
 By \cref{tempered:thm:convolution}, $\widehat{E_t*g}=m_t\hat g$. The function
-$u(t,\cdot)$ is the inverse transform of the integrable function $m_t\hat g$,
-so $u(t,\cdot)=E_t*g$ as tempered distributions. Both are continuous
+$u(t,\cdot)$ is the inverse transform of the integrable function $m_t\hat g$
+(\cref{tempered:lem:inverse-l1}), so $u(t,\cdot)=E_t*g$ as tempered
+distributions. Both are continuous
 functions ($E_t*g$ is the smooth function $x\mapsto\pair{E_t}{g(x-\cdot)}$, as
 in the second term of the proof of \cref{fundamental-solutions:thm:singsupp}),
 so they are equal. The support
@@ -636,6 +649,10 @@ $E_t=\frac12\ind_{[-t,t]}$, and $(E_t*g)(x)=\frac12\int_{-t}^tg(x-y)\dd y$.
 $\omega\mapsto-\omega$ preserves $\sigma$ (\cref{pde-fourier:lem:rotation}
 with $A=-I$).
 \end{proof}
+
+For $t<0$, $m_t=-m_{-t}$, so $E_t=-E_{-t}$ by injectivity of $\Four$, and the
+formulas of the proposition give $E_t$ and $u(t,\cdot)$ for negative times as
+well.
 
 \begin{corollary}[Huygens' principle in dimension three]
 \label{pde-fourier:cor:huygens}
@@ -690,14 +707,16 @@ connected open set $H$ by the identity theorem.
 
 2. Let $a_\eps=\eps+\iu t$, $\eps>0$. For $\varphi\in\Ssp$,
 $\int\e^{-a_\eps\abs x^2}\varphi\to\int\e^{-\iu t\abs x^2}\varphi$ by dominated
-convergence ($\abs{\e^{-a_\eps\abs x^2}}\le1$), so $\e^{-a_\eps\abs x^2}\to
+convergence (\cref{integration:cor:dct-continuous};
+$\abs{\e^{-a_\eps\abs x^2}}\le1$), so $\e^{-a_\eps\abs x^2}\to
 \e^{-\iu t\abs x^2}$ in $\Spr$, and their transforms converge in $\Spr$
 (\cref{tempered:thm:rules}). By part~1 these transforms are the functions
 $(\pi/a_\eps)^{n/2}\e^{-\abs\xi^2/(4a_\eps)}$, bounded by $(\pi/\abs t)^{n/2}$
 (since $\operatorname{Re}(1/a_\eps)>0$) and converging pointwise to
 $(\pi/(\iu t))^{n/2}\e^{-\abs\xi^2/(4\iu t)}$ ($\operatorname{Log}$ is
 continuous at $\pi/(\iu t)$, which is not on $(-\infty,0]$); by dominated
-convergence they converge in $\Spr$ to this function. Finally
+convergence (\cref{integration:cor:dct-continuous}, against a Schwartz
+function) they converge in $\Spr$ to this function. Finally
 $\operatorname{Log}(\pi/(\iu t))=\ln(\pi/\abs t)-\iu\frac\pi2\sgn t$ and
 $-1/(4\iu t)=\iu/(4t)$.
 \end{proof}

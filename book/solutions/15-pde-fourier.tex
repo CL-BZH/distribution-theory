@@ -63,7 +63,9 @@ $\hat u_0(\xi)=(2\pi)^{n/2}\e^{-\abs\xi^2/2}$. With $b=\frac12+\iu t$
   &=(2\pi)^{-n/2}\Bigl(\frac\pi b\Bigr)^{n/2}\e^{-\abs x^2/(4b)},
 \end{align*}
 by part~1 of Lemma~\ref*{book-pde-fourier:lem:complex-gaussian}. Since
-$\operatorname{Log}(cz)=\ln c+\operatorname{Log}z$ for $c>0$,
+$\operatorname{Log}(cz)=\ln c+\operatorname{Log}z$ for $c>0$, and
+$\operatorname{Log}(1/z)=-\operatorname{Log}z$ for $\operatorname{Re}z>0$
+(the arguments lie in $(-\frac\pi2,\frac\pi2)$),
 \[
   (2\pi)^{-n/2}(\pi/b)^{n/2}=\exp\Bigl(\frac n2\operatorname{Log}\frac1{2b}
   \Bigr)=(2b)^{-n/2}=(1+2\iu t)^{-n/2},
@@ -100,6 +102,8 @@ change of variables $s=t-x$, $y=x$ (Jacobian $1$) and $\tilde\varphi(s,y)=
   \varphi(s,y)\dd y\Bigr)\dd s=0 .
 \]
 Hence $(\partial_t^2-\partial_x^2)u=(\partial_t-\partial_x)(\partial_t+
-\partial_x)u=0$, a smooth function, while $u$ is not smooth (not even
-continuous) near any point of the line $t=x$. So the wave operator is not
+\partial_x)u=0$, a smooth function, while $u$ is not smooth near any point
+of the line $t=x$: on a ball centred on that line, a continuous function
+equal to $u$ almost everywhere would be $1$ on one open half-ball and $0$ on
+the other, which is impossible. So the wave operator is not
 hypoelliptic.

@@ -31,13 +31,15 @@ $\Dpr(\R)$,
 \]
 
 \emph{Check.} $c_k(1)=1$ for $k=0$ and $0$ otherwise. For the shifted comb,
-with a periodic partition of unity $\theta$,
+with a periodic partition of unity $\theta$ (the pairing of the comb with
+$\theta e_{-k}$ is a finite sum, as only finitely many points $(2m+1)\pi$
+lie in $\supp\theta$),
 \[
   c_k\Bigl(\sum_m\delta_{(2m+1)\pi}\Bigr)=\frac1{2\pi}\sum_m\theta((2m+1)\pi)
   \e^{-\iu k(2m+1)\pi}=\frac{(-1)^k}{2\pi}\sum_m\theta(\pi+2\pi m)
   =\frac{(-1)^k}{2\pi},
 \]
-by Lemma~\ref*{book-periodic:lem:partition} at $x=\pi$. Hence $c_k(f')=-(-1)^k$
+by Definition~\ref*{book-periodic:def:partition} at $x=\pi$ (with $m=-l$). Hence $c_k(f')=-(-1)^k$
 for $k\ne0$ and $c_0(f')=1-1=0$. Part~1 of
 Corollary~\ref*{book-periodic:cor:derivatives} predicts $c_k(f')=\iu kc_k=
 \iu k\cdot\frac{\iu(-1)^k}k=-(-1)^k$ for $k\ne0$, and $0$ for $k=0$: the two
