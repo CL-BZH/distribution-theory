@@ -179,7 +179,10 @@ vanishes, $a\varphi=0$. The statement for sums is clear.
 3. For $\varphi$ supported in $\Omega\setminus\{a\}$, $\partial^\alpha\varphi
 (a)=0$, so $\partial^\alpha\delta_a$ vanishes there and its support is in
 $\{a\}$; it is not empty since $\partial^\alpha\delta_a\neq0$ (a
-distribution with empty support vanishes on $\Omega$).
+distribution with empty support vanishes on $\Omega$). Indeed, with $\chi$ a
+test function equal to $1$ near $a$, $\pair{\partial^\alpha\delta_a}
+{(x-a)^\alpha\chi}=(-1)^{\abs\alpha}\partial^\alpha((x-a)^\alpha)(a)=
+(-1)^{\abs\alpha}\alpha!\ne0$.
 
 4. If $\varphi=0$ on an open $V\supset\supp T$, then $\supp\varphi\subset
 \Omega\setminus V\subset\Omega\setminus\supp T$.
@@ -260,10 +263,13 @@ $\singsupp\delta_1=\{1\}$; on $V=\R\setminus\{1\}$, $\delta_1$ is $0$ and the
 product is $0$; on $U=\R\setminus\{0\}$, $\Heav$ is smooth and
 $\Heav\delta_1=\Heav(1)\delta_1=\delta_1$. Both descriptions are consistent
 with $\delta_1$. The product $\Heav\cdot\delta$ is \emph{not} defined: both
-singular supports are $\{0\}$, and indeed no reasonable value exists (the
-mollified products $(\Heav*\rho_\eps)\delta$ converge to
-$(\Heav*\rho_\eps)(0)\delta=\frac12\delta$ for the even mollifier $\rho_\eps$,
-but to other multiples of $\delta$ for non-even approximations).
+singular supports are $\{0\}$, and indeed no reasonable value exists. For a
+mollifier $\rho_\eps$ (smooth, $\ge0$, integral $1$), the product
+$(\Heav*\rho_\eps)\delta=(\Heav*\rho_\eps)(0)\delta$, and $(\Heav*\rho_\eps)
+(0)=\int\Heav(-y)\rho_\eps(y)\dd y=\int_{-\infty}^0\rho_\eps$. For the even
+mollifier this is $\frac12$ for every $\eps$; for a mollifier supported in
+$(-\infty,0)$ it is $1$, for one supported in $(0,\infty)$ it is $0$. Different
+smoothings give different limits.
 \end{example}
 
 % =====================================================================
@@ -308,7 +314,8 @@ every smooth $\psi$, and $\pair{T}{1}$ is defined for every $T\in
 Let $T\in\Epr(\Omega)$ and $L\cc\Omega$ a compact set containing a
 neighbourhood of $\supp T$.
 \begin{enumerate}
-  \item $T$ has finite order, and there are $C$ and $m$ with
+  \item $T$ has finite order, and, with $m$ the order of $T$, there is $C$
+        with
         \begin{equation}
           \label{support:eq:compact-estimate}
           \abs{\pair T\psi}\le C\sum_{\abs\alpha\le m}\sup_L
@@ -328,7 +335,7 @@ $\Lambda$ is its extension of \cref{support:def:compact}.
 1. Choose a cut-off $\chi$ equal to $1$ near $\supp T$ with
 $\supp\chi\subset L$ (possible by \cref{test-functions:prop:cutoff} applied
 in the interior of $L$, which contains a neighbourhood of the compact set
-$\supp T$). Let $C_0,m$ be the constants of $T$ on the compact set
+$\supp T$). Let $C_0,m$ be constants of $T$ on the compact set
 $\supp\chi$. For $\psi\in C^\infty(\Omega)$, $\chi\psi\in C^\infty_{\supp\chi}
 (\Omega)$, so $\abs{\pair T\psi}=\abs{\pair T{\chi\psi}}\le C_0\,
 p_m(\chi\psi)$, and by Leibniz's formula $p_m(\chi\psi)\le C_1\sum_{\abs
@@ -336,7 +343,10 @@ p_m(\chi\psi)$, and by Leibniz's formula $p_m(\chi\psi)\le C_1\sum_{\abs
 and $m$ only (the derivatives of $\chi\psi$ vanish outside $\supp\chi
 \subset L$). For test functions this estimate gives
 $\abs{\pair T\varphi}\le C\,p_m(\varphi)$ with the same $m$ for every
-compact set: $T$ has order at most $m$.
+compact set: $T$ has order at most $m$. So $T$ has finite order; if $m_0$
+is its order, the estimate of $T$ on $\supp\chi$ holds with $m_0$ (by the
+definition of order), and the same argument, run with $m_0$, gives
+\eqref{support:eq:compact-estimate} with $m=m_0$.
 
 2. Apply \eqref{support:eq:compact-estimate} to $\psi_j-\psi$; each
 $\sup_L\abs{\partial^\alpha(\psi_j-\psi)}$ tends to $0$.
@@ -351,6 +361,63 @@ contains a neighbourhood of $\supp T$), $\psi-\chi\psi$ vanishes on $V$,
 hence with all derivatives on $L$, so $\Lambda(\psi-\chi\psi)=0$ and
 $\Lambda\psi=\Lambda(\chi\psi)=\pair T{\chi\psi}=\pair T\psi$.
 \end{proof}
+
+\begin{lemma}[Extension by zero]
+\label{support:lem:extension-zero}
+Let $S\in\Epr(\Omega)$, let $\theta\in\Cc^\infty(\Omega)$ be equal to $1$ on
+a neighbourhood of $\supp S$, and for $\varphi\in\Cc^\infty(\R^n)$ put
+$\pair{S^0}\varphi=\pair S{(\theta\varphi)|_\Omega}$. Then:
+\begin{enumerate}
+  \item $S^0\in\Dpr(\R^n)$, and it does not depend on $\theta$;
+  \item $S^0|_\Omega=S$ and $\supp S^0=\supp S$; in particular
+        $S^0\in\Epr(\R^n)$;
+  \item $\partial^\alpha(S^0)=(\partial^\alpha S)^0$ for every $\alpha$, and
+        $aS^0=(a|_\Omega S)^0$ for every $a\in C^\infty(\R^n)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. Let $K=\supp\theta$, a compact subset of $\Omega$. For $\varphi\in
+\Cc^\infty(\R^n)$, $(\theta\varphi)|_\Omega$ is a test function on $\Omega$
+supported in $K$. If $C,m$ are constants of $S$ on $K$, Leibniz's formula
+gives $\abs{\pair{S^0}\varphi}\le C\,p_m(\theta\varphi)\le CC'p_m(\varphi)$,
+with $C'$ depending only on $\theta$ and $m$; this holds for every
+$\varphi$, so $S^0$ (which is clearly linear) is a distribution on $\R^n$.
+If $\theta_1,\theta_2$ are two admissible functions, $((\theta_1-\theta_2)
+\varphi)|_\Omega$ is a test function on $\Omega$ vanishing on a neighbourhood
+of $\supp S$, so $S$ gives it the value $0$ (part~4 of
+\cref{support:prop:properties}).
+
+2. For $\varphi\in\Cc^\infty(\Omega)$, extended by $0$ to $\R^n$,
+$(\theta\varphi)|_\Omega-\varphi=(\theta-1)\varphi$ vanishes on a
+neighbourhood of $\supp S$, so $\pair{S^0}\varphi=\pair S\varphi$: this is
+$S^0|_\Omega=S$. If $\varphi\in\Cc^\infty(\R^n\setminus\supp S)$, then
+$\varphi$ vanishes on the open set $\R^n\setminus\supp\varphi$, which
+contains $\supp S$, so $\pair{S^0}\varphi=0$; hence $\supp S^0\subset\supp
+S$. Conversely $S$ vanishes on $\Omega\setminus\supp S^0$, because $S^0$
+does and $S=S^0|_\Omega$; hence $\supp S\subset\supp S^0$.
+
+3. By Leibniz's formula, $\partial^\alpha(\theta\varphi)-\theta\,
+\partial^\alpha\varphi$ is a sum of terms each containing a derivative of
+$\theta$ of order $\ge1$, so it vanishes on the neighbourhood of $\supp S$
+where $\theta=1$. Hence
+\[
+  \pair{\partial^\alpha(S^0)}\varphi=(-1)^{\abs\alpha}\pair S{\theta\,
+  \partial^\alpha\varphi}=(-1)^{\abs\alpha}\pair S{\partial^\alpha(\theta
+  \varphi)}=\pair{\partial^\alpha S}{\theta\varphi}
+  =\pair{(\partial^\alpha S)^0}\varphi ,
+\]
+where $\theta$ is admissible for $\partial^\alpha S$ because
+$\supp\partial^\alpha S\subset\supp S$ (part~2 of
+\cref{support:prop:properties}). Likewise $\pair{aS^0}\varphi=\pair S
+{\theta a\varphi}=\pair{(a|_\Omega S)^0}\varphi$, as $\supp(aS)\subset\supp S$.
+\end{proof}
+
+We call $S^0$ the \emph{extension of $S$ by $0$}, and usually still write
+it $S$. For $T\in\Dpr(\Omega)$ and $\chi\in\Cc^\infty(\Omega)$, the product
+$\chi T$ has support in $\supp\chi$ (part~2 of
+\cref{support:prop:properties}), so it lies in $\Epr(\Omega)$ and extends by
+$0$ to an element of $\Epr(\R^n)$.
 
 \begin{keyidea}
 A compactly supported distribution only looks at what a function does
@@ -368,7 +435,7 @@ $\xi\mapsto\pair T{\e^{-\iu x\cdot\xi}}$ of \cref{ch:paley-wiener} possible.
 \begin{theorem}[Distributions supported at a point]
 \label{support:thm:point}
 Let $a\in\Omega$ and $T\in\Dpr(\Omega)$ with $\supp T\subset\{a\}$. Then
-$T$ has finite order $m$ (or $T=0$), and there are unique constants
+$T$ has finite order, and, if $m$ is its order, there are unique constants
 $c_\alpha$, $\abs\alpha\le m$, with
 \[
   T=\sum_{\abs\alpha\le m}c_\alpha\,\partial^\alpha\delta_a .
@@ -376,17 +443,16 @@ $c_\alpha$, $\abs\alpha\le m$, with
 \end{theorem}
 
 \begin{proof}
-Translating, we may assume $a=0$ (replace $T$ by $\tau_{-a}T$ on
-$\Omega-a$). By \cref{support:thm:compact}, $T$ has finite order $m$. Choose
-$r>0$ with $\cl{B(0,r)}\subset\Omega$, and let $C$ be the constant of the
-order-$m$ estimate of $T$ on $K=\cl{B(0,r)}$.
+By \cref{support:thm:compact}, $T$ has finite order; let $m$ be its
+order. Choose $r>0$ with $\cl{B(a,r)}\subset\Omega$, and let $C$ be the
+constant of the order-$m$ estimate of $T$ on $K=\cl{B(a,r)}$.
 
-\emph{Step 1: test functions that vanish to order $m$ at $0$.} Let $\varphi$
-be a test function with $\partial^\beta\varphi(0)=0$ for $\abs\beta\le m$.
+\emph{Step 1: test functions that vanish to order $m$ at $a$.} Let $\varphi$
+be a test function with $\partial^\beta\varphi(a)=0$ for $\abs\beta\le m$.
 We show $\pair T\varphi=0$. Fix $\chi\in\Cc^\infty(B(0,r))$ equal to $1$ on
-$B(0,\frac r2)$, and for $0<\eps\le1$ put $\chi_\eps(x)=\chi(x/\eps)$, which
-is supported in $B(0,\eps r)$. Since
-$(1-\chi_\eps)\varphi$ vanishes on $B(0,\eps r/2)$, a neighbourhood of
+$B(0,\frac r2)$, and for $0<\eps\le1$ put $\chi_\eps(x)=\chi((x-a)/\eps)$,
+which is supported in $B(a,\eps r)$. Since
+$(1-\chi_\eps)\varphi$ vanishes on $B(a,\eps r/2)$, a neighbourhood of
 $\supp T$, $\pair T\varphi=\pair T{\chi_\eps\varphi}$, and $\chi_\eps\varphi$
 is supported in $K$, so
 \[
@@ -395,21 +461,21 @@ is supported in $K$, so
 By Leibniz's formula, for $\abs\beta\le m$,
 \[
   \partial^\beta(\chi_\eps\varphi)(x)=\sum_{\gamma\le\beta}\binom\beta\gamma
-  \eps^{-\abs\gamma}(\partial^\gamma\chi)(x/\eps)\,
+  \eps^{-\abs\gamma}(\partial^\gamma\chi)((x-a)/\eps)\,
   \partial^{\beta-\gamma}\varphi(x),
 \]
-which vanishes for $\abs x\ge\eps r$. For $\abs x<\eps r$, the function
+which vanishes for $\abs{x-a}\ge\eps r$. For $\abs{x-a}<\eps r$, the function
 $\partial^{\beta-\gamma}\varphi$ has all derivatives of order
-$\le m-\abs{\beta-\gamma}$ equal to $0$ at $0$, so by the Taylor estimate
-(\cref{test-functions:cor:taylor-estimate}, with Taylor polynomial $0$ of
+$\le m-\abs{\beta-\gamma}$ equal to $0$ at $a$, so by the Taylor estimate
+(\cref{test-functions:cor:taylor-estimate} at $a$, with Taylor polynomial $0$ of
 order $k=m-\abs{\beta-\gamma}$ and remainder of order $k+1$),
 \[
   \abs{\partial^{\beta-\gamma}\varphi(x)}\le\sum_{\abs\mu=k+1}\frac{
-  \abs{x^\mu}}{\mu!}\sup\abs{\partial^\mu\partial^{\beta-\gamma}\varphi}
-  \le M\abs x^{m+1-\abs\beta+\abs\gamma},
+  \abs{(x-a)^\mu}}{\mu!}\sup\abs{\partial^\mu\partial^{\beta-\gamma}\varphi}
+  \le M\abs{x-a}^{m+1-\abs\beta+\abs\gamma},
 \]
-with $M$ depending on $\varphi$ and $m$ only (we used $\abs{x^\mu}\le
-\abs x^{\abs\mu}$). Hence, for $\abs x<\eps r$ and $\eps\le1$,
+with $M$ depending on $\varphi$ and $m$ only (we used $\abs{(x-a)^\mu}\le
+\abs{x-a}^{\abs\mu}$). Hence, for $\abs{x-a}<\eps r$ and $\eps\le1$,
 \[
   \abs{\partial^\beta(\chi_\eps\varphi)(x)}\le\sum_{\gamma\le\beta}
   \binom\beta\gamma\eps^{-\abs\gamma}\sup\abs{\partial^\gamma\chi}\,M
@@ -420,26 +486,26 @@ since $\abs\beta\le m$. So $p_m(\chi_\eps\varphi)\le M''\eps$, and letting
 $\eps\to0$ gives $\pair T\varphi=0$.
 
 \emph{Step 2: general test functions.} Fix $\theta\in\Cc^\infty(\Omega)$
-equal to $1$ on a neighbourhood of $0$. For a test function $\varphi$, the
+equal to $1$ on a neighbourhood of $a$. For a test function $\varphi$, the
 test function
 \[
-  \varphi-\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(0)}{\alpha!}
-  \,x^\alpha\theta
+  \varphi-\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(a)}{\alpha!}
+  \,(x-a)^\alpha\theta
 \]
-has all derivatives of order $\le m$ equal to $0$ at $0$: near $0$ it is
-$\varphi(x)-\sum_{\abs\alpha\le m}\partial^\alpha\varphi(0)x^\alpha/\alpha!$,
-and $\partial^\beta(x^\alpha)(0)=\alpha!$ if $\beta=\alpha$ and $0$
+has all derivatives of order $\le m$ equal to $0$ at $a$: near $a$ it is
+$\varphi(x)-\sum_{\abs\alpha\le m}\partial^\alpha\varphi(a)(x-a)^\alpha/\alpha!$,
+and $\partial^\beta((x-a)^\alpha)(a)=\alpha!$ if $\beta=\alpha$ and $0$
 otherwise. By Step~1,
 \[
-  \pair T\varphi=\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(0)}
-  {\alpha!}\pair T{x^\alpha\theta}
-  =\Bigl\langle\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha\delta,
+  \pair T\varphi=\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(a)}
+  {\alpha!}\pair T{(x-a)^\alpha\theta}
+  =\Bigl\langle\sum_{\abs\alpha\le m}c_\alpha\partial^\alpha\delta_a,
   \varphi\Bigr\rangle,\qquad c_\alpha=\frac{(-1)^{\abs\alpha}}{\alpha!}
-  \pair T{x^\alpha\theta} .
+  \pair T{(x-a)^\alpha\theta} .
 \]
-\emph{Uniqueness.} If $\sum c_\alpha\partial^\alpha\delta=0$, test against
-$x^\beta\theta$: $\pair{\partial^\alpha\delta}{x^\beta\theta}=
-(-1)^{\abs\alpha}\partial^\alpha(x^\beta)(0)=(-1)^{\abs\beta}\beta!$ if
+\emph{Uniqueness.} If $\sum c_\alpha\partial^\alpha\delta_a=0$, test against
+$(x-a)^\beta\theta$: $\pair{\partial^\alpha\delta_a}{(x-a)^\beta\theta}=
+(-1)^{\abs\alpha}\partial^\alpha((x-a)^\beta)(a)=(-1)^{\abs\beta}\beta!$ if
 $\alpha=\beta$, and $0$ otherwise; so $c_\beta=0$.
 \end{proof}
 
@@ -482,7 +548,7 @@ Other sources & Golse \S4.1; Hulin \S3.E, \S\S6.A--6.B; Warnick \S2.5
 \begin{exercise}
 \label{support:exr:supports}
 Find the support and the singular support of: $x_+$; $\ln\abs x$;
-$\sum_{k\ge1}\delta_{1/k}$ on $\R$; $\ind_{[0,1]}$; $\delta'$; $x\delta'$.
+$\sum_{k\ge1}2^{-k}\delta_{1/k}$ on $\R$; $\ind_{[0,1]}$; $\delta'$; $x\delta'$.
 \end{exercise}
 
 \begin{exercise}

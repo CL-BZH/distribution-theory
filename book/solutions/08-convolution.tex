@@ -62,11 +62,11 @@ with Jacobian determinant $\det\begin{pmatrix}t&s\\1-t&-s\end{pmatrix}
 \end{align*}
 So $(Y_a*Y_b)(x)=x^{a+b-1}/\Gamma(a+b)=Y_{a+b}(x)$ for $x>0$.
 
-\emph{As distributions.} On test functions supported in $(-\infty,R]$, the
-convolution in $\Dpr_+$ is $Y_a*(\chi_RY_b)$, which by
-Example~\ref*{book-convolution:ex:functions} is the function $Y_a*
-(\chi_RY_b)$; for $x\le R$ this equals $(Y_a*Y_b)(x)$, since only $y\in[0,x]$
-contributes and $\chi_R=1$ there. So $Y_a*Y_b=Y_{a+b}$ in $\Dpr_+$.
+\emph{As distributions.} By
+Proposition~\ref*{book-convolution:prop:half-line-functions}, the
+convolution of $Y_a$ and $Y_b$ in $\Dpr_+$ is the function
+$x\mapsto\int_0^xY_a(x-y)Y_b(y)\dd y$ for $x>0$ and $0$ for $x<0$, which is
+$Y_{a+b}$ by the computation above. So $Y_a*Y_b=Y_{a+b}$ in $\Dpr_+$.
 
 % ---------------------------------------------------------------------
 \solution{convolution:exr:regularise}

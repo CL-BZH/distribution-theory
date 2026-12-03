@@ -115,8 +115,7 @@ $y^{(m-1)}(0)=1$. For $m=1$, $y=\e^{\lambda_1x}$. Let $m\ge2$, put
 $Q(D)=(D-\lambda_1)\cdots(D-\lambda_{m-1})$, and assume
 $E_{\lambda_1}*\dots*E_{\lambda_{m-1}}=\Heav z$ with $z$ smooth, $Q(D)z=0$,
 $z^{(k)}(0)=0$ for $k\le m-3$ and $z^{(m-2)}(0)=1$. By
-\cref{convolution:ex:functions} (after truncation, as in
-\cref{convolution:exr:beta}), $E=\Heav z*\Heav\e^{\lambda_mx}$ vanishes for
+\cref{convolution:prop:half-line-functions}, $E=\Heav z*\Heav\e^{\lambda_mx}$ vanishes for
 $x<0$ and, for $x\ge0$,
 \[
   E(x)=\int_0^xz(s)\e^{\lambda_m(x-s)}\dd s=y(x),\qquad
@@ -151,7 +150,7 @@ $\frac12\abs x$ is a fundamental solution ($\abs x''=2\delta$,
 compute $\Delta$ of a regularised version of the candidate and pass to the
 limit.
 
-\begin{lemma}[Two radial integrals]
+\begin{lemma}[A radial integral]
 \label{fundamental-solutions:lem:integrals}
 For $n\ge1$, $\displaystyle\int_{\R^n}(1+\abs y^2)^{-(n+2)/2}\dd y=
 \frac{\omega_{n-1}}n$.
@@ -219,9 +218,10 @@ $\Delta u_\eps=2/s-2\abs x^2/s^2=2\eps^2/s^2$. With
 $g(y)=\frac1\pi(1+\abs y^2)^{-2}$, which has integral $1$ by
 \cref{fundamental-solutions:lem:integrals} ($n=2$, $\omega_1=2\pi$:
 $\int(1+\abs y^2)^{-2}=\pi$), we get $2\eps^2s^{-2}=2\pi g_\eps$, so
-$\Delta u_\eps\to2\pi\delta$. For $\abs x\le R$ and $\eps\le1$,
-$\ln\abs x\le u_\eps\le\frac12\ln(R^2+1)$, so $\abs{u_\eps}\le\abs{\ln\abs x}
-+\frac12\ln(R^2+1)$, locally integrable (\cref{distributions:exr:log}); and
+$\Delta u_\eps\to2\pi\delta$. For $\eps\le1$ and $x\ne0$,
+$\ln\abs x\le u_\eps\le\frac12\ln(\abs x^2+1)$, so $\abs{u_\eps}\le
+\abs{\ln\abs x}+\frac12\ln(1+\abs x^2)$, a locally integrable function
+independent of $\eps$ (\cref{distributions:exr:log}); and
 $u_\eps\to\ln\abs x$ for $x\ne0$. As before, $\Delta\ln\abs x=2\pi\delta$.
 
 For $n=3$, $\omega_2=4\pi$ (\cref{integration:prop:sphere}) and
@@ -246,7 +246,7 @@ solves $\Delta u=f$ in $\Dpr(\R^n)$.
 \end{corollary}
 
 \begin{proof}
-By \cref{convolution:ex:functions} $E_n*T_f$ is the locally integrable
+By \cref{convolution:prop:functions} $E_n*T_f$ is the locally integrable
 function $E_n*f$, and by \cref{fundamental-solutions:prop:solve} it solves
 $\Delta u=f$.
 \end{proof}
@@ -470,7 +470,9 @@ then $P(\partial)$ is hypoelliptic.
 Let $u\in\Dpr(\Omega)$ and $x_0\in\Omega\setminus\singsupp P(\partial)u$:
 $P(\partial)u$ is smooth on a ball $V=B(x_0,2r)\subset\Omega$. Let
 $\chi\in\Cc^\infty(V)$ be equal to $1$ on $B(x_0,r)$; then $\chi u\in
-\Epr(\R^n)$ (extended by $0$). By Leibniz's rule,
+\Epr(\R^n)$ (extended by $0$, \cref{support:lem:extension-zero}; by part~3
+of that lemma, derivatives of the extension are the extensions of the
+derivatives, so we may compute on $\Omega$). By Leibniz's rule,
 $P(\partial)(\chi u)=\chi P(\partial)u+w$, where $w$ is a sum of terms
 $(\partial^\beta\chi)\,\partial^\gamma u$ with $\abs\beta\ge1$, which vanish
 on $B(x_0,r)$. So $g=P(\partial)(\chi u)$ is in $\Epr(\R^n)$ and smooth on
@@ -479,6 +481,59 @@ $B(x_0,r)$: $\singsupp g\cap B(x_0,r)=\emptyset$. By
 \cref{fundamental-solutions:thm:singsupp}, $\singsupp(\chi u)\subset
 \{0\}+\singsupp g$, which does not meet $B(x_0,r)$. Since $u=\chi u$ on
 $B(x_0,r)$, $u$ is smooth near $x_0$.
+\end{proof}
+
+\begin{lemma}[The heat kernel off the origin]
+\label{fundamental-solutions:lem:heat-smooth}
+The function $E(t,x)=\Heav(t)G_t(x)$ (equal to $0$ for $t\le0$) is
+$C^\infty$ on $\R^{1+n}\setminus\{(0,0)\}$.
+\end{lemma}
+
+\begin{proof}
+On $\{t>0\}$ and on $\{t<0\}$, $E$ is smooth. It remains to treat a
+neighbourhood of a point $(0,x_0)$ with $x_0\ne0$. Put $c=\abs{x_0}/2$ and
+$W=\R\times B(x_0,c)$, on which $\abs x\ge c$.
+
+\emph{Form of the derivatives for $t>0$.} We show by induction on
+$j+\abs\beta$ that
+\[
+  \partial_t^j\partial_x^\beta G_t(x)=t^{-a}Q(t,x)\,\e^{-\abs x^2/(4t)},
+  \qquad a=\frac n2+2j+\abs\beta,
+\]
+where $Q=Q_{j,\beta}$ is a polynomial in $(t,x)$. For $j=\abs\beta=0$, $Q=(4\pi)^{-n/2}$. If the form
+holds with $a,Q$, then
+\begin{align*}
+  \partial_{x_k}\bigl(t^{-a}Q\,\e^{-\abs x^2/(4t)}\bigr)
+  &=t^{-a-1}\Bigl(t\,\partial_{x_k}Q-\frac{x_k}2Q\Bigr)\e^{-\abs x^2/(4t)},\\
+  \partial_t\bigl(t^{-a}Q\,\e^{-\abs x^2/(4t)}\bigr)
+  &=t^{-a-2}\Bigl(-at\,Q+t^2\partial_tQ+\frac{\abs x^2}4Q\Bigr)
+  \e^{-\abs x^2/(4t)},
+\end{align*}
+which are of the same form with $a$ increased by $1$ and by $2$
+respectively. (For odd $n$, $a$ is not an integer; this does not matter.)
+
+\emph{Uniform decay.} Let $M=\sup\abs{Q_{j,\beta}}$ over $[0,1]\times
+\cl{B(x_0,c)}$. For $(t,x)\in W$ with $0<t\le1$, and every $b\ge0$,
+\[
+  \abs{t^{-b}\,\partial_t^j\partial_x^\beta G_t(x)}\le M\,t^{-a-b}\,
+  \e^{-c^2/(4t)}=M s^{a+b}\e^{-c^2s/4}\qquad(s=1/t),
+\]
+which tends to $0$ as $t\to0^+$, uniformly in $x$ (an exponential beats a
+power).
+
+\emph{Induction.} For each $(j,\beta)$ let $D_{j,\beta}$ be the function on
+$W$ equal to $\partial_t^j\partial_x^\beta G_t(x)$ for $t>0$ and to $0$ for
+$t\le0$. By the decay with $b=0$, $D_{j,\beta}$ is continuous on $W$. We
+show that its first partial derivatives exist on $W$, with
+$\partial_{x_k}D_{j,\beta}=D_{j,\beta+e_k}$ and $\partial_tD_{j,\beta}=
+D_{j+1,\beta}$. At points with $t\ne0$ this is clear. At a point $(0,x)$:
+$D_{j,\beta}(0,\cdot)=0$, so $\partial_{x_k}D_{j,\beta}(0,x)=0$; and the
+difference quotient $(D_{j,\beta}(h,x)-D_{j,\beta}(0,x))/h$ is $0$ for
+$h<0$ and $h^{-1}\partial_t^j\partial_x^\beta G_h(x)$ for $0<h\le1$, which
+tends to $0$ by the decay with $b=1$; so $\partial_tD_{j,\beta}(0,x)=0$.
+Since $E=D_{0,0}$ on $W$, all partial derivatives of $E$ of all orders exist
+on $W$ and are continuous (they are the $D_{j,\beta}$); hence $E\in
+C^\infty(W)$.
 \end{proof}
 
 \begin{corollary}[Weyl's lemma, and two more]
@@ -497,10 +552,8 @@ hypoelliptic. In particular:
 The fundamental solutions found above are smooth away from the origin:
 $\ln\abs x$, $\abs x^{2-n}$, $\frac1{\pi z}$ obviously; $\Heav(t)G_t(x)$
 because for $(t,x)\ne(0,0)$ either $t>0$ (where it is smooth), or $t<0$
-(where it is $0$), or $t=0$ and $x\ne0$, near which all its derivatives
-tend to $0$ as $t\to0^+$ (each is a polynomial in $1/t$, $x$ times
-$\e^{-\abs x^2/(4t)}$, and $\abs x$ stays away from $0$), so that it is
-smooth across $t=0$ by the argument of \cref{test-functions:prop:h}. Their
+(where it is $0$), or $t=0$ and $x\ne0$
+(\cref{fundamental-solutions:lem:heat-smooth}). Their
 singular support is $\{0\}$ (it is not empty, since $P(\partial)E=\delta$
 is not smooth at $0$). Apply \cref{fundamental-solutions:thm:hypoelliptic}.
 For~1 and~2: $\singsupp u=\singsupp0=\emptyset$, so $u$ is a smooth

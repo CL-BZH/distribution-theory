@@ -236,6 +236,31 @@ and the following theorem, are quoted: see Hulin, Chapter~11
 surfaces}). For balls and half-spaces everything can be checked directly;
 for graphs it is \cref{jump-green:thm:divergence-graph}.
 
+\emph{The exterior.} Let $\Omega$ be bounded with $C^1$ boundary and
+$\Omega'=\R^n\setminus\cl\Omega$. In a neighbourhood $W$ as above (after
+the rotation), a point $x\in W$ with $x_n<h(x')$ has a neighbourhood in $W$
+on which $x_n<h(x')$ ($h$ is continuous), which does not meet $\Omega$, so
+$x\notin\cl\Omega$; a point with $x_n=h(x')$ is the limit of the points
+$(x',x_n+t)$, $t\to0^+$, which lie in $\Omega\cap W$ for small $t$, so it is
+in $\cl\Omega$ but not in $\Omega$; points with $x_n>h(x')$ lie in $\Omega$.
+Hence
+\[
+  \Omega'\cap W=\{x\in W:x_n<h(x')\},\qquad
+  \partial\Omega'\cap W=\partial\Omega\cap W=\{x\in W:x_n=h(x')\}.
+\]
+After the further rotation that changes the signs of $x_1$ and $x_n$, this is
+the local condition above, so $\Omega'$ satisfies it at every point of its
+boundary $\partial\Omega'=\partial\Omega$ (we use it in this sense, $\Omega'$
+being unbounded); its surface measure is that of $\partial\Omega$, and its
+outward unit normal is $-\nu$.
+
+\emph{The boundary is a null set.} $\partial\Omega$ is compact (closed and
+bounded), so it is covered by finitely many such $W$. In each, $\partial\Omega
+\cap W$ is contained in the image under a rotation of the graph
+$\{x_n=h(x')\}$, which has measure zero (proof of
+\cref{jump-green:thm:graph}); rotations preserve measure. Hence
+$\partial\Omega$ has measure zero.
+
 \begin{theorem}[Divergence theorem, quoted]
 \label{jump-green:thm:divergence}
 Let $U\subset\R^n$ be an open set with $C^1$ boundary (bounded, or the
@@ -259,8 +284,10 @@ direction of $\nu$). Then $\partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\sigma$.
 \end{corollary}
 
 \begin{proof}
-As in \cref{jump-green:thm:graph}: the outward normal of $\Omega'$ is $-\nu$,
-so $-\int f\partial_j\varphi=\int\{\partial_jf\}\varphi-\int_{\partial
+As in \cref{jump-green:thm:graph}: $\partial\Omega$ has measure zero, so
+$\int f\partial_j\varphi$ splits into integrals over $\Omega$ and $\Omega'$,
+to which \cref{jump-green:thm:divergence} applies; the outward normal of
+$\Omega'$ is $-\nu$, so $-\int f\partial_j\varphi=\int\{\partial_jf\}\varphi-\int_{\partial
 \Omega}f_{\mathrm{in}}\varphi\nu_j\dd\sigma+\int_{\partial\Omega}
 f_{\mathrm{out}}\varphi\nu_j\dd\sigma$.
 \end{proof}
@@ -370,7 +397,7 @@ inside), and Green's formula gives
 $T_f$ has compact support, so $T_f=E*\Delta T_f$
 (\cref{fundamental-solutions:prop:solve}). For $x\in\Omega$:
 $(E*\ind_\Omega\Delta u)(x)=\int_\Omega E(x-y)\Delta u(y)\dd y$
-(\cref{convolution:ex:functions}; this function is continuous on $\R^n$,
+(\cref{convolution:prop:functions}; this function is continuous on $\R^n$,
 by dominated convergence, as $E$ is locally integrable and $\Delta u$
 bounded); by \cref{jump-green:lem:layer-potential},
 $(E*(\partial_\nu u)\sigma)(x)=\int_{\partial\Omega}E(x-y)\partial_\nu u(y)
@@ -409,7 +436,7 @@ test functions $\varphi$ on $\R^2$.
 
 \begin{theorem}[Rankine--Hugoniot]
 \label{jump-green:thm:rankine-hugoniot}
-Let $s\in C^1(\R)$ and let $u$ be a function on $\R^2$ minus the curve
+Let $F\in C^1(\R)$ and $s\in C^1(\R)$, and let $u$ be a real-valued function on $\R^2$ minus the curve
 $\Gamma=\{x=s(t)\}$ whose restrictions $u_-$ (on $x<s(t)$) and $u_+$ (on
 $x>s(t)$) are $C^1$ up to $\Gamma$. Then $u$ is a weak solution of
 \eqref{jump-green:eq:conservation} if and only if $u_\pm$ are classical
@@ -433,10 +460,15 @@ The first term is a locally integrable function and the second a
 distribution supported on $\Gamma$, which has measure zero. If the sum is
 $0$, the function vanishes a.e.\ off $\Gamma$ (test with $\varphi$ supported
 off $\Gamma$), hence everywhere off $\Gamma$ by continuity; then the layer
-vanishes, which forces its density $[u]\nu_t+[F(u)]\nu_x$ to vanish at every
-point of $\Gamma$ (a continuous density with $\int_\Gamma g\varphi\dd\sigma=0$
-for all $\varphi$ is zero, as one sees in the coordinates $t$ by
-\cref{why-distributions:cor:determined}). Multiplying by
+vanishes, which forces its density $g=[u]\nu_t+[F(u)]\nu_x$ to vanish at
+every point of $\Gamma$. Indeed, in the coordinate $t$ the layer is
+$\varphi\mapsto\int_\R G(t)\varphi(t,s(t))\dd t$ with the continuous function
+$G(t)=g(t,s(t))\sqrt{1+s'(t)^2}$. Every $\chi\in\Cc^\infty(\R)$ is of the form
+$t\mapsto\varphi(t,s(t))$: take $\varphi(t,x)=\chi(t)\eta(x)$ with $\eta$ a
+test function equal to $1$ on a neighbourhood of the compact set
+$s(\supp\chi)$. So $\int G\chi=0$ for every $\chi\in\Cc^\infty(\R)$, hence
+$G=0$ a.e.\ (\cref{test-functions:lem:dubois}), and everywhere since $G$ is
+continuous. Multiplying by
 $\sqrt{1+s'^2}$, $-s'[u]+[F(u)]=0$. The converse is the same computation
 read backwards.
 \end{proof}
@@ -491,14 +523,20 @@ surface measure on the hyperplane $\{x_n=0\}$.
 
 \begin{exercise}
 \label{jump-green:exr:one-dimension}
-For $n=1$, $\Sigma=\{0\}$ and $\nu=1$, show that $g\sigma=g\delta$ and
-$D_g=g\delta'$ for a constant $g$, and that Green's formula
-(\cref{jump-green:thm:green}) is \cref{derivatives:cor:jump-second}.
+The case $n=1$ lies outside the framework of this chapter (there is no
+graph over $\R^0$), and one \emph{defines} the layers directly: for
+$\Sigma=\{0\}$, $\nu=1$ and a constant $g$, $\sigma$ is the counting measure
+on $\Sigma$, so $\pair{g\sigma}\varphi=g\varphi(0)$, and
+$\pair{D_g}\varphi=-g\varphi'(0)$ (the formula of
+\cref{jump-green:def:layers}). Show that $g\sigma=g\delta$ and
+$D_g=g\delta'$, and that Green's formula (\cref{jump-green:thm:green}), read
+with these definitions, is \cref{derivatives:cor:jump-second}.
 \end{exercise}
 
 \begin{exercise}
 \label{jump-green:exr:disc}
-Let $\Omega$ be the half-plane $\{x_2>h(x_1)\}$ with $h(x_1)=x_1^2$. Write
+Let $\Omega$ be the region $\{x_2>h(x_1)\}$ above the parabola
+$h(x_1)=x_1^2$. Write
 $\nabla\ind_\Omega$ explicitly as a distribution: give the formula for
 $\pair{\partial_j\ind_\Omega}\varphi$ as an integral over $x_1\in\R$.
 \end{exercise}

@@ -123,7 +123,10 @@ C^\infty$ with $\partial^\alpha\psi(x)=\int\partial_x^\alpha\varphi(x,y)
 $F(y)=\pair T{\varphi(\cdot,y)}$ is smooth, and it vanishes for
 $y\notin M$; so $F\in\Cc^\infty(V)$.
 
-Extend $\varphi$ by $0$ to $\Omega\times\R^p$. For $N\ge1$ let $\mathcal Q_N$
+Extend $\varphi$ by $0$ to $\R^n\times\R^p$ (a smooth function with compact
+support) and $F$ by $0$ to $\R^p$; this is consistent, since
+$\varphi(\cdot,y)=0$ for $y\notin M$, and the extended $F$ is still
+$y\mapsto\pair T{\varphi(\cdot,y)}$. For $N\ge1$ let $\mathcal Q_N$
 be the cubes $c=\prod_{k}[i_k/N,(i_k+1)/N)$, $i_k\in\Z$, of side $1/N$ that
 meet $M$ (finitely many), with lower corners $y_c$, and put
 \[
@@ -166,16 +169,32 @@ $\sum_k\varphi_{1,k}\otimes\varphi_{2,k}$ with $\varphi_{i,k}\in
 \end{lemma}
 
 \begin{proof}
-Let $L=\supp\varphi$ and $d>0$ its distance to the complement of
-$\Omega_1\times\Omega_2$ (\cref{test-functions:lem:distance}); extend
-$\varphi$ by $0$. Let $\rho^{(1)}_\eps$, $\rho^{(2)}_\eps$ be the standard
+Let $L=\supp\varphi$, let $d_0>0$ be its distance to the complement of
+$\Omega_1\times\Omega_2$ (\cref{test-functions:lem:distance}; $d_0=+\infty$
+when $\Omega_1\times\Omega_2=\R^{n_1+n_2}$), and $d=\min(d_0,1)$, so that the
+set $L_{d/2}$ of points within distance $d/2$ of $L$ is a compact subset of
+$\Omega_1\times\Omega_2$. Extend $\varphi$ by $0$. Let $\rho^{(1)}_\eps$, $\rho^{(2)}_\eps$ be the standard
 mollifiers of $\R^{n_1}$ and $\R^{n_2}$, and
 $\sigma_\eps=\rho^{(1)}_\eps\otimes\rho^{(2)}_\eps$. It is $\ge0$, has
 integral $1$ (Fubini) and vanishes outside the ball of radius $\eps\sqrt2$.
-The proof of \cref{test-functions:thm:mollify} (part~3) used only these
-properties of $\rho_\eps$, so $\varphi*\sigma_\eps\to\varphi$ in
-$\Dsp(\Omega_1\times\Omega_2)$ as $\eps\to0$ (supports within distance
-$\eps\sqrt2$ of $L$, inside $\Omega_1\times\Omega_2$ for $\eps\sqrt2<d/2$).
+We check that $\varphi*\sigma_\eps\to\varphi$ in
+$\Dsp(\Omega_1\times\Omega_2)$ as $\eps\to0$. By
+\cref{test-functions:prop:conv-smooth} (with $f=\sigma_\eps$) and
+\eqref{test-functions:eq:commutative}, $\varphi*\sigma_\eps$ is smooth, with
+$\partial^\alpha(\varphi*\sigma_\eps)=(\partial^\alpha\varphi)*\sigma_\eps$,
+and it vanishes outside the set of points within distance $\eps\sqrt2$ of
+$L$, which lies in $L_{d/2}$ when $\eps\sqrt2<d/2$. As $\sigma_\eps$ has
+integral $1$, for every $z$,
+\[
+  \partial^\alpha(\varphi*\sigma_\eps)(z)-\partial^\alpha\varphi(z)
+  =\int\bigl(\partial^\alpha\varphi(z-w)-\partial^\alpha\varphi(z)\bigr)
+  \sigma_\eps(w)\dd w ,
+\]
+and, $\sigma_\eps$ being $\ge0$ and vanishing for $\abs w>\eps\sqrt2$, the
+modulus is at most $\omega_\alpha(\eps\sqrt2)$, where $\omega_\alpha$ is a
+modulus of uniform continuity of $\partial^\alpha\varphi$ (continuous with
+compact support). So all derivatives converge uniformly, with supports in
+the fixed compact $L_{d/2}$.
 
 Fix such an $\eps$. Then
 \[
@@ -198,7 +217,7 @@ and $\Omega_2$ (only cubes near $L$ occur, and $\rho^{(i)}_\eps(\cdot-s_c)$ is
 supported within $\eps$ of $s_c$). Choosing $\eps_k\to0$ and then $N_k$ large
 for each $k$ gives a sequence of finite sums of tensor products converging
 to $\varphi$ in $\Dsp(\Omega_1\times\Omega_2)$, all supported in the
-compact set of points within distance $d/2$ of $L$.
+compact set $L_{d/2}$.
 \end{proof}
 
 \begin{theorem}[Tensor product of distributions]
@@ -391,7 +410,9 @@ then $\pair{u_j}\psi=\pair{T*\rho_{1/j}}{\chi_j\psi}=\pair{T*\rho_{1/j}}\psi
 % =====================================================================
 
 For a compactly supported $T$, the reflected distribution $\check T$ has
-compact support too, and $\check T*\varphi\in\Cc^\infty(\R^n)$ for every test
+compact support too: $\supp\check T=-\supp T$, since $\pair{\check T}\varphi
+=\pair T{\check\varphi}$ and $\check\varphi$ is supported in an open set $U$
+exactly when $\varphi$ is supported in $-U$. Moreover $\check T*\varphi\in\Cc^\infty(\R^n)$ for every test
 function $\varphi$, with $(\check T*\varphi)(x)=\pair{T_y}{\varphi(x+y)}$.
 
 \begin{lemma}[Estimate for $\check T*\varphi$]
@@ -404,9 +425,11 @@ $c_{k,m}$ depending only on $k$, $m$ and $n$.
 \end{lemma}
 
 \begin{proof}
-If $(\check T*\varphi)(x)\ne0$ then $\varphi(x+\cdot)$ does not vanish on a
-neighbourhood of $\supp T$, so $x+y\in K$ for some $y\in L$, and $x\in
-K-L$. By part~1 of \cref{convolution:thm:test} (applied to $\check T$),
+By the converse part of \cref{support:thm:compact}, $\supp T\subset L$.
+If $x\notin K-L$, that is $(x+L)\cap K=\emptyset$, then the test function
+$\varphi(x+\cdot)$ vanishes on the open set $\{y:x+y\notin K\}$, which
+contains $L\supset\supp T$, so $(\check T*\varphi)(x)=\pair{T_y}{\varphi(x+y)}
+=0$ (part~4 of \cref{support:prop:properties}). By part~1 of \cref{convolution:thm:test} (applied to $\check T$),
 $\partial^\alpha(\check T*\varphi)(x)=\pair{T_y}{(\partial^\alpha\varphi)
 (x+y)}$, whose absolute value is at most $C\sum_{\abs\beta\le m}\sup
 \abs{\partial^{\alpha+\beta}\varphi}$. Summing over $\abs\alpha\le k$ gives
@@ -515,16 +538,39 @@ $1*(\delta'*\Heav)=1*\Heav'=1*\delta=1$
 both have non-compact supports.
 \end{pitfall}
 
-\begin{example}[Convolution of functions]
-\label{convolution:ex:functions}
+\begin{proposition}[Convolution of functions]
+\label{convolution:prop:functions}
 If $f\in\Lloc(\R^n)$ and $g\in\Lloc(\R^n)$ vanishes a.e.\ outside a compact
-set, then $T_f*T_g=T_{f*g}$, where $(f*g)(x)=\int f(x-y)g(y)\dd y$ is
-defined for a.e.\ $x$ and locally integrable. (On a bounded set of $x$ only
-$f$ restricted to a bounded set matters, and Young's inequality with $p=1$
-applies; then $\pair{T_f*T_g}\varphi=\iint f(x)g(y)\varphi(x+y)\dd x\dd y$
-by \cref{convolution:prop:tensor-properties}, which is $\int(f*g)\varphi$ by
-Fubini.)
-\end{example}
+set $L$, then $T_f*T_g=T_{f*g}$, where $(f*g)(x)=\int f(x-y)g(y)\dd y$ is
+defined for a.e.\ $x$ and is locally integrable.
+\end{proposition}
+
+\begin{proof}
+\emph{The function.} Let $r>0$ and $M=\cl{B(0,r)}-L$, a compact set. For
+$\abs x<r$ and $y\in L$, $x-y\in M$, so on $B(0,r)$ the integral
+$\int f(x-y)g(y)\dd y$ only involves $f_M=f\ind_M\in L^1$. By Young's
+inequality with $p=1$ (\cref{test-functions:prop:young}), $f_M*g$ is defined
+a.e.\ and integrable; it agrees with $f*g$ on $B(0,r)$. As $r$ is arbitrary,
+$f*g$ is defined a.e.\ and locally integrable.
+
+\emph{The pairing.} $T_g$ has compact support, and for a test function
+$\varphi$, $(\check T_g*\varphi)(x)=\int g(y)\varphi(x+y)\dd y$. By
+\cref{convolution:def:two},
+\[
+  \pair{T_f*T_g}\varphi=\int f(x)\Bigl(\int g(y)\varphi(x+y)\dd y\Bigr)\dd x .
+\]
+The function $(x,y)\mapsto f(x)g(y)\varphi(x+y)$ vanishes unless $y\in L$ and
+$x\in\supp\varphi-L$, a compact set; it is therefore integrable on
+$\R^n\times\R^n$, bounded by $\sup\abs\varphi\,\abs{f\ind_{\supp\varphi-L}(x)}
+\,\abs{g(y)}$. By Fubini (\cref{integration:thm:fubini}) we may integrate in
+$x$ first; the translation $x=z-y$ (\cref{integration:thm:change}) and Fubini
+again give
+\[
+  \pair{T_f*T_g}\varphi=\int g(y)\int f(z-y)\varphi(z)\dd z\dd y
+  =\int\varphi(z)\Bigl(\int f(z-y)g(y)\dd y\Bigr)\dd z=\int(f*g)\varphi .
+  \qedhere
+\]
+\end{proof}
 
 % =====================================================================
 \section{Convolution on the half-line}
@@ -539,53 +585,106 @@ $\Dpr_+$ denote the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
 
 \begin{proposition}[The algebra $\Dpr_+$]
 \label{convolution:prop:half-line}
-Let $S,T\in\Dpr_+$. For $R>0$ let $\chi_R\in\Cc^\infty(\R)$ be equal to $1$ on
-$[-1,R+1]$. For a test function $\varphi$ with $\supp\varphi\subset
-(-\infty,R]$, the number $\pair{S*(\chi_RT)}\varphi$ does not depend on
-$\chi_R$ nor on $R$, and $\pair{S*T}\varphi=\pair{S*(\chi_RT)}\varphi$
-defines a distribution $S*T\in\Dpr_+$. This convolution is commutative and
-associative on $\Dpr_+$, $\delta$ is a unit, $(S*T)'=S'*T=S*T'$, and it
-agrees with \cref{convolution:def:two} when $T$ has compact support.
+Let $S,T\in\Dpr_+$. For $R>0$ call \emph{admissible cut-off for $R$} any
+$\chi\in\Cc^\infty(\R)$ equal to $1$ on a neighbourhood of $[0,R]$. For a
+test function $\varphi$ with $\supp\varphi\subset(-\infty,R]$, the number
+$\pair{S*(\chi T)}\varphi$ does not depend on the admissible cut-off $\chi$
+nor on $R$, and $\pair{S*T}\varphi=\pair{S*(\chi T)}\varphi$ defines a
+distribution $S*T\in\Dpr_+$. This convolution is commutative and associative
+on $\Dpr_+$, $\delta$ is a unit, $(S*T)'=S'*T=S*T'$, and it agrees with
+\cref{convolution:def:two} when $T$ has compact support.
 \end{proposition}
 
 \begin{proof}
-\emph{Independence.} Let $\chi,\chi'$ be two such cut-offs (for $R$ and
-$R'\ge R$). Then $(\chi-\chi')T$ is supported in $[R+1,\infty)$ (both equal
-$1$ on $[-1,R+1]$ and $T$ vanishes on $(-\infty,0)$), so by part~5 of
-\cref{convolution:thm:rules}, $S*((\chi-\chi')T)$ is supported in
-$[0,\infty)+[R+1,\infty)=[R+1,\infty)$, which does not meet
-$(-\infty,R]\supset\supp\varphi$.
+\emph{Independence.} Let $\chi,\chi'$ be admissible cut-offs for $R$ and
+$R'\ge R$. They are both equal to $1$ on an interval $(-\eta,R+\eta)$,
+$\eta>0$, and $T$ vanishes on $(-\infty,0)$, so $(\chi-\chi')T$ is supported
+in $[R+\eta,\infty)$. By part~5 of \cref{convolution:thm:rules} ($(\chi-\chi')
+T$ has compact support), $S*((\chi-\chi')T)$ is supported in $[0,\infty)+
+[R+\eta,\infty)=[R+\eta,\infty)$, which does not meet $(-\infty,R]\supset
+\supp\varphi$.
 
 \emph{Distribution.} On test functions supported in a compact
-$K\subset(-\infty,R]$, $S*T$ coincides with the distribution $S*(\chi_RT)$,
+$K\subset(-\infty,R]$, $S*T$ coincides with the distribution $S*(\chi T)$,
 so it satisfies an estimate on $K$; linearity is clear. Its support lies in
 $[0,\infty)$ by part~5 of \cref{convolution:thm:rules}.
 
-\emph{Commutativity.} For $\varphi$ supported in $(-\infty,R]$,
-$\pair{S*T}\varphi=\pair{(\chi_RS)*(\chi_RT)}\varphi$: replacing $S$ by
-$\chi_RS$ changes $S*(\chi_RT)$ by $((1-\chi_R)S)*(\chi_RT)$, supported in
-$[R+1,\infty)$. The right side is symmetric by part~2 of
-\cref{convolution:thm:rules}.
+\emph{Truncating both factors.} Let $U,V\in\Dpr_+$, $\varphi$ supported in
+$(-\infty,R]$ and $\chi$ admissible for $R$. Then
+\begin{equation}
+  \label{convolution:eq:truncate-both}
+  \pair{U*V}\varphi=\pair{(\chi U)*(\chi V)}\varphi .
+\end{equation}
+Indeed $\pair{U*V}\varphi=\pair{U*(\chi V)}\varphi$, and $U*(\chi V)-(\chi U)*
+(\chi V)=((1-\chi)U)*(\chi V)$ is supported in $[R+\eta,\infty)+[0,\infty)$
+for some $\eta>0$ (as $\chi=1$ on a neighbourhood of $[0,R]$, hence on
+$[0,R+\eta)$), by part~5 of \cref{convolution:thm:rules} (the factor $\chi V$
+has compact support).
 
-\emph{Associativity, unit, derivatives.} Let $\varphi$ be supported in
-$(-\infty,R]$ and $U\in\Dpr_+$. Replacing any factor $V\in\Dpr_+$ by
-$\chi_RV$ changes a convolution by a convolution with $(1-\chi_R)V$, which
-is supported in $[R+1,\infty)$, and by part~5 of \cref{convolution:thm:rules}
-(applied after the same truncation of the other factors) the change is
-supported in $[R+1,\infty)$, so it does not affect the value at $\varphi$.
-Hence $\pair{(S*T)*U}\varphi$ and $\pair{S*(T*U)}\varphi$ equal the same
-expressions with $S,T,U$ replaced by $\chi_RS,\chi_RT,\chi_RU$, which are
-compactly supported; they are equal by part~6 of
-\cref{convolution:thm:rules}. The unit and the derivative rules follow in
-the same way from parts~3 and~4. Agreement with
-\cref{convolution:def:two} is the independence statement with $\chi_R=1$
-near $\supp T$.
+\emph{Commutativity.} The right side of \eqref{convolution:eq:truncate-both}
+is symmetric in $U,V$ by part~2 of \cref{convolution:thm:rules}.
+
+\emph{Associativity.} Let $\varphi$ be supported in $(-\infty,R]$, $\chi$
+admissible for $R+1$, and $S,T,U\in\Dpr_+$. The distribution $D=\chi\,(S*T)-
+(\chi S)*(\chi T)$ vanishes on $(-\infty,R+1)$: for $\psi$ supported in
+$(-\infty,R+1)$ (hence, being compact, in some $(-\infty,R']$ with $R'<R+1$,
+for which $\chi$ is admissible), \eqref{convolution:eq:truncate-both} with
+$\chi\psi$ gives
+$\pair{\chi(S*T)}\psi=\pair{S*T}{\chi\psi}=\pair{(\chi S)*(\chi T)}{\chi\psi}$,
+and $\pair{(\chi S)*(\chi T)}{(1-\chi)\psi}=0$ because $(1-\chi)\psi$ is
+supported in $(-\infty,0)$, where $(\chi S)*(\chi T)$ vanishes. By
+\eqref{convolution:eq:truncate-both},
+\[
+  \pair{(S*T)*U}\varphi=\pair{(\chi(S*T))*(\chi U)}\varphi
+  =\pair{((\chi S)*(\chi T))*(\chi U)}\varphi+\pair{D*(\chi U)}\varphi ,
+\]
+and $D*(\chi U)$ is supported in $[R+1,\infty)$ (part~5 of
+\cref{convolution:thm:rules}), so the last term is $0$. In the same way
+$\pair{S*(T*U)}\varphi=\pair{(\chi S)*((\chi T)*(\chi U))}\varphi$. The two
+right sides are equal by part~6 of \cref{convolution:thm:rules}.
+
+\emph{Unit.} With $\chi$ admissible for $R+1$, $\pair{\delta*T}\varphi=
+\pair{\delta*(\chi T)}\varphi=\pair{\chi T}\varphi=\pair T\varphi$ (part~3 of
+\cref{convolution:thm:rules}; $(1-\chi)\varphi$ is supported in
+$(-\infty,0)$).
+
+\emph{Derivatives.} With $\chi$ admissible for $R+1$, by
+\eqref{convolution:eq:truncate-both} and part~4 of \cref{convolution:thm:rules},
+$\pair{(S*T)'}\varphi=-\pair{(\chi S)*(\chi T)}{\varphi'}=\pair{(\chi S)*
+(\chi T)'}\varphi$. Now $(\chi T)'=\chi T'+\chi'T$, and $\chi'T$ is supported
+in $[R+1,\infty)$, so $(\chi S)*(\chi'T)$ does not meet $\supp\varphi$, and
+$\pair{(S*T)'}\varphi=\pair{(\chi S)*(\chi T')}\varphi=\pair{S*T'}\varphi$.
+By commutativity, also $(S*T)'=S'*T$.
+
+\emph{Agreement.} If $T$ has compact support, take $\chi=1$ near $\supp T$
+in the independence statement.
+\end{proof}
+
+\begin{proposition}[Convolution of functions on the half-line]
+\label{convolution:prop:half-line-functions}
+Let $f,g\in\Lloc(\R)$ vanish on $(-\infty,0)$. Then $T_f*T_g$ (in $\Dpr_+$)
+is the locally integrable function
+\[
+  (f*g)(x)=\int_0^xf(x-y)g(y)\dd y\quad(x>0),\qquad (f*g)(x)=0\quad(x<0),
+\]
+the integral existing for almost every $x$.
+\end{proposition}
+
+\begin{proof}
+Let $R>0$ and $\chi$ admissible for $R+1$, with $0\le\chi\le1$ vanishing
+outside $[-1,R+2]$. By \eqref{convolution:eq:truncate-both} and
+\cref{convolution:prop:functions} (applied to the compactly supported
+functions $\chi f,\chi g$), on test functions supported in $(-\infty,R]$,
+$T_f*T_g$ is the function $x\mapsto\int\chi(x-y)f(x-y)\chi(y)g(y)\dd y$. For
+$x\le R$, the integrand vanishes unless $0\le y\le x$ and $0\le x-y$, and
+then $\chi(y)=\chi(x-y)=1$; so the function is $\int_0^xf(x-y)g(y)\dd y$ for
+$0<x\le R$, and $0$ for $x<0$. As $R$ is arbitrary, this proves the claim.
 \end{proof}
 
 \begin{example}
 \label{convolution:ex:heaviside}
-$\Heav*\Heav=x_+$: by \cref{convolution:ex:functions} applied after
-truncation, $(\Heav*\Heav)(x)=\int\Heav(x-y)\Heav(y)\dd y=\int_0^x\dd y=x$
+$\Heav*\Heav=x_+$: by \cref{convolution:prop:half-line-functions},
+$(\Heav*\Heav)(x)=\int\Heav(x-y)\Heav(y)\dd y=\int_0^x\dd y=x$
 for $x\ge0$, and $0$ for $x<0$. And $\delta'*\Heav=\Heav'=\delta$.
 \end{example}
 
@@ -665,6 +764,57 @@ same limit (by the estimate), so the value is well defined, extends $T$
 (take $u$ smooth and $u_\eps\to u$), is linear, and satisfies the estimate.
 \end{proof}
 
+\begin{lemma}[Integrating under the bracket, $C^m$ version]
+\label{convolution:lem:int-bracket-cm}
+Let $T$, $C$, $m$, $L$ be as in \cref{convolution:lem:extension-cm}, and $T$
+extended to $C^m(\R^n)$ as there. Let $\Phi\colon\R^n\times\R^n\to\C$ be such
+that all partial derivatives $\partial_y^\beta\Phi(x,y)$, $\abs\beta\le m$,
+exist and are continuous on $\R^n\times\R^n$, and $\Phi(x,y)=0$ for $x$
+outside a compact set $A$. Then $F(x)=\pair T{\Phi(x,\cdot)}$ is continuous
+with compact support, $\Psi(y)=\int\Phi(x,y)\dd x$ is in $C^m(\R^n)$, and
+\[
+  \int F(x)\dd x=\pair T\Psi .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{$\Psi$.} On a ball $B$, $\abs{\partial_y^\beta\Phi(x,y)}\le\ind_A(x)
+\sup_{A\times\cl B}\abs{\partial_y^\beta\Phi}$ for $y\in B$ and $\abs\beta\le
+m$, an integrable bound. By \cref{integration:cor:smooth}, $\Psi\in C^m(B)$
+with $\partial^\beta\Psi(y)=\int\partial_y^\beta\Phi(x,y)\dd x$; as $B$ is
+arbitrary, $\Psi\in C^m(\R^n)$.
+
+\emph{$F$.} $F$ vanishes outside $A$. Let $A_1$ be the set of points within
+distance $\sqrt n$ of $A$, a compact set. Each $\partial_y^\beta\Phi$
+($\abs\beta\le m$) is uniformly continuous on the compact $A_1\times L$;
+let $\omega_\beta$ be a modulus of uniform continuity. For $x,x'\in A_1$, the
+estimate of \cref{convolution:lem:extension-cm} gives
+$\abs{F(x)-F(x')}\le C\sum_{\abs\beta\le m}\omega_\beta(\abs{x-x'})$, so $F$ is
+continuous on the interior of $A_1$, which contains $A$, and it is $0$
+outside $A$: $F$ is continuous on $\R^n$.
+
+\emph{Riemann sums.} For $N\ge1$ let $\mathcal Q_N$ be the cubes
+$c=\prod_k[i_k/N,(i_k+1)/N)$, $i_k\in\Z$, that meet $A$ (finitely many, all
+contained in $A_1$), with lower corners $x_c$, and put
+\[
+  R_N(y)=\sum_{c\in\mathcal Q_N}\Phi(x_c,y)\,N^{-n},\qquad
+  S_N=\sum_{c\in\mathcal Q_N}F(x_c)\,N^{-n}.
+\]
+By linearity of $T$ on $C^m(\R^n)$, $S_N=\pair T{R_N}$. As $\Phi(\cdot,y)$
+vanishes outside $A$, $\partial^\beta\Psi(y)=\sum_c\int_c\partial_y^\beta
+\Phi(x,y)\dd x$, and for $y\in L$ and $\abs\beta\le m$,
+\[
+  \abs{\partial^\beta R_N(y)-\partial^\beta\Psi(y)}\le\sum_c\int_c
+  \abs{\partial_y^\beta\Phi(x_c,y)-\partial_y^\beta\Phi(x,y)}\dd x
+  \le\omega_\beta(\sqrt n/N)\,\abs{A_1} ,
+\]
+since $\abs{x-x_c}\le\sqrt n/N$ for $x\in c$. By the estimate of
+\cref{convolution:lem:extension-cm}, $\pair T{R_N}\to\pair T\Psi$. In the
+same way, $F$ being uniformly continuous with modulus $\omega_F$,
+$\abs{S_N-\int F}\le\omega_F(\sqrt n/N)\abs{A_1}\to0$. Hence $\int F=\pair
+T\Psi$.
+\end{proof}
+
 \begin{theorem}[Local structure]
 \label{convolution:thm:structure}
 Let $T\in\Dpr(\Omega)$ and $U$ an open set with $\cl U$ compact and
@@ -674,9 +824,13 @@ multi-index $\kappa$ with $T|_U=\partial^\kappa f|_U$.
 
 \begin{proof}
 Let $\chi\in\Cc^\infty(\Omega)$ be equal to $1$ on a neighbourhood of $\cl
-U$; then $T_0=\chi T$, extended by $0$ outside $\Omega$, is in $\Epr(\R^n)$,
+U$; then $T_0=\chi T$, extended by $0$ outside $\Omega$, is in $\Epr(\R^n)$
+(\cref{support:lem:extension-zero}),
 and $T_0|_U=T|_U$. Let $m$ be its order (finite, by
-\cref{support:thm:compact}) and put $k=m+1$ and
+\cref{support:thm:compact}), and $L$ a compact set containing a
+neighbourhood of $\supp T_0$; by \cref{support:thm:compact} (with $m$ the
+order), $T_0$ satisfies \eqref{support:eq:compact-estimate} with this $m$ on
+$L$. Put $k=m+1$ and
 \[
   E(x)=\prod_{j=1}^n\frac{(x_j)_+^{k}}{k!},\qquad
   \kappa=(k+1,\dots,k+1).
@@ -685,8 +839,13 @@ and $T_0|_U=T|_U$. Let $m$ be its order (finite, by
 $\bigl(x_+^j/j!\bigr)'=x_+^{j-1}/(j-1)!$ for $j\ge1$ (classically for $j\ge2$,
 and as a weak derivative for $j=1$ by the jump formula, $x_+$ being
 continuous), and $(x_+^0)'=\Heav'=\delta$; so the $(k+1)$-th derivative of
-$x_+^k/k!$ is $\delta$. By \cref{convolution:prop:tensor-properties},
-$\partial^\kappa E=\delta\otimes\dots\otimes\delta=\delta$. Note also that
+$x_+^k/k!$ is $\delta$. Write $e(t)=t_+^k/k!$ and $E_j(x_1,\dots,x_j)=
+e(x_1)\cdots e(x_j)$ on $\R^j$, so that $E_1=e$ and $E_{j+1}=E_j\otimes e$.
+By induction on $j$, using parts~1 and~2 of
+\cref{convolution:prop:tensor-properties} at each step,
+$T_{E_{j+1}}=T_{E_j}\otimes T_e$ and $\partial^{(k+1,\dots,k+1)}T_{E_{j+1}}=
+\delta_{\R^j}\otimes\delta_{\R}=\delta_{\R^{j+1}}$ (the Dirac distributions at
+the origins). With $j+1=n$, $\partial^\kappa E=\delta$. Note also that
 $E\in C^{k-1}(\R^n)=C^m(\R^n)$, since $x_+^k$ is $C^{k-1}$.
 
 \emph{The function $f$.} Define $f(x)=\pair{T_0}{E(x-\cdot)}$, using
@@ -695,11 +854,13 @@ $\abs\beta\le m$, $(x,y)\mapsto\partial_y^\beta[E(x-y)]=(-1)^{\abs\beta}
 (\partial^\beta E)(x-y)$ is uniformly continuous on compact sets, so the
 estimate of the lemma shows that $f$ is continuous.
 
-\emph{$\partial^\kappa f=T_0$.} Let $\psi$ be a test function. Integrating
-under the bracket (the proof of \cref{convolution:thm:int-bracket} applies
-verbatim to the $C^m$ extension of $T_0$, with Riemann sums converging in
-$C^m$ on $L$), $\int f(x)\psi(x)\dd x=\pair{T_0}{\int E(x-\cdot)\psi(x)\dd x}
-=\pair{T_0}{\check E*\psi}$, since $\int E(x-y)\psi(x)\dd x=(\check E*\psi)(y)$.
+\emph{$\partial^\kappa f=T_0$.} Let $\psi$ be a test function. Apply
+\cref{convolution:lem:int-bracket-cm} to $T_0$ and $\Phi(x,y)=E(x-y)\psi(x)$:
+its $y$-derivatives of order $\le m$ are $(-1)^{\abs\beta}(\partial^\beta E)
+(x-y)\psi(x)$, continuous since $E\in C^m$, and $\Phi(x,y)=0$ for $x\notin
+\supp\psi$. As $f(x)\psi(x)=\pair{T_0}{\Phi(x,\cdot)}$, we get $\int f(x)
+\psi(x)\dd x=\pair{T_0}{\int E(x-\cdot)\psi(x)\dd x}=\pair{T_0}{\check E*
+\psi}$, since $\int E(x-y)\psi(x)\dd x=(\check E*\psi)(y)$.
 Here $\check E*\psi$ is smooth (\cref{test-functions:prop:conv-smooth}) and,
 by \cref{convolution:thm:test} (part~1, with $\check E$ regarded as a
 distribution),

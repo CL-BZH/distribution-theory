@@ -20,12 +20,16 @@ derivatives.
         $\supp=\R$. It is smooth on $\R\setminus\{0\}$. If it were equal
         a.e.\ to a smooth $f$ near $0$, $f$ would be bounded near $0$ while
         $\abs{\ln\abs x}\to\infty$; so $\singsupp=\{0\}$.
-  \item $T=\sum_{k\ge1}\delta_{1/k}$. On the open set
+  \item $T=\sum_{k\ge1}2^{-k}\delta_{1/k}$. It is a distribution of order
+        $0$ on $\R$: $\abs{\pair T\varphi}\le\sum_k2^{-k}\sup\abs\varphi=
+        \sup\abs\varphi$. (Without the weights, $\sum_k\varphi(1/k)$ diverges
+        for a test function equal to $1$ near $0$: the unweighted sum is a
+        distribution on $(0,\infty)$ but not on $\R$.) On the open set
         $\R\setminus(\{0\}\cup\{1/k:k\ge1\})$, $T$ vanishes. Every
         neighbourhood of a point $1/k$ or of $0$ contains a point $1/j$,
-        near which $T$ is $\delta_{1/j}\ne0$; so
+        near which $T$ is $2^{-j}\delta_{1/j}\ne0$; so
         $\supp T=\{0\}\cup\{1/k:k\ge1\}$ (which is closed). On a small
-        interval around $1/j$, $T=\delta_{1/j}$, which is not a function
+        interval around $1/j$, $T=2^{-j}\delta_{1/j}$, which is not a function
         (Proposition~\ref*{book-distributions:prop:dirac-not-function}), so
         not smooth; the same holds on every neighbourhood of $0$. So
         $\singsupp T=\supp T$.
