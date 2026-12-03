@@ -101,13 +101,20 @@ The following are tempered.
         (\emph{polynomially bounded}); in particular polynomials.
   \item Every $f\in L^p(\R^n)$, $1\le p\le\infty$.
   \item A Radon measure $\mu$ with $\int(1+\abs x)^{-N}\dd\mu<\infty$ for
-        some $N$; in particular finite measures and the Dirac comb
-        $\sum_{k\in\Z^n}\delta_k$.
+        some $N$; in particular finite measures and the lattice comb
+        $\sum_{k\in\Z^n}\delta_k$ (not to be confused with the comb $\Sha$
+        of \cref{ch:periodic}, carried by $2\pi\Z^n$).
   \item Every $T\in\Epr(\R^n)$.
   \item $\pv\frac1x$ on $\R$.
   \item $\partial^\alpha T$, $x^\beta T$, and $aT$ for $T\in\Spr$ and $a\in
         C^\infty$ with all derivatives polynomially bounded.
+  \item $\tau_aT$, $\check T$ and $T\circ A$ (\cref{operations:def:linear})
+        for $T\in\Spr$, $a\in\R^n$ and $A$ invertible.
 \end{enumerate}
+In each case the extension to $\Ssp$ (\cref{tempered:prop:inclusion}) is
+given by the same formula as on test functions: for instance, for $T\in
+\Epr$ and $\psi\in\Ssp$ the pairing is $\pair T{\chi\psi}$, the bracket of
+\cref{support:def:compact}, and $\pair{\tau_aT}\psi=\pair T{\tau_{-a}\psi}$.
 \end{proposition}
 
 \begin{proof}
@@ -124,14 +131,21 @@ q_{N+n+1}(\varphi)$, and $(1+\abs x)^{-n-1}$ is integrable
 the comb we need $\sum_{k\in\Z^n}(1+\abs k)^{-n-1}<\infty$. The cubes
 $k+[-\frac12,\frac12)^n$ are disjoint and have volume $1$; those with
 $N\le\abs k<N+1$ lie in the shell $\{N-\sqrt n\le\abs x\le N+1+\sqrt n\}$,
-whose volume is at most $C_n(N+1)^{n-1}$ (\cref{integration:cor:powers}
-gives the volume of balls). So there are at most $C_n(N+1)^{n-1}$ such $k$,
+whose volume is at most $C_n(N+1)^{n-1}$: by
+\cref{integration:cor:powers} the ball of radius $r$ has volume
+$\omega_{n-1}r^n/n$, and $b^n-a^n\le n\,b^{n-1}(b-a)$ for $0\le a\le b$
+(mean value theorem), with $b=N+1+\sqrt n$, $a=\max(N-\sqrt n,0)$,
+$b-a\le1+2\sqrt n$ and $b\le(1+\sqrt n)(N+1)$. So there are at most $C_n(N+1)^{n-1}$ such $k$,
 and the sum is at most $\sum_{N\ge0}C_n(N+1)^{n-1}(1+N)^{-n-1}=C_n
 \sum_N(N+1)^{-2}<\infty$.
 
 4. By \cref{support:thm:compact}, $\abs{\pair T\varphi}\le C\sum_{\abs\alpha
 \le m}\sup_L\abs{\partial^\alpha\varphi}\le C\,q_m(\varphi)$ for test
-functions.
+functions. For $\psi\in\Ssp$, the bracket $\psi\mapsto\pair T{\chi\psi}$ of
+\cref{support:def:compact} satisfies the same estimate
+(\eqref{support:eq:compact-estimate} and Leibniz's formula) and agrees with
+$T$ on test functions; by the uniqueness in \cref{tempered:prop:inclusion} it
+is the extension of $T$ to $\Ssp$.
 
 5. By \cref{distributions:lem:pv} split at $1$:
 $\abs{\pair{\pv\frac1x}\varphi}\le\int_0^1\frac{\abs{\varphi(x)-\varphi(-x)}}x
@@ -143,6 +157,19 @@ $q_k(x^\beta\varphi)\le Cq_{k+\abs\beta}(\varphi)$
 (\cref{fourier-schwartz:prop:schwartz-operations}); for $a$, Leibniz's
 formula gives $q_k(a\varphi)\le Cq_{k+N}(\varphi)$ when
 $\abs{\partial^\gamma a}\le C(1+\abs x)^N$ for $\abs\gamma\le k$.
+
+7. Since $(\tau_{-a}\varphi)(x)=\varphi(x+a)$ and $1+\abs x\le(1+\abs a)
+(1+\abs{x+a})$, $q_k(\tau_{-a}\varphi)\le(1+\abs a)^kq_k(\varphi)$; and
+$q_k(\check\varphi)=q_k(\varphi)$. For $B=A^{-1}$, the chain rule writes
+$\partial^\alpha(\varphi\circ B)$ as a sum of products of entries of $B$
+with functions $(\partial^\gamma\varphi)\circ B$, $\abs\gamma=\abs\alpha$,
+and $1+\abs x\le(1+\norm{A})(1+\abs{Bx})$; so $q_k(\varphi\circ B)\le
+C_Aq_k(\varphi)$. Each of the three distributions is therefore bounded by
+a constant times some $q_j$ on test functions.
+
+In each part the formula on test functions is continuous for the
+$q_j$-estimate just proved, so it is the extension of
+\cref{tempered:prop:inclusion} (which is unique).
 \end{proof}
 
 \begin{example}[Not tempered]
@@ -166,19 +193,32 @@ growth in oscillation (\cref{tempered:exr:oscillating}).
 \label{tempered:sec:fourier}
 % =====================================================================
 
+\begin{lemma}[The transpose of $\Four$]
+\label{tempered:lem:transpose}
+For $T\in\Spr(\R^n)$, the linear map $\varphi\mapsto\pair T{\hat\varphi}$ on
+$\Ssp$ is a tempered distribution.
+\end{lemma}
+
+\begin{proof}
+With $C,k$ the constants of $T$, \cref{fourier-schwartz:thm:schwartz} gives
+$\abs{\pair T{\hat\varphi}}\le C\,q_k(\hat\varphi)\le C'q_{2k+n+1}(\varphi)$.
+\end{proof}
+
 \begin{definition}[Fourier transform of a tempered distribution]
 \label{tempered:def:fourier}
-For $T\in\Spr(\R^n)$, $\hat T=\Four T\in\Spr(\R^n)$ is defined by
+For $T\in\Spr(\R^n)$, $\hat T=\Four T$ is the tempered distribution
+$\varphi\mapsto\pair T{\hat\varphi}$ of \cref{tempered:lem:transpose}:
 $\pair{\hat T}\varphi=\pair T{\hat\varphi}$.
 \end{definition}
 
-$\hat T$ is tempered: by \cref{fourier-schwartz:thm:schwartz},
-$\abs{\pair T{\hat\varphi}}\le C\,q_k(\hat\varphi)\le C'q_{k+n+1}(\varphi)$.
 For $f\in L^1$, $\Four T_f=T_{\hat f}$ by the multiplication formula
-(\cref{fourier-schwartz:prop:l1}); for $f\in L^2$, $\Four T_f=T_{\Four f}$
-with the $L^2$ transform of \cref{fourier-schwartz:thm:plancherel} (both
-sides are continuous in $f\in L^2$ and agree on $\Ssp$). So the definition
-extends the earlier ones.
+(\cref{fourier-schwartz:prop:l1}). For $f\in L^2$, $\Four T_f=T_{\Four f}$
+with the $L^2$ transform of \cref{fourier-schwartz:thm:plancherel}: for fixed
+$\varphi\in\Ssp$, the two maps $f\mapsto\int f\hat\varphi$ and
+$f\mapsto\int(\Four f)\varphi$ are continuous on $L^2$ (Cauchy--Schwarz, and
+$\norm{\Four f}_2=(2\pi)^{n/2}\norm f_2$), and they agree on the dense subspace
+$\Ssp$ by the multiplication formula. So the definition extends the earlier
+ones.
 
 \begin{theorem}[Inversion and rules on $\Spr$]
 \label{tempered:thm:rules}
@@ -212,8 +252,29 @@ $\pair{\widehat{\partial^\alpha T}}\varphi=(-1)^{\abs\alpha}\pair T{\partial^
 \varphi}}$, using $\widehat{\partial^\beta\varphi}=(\iu x)^\beta\hat\varphi$,
 so $x^\beta\hat\varphi=\iu^{-\abs\beta}\widehat{\partial^\beta\varphi}$; then
 $\pair{\hat T}{(-\iu)^{\abs\beta}\partial^\beta\varphi}=\pair{(\iu\partial)^
-\beta\hat T}\varphi$. 4: transposes of part~2--3 of
-\cref{fourier-schwartz:prop:l1}, by the multiplication formula on $\Ssp$.
+\beta\hat T}\varphi$.
+
+4. All four distributions are tempered (\cref{tempered:prop:examples},
+parts~6 and~7). We use parts~2 and~3 of \cref{fourier-schwartz:prop:l1} for
+Schwartz functions: $\widehat{\tau_a\varphi}=\e^{-\iu a\cdot\xi}\hat\varphi$,
+$\widehat{\e^{\iu\eta\cdot x}\varphi}=\tau_\eta\hat\varphi$ and
+$\widehat{\varphi\circ B}=\abs{\det B}^{-1}\hat\varphi\circ B^{-\top}$.
+\emph{Translation:} $\tau_{-a}\hat\varphi=\widehat{\e^{-\iu a\cdot x}
+\varphi}$, so $\pair{\widehat{\tau_aT}}\varphi=\pair T{\tau_{-a}\hat\varphi}=
+\pair{\hat T}{\e^{-\iu a\cdot\xi}\varphi}=\pair{\e^{-\iu a\cdot\xi}\hat T}
+\varphi$. \emph{Modulation:} $\e^{\iu\eta\cdot x}\hat\varphi=
+\widehat{\tau_{-\eta}\varphi}$, so $\pair{\widehat{\e^{\iu\eta\cdot x}T}}
+\varphi=\pair{\hat T}{\tau_{-\eta}\varphi}=\pair{\tau_\eta\hat T}\varphi$.
+\emph{Linear maps:} with $B=A^\top$, $\hat\varphi\circ A^{-1}=\abs{\det A}
+\,\widehat{\varphi\circ A^\top}$, so
+\[
+  \pair{\widehat{T\circ A}}\varphi=\abs{\det A}^{-1}\pair T{\hat\varphi\circ
+  A^{-1}}=\pair{\hat T}{\varphi\circ A^\top}
+  =\abs{\det A}^{-1}\pair{\hat T\circ A^{-\top}}\varphi ,
+\]
+the last step by the definition of $\hat T\circ A^{-\top}$
+($\abs{\det A^{-\top}}^{-1}=\abs{\det A}$ and $(A^{-\top})^{-1}=A^\top$).
+\emph{Reflection:} the case $A=-I$.
 \end{proof}
 
 % =====================================================================
@@ -300,7 +361,10 @@ In particular, in $\R^3$, $\Four\bigl(\frac1{\abs x}\bigr)=\frac{4\pi}
 
 \begin{proof}
 Both $\abs x^\lambda$ and $\abs\xi^{-n-\lambda}$ are locally integrable (the
-exponents are $>-n$) and bounded outside the unit ball, hence tempered. For
+exponents are $>-n$, \cref{integration:cor:powers}) and bounded outside the
+unit ball, so each is the sum of an $L^1$ function and a bounded one, hence
+tempered (\cref{tempered:prop:examples}, part~2). The Gamma function and
+$\Gamma(\frac12)=\sqrt\pi$ are recalled in \cref{integration:lem:gamma}. For
 $a>0$ and $r>0$, the substitution $u=tr$ in the definition of $\Gamma$
 gives $\int_0^\infty t^{a-1}\e^{-tr}\dd t=\Gamma(a)r^{-a}$. With
 $a=-\lambda/2>0$ and $r=\abs x^2$:
@@ -348,8 +412,8 @@ $\abs\xi^2\cdot\frac1{\abs\xi^2}=1=\hat\delta$.
 
 \begin{proposition}[Transform of a compactly supported distribution]
 \label{tempered:prop:compact}
-Let $T\in\Epr(\R^n)$, of order $m$, satisfying
-\eqref{support:eq:compact-estimate} on a compact $L$. Then $\hat T$ is the
+Let $T\in\Epr(\R^n)$ satisfy \eqref{support:eq:compact-estimate} with
+constants $C,m$ on a compact $L$ (\cref{support:thm:compact}). Then $\hat T$ is the
 function
 \[
   \hat T(\xi)=\pair{T_x}{\e^{-\iu x\cdot\xi}},
@@ -371,8 +435,11 @@ the bracket (\cref{convolution:thm:int-bracket}),
 \[
   \int u\varphi\dd\xi=\Bigl\langle T_x,\chi(x)\int\varphi(\xi)\e^{-\iu x\cdot
   \xi}\dd\xi\Bigr\rangle=\pair T{\chi\hat\varphi}=\pair T{\hat\varphi}
-  =\pair{\hat T}\varphi .
+  =\pair{\hat T}\varphi ,
 \]
+where $\pair T{\chi\hat\varphi}=\pair T{\hat\varphi}$ is part~4 of
+\cref{tempered:prop:examples} (the bracket of \cref{support:def:compact}
+is the extension of $T$ to $\Ssp$).
 So $\hat T=u$ on test functions, hence in $\Spr$ (both sides are tempered:
 $u$ is polynomially bounded).
 \end{proof}
@@ -389,10 +456,16 @@ $\widehat{S*T}=\hat T\,\hat S$, where $\hat T$ is the smooth function of
 \end{theorem}
 
 \begin{proof}
-\emph{$S*T$ is tempered.} For $\psi\in\Ssp$, $(\check T*\psi)(x)=\pair{T_y}
-{\psi(x+y)}$ is smooth (\cref{convolution:thm:diff-bracket} with a cut-off),
-and its derivatives are $\pair{T_y}{\partial^\alpha\psi(x+y)}$, bounded by
-$C\sum_{\abs\beta\le m}\sup_{y\in L}\abs{\partial^{\alpha+\beta}\psi(x+y)}$.
+\emph{$S*T$ is tempered.} For $\psi\in\Ssp$ we define $(\check T*\psi)(x)=
+\pair{T_y}{\psi(x+y)}$, with the bracket of \cref{support:def:compact}; for a
+test function $\psi$ this is the convolution of \cref{convolution:thm:test}.
+It is smooth (\cref{convolution:thm:diff-bracket} with a cut-off), and its
+derivatives are
+\[
+  \partial^\alpha(\check T*\psi)(x)=\pair{T_y}{\partial^\alpha\psi(x+y)},
+  \quad\text{bounded by}\quad
+  C\sum_{\abs\beta\le m}\sup_{y\in L}\abs{\partial^{\alpha+\beta}\psi(x+y)}.
+\]
 Since $1+\abs x\le(1+\abs{x+y})(1+\abs y)$ and $L$ is bounded,
 $q_k(\check T*\psi)\le C'q_{k+m}(\psi)$. So $\psi\mapsto\pair S{\check T*\psi}$
 is a tempered distribution, which on test functions is $S*T$

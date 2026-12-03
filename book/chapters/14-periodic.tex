@@ -514,11 +514,11 @@ the sampling step $h$.
 
 \begin{theorem}[Shannon--Whittaker--Kotel'nikov sampling theorem]
 \label{periodic:thm:sampling}
-Let $\Omega>0$, $h=\pi/\Omega$, and let $f\in L^2(\R)$ be band-limited with
-band $[-\Omega,\Omega]$ (\cref{paley-wiener:def:band-limited}); by
+Let $W>0$, $h=\pi/W$, and let $f\in L^2(\R)$ be band-limited with
+band $[-W,W]$ (\cref{paley-wiener:def:band-limited}); by
 \cref{paley-wiener:prop:band-limited} we may take $f$ continuous. Then
 \[
-  f(x)=\sum_{m\in\Z}f(mh)\,\frac{\sin(\Omega(x-mh))}{\Omega(x-mh)}
+  f(x)=\sum_{m\in\Z}f(mh)\,\frac{\sin(W(x-mh))}{W(x-mh)}
 \]
 (the quotient being $1$ at $x=mh$), the symmetric partial sums converging
 uniformly on $\R$ and in $L^2(\R)$.
@@ -526,30 +526,30 @@ uniformly on $\R$ and in $L^2(\R)$.
 
 \begin{proof}
 By \cref{periodic:thm:l2} with $n=1$ and the change of variables
-$\xi=s/h$ (which maps $[-\pi,\pi]$ onto $[-\Omega,\Omega]$), the functions
-$\e^{-\iu mh\xi}$, $m\in\Z$, satisfy: for $g\in L^2(-\Omega,\Omega)$, with
-$\beta_m=\frac1{2\Omega}\int_{-\Omega}^\Omega g(\xi)\e^{\iu mh\xi}\dd\xi$,
-$\sum_{\abs m\le M}\beta_m\e^{-\iu mh\xi}\to g$ in $L^2(-\Omega,\Omega)$.
-Take $g=\hat f$ on $[-\Omega,\Omega]$. By the formula of
+$\xi=s/h$ (which maps $[-\pi,\pi]$ onto $[-W,W]$), the functions
+$\e^{-\iu mh\xi}$, $m\in\Z$, satisfy: for $g\in L^2(-W,W)$, with
+$\beta_m=\frac1{2W}\int_{-W}^W g(\xi)\e^{\iu mh\xi}\dd\xi$,
+$\sum_{\abs m\le M}\beta_m\e^{-\iu mh\xi}\to g$ in $L^2(-W,W)$.
+Take $g=\hat f$ on $[-W,W]$. By the formula of
 \cref{paley-wiener:prop:band-limited},
 \[
-  \beta_m=\frac1{2\Omega}\int_{-\Omega}^\Omega\hat f(\xi)\e^{\iu mh\xi}\dd\xi
-  =\frac{2\pi}{2\Omega}f(mh)=h\,f(mh).
+  \beta_m=\frac1{2W}\int_{-W}^W\hat f(\xi)\e^{\iu mh\xi}\dd\xi
+  =\frac{2\pi}{2W}f(mh)=h\,f(mh).
 \]
-Let $P_M(\xi)=\sum_{\abs m\le M}hf(mh)\e^{-\iu mh\xi}$ on $[-\Omega,\Omega]$,
+Let $P_M(\xi)=\sum_{\abs m\le M}hf(mh)\e^{-\iu mh\xi}$ on $[-W,W]$,
 $0$ outside. Then $\norm{\hat f-P_M}_{L^2(\R)}\to0$. Put
-$f_M(x)=\frac1{2\pi}\int_{-\Omega}^{\Omega}P_M(\xi)\e^{\iu x\xi}\dd\xi$;
+$f_M(x)=\frac1{2\pi}\int_{-W}^{W}P_M(\xi)\e^{\iu x\xi}\dd\xi$;
 computing the integral term by term,
 \[
-  \frac h{2\pi}\int_{-\Omega}^\Omega\e^{\iu(x-mh)\xi}\dd\xi
-  =\frac h{2\pi}\cdot\frac{2\sin(\Omega(x-mh))}{x-mh}
-  =\frac{\sin(\Omega(x-mh))}{\Omega(x-mh)} ,
+  \frac h{2\pi}\int_{-W}^W\e^{\iu(x-mh)\xi}\dd\xi
+  =\frac h{2\pi}\cdot\frac{2\sin(W(x-mh))}{x-mh}
+  =\frac{\sin(W(x-mh))}{W(x-mh)} ,
 \]
 so $f_M$ is the $M$-th partial sum of the series. Finally, by
 \cref{paley-wiener:prop:band-limited} and Cauchy--Schwarz,
 \[
-  \abs{f(x)-f_M(x)}=\frac1{2\pi}\Bigl|\int_{-\Omega}^\Omega(\hat f-P_M)(\xi)
-  \e^{\iu x\xi}\dd\xi\Bigr|\le\frac{\sqrt{2\Omega}}{2\pi}\norm{\hat f-P_M}_2
+  \abs{f(x)-f_M(x)}=\frac1{2\pi}\Bigl|\int_{-W}^W(\hat f-P_M)(\xi)
+  \e^{\iu x\xi}\dd\xi\Bigr|\le\frac{\sqrt{2W}}{2\pi}\norm{\hat f-P_M}_2
   \to0
 \]
 uniformly in $x$; and $f-f_M$ is the inverse $L^2$ transform of $\hat f-P_M$
@@ -618,8 +618,8 @@ Other sources & Hulin Chapter~13 (Example~13.17); Warnick \S3.5; \\
         trigonometric system in $L^2$.
   \item $\sum_k\e^{\iu kx}=2\pi\sum_m\delta_{2\pi m}$ and $\sum_k\hat
         \varphi(k)=2\pi\sum_m\varphi(2\pi m)$ (Poisson).
-  \item A function band-limited to $[-\Omega,\Omega]$ is determined by its
-        samples at spacing $\pi/\Omega$; sampling more coarsely causes
+  \item A function band-limited to $[-W,W]$ is determined by its
+        samples at spacing $\pi/W$; sampling more coarsely causes
         aliasing.
 \end{itemize}
 \end{chaptersummary}

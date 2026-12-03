@@ -173,7 +173,8 @@ For a test function $\varphi$ and $\xi\neq0$, choose $j$ with
 $\abs{\xi_j}\ge\abs\xi/\sqrt n$. Integration by parts in $x_j$
 (\cref{derivatives:lem:ibp}) gives $\iu\xi_j\hat\varphi(\xi)=
 \widehat{\partial_j\varphi}(\xi)$, so $\abs{\hat\varphi(\xi)}\le\sqrt n\,
-\norm{\partial_j\varphi}_1/\abs\xi\to0$. For $f\in L^1$ and $\eps>0$ choose a
+\max_i\norm{\partial_i\varphi}_1/\abs\xi$, which tends to $0$ as
+$\abs\xi\to\infty$. For $f\in L^1$ and $\eps>0$ choose a
 test function $\varphi$ with $\norm{f-\varphi}_1<\eps$
 (\cref{test-functions:cor:density}); then $\abs{\hat f(\xi)}\le\eps+
 \abs{\hat\varphi(\xi)}<2\eps$ for $\abs\xi$ large.
@@ -270,7 +271,7 @@ multi-indices,
   \partial^\beta\hat\varphi(\xi)=\widehat{(-\iu x)^\beta\varphi}(\xi),
 \]
 with $(\iu\xi)^\alpha=\iu^{\abs\alpha}\xi^\alpha$. Moreover, for every $k$
-there is $C$ with $q_k(\hat\varphi)\le C\,q_{k+n+1}(\varphi)$; so
+there is $C$ with $q_k(\hat\varphi)\le C\,q_{2k+n+1}(\varphi)$; so
 $\varphi_j\to\varphi$ in $\Ssp$ implies $\hat\varphi_j\to\hat\varphi$ in
 $\Ssp$.
 \end{theorem}
@@ -284,7 +285,9 @@ integrable by \cref{fourier-schwartz:prop:schwartz-operations}. By
 formula.
 
 \emph{Transform of derivatives.} Integrating by parts in $x_j$ over $\R$
-(the boundary terms vanish because $\varphi(x)\to0$ as $\abs{x_j}\to\infty$),
+(after Fubini, which is allowed since $\partial_j\varphi$ and $\varphi$ are
+integrable; the boundary terms vanish because $\varphi(x)\to0$ as
+$\abs{x_j}\to\infty$),
 $\widehat{\partial_j\varphi}(\xi)=-\int\varphi\,\partial_{x_j}
 \e^{-\iu x\cdot\xi}\dd x=\iu\xi_j\hat\varphi(\xi)$; iterate.
 
@@ -299,7 +302,8 @@ by part~1 of \cref{fourier-schwartz:prop:l1} and part~2 of
   (\varphi).
 \]
 Hence $\hat\varphi\in\Ssp$, and the estimate for $q_k(\hat\varphi)$ follows
-(with $\abs\gamma,\abs\beta\le k$, using the equivalence of $q_k$ with the
+(with $\abs\gamma,\abs\beta\le k$, so that $n+1+\abs\gamma+\abs\beta\le
+2k+n+1$, using the equivalence of $q_k$ with the
 suprema of $\abs{\xi^\gamma\partial^\beta\cdot}$ noted after
 \cref{fourier-schwartz:def:schwartz}).
 \end{proof}
@@ -347,11 +351,19 @@ integral). The multiplication formula (part~6 of
 \end{equation}
 using that $\gamma_\eps$ is even. As $\eps\to0$ the left side tends to
 $(2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\dd\xi$ by dominated convergence
-(domination by $\abs{\hat f}$, integrable). On the right,
-$f*\gamma_\eps\to f$ in $L^1$ (the proof of part~2 of
-\cref{test-functions:thm:mollify} applies to $\gamma_\eps$, which is $\ge0$
-with integral $1$, using $\int_{\abs y>\eta}\gamma_\eps\to0$ for each
-$\eta>0$ to handle the tails), so a subsequence converges a.e.\ to $f$
+(domination by $\abs{\hat f}$, integrable). On the right (the integral exists for every $x$, by the left side),
+$f*\gamma_\eps\to f$ in $L^1$: since $\gamma_\eps\ge0$ has integral $1$,
+Minkowski's integral inequality (Tonelli applied to $\int\!\!\int\gamma_\eps(y)
+\abs{f(x-y)-f(x)}\dd y\dd x$) gives, for every $\eta>0$,
+\[
+  \norm{f*\gamma_\eps-f}_1\le\int\gamma_\eps(y)\norm{f(\cdot-y)-f}_1\dd y
+  \le\sup_{\abs y\le\eta}\norm{f(\cdot-y)-f}_1+2\norm f_1\int_{\abs y>\eta}
+  \gamma_\eps(y)\dd y ;
+\]
+the first term is small for small $\eta$
+(\cref{integration:prop:translation}), and the second tends to $0$ as
+$\eps\to0$ because $\int_{\abs y>\eta}\gamma_\eps=\int_{\abs z>\eta/\eps}
+\gamma_1$. So a subsequence converges a.e.\ to $f$
 (\cref{integration:thm:lp}); this gives the formula a.e. At a point $x$
 where $f$ is continuous, $(f*\gamma_\eps)(x)\to f(x)$ by the argument of
 \cref{convergence:thm:approx-identity} (split the integral into
@@ -382,7 +394,10 @@ same identity to $\check\psi$ and use $\widehat{\check\psi}=\check{\hat\psi}$).
 For products: $\hat\varphi\hat\psi\in\Ssp$, and it is the transform of
 $\varphi*\psi\in L^1$ (\cref{fourier-schwartz:prop:l1}); by injectivity on
 $L^1$-functions with integrable transform (part~1 of the theorem),
-$\varphi*\psi=\Four^{-1}(\hat\varphi\hat\psi)\in\Ssp$. Applying this to
+$\varphi*\psi=\Four^{-1}(\hat\varphi\hat\psi)$ almost everywhere, hence
+everywhere since both sides are continuous ($\varphi*\psi$ by
+\cref{integration:thm:continuity}, with domination by $\sup\abs\varphi\,
+\abs\psi$); so $\varphi*\psi\in\Ssp$. Applying this to
 $\hat\varphi,\hat\psi$ gives $\Four(\hat\varphi*\hat\psi)=\Four\hat\varphi
 \cdot\Four\hat\psi=(2\pi)^{2n}(\varphi\psi)\check{}$, and applying $\Four$
 once more (with $\Four^2=(2\pi)^n\,\check{}$) gives $(2\pi)^n
@@ -520,8 +535,11 @@ The convolution formula is behind fast convolution with the FFT, and the
 inversion formula behind spectral methods: filtering a signal multiplies
 its transform by a function of $\xi$. Gaussian smoothing ($f*\gamma_\eps$,
 as in the proof of \cref{fourier-schwartz:thm:inversion}) multiplies the
-transform by $\e^{-\eps^2\abs\xi^2/2}$, damping high frequencies; diffusion
-models add noise by exactly this operation. The uncertainty principle is the
+transform by $\e^{-\eps^2\abs\xi^2/2}$, damping high frequencies. Adding
+independent Gaussian noise of variance $\eps^2$ to a random vector with
+density $p$ gives a random vector with density $p*\gamma_\eps$, so the
+forward (noising) process of a diffusion model performs this smoothing on
+the density of the data (up to a rescaling of the data, in most variants). The uncertainty principle is the
 reason a filter cannot be sharp both in time and in frequency.
 \end{mlthread}
 

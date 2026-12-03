@@ -29,10 +29,11 @@ You will learn:
         $T=0$, and what band-limited functions are.
 \end{itemize}
 \prerequisites{\cref{ch:support,ch:convolution,ch:fourier-schwartz,%
-ch:tempered}; holomorphic functions of one complex variable: Cauchy's
-theorem for a rectangle, and the identity theorem (a holomorphic function on
-$\C$ that vanishes on a non-empty open interval of $\R$ vanishes
-identically).}
+ch:tempered}; holomorphic functions of one complex variable: a $C^1$
+function of $z=s+\iu t$ satisfying the Cauchy--Riemann equation
+$(\partial_s+\iu\partial_t)f=0$ is holomorphic, Cauchy's theorem for a
+rectangle, and the identity theorem (a holomorphic function on $\C$ that
+vanishes on a non-empty open interval of $\R$ vanishes identically).}
 \end{chapterintro}
 
 \paragraph{Notation.} For $\zeta=\xi+\iu\eta\in\C^n$ ($\xi,\eta\in\R^n$) we
@@ -348,8 +349,11 @@ positive; for $\eps<d$, $\supp\psi$ does not meet $\cl{B(0,R+\eps)}$, so
 $\pair{T*\rho_\eps}\psi=\int\varphi_\eps\psi=0$. Letting $\eps\to0$
 (\cref{convolution:thm:regularisation}) gives $\pair T\psi=0$. So
 $\supp T\subset\cl{B(0,R)}$ and $T\in\Epr(\R^n)$. Its Fourier--Laplace
-transform is entire and agrees with $F$ on $\R^n$ (\cref{tempered:prop:compact}
-and $\hat T=F$ there), so it equals $F$ by
+transform is entire, and on $\R^n$ it is the continuous function $\hat T$
+(\cref{tempered:prop:compact}); since $\hat T=F$ in $\Spr$, the two
+continuous functions are equal almost everywhere
+(\cref{distributions:prop:lloc}), hence everywhere. So the Fourier--Laplace
+transform agrees with $F$ on $\R^n$ and equals $F$ by
 \cref{paley-wiener:lem:uniqueness}.
 \end{proof}
 
@@ -387,32 +391,32 @@ $\Ssp$, but it does not map $\Cc^\infty$ into $\Cc^\infty$.
 
 \begin{definition}[Band-limited function]
 \label{paley-wiener:def:band-limited}
-Let $\Omega>0$. A function $f\in L^2(\R)$ is \emph{band-limited with band
-$[-\Omega,\Omega]$} if its Fourier transform (\cref{fourier-schwartz:thm:%
-plancherel}) vanishes almost everywhere outside $[-\Omega,\Omega]$.
+Let $W>0$. A function $f\in L^2(\R)$ is \emph{band-limited with band
+$[-W,W]$} if its Fourier transform (\cref{fourier-schwartz:thm:%
+plancherel}) vanishes almost everywhere outside $[-W,W]$.
 \end{definition}
 
 \begin{proposition}[Band-limited functions are entire]
 \label{paley-wiener:prop:band-limited}
-Let $f\in L^2(\R)$ be band-limited with band $[-\Omega,\Omega]$. Then $f$
+Let $f\in L^2(\R)$ be band-limited with band $[-W,W]$. Then $f$
 coincides almost everywhere with the restriction to $\R$ of the entire
 function
 \[
-  F(z)=\frac1{2\pi}\int_{-\Omega}^{\Omega}\hat f(\xi)\e^{\iu z\xi}\dd\xi,
+  F(z)=\frac1{2\pi}\int_{-W}^{W}\hat f(\xi)\e^{\iu z\xi}\dd\xi,
   \qquad\text{and}\qquad
-  \abs{F(x+\iu y)}\le\frac{\sqrt{2\Omega}}{2\pi}\norm{\hat f}_2
-  \e^{\Omega\abs y} .
+  \abs{F(x+\iu y)}\le\frac{\sqrt{2W}}{2\pi}\norm{\hat f}_2
+  \e^{W\abs y} .
 \]
 \end{proposition}
 
 \begin{proof}
-Let $h=\hat f\,\ind_{[-\Omega,\Omega]}$, equal to $\hat f$ almost
-everywhere. By Cauchy--Schwarz, $\int\abs h\le\sqrt{2\Omega}\norm{\hat f}_2$,
-so $h\in L^1$ and $T_h\in\Epr(\R)$ with support in $[-\Omega,\Omega]$. Its
+Let $h=\hat f\,\ind_{[-W,W]}$, equal to $\hat f$ almost
+everywhere. By Cauchy--Schwarz, $\int\abs h\le\sqrt{2W}\norm{\hat f}_2$,
+so $h\in L^1$ and $T_h\in\Epr(\R)$ with support in $[-W,W]$. Its
 Fourier--Laplace transform is $\hat h(\zeta)=\int h(\xi)\e^{-\iu\xi\zeta}
 \dd\xi$, entire by \cref{paley-wiener:prop:entire}, and $F(z)=
 \frac1{2\pi}\hat h(-z)$; so $F$ is entire. The bound follows from
-$\abs{\e^{\iu z\xi}}=\e^{-y\xi}\le\e^{\Omega\abs y}$ for $\abs\xi\le\Omega$.
+$\abs{\e^{\iu z\xi}}=\e^{-y\xi}\le\e^{W\abs y}$ for $\abs\xi\le W$.
 On $\R$, as in the proof of \cref{paley-wiener:thm:test} (part~2),
 $T_{F|_\R}=\Four^{-1}T_h=\Four^{-1}T_{\hat f}$. And $\Four T_f=T_{\hat f}$
 (the remark after \cref{tempered:def:fourier}), so $T_{F|_\R}=T_f$ and
@@ -422,28 +426,28 @@ $F|_\R=f$ almost everywhere (\cref{distributions:prop:lloc}).
 \begin{proposition}[A converse]
 \label{paley-wiener:prop:band-converse}
 Let $F$ be entire on $\C$ with $\abs{F(z)}\le C(1+\abs z)^N
-\e^{\Omega\abs{\operatorname{Im}z}}$ for some $C,N$, and suppose that the
+\e^{W\abs{\operatorname{Im}z}}$ for some $C,N$, and suppose that the
 restriction $f=F|_\R$ is in $L^2(\R)$. Then $f$ is band-limited with band
-$[-\Omega,\Omega]$.
+$[-W,W]$.
 \end{proposition}
 
 \begin{proof}
 By \cref{paley-wiener:thm:pws}, $F=\hat T$ with $T\in\Epr(\R)$ and $\supp
-T\subset[-\Omega,\Omega]$. On $\R$, $T_f=\Four T$, so by part~1 of
+T\subset[-W,W]$. On $\R$, $T_f=\Four T$, so by part~1 of
 \cref{tempered:thm:rules}, $\Four T_f=\Four^2T=2\pi\check T$, whose support
-is $-\supp T\subset[-\Omega,\Omega]$. Since $f\in L^2$, $\Four T_f=T_{\Four f}$
+is $-\supp T\subset[-W,W]$. Since $f\in L^2$, $\Four T_f=T_{\Four f}$
 (the remark after \cref{tempered:def:fourier}), so the $L^2$ function
-$\Four f$ defines a distribution supported in $[-\Omega,\Omega]$. Then
+$\Four f$ defines a distribution supported in $[-W,W]$. Then
 $\int\Four f\,\psi=0$ for every test function $\psi$ supported in
-$(\Omega,\infty)$ or in $(-\infty,-\Omega)$, and by
+$(W,\infty)$ or in $(-\infty,-W)$, and by
 \cref{distributions:prop:lloc} (applied on these two open sets) $\Four f=0$
-almost everywhere outside $[-\Omega,\Omega]$.
+almost everywhere outside $[-W,W]$.
 \end{proof}
 
 The classical theorem of Paley and Wiener (\emph{Fourier Transforms in the
 Complex Domain}, 1934) needs a weaker hypothesis than
 \cref{paley-wiener:prop:band-converse}: it is enough that $\abs{F(z)}\le
-C\e^{\Omega\abs z}$. We shall not need this. Band-limited functions
+C\e^{W\abs z}$. We shall not need this. Band-limited functions
 reappear in the sampling theorem of \cref{ch:periodic}.
 
 \begin{sources}

@@ -58,10 +58,13 @@ Theorem~\ref*{book-tempered:thm:rules}, $\widehat{-\Delta u}=\abs\xi^2\hat u=
 
 % ---------------------------------------------------------------------
 \solution{tempered:exr:liouville}
-The fundamental solution $E_n$ of Theorem~\ref*{book-fundamental-solutions:thm:laplace}
-is tempered: it is locally integrable and polynomially bounded outside the
-unit ball ($\abs{\ln\abs x}\le\abs x$ for $\abs x\ge1$, and $\abs x^{2-n}\le1$
-there), so $\abs{\int E_n\varphi}$ is bounded by $C\,q_{n+2}(\varphi)$ as in
+For $n\ge2$ let $E_n$ be the fundamental solution of
+Theorem~\ref*{book-fundamental-solutions:thm:laplace}; for $n=1$ let
+$E_1(x)=\frac12\abs x$, which satisfies $E_1''=\delta$ (its derivative is
+$\frac12\sgn x$, which jumps by $1$ at $0$). Each $E_n$ is tempered: it is
+locally integrable and polynomially bounded outside the unit ball
+($\abs{\ln\abs x}\le\abs x$ for $\abs x\ge1$, $\abs x^{2-n}\le1$ there for
+$n\ge3$, and $\frac12\abs x$ for $n=1$), so $\abs{\int E_n\varphi}$ is bounded by $C\,q_{n+2}(\varphi)$ as in
 part~1 of Proposition~\ref*{book-tempered:prop:examples} (splitting at the
 unit ball). If $u\in\Spr$ and $\Delta u=\delta$, then $\Delta(u-E_n)=0$ with
 $u-E_n\in\Spr$, so $u-E_n$ is a polynomial $P$, harmonic

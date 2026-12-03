@@ -122,41 +122,41 @@ sharp; it improves the bound $\sqrt x\,\norm{u'}_2$ found above.
 $f\mapsto\hat f$ is a bijection of $L^2(\R)$ onto itself with
 $\norm{\hat f}_2=\sqrt{2\pi}\norm f_2$, and by polarisation $\int f\bar g=
 \frac1{2\pi}\int\hat f\,\overline{\hat g}$. The set of $f\in L^2$ with $\hat f=0$
-a.e.\ outside $[-\Omega,\Omega]$ is therefore a closed subspace of $L^2$, hence
+a.e.\ outside $[-W,W]$ is therefore a closed subspace of $L^2$, hence
 a Hilbert space; by Proposition~\ref*{book-paley-wiener:prop:band-limited}
 each of its elements has a unique continuous representative, which identifies
-it with $B_\Omega$, a Hilbert space of functions on $\R$.
+it with $B_W$, a Hilbert space of functions on $\R$.
 
 \emph{Bounded evaluation.} By the same proposition and Cauchy--Schwarz,
-$\abs{f(x)}\le\frac{\sqrt{2\Omega}}{2\pi}\norm{\hat f}_2=\sqrt{\frac\Omega\pi}
+$\abs{f(x)}\le\frac{\sqrt{2W}}{2\pi}\norm{\hat f}_2=\sqrt{\frac W\pi}
 \,\norm f_2$.
 
 \emph{Kernel.} Let $k_y$ be the function with $\hat k_y(\xi)=\e^{-\iu y\xi}
-\ind_{[-\Omega,\Omega]}(\xi)$, that is
+\ind_{[-W,W]}(\xi)$, that is
 \[
-  k_y(x)=\frac1{2\pi}\int_{-\Omega}^\Omega\e^{\iu(x-y)\xi}\dd\xi
-  =\frac{\sin(\Omega(x-y))}{\pi(x-y)}\quad(x\ne y),\qquad k_y(y)=\frac\Omega
+  k_y(x)=\frac1{2\pi}\int_{-W}^W\e^{\iu(x-y)\xi}\dd\xi
+  =\frac{\sin(W(x-y))}{\pi(x-y)}\quad(x\ne y),\qquad k_y(y)=\frac W
   \pi .
 \]
-It is in $B_\Omega$, and for $f\in B_\Omega$,
-$\langle f,k_y\rangle=\frac1{2\pi}\int_{-\Omega}^\Omega\hat f(\xi)\e^{\iu y\xi}
+It is in $B_W$, and for $f\in B_W$,
+$\langle f,k_y\rangle=\frac1{2\pi}\int_{-W}^W\hat f(\xi)\e^{\iu y\xi}
 \dd\xi=f(y)$ (Proposition~\ref*{book-paley-wiener:prop:band-limited}). So
 $k(x,y)=k_y(x)$ is the reproducing kernel.
 
 \emph{Orthonormality.} $\langle k_{mh},k_{lh}\rangle=k_{mh}(lh)$. For $m\ne l$
-this is $\frac{\sin(\Omega(l-m)h)}{\pi(l-m)h}=0$, because $\Omega h=\pi$; for
-$m=l$ it is $\frac\Omega\pi=\frac1h$. So the functions $e_m=\sqrt h\,k_{mh}$ are
+this is $\frac{\sin(W(l-m)h)}{\pi(l-m)h}=0$, because $W h=\pi$; for
+$m=l$ it is $\frac W\pi=\frac1h$. So the functions $e_m=\sqrt h\,k_{mh}$ are
 orthonormal.
 
 \emph{Sampling.} $\langle f,e_m\rangle=\sqrt h\,f(mh)$, so the expansion of
 $f$ in this family is $\sum_mf(mh)\,h\,k_{mh}$, and
 \[
-  h\,k_{mh}(x)=\frac h\pi\cdot\frac{\sin(\Omega(x-mh))}{x-mh}
-  =\frac{\sin(\Omega(x-mh))}{\Omega(x-mh)} ,
+  h\,k_{mh}(x)=\frac h\pi\cdot\frac{\sin(W(x-mh))}{x-mh}
+  =\frac{\sin(W(x-mh))}{W(x-mh)} ,
 \]
 which is the series of Theorem~\ref*{book-periodic:thm:sampling}. That theorem
 shows that the series converges to $f$ in $L^2$; equivalently, the family
-$(e_m)$ is complete in $B_\Omega$. (Directly: if $f\perp e_m$ for every $m$,
+$(e_m)$ is complete in $B_W$. (Directly: if $f\perp e_m$ for every $m$,
 then $f(mh)=0$ for every $m$, and $f=0$ by the sampling theorem.)
 
 % ---------------------------------------------------------------------
