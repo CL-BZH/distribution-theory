@@ -177,7 +177,9 @@ $\ge0$: $\abs{k(x,y)}^2\le k(x,x)k(y,y)$.
 If $F$ is an inner product space and $\Phi\colon X\to F$ any map, then
 $k(x,y)=\langle\Phi(x),\Phi(y)\rangle_F$ is a positive definite kernel.
 Conversely, every positive definite kernel is of this form (with $F$ the RKHS
-of $k$ and $\Phi(x)=k_x$, \cref{positive-definite:thm:moore-aronszajn}).
+of the conjugate kernel $\bar k$ and $\Phi(x)=\bar k(\cdot,x)$; for a
+real-valued $k$, simply the RKHS of $k$ and $\Phi(x)=k_x$;
+\cref{positive-definite:thm:moore-aronszajn}).
 \end{theorem}
 
 \begin{proof}
@@ -186,8 +188,7 @@ $k(y,x)=\langle\Phi(y),\Phi(x)\rangle=\overline{k(x,y)}$, and
   \sum_{i,j}c_i\bar c_jk(x_i,x_j)=\Bigl\langle\sum_ic_i\Phi(x_i),\sum_jc_j
   \Phi(x_j)\Bigr\rangle=\Bigl\|\sum_ic_i\Phi(x_i)\Bigr\|^2\ge0 .
 \]
-The converse is proved in
-\cref{positive-definite:sec:moore-aronszajn}.
+The converse is proved after \cref{positive-definite:thm:moore-aronszajn}.
 \end{proof}
 
 \begin{proposition}[Building positive definite kernels]
@@ -324,11 +325,11 @@ and $g=\sum_jb_jk_{y_j}$ put
   \langle f,g\rangle_0=\sum_{i,j}a_i\bar b_j\,k(y_j,x_i).
 \]
 This depends only on the functions $f,g$, not on how they are written:
-since $f(y_j)=\sum_ia_ik(y_j,x_i)$, $\langle f,g\rangle_0=\sum_j\bar b_jf(y_j)$
-depends on $g$'s coefficients only through $f$; since $\overline{g(x_i)}=
-\sum_j\bar b_j\overline{k(x_i,y_j)}=\sum_j\bar b_jk(y_j,x_i)$, also
-$\langle f,g\rangle_0=\sum_ia_i\overline{g(x_i)}$, which depends on $f$'s
-coefficients only through $g$. It is linear in $f$, satisfies
+since $f(y_j)=\sum_ia_ik(y_j,x_i)$, $\langle f,g\rangle_0=\sum_j\bar b_jf(y_j)$,
+which involves the representation of $f$ only through the function $f$;
+since $\overline{g(x_i)}=\sum_j\bar b_j\overline{k(x_i,y_j)}=\sum_j\bar b_j
+k(y_j,x_i)$, also $\langle f,g\rangle_0=\sum_ia_i\overline{g(x_i)}$, which
+involves the representation of $g$ only through the function $g$. It is linear in $f$, satisfies
 $\langle g,f\rangle_0=\overline{\langle f,g\rangle_0}$ (Hermitian symmetry of
 $k$), and $\langle f,f\rangle_0=\sum_{i,j}a_i\bar a_jk(x_j,x_i)=\sum_{i,j}c_i\bar
 c_jk(x_i,x_j)\ge0$ with $c_i=\bar a_i$ (exchange the names of $i$ and $j$).
@@ -401,6 +402,14 @@ with the same norm, hence (by the polarisation identity
 $4\langle f,g\rangle=\sum_{m=0}^3\iu^m\norm{f+\iu^mg}^2$) the same inner
 product.
 \end{proof}
+
+\emph{The converse of \cref{positive-definite:thm:feature}.} In the RKHS of
+$k$, $\langle k_x,k_y\rangle=k_x(y)=k(y,x)=\overline{k(x,y)}$: the feature
+map $x\mapsto k_x$ represents $\bar k$, not $k$, unless $k$ is real-valued.
+The conjugate kernel $\bar k$ is positive definite, since $\sum_{i,j}c_i\bar
+c_j\bar k(x_i,x_j)=\overline{\sum_{i,j}\bar c_ic_jk(x_i,x_j)}\ge0$. Let $F$
+be its RKHS and $\Phi(x)=\bar k(\cdot,x)$ its kernel functions; then
+$\langle\Phi(x),\Phi(y)\rangle_F=\bar k(y,x)=\overline{k(y,x)}=k(x,y)$.
 
 % =====================================================================
 \section{Sobolev spaces as reproducing kernel Hilbert spaces}
@@ -599,21 +608,29 @@ in $\Ssp$ as $\eps\to0$, so $\pair T\psi=\lim\pair T{\abs{\chi_\eps}^2}\ge0$.
 \cref{distributions:thm:positive}, there is a positive Radon measure $\mu$ on
 $\R^n$ with $\pair T\psi=\int\psi\dd\mu$ for test functions $\psi$.
 
-\emph{Finite mass.} Let $\kappa$ be a radial test function with
-$0\le\kappa\le1$, $\kappa=1$ on $B(0,1)$, and $\kappa(x)$ non-increasing in
-$\abs x$, so that $\kappa(\cdot/m)$ increases with $m$ to $1$. For $t>0$ let
-$\gamma_t(\xi)=\e^{-t\abs\xi^2}$. The test functions $\kappa(\cdot/m)
-\gamma_t$ converge to $\gamma_t$ in $\Ssp$
-(\cref{fourier-schwartz:prop:schwartz-operations}) and increase to $\gamma_t$,
-so by monotone convergence $\pair T{\gamma_t}=\int\gamma_t\dd\mu$. On the other
-hand, with $\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^nG_t$
-(\cref{fourier-schwartz:prop:gaussian}),
+\emph{Finite mass.} Let $\kappa$ be a test function with $0\le\kappa\le1$
+and $\kappa=1$ on $\cl{B(0,1)}$ (\cref{test-functions:prop:cutoff}). For
+$t>0$ let $\gamma_t(\xi)=\e^{-t\abs\xi^2}$. The test functions $\kappa(\cdot
+/m)\gamma_t$ converge to $\gamma_t$ in $\Ssp$
+(\cref{fourier-schwartz:prop:schwartz-operations}), so $\int\kappa(\cdot/m)
+\gamma_t\dd\mu=\pair T{\kappa(\cdot/m)\gamma_t}\to\pair T{\gamma_t}$. For
+$m\ge m'$, $\kappa(\cdot/m)\ge\ind_{B(0,m')}$, so $\int_{B(0,m')}\gamma_t\dd
+\mu\le\int\kappa(\cdot/m)\gamma_t\dd\mu$; letting $m\to\infty$, then $m'\to
+\infty$ (monotone convergence, \cref{integration:thm:mct}),
+$\int\gamma_t\dd\mu\le\pair T{\gamma_t}<\infty$. Now $\kappa(\cdot/m)
+\gamma_t\to\gamma_t$ pointwise with the $\mu$-integrable bound $\gamma_t$, so
+by dominated convergence (\cref{integration:thm:dct}) $\pair T{\gamma_t}=
+\int\gamma_t\dd\mu$. On the other hand, let $G_t(x)=(4\pi t)^{-n/2}
+\e^{-\abs x^2/(4t)}$ be the heat kernel of \cref{convergence:ex:heat}; then
+$\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^nG_t$
+(\cref{fourier-schwartz:prop:gaussian}), and
 \[
   \pair T{\gamma_t}=(2\pi)^{-n}\pair\varphi{\hat\gamma_t}=\int\varphi(x)
   G_t(x)\dd x\longrightarrow\varphi(0)\qquad(t\to0^+)
 \]
 by \cref{convergence:thm:approx-identity} ($\varphi$ is bounded and
-continuous). As $t\downarrow0$, $\gamma_t\uparrow1$, so by monotone
+continuous, and $G_t(x)=\eps^{-n}g(x/\eps)$ with $\eps=\sqrt t$, as in
+\cref{convergence:ex:heat}). As $t\downarrow0$, $\gamma_t\uparrow1$, so by monotone
 convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
 
 \emph{The formula.} $\mu$ is finite, so $\abs{\int\psi\dd\mu}\le\mu(\R^n)
@@ -802,7 +819,7 @@ Other sources & Aronszajn (1950); Rahimi \& Recht (2007); \\
 \begin{itemize}
   \item A positive definite kernel has Hermitian positive semidefinite Gram
         matrices; these are exactly the kernels $\langle\Phi(x),\Phi(y)
-        \rangle$; sums, products and limits preserve them.
+        \rangle$ (with $\Phi(x)=k_x$ when $k$ is real); sums, products and limits preserve them.
   \item An RKHS is a Hilbert space of functions with bounded evaluations;
         Riesz gives $k_x$ with $f(x)=\langle f,k_x\rangle$; $L^2$ is not an
         RKHS.
@@ -853,7 +870,8 @@ Mat\'ern kernel with $\nu=\frac32$, $k(r)=(1+\sqrt3r/\ell)\e^{-\sqrt3r/\ell}$
 Show that $\Four(\e^{-\abs x})=\frac{8\pi}{(1+\abs\xi^2)^2}$ on $\R^3$.
 Deduce that the Laplace kernel $\e^{-\abs{x-y}}$ is positive definite on
 $\R^3$, and that $\frac1{8\pi}\e^{-\abs{x-y}}$ is the reproducing kernel of
-$H^2(\R^3)$.
+$H^2(\R^3)$ with the inner product $\langle\cdot,\cdot\rangle_2$ of
+\cref{sobolev:def:hs} (not the equivalent $W^{2,2}$ inner product).
 \end{exercise}
 
 \begin{exercise}

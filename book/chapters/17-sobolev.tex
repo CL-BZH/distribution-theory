@@ -27,8 +27,9 @@ You will learn:
   \item elliptic regularity in Sobolev spaces.
 \end{itemize}
 \prerequisites{\cref{ch:derivatives,ch:fourier-schwartz,ch:tempered};
-for \cref{sobolev:sec:dirichlet}, Hilbert spaces and the Riesz representation
-theorem (proved in \cref{positive-definite:thm:riesz}).}
+Hilbert spaces (\cref{positive-definite:def:hilbert}; Section~18.2 uses
+nothing from this chapter), and, for \cref{sobolev:sec:dirichlet}, the Riesz
+representation theorem (proved in \cref{positive-definite:thm:riesz}).}
 \end{chapterintro}
 
 % =====================================================================
@@ -331,7 +332,8 @@ with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
 
 \begin{pitfall}
 The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $n\ge2$, a
-function can have all its first derivatives in $L^2$ without being bounded.
+function can have all its first derivatives in $L^2$ without being bounded
+(\cref{sobolev:exr:loglog}, for $n=2$).
 In dimension one, $H^1(\R)\subset C(\R)$, in agreement with
 \cref{sobolev:thm:h1-continuous}.
 \end{pitfall}
@@ -490,6 +492,16 @@ Find the weak solution of $-u''=1$ on $(0,1)$, $u(0)=u(1)=0$, and check
 Show that for $u\in H^1(\R)$, $\sup\abs u\le\frac1{\sqrt2}\norm u_{H^1}$, where
 $\norm u_{H^1}^2=\int(\abs{u'}^2+\abs u^2)$, and that equality holds for
 $u(x)=\e^{-\abs x}$.
+\end{exercise}
+
+\begin{exercise}
+\label{sobolev:exr:loglog}
+Let $\psi\in\Cc^\infty(B(0,1))$ on $\R^2$ be equal to $1$ on $B(0,\frac12)$,
+and $u(x)=\psi(x)\ln(1-\ln\abs x)$ for $0<\abs x<1$, $u=0$ elsewhere. Show
+that $u\in H^1(\R^2)$, and that $u$ is not equal almost everywhere to a
+bounded function. (Hint: compute $\int\abs{\nabla u}^2$ in polar
+coordinates away from $0$, and use a cut-off vanishing near $0$ to identify
+the weak derivatives.)
 \end{exercise}
 
 \begin{exercise}

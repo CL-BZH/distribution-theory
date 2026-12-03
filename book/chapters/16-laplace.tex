@@ -39,7 +39,8 @@ Throughout, $\Dpr_+$ is the set of $T\in\Dpr(\R)$ with $\supp T\subset
 [0,\infty)$ (\cref{convolution:sec:half-line}), with its convolution. We fix
 $\theta\in C^\infty(\R)$ with $0\le\theta\le1$, $\theta=1$ on
 $[-\frac12,\infty)$ and $\theta=0$ on $(-\infty,-1]$ (for instance
-$\theta(x)=\Theta(x)$ for a smooth step as in \cref{ch:test-functions}), and
+$\theta(x)=\sigma(2x+2)$ with $\sigma$ the smooth step of part~2 of
+\cref{test-functions:prop:bumps}), and
 put $\theta_\eps(x)=\theta(x/\eps)$ for $0<\eps\le1$. For $s\in\C$ we write
 $s=\sigma+\iu\tau$.
 
@@ -64,7 +65,7 @@ neighbourhood of $\supp U$, so $\pair U{\psi_j}=0$
 
 \begin{lemma}[Exponential damping]
 \label{laplace:lem:damping}
-Let $T\in\Dpr_+$, $a\in\R$, and suppose $e^{-ax}T\in\Spr(\R)$. For every
+Let $T\in\Dpr_+$, $a\in\R$, and suppose $\e^{-ax}T\in\Spr(\R)$. For every
 $c>0$ the function $h_c=\theta\,\e^{-cx}$ is smooth with all derivatives
 bounded, and $\e^{-(a+c)x}T=h_c\,(\e^{-ax}T)$; in particular
 $\e^{-bx}T\in\Spr$ for every $b\ge a$.
@@ -84,9 +85,10 @@ preserves $\Spr$ (\cref{tempered:prop:examples}, part~6).
 $T\in\Dpr_+$ is \emph{Laplace-transformable} if $\e^{-ax}T\in\Spr(\R)$ for
 some $a\in\R$. Such an $a$ is called \emph{admissible} for $T$. The number
 $a_T=\inf\{a:a\text{ admissible}\}\in[-\infty,\infty)$ is the
-\emph{abscissa} of $T$; by \cref{laplace:lem:damping}, every $a>a_T$ is
-admissible.
+\emph{abscissa} of $T$.
 \end{definition}
+
+By \cref{laplace:lem:damping}, every $a>a_T$ is admissible.
 
 \begin{lemma}[A well-defined pairing]
 \label{laplace:lem:well-defined}
@@ -104,8 +106,8 @@ On $[-\eps,\infty)$ the derivatives of $\theta_\eps\e^{-(s-a)x}$ are sums of
 terms $\theta_\eps^{(i)}(x)(-(s-a))^{j-i}\e^{-(s-a)x}$, and
 $\abs{\e^{-(s-a)x}}=\e^{-\operatorname{Re}(s-a)x}$ decreases exponentially as
 $x\to\infty$; on $(-\infty,-\eps]$ they vanish. So the function is in
-$\Ssp$. Two values of $\eps$ give functions whose difference vanishes on
-$(-\frac\eps2,\infty)$, a neighbourhood of $\supp(\e^{-ax}T)\subset[0,\infty)$,
+$\Ssp$. Two values $\eps,\eps'$ give functions whose difference vanishes on
+$(-\frac12\min(\eps,\eps'),\infty)$, a neighbourhood of $\supp(\e^{-ax}T)\subset[0,\infty)$,
 so the pairings agree by \cref{laplace:lem:support}. If $a<a'<\operatorname
 {Re}s$ are admissible, then by \cref{laplace:lem:damping} (with $c=a'-a$),
 \[
@@ -166,11 +168,18 @@ equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\cdot(-\iu s)}$.
         \operatorname{Re}\lambda$; in particular $\Lap\Heav(s)=1/s$.
   \item For $\operatorname{Re}\lambda>0$, $\Lap\bigl(\Heav(x)x^{\lambda-1}
         \bigr)(s)=\Gamma(\lambda)s^{-\lambda}$ for $\operatorname{Re}s>0$,
-        with $s^{-\lambda}=\exp(-\lambda\operatorname{Log}s)$. For real $s>0$
+        with $s^{-\lambda}=\exp(-\lambda\operatorname{Log}s)$. Here
+        $\Gamma(\lambda)=\int_0^\infty t^{\lambda-1}\e^{-t}\dd t$, which
+        converges absolutely because $\abs{t^{\lambda-1}}=
+        t^{\operatorname{Re}\lambda-1}$ (for real $\lambda$ this is
+        \cref{integration:lem:gamma}). For real $s>0$
         this is the substitution $y=sx$ in $\int_0^\infty x^{\lambda-1}
         \e^{-sx}\dd x$; for complex $s$ both sides are holomorphic on
         $\{\operatorname{Re}s>0\}$ (\cref{laplace:thm:holomorphic} below) and
-        agree on $(0,\infty)$, so they agree by the identity theorem.
+        agree on $(0,\infty)$, so they agree by the identity theorem. In
+        particular $\Gamma(\lambda)\ne0$: otherwise the transform of the
+        non-zero distribution $\Heav(x)x^{\lambda-1}$ would vanish, which
+        \cref{laplace:cor:inversion} below excludes.
 \end{enumerate}
 \end{example}
 
@@ -289,10 +298,13 @@ $(1+\abs x)^k\abs{h_\eps^{(i)}(x)}$ is bounded on $[-1,\infty)$ (exponential
 decay), Leibniz's formula gives $q_k(h_\eps\varphi)\le C_1N_k(\varphi)$. For
 the truncations, $\pair{\chi_RA}\varphi=\pair A{\chi_R\varphi}$ and
 $N_k(\chi_R\varphi)\le c\,N_k(\varphi)$ by Leibniz. Finally
-$\pair{A-\chi_RA}\varphi=\pair A{(1-\chi_R)\varphi}$; on $[-1,\infty)$ the
-function $(1-\chi_R)\varphi$ vanishes except on $[R+\frac12,\infty)$, so
-$N_k((1-\chi_R)\varphi)\le c\sum_{j\le k}\sup_{x\ge R}\abs{\varphi^{(j)}(x)}
-\to0$, because $\varphi\in\Ssp$.
+$\pair{A-\chi_RA}\varphi=\pair A{(1-\chi_R)\varphi}$, and $1-\chi_R=
+(1-\theta)+\theta\,(1-\theta(R-\cdot))$. The function $(1-\theta)\varphi$ is
+a Schwartz function vanishing on $(-\frac12,\infty)$, an open set containing
+$\supp A$, so $\pair A{(1-\theta)\varphi}=0$ (\cref{laplace:lem:support}).
+The function $\theta\,(1-\theta(R-\cdot))\varphi$ vanishes outside
+$[R+\frac12,\infty)$, so its $N_k$ is at most $c\sum_{j\le k}\sup_{x\ge R}
+\abs{\varphi^{(j)}(x)}$, which tends to $0$ because $\varphi\in\Ssp$.
 \end{proof}
 
 \begin{proposition}[Convolution of damped distributions]
@@ -318,10 +330,11 @@ $k$ for $A$ and $B$, the larger of the two). So
 \end{equation}
 for every test function, uniformly in $R$.
 
-\emph{$A*B$ is tempered.} If $\varphi$ is supported in $(-\infty,R_0]$, then
-$\pair{A*B}\varphi=\pair{A_R*B_R}\varphi$ for $R\ge R_0$: this is how $A*B$
-is defined in \cref{convolution:prop:half-line} (any cut-off equal to $1$ on
-$[-1,R_0+1]$ may be used there, and for $R\ge R_0+1$, $\chi_R$ is one). So
+\emph{$A*B$ is tempered.} If $\varphi$ is supported in $(-\infty,R_0]$ and
+$R\ge R_0$, then $\chi_R$, which equals $1$ on $[-\frac12,R+\frac12]$, is an
+admissible cut-off for $R_0$ in the sense of
+\cref{convolution:prop:half-line}, so $\pair{A*B}\varphi=\pair{A_R*B_R}
+\varphi$ by \eqref{convolution:eq:truncate-both}. So
 $\abs{\pair{A*B}\varphi}\le C''q_{2k}(\varphi)$, and $A*B\in\Spr$ by
 \cref{tempered:prop:inclusion}. By density of test functions in $\Ssp$, the
 estimate \eqref{laplace:eq:uniform} extends to $\varphi\in\Ssp$, and then
@@ -372,10 +385,15 @@ If $T$ has compact support, \cref{convolution:def:two} and the extension of
   &=\bigl\langle(\e^{cx}S)_x,\pair{(\e^{cy}T)_y}{\varphi(x+y)}\bigr\rangle
   =\pair{(\e^{cx}S)*(\e^{cx}T)}\varphi .
 \end{align*}
-In general, for $\varphi$ supported in $(-\infty,R]$, replace $S,T$ by
-$\chi_{R+1}S,\chi_{R+1}T$, which does not change either side
-(\cref{convolution:prop:half-line}), and use $\chi_{R+1}\e^{cx}=\e^{cx}
-\chi_{R+1}$.
+In general, for $\varphi$ supported in $(-\infty,R]$, the truncation
+$\chi_R$ is an admissible cut-off for $R$ in the sense of
+\cref{convolution:prop:half-line} (it equals $1$ on $[-\frac12,R+
+\frac12]$), and so is $\chi_R$ for the distributions $\e^{cx}S,\e^{cx}T\in
+\Dpr_+$. By \eqref{convolution:eq:truncate-both}, replacing $S,T$ by
+$\chi_RS,\chi_RT$ changes neither $\pair{S*T}{\e^{cx}\varphi}$ (note that
+$\e^{cx}\varphi$ is supported in $(-\infty,R]$) nor $\pair{(\e^{cx}S)*
+(\e^{cx}T)}\varphi$, since $\chi_R\e^{cx}S=\e^{cx}\chi_RS$; and the
+compactly supported case applies to $\chi_RS,\chi_RT$.
 \end{proof}
 
 \begin{theorem}[Laplace transform of a convolution]
@@ -473,7 +491,8 @@ where $z_j$ is the solution of $P(D)z=0$ with $z^{(i)}(0)=\delta_{ij}$
 \[
   P(D)y=f\ \text{on }[0,\infty),\qquad y^{(j)}(0)=y_j\ (0\le j\le m-1).
 \]
-Its Laplace transform is $\Lap(\Heav y)(s)=\dfrac{\Lap f(s)+q(s)}{p(s)}$,
+Its Laplace transform is $\Lap(\Heav y)(s)=\dfrac{\Lap(\Heav f)(s)+q(s)}
+{p(s)}$ for $\operatorname{Re}s>\max(b,\max_j\operatorname{Re}\lambda_j)$,
 where $q(s)=\sum_{k=1}^{m}c_k\sum_{j=0}^{k-1}s^{k-1-j}y_j$ (with $c_m=1$).
 \end{theorem}
 
@@ -516,7 +535,7 @@ $\Lap(\Heav f)=\Lap(\Heav P(D)y)=p(s)\Lap Y-q(s)$.
 $\int_0^xg(x-t)f(t)\dd t$ superposes the responses $g(x-t)$ to impulses
 $f(t)\dd t$ applied at the times $t<x$; the system ``remembers'' its past
 input through the kernel $g$. In Laplace variables, the response to the
-input $f$ is $\Lap f/p$.
+input $f$ is $\Lap(\Heav f)/p$.
 \end{intuition}
 
 \begin{example}
@@ -567,12 +586,15 @@ functions follows from uniqueness in $\Dpr_+$.
 Let $K=\Heav(x)x^{-1/2}$. Then $K*K=\pi\Heav$, $K$ is invertible in $\Dpr_+$
 with inverse $\frac1\pi K'$, and for every $F\in\Dpr_+$ the equation
 $K*Y=F$ has the unique solution $Y=\frac1\pi(K*F)'$ in $\Dpr_+$. If
-$F=\Heav f$ with $f$ continuous on $[0,\infty)$, the equation reads
+$F=\Heav f$ with $f$ continuous on $[0,\infty)$, then
 \[
-  \int_0^x\frac{y(t)}{\sqrt{x-t}}\dd t=f(x)\quad(x>0),
-  \qquad\text{and}\qquad
-  Y=\frac1\pi\frac{\dd}{\dd x}\int_0^x\frac{f(t)}{\sqrt{x-t}}\dd t .
+  Y=\frac1\pi\frac{\dd}{\dd x}\int_0^x\frac{f(t)}{\sqrt{x-t}}\dd t ,
 \]
+where the integral is a function of $x$ ($0$ for $x<0$) and
+$\frac{\dd}{\dd x}$ is the derivative in the sense of distributions; and if
+the solution is a function, $Y=\Heav y$ with $y\in\Lloc$, the equation
+reads $\int_0^x\frac{y(t)}{\sqrt{x-t}}\dd t=f(x)$ for almost every $x>0$
+(\cref{convolution:prop:half-line-functions}).
 \end{theorem}
 
 \begin{proof}
@@ -585,12 +607,14 @@ $\Lap(K*K)(s)=\pi s^{-1}=\Lap(\pi\Heav)(s)$ for $\operatorname{Re}s>0$, so
 $K*K=\pi\Heav$ by \cref{laplace:cor:inversion}. Then
 $K*\frac1\pi K'=\frac1\pi(K*K)'=\Heav'=\delta$. Uniqueness and the formula
 follow as in the introduction to this section, with $K^{-1}*F=\frac1\pi
-K'*F=\frac1\pi(K*F)'$.
+K'*F=\frac1\pi(K*F)'$, and $K*F$ is the function of the statement by
+\cref{convolution:prop:half-line-functions}.
 \end{proof}
 
-Abel met this equation in the \emph{tautochrone problem}: $f$ is the time a
-bead takes to slide down a curve from height $x$, and $y$ encodes the shape of
-the curve.
+Abel met this equation in the \emph{tautochrone problem} (N.~H.~Abel,
+``Aufl\"osung einer mechanischen Aufgabe'', \emph{J. reine angew. Math.}~1
+(1826); quoted here, not proved): $f$ is the time a bead takes to slide down
+a curve from height $x$, and $y$ encodes the shape of the curve.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
