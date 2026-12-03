@@ -142,12 +142,12 @@ gives $f\ge0$ a.e.\ on $\Omega$.
 % ---------------------------------------------------------------------
 \solution{test-functions:exr:convergence}
 Write $h$ for $h_j$ and put $D_h(x)=\bigl(\varphi(x+h)-\varphi(x)\bigr)/h$.
-Let $\varphi$ vanish outside $[-R,R]$. We may assume $\abs{h}\le1$
-(this holds for $j$ large).
+Let $\varphi$ vanish outside $[-R,R]$, and $H=\sup_j\abs{h_j}$, finite since
+$h_j\to0$.
 
 \emph{Supports.} If $D_h(x)\ne0$ then $\varphi(x+h)\ne0$ or
-$\varphi(x)\ne0$, so $x\in[-R-1,R+1]$. Thus all $D_h$ are in
-$\Cc^\infty(\R)$ with support in the fixed compact set $[-R-1,R+1]$, which
+$\varphi(x)\ne0$, so $x\in[-R-H,R+H]$. Thus all $D_h$ are in
+$\Cc^\infty(\R)$ with support in the fixed compact set $[-R-H,R+H]$, which
 is condition~1 of Definition~\ref*{book-test-functions:def:convergence}.
 
 \emph{Derivatives.} For $k\ge0$, $D_h^{(k)}(x)=\bigl(\varphi^{(k)}(x+h)-

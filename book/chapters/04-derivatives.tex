@@ -288,7 +288,11 @@ Let $\varphi\in\Cc^\infty(I)$, vanishing outside $[c,d]\subset I$ with
 $c<a_1$ and $d>a_N$. Put $b_0=c$, $b_i=a_i$ for $1\le i\le N$,
 $b_{N+1}=d$. On each $[b_{i-1},b_i]$, $f$ coincides (except possibly at
 the end points) with a $C^1$ function $f_i$ on $[b_{i-1},b_i]$: the
-continuous extension of $f$ and $f'$ from the open interval. Integration
+continuous extension of $f$ from the open interval, which is differentiable
+at the end points with derivative the limit of $f'$ there (by the mean
+value theorem, $\frac{f_i(b_{i-1}+h)-f_i(b_{i-1})}h=f'(b_{i-1}+\theta h)$ for
+some $\theta\in(0,1)$, which tends to that limit as $h\to0^+$, and similarly
+at $b_i$; for complex $f$ apply this to the real and imaginary parts). Integration
 by parts on that closed interval gives
 \[
   \int_{b_{i-1}}^{b_i}f\varphi'\dd x
@@ -520,8 +524,11 @@ where $F$ is constant. Its total mass is $F(1)-F(-1)=1$. So
 $\mu_F(\mathcal C)=1$ although $\abs{\mathcal C}=0$.
 
 \emph{$F$ has no weak derivative.} If $F'=T_g$ with $g\in\Lloc(\R)$, then
-$\int\varphi g\dd x=\int\varphi\dd\mu_F$ for all test functions, so $g\ge0$
-a.e.\ (\cref{test-functions:exr:positive}), and by
+$\int\varphi g\dd x=\int\varphi\dd\mu_F$ for all test functions. The right
+side is real for real $\varphi$, so $\int\varphi\operatorname{Im}g=0$ for
+all real test functions, and $\operatorname{Im}g=0$ a.e.\
+(\cref{distributions:prop:lloc}); then $g$ is real, and $g\ge0$ a.e.\
+(\cref{test-functions:exr:positive}), and by
 \cref{distributions:prop:radon} $\mu_F=g\dd x$; then
 $\mu_F(\mathcal C)=\int_{\mathcal C}g\dd x=0$, a contradiction.
 \end{example}
@@ -620,7 +627,7 @@ $\varphi=\sum_j\chi_j\varphi$ with $\chi_j\varphi\in\Cc^\infty(Q_j)$, and
 \begin{pitfall}[Connectedness]
 On $\Omega=(-1,0)\cup(0,1)$ the function equal to $0$ on $(-1,0)$ and $1$
 on $(0,1)$ has derivative $0$ in $\Dpr(\Omega)$ but is not constant. On
-$\R$, the same function (that is, $\Heav$ restricted to $(-1,1)$) has
+$(-1,1)$, the same function (that is, $\Heav$ restricted to $(-1,1)$) has
 derivative $\delta$: the point $0$ belongs to the domain there.
 \end{pitfall}
 
@@ -678,7 +685,8 @@ Show that for every test function $\varphi$ on $\R$,
 \label{derivatives:exr:hsin}
 Show that $u(x)=\Heav(x)\sin x$ satisfies $u''+u=\delta$ in $\Dpr(\R)$.
 Find all distributions $v$ on $\R$ with $v''+v=\delta$ that vanish on
-$(-\infty,0)$. (You may use that the solutions of $w''+w=0$ in $\Dpr(\R)$
+$(-\infty,0)$, that is, with $\pair v\varphi=0$ for every test function
+supported in $(-\infty,0)$. (You may use that the solutions of $w''+w=0$ in $\Dpr(\R)$
 are $a\cos x+b\sin x$; this is proved in \cref{ch:operations}.)
 \end{exercise}
 

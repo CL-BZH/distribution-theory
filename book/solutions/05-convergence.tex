@@ -109,15 +109,17 @@ $p_1(\varphi)$) the series converges in $\Dpr(\R)$.
 \eps^2)\to\ln\abs x$, and $\arg(x+\iu\eps)\to0$ if $x>0$, $\to\pi$ if
 $x<0$; so $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ for every $x\ne0$.
 
-\emph{Domination.} For $\abs x\le R$ and $0<\eps\le1$,
-$\ln\abs x\le\frac12\ln(x^2+\eps^2)\le\frac12\ln(R^2+1)$, so
+\emph{Domination.} For $x\ne0$ and $0<\eps\le1$,
+$\ln\abs x\le\frac12\ln(x^2+\eps^2)\le\frac12\ln(x^2+1)$, so
 \[
-  \Bigl|\tfrac12\ln(x^2+\eps^2)\Bigr|\le\abs{\ln\abs x}+\tfrac12\ln(R^2+1),
+  \Bigl|\tfrac12\ln(x^2+\eps^2)\Bigr|\le\abs{\ln\abs x}+\tfrac12\ln(x^2+1),
 \]
-which is
-integrable on $[-R,R]$ (Exercise~\ref*{book-distributions:exr:log}); and
-$\abs{\arg}\le\pi$. By Proposition~\ref*{book-convergence:prop:functions}
-(part~4), $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in $\Dpr(\R)$.
+and $\abs{\arg}\le\pi$. So $\abs{\ln(x+\iu\eps)}\le g(x)=\abs{\ln\abs x}+
+\frac12\ln(x^2+1)+\pi$, which is locally integrable
+(Exercise~\ref*{book-distributions:exr:log}) and does not depend on $\eps$.
+By Proposition~\ref*{book-convergence:prop:functions} (part~4), applied along
+any sequence $\eps_k\to0^+$, $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in
+$\Dpr(\R)$.
 
 \emph{Differentiating.} For $\eps>0$, $x\mapsto\ln(x+\iu\eps)$ is smooth
 on $\R$ (the principal logarithm is holomorphic on $\C\setminus(-\infty,0]$,

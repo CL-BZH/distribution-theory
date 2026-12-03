@@ -573,7 +573,12 @@ $x$; by Tonelli and translation invariance, as in the case $p=1$,
   =\norm g_1^{p/q}\,\norm g_1\,\norm f_p^p .
 \]
 The left-hand side is finite, so $\int\abs{f(x-y)}\abs{g(y)}\dd y<\infty$
-for a.e.\ $x$; and since $\abs{(f*g)(x)}\le\int\abs{f(x-y)}\abs{g(y)}\dd y$,
+for a.e.\ $x$. The function $f*g$ is measurable: write $f(x-y)g(y)$ as a
+combination of four non-negative measurable functions of $(x,y)$ (positive
+and negative parts of its real and imaginary parts), each bounded by
+$\abs{f(x-y)}\abs{g(y)}$; by Tonelli each has an integral in $y$ that is a
+measurable function of $x$, finite for a.e.\ $x$, and $f*g$ is the same
+combination of these four functions. Since $\abs{(f*g)(x)}\le\int\abs{f(x-y)}\abs{g(y)}\dd y$,
 we get $\norm{f*g}_p^p\le\norm g_1^{p/q+1}\norm f_p^p$. As
 $p/q+1=p(1/q+1/p)=p$, this is $\norm{f*g}_p\le\norm g_1\norm f_p$.
 \end{proof}
@@ -810,15 +815,17 @@ Let $g\in\Cc(\Omega)$ and $L=\supp g$; extend $g$ by $0$ to $\R^n$, which
 gives a continuous function on $\R^n$ (it vanishes on the open set
 $\R^n\setminus L$ and agrees with $g$ on the open set $\Omega$, and these
 two open sets cover $\R^n$). Let $d$ be the distance of
-\cref{test-functions:lem:distance} for $L$, and $0<\eps<\min(d/2,1)$. By
+\cref{test-functions:lem:distance} for $L$ (possibly $+\infty$),
+$r=\min(d/2,1)$, and $0<\eps<r$. By
 \cref{test-functions:thm:mollify} (part~3 with $k=0$), $g*\rho_\eps\in
-\Cc^\infty(\R^n)$ is supported in $L_\eps\subset L_{d/2}$, a compact
-subset of $\Omega$, and $\sup\abs{g*\rho_\eps-g}\to0$. This proves the
+\Cc^\infty(\R^n)$ is supported in $L_\eps\subset L_r$, a compact
+subset of $\Omega$ (closed, bounded since $r\le1$, and contained in $\Omega$
+since $r<d$), and $\sup\abs{g*\rho_\eps-g}\to0$. This proves the
 second statement, with $g_k=g*\rho_{\eps_k}$ for any $\eps_k\to0$. For the
 first, let $f\in L^p(\Omega)$ and $\eta>0$; by
 \cref{integration:thm:density} there is $g\in\Cc(\Omega)$ with
 $\norm{f-g}_p<\eta$, and then
-$\norm{g*\rho_\eps-g}_p\le\sup\abs{g*\rho_\eps-g}\,\abs{L_{d/2}}^{1/p}<\eta$
+$\norm{g*\rho_\eps-g}_p\le\sup\abs{g*\rho_\eps-g}\,\abs{L_r}^{1/p}<\eta$
 for $\eps$ small, so $\norm{f-g*\rho_\eps}_p<2\eta$.
 \end{proof}
 

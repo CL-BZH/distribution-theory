@@ -19,9 +19,10 @@ You will learn:
 \begin{itemize}
   \item the transposition principle, and the estimate that makes it work;
   \item multiplication by $C^\infty$ functions and Leibniz's rule;
-  \item that distributional solutions of linear ordinary differential
-        equations with smooth coefficients are the classical ones (for
-        smooth right-hand sides);
+  \item that distributional solutions of first-order linear ordinary
+        differential equations with smooth coefficients, and of linear
+        equations of any order with constant coefficients, are the classical
+        ones (for smooth right-hand sides);
   \item the solutions of $xT=0$, $x^kT=0$, $xT=1$, and that $xT=S$ is
         always solvable;
   \item translations, dilations, linear changes of variables, even, odd
@@ -313,7 +314,7 @@ $T\in\Dpr(\R^n)$ define
 These are distributions by \cref{operations:lem:transpose}: the maps
 $\varphi\mapsto\tau_{-a}\varphi$, $\check\varphi$, $\varphi\circ A^{-1}$
 send test functions with support in $K'$ to test functions with support
-in $K'+a$, $-K'$, $AK'$ (compact), and by the chain rule each derivative of
+in $K'-a$, $-K'$, $AK'$ (compact), and by the chain rule each derivative of
 $\varphi\circ A^{-1}$ of order $\le m$ is a combination of derivatives of
 $\varphi$ of the same order, with coefficients that are products of
 entries of $A^{-1}$, so $p_m(\varphi\circ A^{-1})\le C_m\,p_m(\varphi)$.
@@ -372,10 +373,17 @@ constant function.
 Fix $j$ and a test function $\varphi$. For $h\ne0$,
 $0=\pair{\tau_{he_j}T-T}\varphi/h=\pair T{(\tau_{-he_j}\varphi-\varphi)/h}$.
 The test functions $(\tau_{-he_j}\varphi-\varphi)/h=(\varphi(\cdot+he_j)-
-\varphi)/h$ converge to $\partial_j\varphi$ in $\Dsp(\R^n)$ as $h\to0$: this
-is \cref{test-functions:exr:convergence} in the variable $x_j$ (the proof
-there works verbatim in $\R^n$, using the partial derivatives in $x_j$ and
-the uniform bounds on $\partial_j\partial^\alpha\varphi$). By sequential
+\varphi)/h$ converge to $\partial_j\varphi$ in $\Dsp(\R^n)$ along $h=1/k$,
+$k\to\infty$. Indeed, for $0<\abs h\le1$ they are supported in
+$\supp\varphi+\cl{B(0,1)}$, a fixed compact set; and for each $\alpha$,
+\cref{test-functions:cor:taylor-estimate} applied with $m=1$ to the function
+$t\mapsto\partial^\alpha\varphi(x+te_j)$ of one variable gives
+\[
+  \Bigl|\frac{\partial^\alpha\varphi(x+he_j)-\partial^\alpha\varphi(x)}h
+  -\partial_j\partial^\alpha\varphi(x)\Bigr|\le\frac{\abs h}2\sup\abs{
+  \partial_j^2\partial^\alpha\varphi},
+\]
+uniformly in $x$. By sequential
 continuity (\cref{distributions:prop:sequential}),
 $0=\pair T{\partial_j\varphi}=-\pair{\partial_jT}\varphi$. So
 $\partial_jT=0$ for every $j$, and $T$ is constant by
@@ -549,7 +557,8 @@ Find all $T\in\Dpr(\R)$ with $xT=\delta$.
 \begin{exercise}
 \label{operations:exr:first-order}
 Find all $T\in\Dpr(\R)$ with $T'+T=\delta$, and the one that vanishes on
-$(-\infty,0)$.
+$(-\infty,0)$ (that is, $\pair T\varphi=0$ for every test function supported
+in $(-\infty,0)$).
 \end{exercise}
 
 \begin{exercise}

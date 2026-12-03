@@ -245,7 +245,7 @@ that no function does that.
 
 \begin{mlthread}[ReLU networks]
 A network built from ReLU units is a piecewise linear function of its
-input and of its weights, and gradient descent uses its derivative,
+input (and a piecewise polynomial function of its weights), and gradient descent uses its derivative,
 which is the Heaviside function and is undefined at the kinks;
 frameworks such as PyTorch simply choose the value $0$ there.
 Formula \eqref{why-distributions:eq:relu} shows why this choice is

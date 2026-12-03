@@ -285,7 +285,9 @@ It is linear, and $\abs{\partial^\alpha\varphi(a)}\le\sup\abs{\partial^\alpha
 \varphi}\le p_{\abs\alpha}(\varphi)$.
 \end{proof}
 
-Its order is exactly $\abs\alpha$ (\cref{distributions:exr:order-exact}).
+Its order is exactly $\abs\alpha$ (\cref{distributions:exr:order-exact},
+for $\Omega=\R^n$; the same proof works in any $\Omega$ after shrinking the
+scale so that the supports stay in a ball around $a$ inside $\Omega$).
 In \cref{ch:derivatives} we shall see that this distribution is
 $(-1)^{\abs\alpha}\partial^\alpha\delta_a$, the derivative of $\delta_a$.
 
@@ -374,7 +376,7 @@ $\varphi\in\Cc^\infty(\Omega)$.
 $K\cc\Omega$ and $\eps_0>0$ such that the points within distance $\eps_0$
 of $\supp g$ lie in $K$ (\cref{test-functions:lem:distance}). For
 $0<\eps<\eps_0$, $g_\eps=g*\rho_\eps$ is a test function supported in $K$,
-and $\sup\abs{g_\eps-g}\to0$ (proof of \cref{test-functions:cor:density}).
+and $\sup\abs{g_\eps-g}\to0$ (\cref{test-functions:thm:mollify}, part~3 with $k=0$).
 Let $\chi$ be a cut-off function for $K$, as in
 \cref{distributions:lem:positive-order}. By that lemma,
 \[
@@ -491,7 +493,7 @@ $\pv\frac1x$ is not ``the function $1/x$'': there is no such distribution
 given by integration, and $\pv\frac1x$ is a \emph{choice} of a
 distribution that agrees with $1/x$ away from $0$. Other choices exist:
 $\pv\frac1x+c\,\delta$ also agrees with $1/x$ away from $0$, for every
-constant $c$. The principal value is singled out by being odd
+constant $c$. Among these, the principal value is the only odd one
 (\cref{ch:operations}), and \cref{ch:derivatives} shows it is the derivative
 of $\ln\abs x$.
 \end{pitfall}
@@ -672,8 +674,9 @@ Other sources & Golse \S3.2; Hulin Chapter~2; Warnick \S2.1
 
 \begin{exercise}
 \label{distributions:exr:order-exact}
-Let $a\in\R$ and $k\ge1$. Show that the distribution
-$\varphi\mapsto\varphi^{(k)}(a)$ on $\R$ has order exactly $k$.
+Let $a\in\R^n$ and $\alpha\ne0$ a multi-index. Show that the distribution
+$\varphi\mapsto\partial^\alpha\varphi(a)$ on $\R^n$ has order exactly
+$\abs\alpha$.
 \hint{adapt the second half of \cref{distributions:ex:infinite-order}.}
 \end{exercise}
 
