@@ -36,7 +36,7 @@ spaces.}
 \label{tvs:sec:seminorms}
 % =====================================================================
 
-\begin{definition}[Seminorm; the topology of a family of seminorms]
+\begin{definition}[Seminorm; open sets for a family of seminorms]
 \label{tvs:def:seminorm}
 A \emph{seminorm} on a complex vector space $E$ is a map $p\colon E\to
 [0,\infty)$ with $p(\lambda x)=\abs\lambda p(x)$ and $p(x+y)\le p(x)+p(y)$.
@@ -102,21 +102,25 @@ termwise because $\min(1,a+b)\le\min(1,a)+\min(1,b)$ for $a,b\ge0$.
 \emph{Each $d$-ball contains a basic neighbourhood.} Given $r>0$, choose $M$
 with $2^{-M}<r/2$; if $p_M(y-x)<r/2$, then $p_m(y-x)<r/2$ for $m\le M$, and
 $d(x,y)\le\sum_{m\le M}2^{-m}\frac r2+\sum_{m>M}2^{-m}<\frac r2+2^{-M}<r$.
-\emph{Each basic neighbourhood contains a $d$-ball.} The neighbourhood
-$\{y:p_i(y-x)<\eps,\ i\le N\}$ contains $\{y:p_N(y-x)<\eps\}$, and if
-$\eps\le1$ and $d(x,y)<2^{-N}\eps$, then $2^{-N}\min(1,p_N(y-x))<2^{-N}\eps$,
-so $p_N(y-x)<\eps$.
+\emph{Each basic neighbourhood contains a $d$-ball.} A basic neighbourhood
+$\{y:p_{m_i}(y-x)<\eps,\ i\le N\}$ contains $\{y:p_M(y-x)<\eps\}$ with
+$M=\max_im_i$, since the $p_m$ increase; shrinking it, we may assume
+$\eps\le1$. If $d(x,y)<2^{-M}\eps$, then $2^{-M}\min(1,p_M(y-x))<2^{-M}\eps$,
+so $p_M(y-x)<\eps$.
 \end{proof}
+
+For $d$, a sequence is Cauchy if and only if it is Cauchy for every $p_m$:
+since $d(x,y)$ depends only on $x-y$, this follows from the two inclusions in
+the proof above, applied at $x=0$.
 
 \begin{definition}[Fr\'echet space]
 \label{tvs:def:frechet}
 A space as in \cref{tvs:prop:metric} is a \emph{Fr\'echet space} if it is
-complete for the metric $d$, that is, if every sequence that is Cauchy for
-every $p_m$ converges.
+complete for the metric $d$.
 \end{definition}
 
-(For $d$, a sequence is Cauchy if and only if it is Cauchy for every $p_m$,
-by the two inclusions in the proof above.)
+By the remark before the definition, this means that every sequence that is
+Cauchy for every $p_m$ converges.
 
 % =====================================================================
 \section{Fr\'echet spaces of smooth functions}
@@ -179,27 +183,66 @@ linear functional on that Fr\'echet space.
 \label{tvs:sec:d}
 % =====================================================================
 
-$\Cc^\infty(\Omega)$ is the union of the spaces $C^\infty_K(\Omega)$. Its
-topology is chosen so that each inclusion $C^\infty_K(\Omega)\to
-\Cc^\infty(\Omega)$ is continuous, and so that it is as fine as possible
-among topologies defined by convex neighbourhoods.
+$\Cc^\infty(\Omega)$ is the union of the spaces $C^\infty_K(\Omega)$. We
+give it a topology for which each inclusion $C^\infty_K(\Omega)\to
+\Cc^\infty(\Omega)$ is continuous, defined by convex neighbourhoods of $0$.
 
-\begin{definition}[The topology of $\Dsp(\Omega)$]
+\begin{definition}[Admissible sets; open sets of $\Dsp(\Omega)$]
 \label{tvs:def:d}
 A set $W\subset\Cc^\infty(\Omega)$ is \emph{admissible} if it is convex,
-balanced ($\lambda W\subset W$ for $\abs\lambda\le1$), absorbing (every
-$\varphi$ lies in $tW$ for some $t>0$), and for every $K\cc\Omega$ the set
-$W\cap C^\infty_K(\Omega)$ contains a set $\{\varphi\in C^\infty_K:\
-p_m(\varphi)<\eps\}$ for some $m$ and $\eps>0$. A set $O\subset
-\Cc^\infty(\Omega)$ is \emph{open} if for every $\varphi\in O$ there is an
-admissible $W$ with $\varphi+W\subset O$. The space $\Cc^\infty(\Omega)$ with
-this topology is $\Dsp(\Omega)$.
+balanced ($\lambda W\subset W$ for $\abs\lambda\le1$), and for every
+$K\cc\Omega$ the set $W\cap C^\infty_K(\Omega)$ contains a set
+$\{\varphi\in C^\infty_K:\ p_m(\varphi)<\eps\}$ for some $m$ and $\eps>0$. A
+set $O\subset\Cc^\infty(\Omega)$ is \emph{open} if for every $\varphi\in O$
+there is an admissible $W$ with $\varphi+W\subset O$.
 \end{definition}
 
-The intersection of two admissible sets is admissible, so these sets form a
-topology (finite intersections and arbitrary unions of open sets are open).
-This is Schwartz's topology on $\Dsp(\Omega)$ (the \emph{inductive limit}
-topology).
+An admissible set is absorbing (every $\varphi$ lies in $tW$ for some
+$t>0$), because $\varphi$ lies in some $C^\infty_K$ and $\varphi/t$ lies in
+the $p_m$-ball of $W\cap C^\infty_K$ for large $t$.
+
+\begin{lemma}[The topology of $\Dsp(\Omega)$]
+\label{tvs:lem:d-topology}
+\begin{enumerate}
+  \item The open sets of \cref{tvs:def:d} form a topology, and it is
+        invariant under translations: $O$ is open if and only if $\psi+O$
+        is open.
+  \item Every admissible set $W$ contains an open set containing $0$; hence
+        $\varphi+W$ is a neighbourhood of $\varphi$ for every $\varphi$.
+  \item Each inclusion $C^\infty_K(\Omega)\to\Cc^\infty(\Omega)$ is
+        continuous.
+\end{enumerate}
+The set $\Cc^\infty(\Omega)$ with this topology is denoted $\Dsp(\Omega)$.
+\end{lemma}
+
+\begin{proof}
+1. The intersection of two admissible sets is admissible (take the larger
+$m$ and the smaller $\eps$ on each $K$), so finite intersections of open
+sets are open; unions of open sets, $\emptyset$ and $\Cc^\infty(\Omega)$
+are clearly open. Translation invariance is immediate from the definition.
+
+2. Let $O=\{\varphi\in W:\ \varphi+W'\subset W\text{ for some admissible }
+W'\}$. Then $0\in O$ (take $W'=W$). Let $\varphi\in O$, with $\varphi+W'
+\subset W$. The set $\frac12W'$ is admissible, and for $\psi\in\varphi+
+\frac12W'$, by convexity of $W'$,
+\[
+  \psi+\tfrac12W'\subset\varphi+\tfrac12W'+\tfrac12W'\subset\varphi+W'
+  \subset W ;
+\]
+so $\psi\in O$, that is $\varphi+\frac12W'\subset O$. Hence $O$ is open. The
+second statement follows by translation.
+
+3. Let $O$ be open, $\varphi\in O\cap C^\infty_K$, and $W$ admissible with
+$\varphi+W\subset O$. Then $W\cap C^\infty_K$ contains a ball
+$\{p_m<\eps\}$ of $C^\infty_K$, so $O\cap C^\infty_K$ contains the ball of
+centre $\varphi$ and radius $\eps$ for $p_m$: $O\cap C^\infty_K$ is open in
+$C^\infty_K$.
+\end{proof}
+
+This is the topology Schwartz introduced on $\Dsp(\Omega)$, the
+\emph{inductive limit} topology; for a treatment along the same lines see
+W.~Rudin, \emph{Functional Analysis}, 2nd edition, McGraw-Hill, 1991,
+\S\S6.3--6.4. We do not need this identification.
 
 \begin{proposition}[Continuous linear functionals on $\Dsp(\Omega)$]
 \label{tvs:prop:d-continuous}
@@ -220,7 +263,7 @@ $p_m$-ball; so $T$ is continuous at $0$ on $C^\infty_K$, hence everywhere by
 linearity.
 
 \emph{Continuous on each $C^\infty_K$ implies continuous on $\Dsp$.} The set
-$W=\{\varphi:\abs{\pair T\varphi}<\eps\}$ is convex, balanced and absorbing,
+$W=\{\varphi:\abs{\pair T\varphi}<\eps\}$ is convex and balanced,
 and $W\cap C^\infty_K$ contains a $p_m$-ball by \cref{tvs:prop:continuous}. So
 $W$ is admissible, and $\{\psi:\abs{\pair T\psi-\pair T\varphi}<\eps\}\supset
 \varphi+W$: $T$ is continuous.
@@ -262,13 +305,15 @@ vanishing outside the closed set $K_m$ has its support in $K_m$). Let
 \]
 $W$ is convex and balanced. A compact $K$ lies in some $K_M$, and then
 $x_m\notin K$ for $m\ge M$; so for $\psi\in C^\infty_K$ only the finitely many
-conditions with $m<M$ matter. Hence $W$ is absorbing, and $W\cap C^\infty_K$
-contains $\{p_0<\min_{m<M}\frac1m\abs{\varphi_{j_m}(x_m)}\}$: $W$ is
-admissible. Since $\varphi_j\to0$, $\varphi_{j_m}\in W$ for large $m$; but
+conditions with $m<M$ matter, and $W\cap C^\infty_K$ contains
+$\{p_0<\min_{m<M}\frac1m\abs{\varphi_{j_m}(x_m)}\}$ (all of $C^\infty_K$ if
+$M=1$): $W$ is admissible. By \cref{tvs:lem:d-topology}, $W$ is a
+neighbourhood of $0$. Since $\varphi_j\to0$, $\varphi_{j_m}\in W$ for large
+$m$; but
 $\abs{\varphi_{j_m}(x_m)}\ge\frac1m\abs{\varphi_{j_m}(x_m)}$, a contradiction.
 So all supports lie in one $K=K_M$. Finally, for each $m$ and $\eps$, the set
-$\{\psi:p_m(\psi)<\eps\}$ is admissible, so $p_m(\varphi_j)<\eps$ for large
-$j$.
+$\{\psi:p_m(\psi)<\eps\}$ is admissible, hence a neighbourhood of $0$
+(\cref{tvs:lem:d-topology}), so $p_m(\varphi_j)<\eps$ for large $j$.
 \end{proof}
 
 \begin{corollary}[$\Dsp(\Omega)$ is not metrizable]
@@ -359,8 +404,9 @@ exchanged).
 
 \begin{proof}
 1. Fix $K$. The restrictions of the $T_j$ to the Fr\'echet space
-$C^\infty_K(\Omega)$ (\cref{tvs:thm:frechet}) are continuous
-(\cref{tvs:prop:d-continuous}), and for each $\varphi$ the convergent
+$C^\infty_K(\Omega)$ (\cref{tvs:thm:frechet}) are continuous, by the
+estimate of \cref{distributions:def:distribution} and
+\cref{tvs:prop:continuous}; and for each $\varphi$ the convergent
 sequence $(\pair{T_j}\varphi)$ is bounded. Apply \cref{tvs:thm:banach-steinhaus}.
 
 2. $T$ is linear as a pointwise limit of linear maps, and letting $j\to\infty$
@@ -405,8 +451,9 @@ Other sources & Hulin Chapter~12; Warnick Appendix~B.1
 \label{tvs:exr:norm}
 Show that no norm $\norm\cdot$ on $C^\infty_K(\R)$ (with $K=[-1,1]$) defines
 the topology of the seminorms $p_m$.
-\hint{a norm ball would be contained in some $\{p_m<\eps\}$; consider
-$\varphi(x)\sin(\lambda x)$ for large $\lambda$.}
+\hint{compare a norm ball with the balls of $p_m$ and $p_{m+1}$ to get
+$p_{m+1}\le Cp_m$ for some $m$; then consider $\varphi(x)\sin(\lambda x)$ for
+large $\lambda$.}
 \end{exercise}
 
 \begin{exercise}

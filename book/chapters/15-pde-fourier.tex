@@ -201,7 +201,7 @@ Let $f(x)=h(x_3/\abs x)\e^{-\abs x^2}$ ($x\ne0$), bounded and integrable on
 $\R^3$. By \cref{integration:thm:polar}, $\int f=c\int_{S^2}h(\omega_3)\dd
 \sigma$ with $c=\int_0^\infty\e^{-r^2}r^2\dd r>0$. Now compute $\int f$ with
 Fubini, writing $x=(y,x_3)$, $y\in\R^2$. For fixed $x_3\ne0$, polar
-coordinates in $\R^2$ ($\sigma$ is arc length, of total mass $2\pi$) give
+coordinates in $\R^2$ (with $\omega_1=2\pi$, \cref{integration:prop:sphere}) give
 \[
   \int_{\R^2}f(y,x_3)\dd y=2\pi\int_0^\infty h\Bigl(\frac{x_3}{\sqrt{s^2+
   x_3^2}}\Bigr)\e^{-s^2-x_3^2}s\dd s

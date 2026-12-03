@@ -23,8 +23,13 @@ and $\abs{A}$ is the measure of a measurable set $A\subset\R^n$. Functions
 take complex values unless said otherwise; a function $f\colon X\to\C$ is
 measurable when its real and imaginary parts are, and integrable when it
 is measurable and $\int\abs f<\infty$; then
-$\int f=\int\operatorname{Re}f+\iu\int\operatorname{Im}f$, and
-$\abs{\int f}\le\int\abs f$ ([MT], Chapter~6). Two functions that agree
+$\int f=\int\operatorname{Re}f+\iu\int\operatorname{Im}f$. [MT] treats
+real functions; everything we quote from it extends to complex functions by
+applying it to the real and imaginary parts, which are bounded by $\abs f$.
+The inequality $\abs{\int f}\le\int\abs f$ needs one more line: choose
+$\vartheta\in\R$ with $\e^{-\iu\vartheta}\int f=\abs{\int f}$; then
+$\abs{\int f}=\int\e^{-\iu\vartheta}f=\int\operatorname{Re}(\e^{-\iu\vartheta}
+f)\le\int\abs f$, since the left side is real. Two functions that agree
 outside a set of measure zero are said to agree \emph{almost everywhere}
 (a.e.). $B(a,r)=\{x\in\R^n:\abs{x-a}<r\}$ is the open ball and
 $\abs{x}=(x_1^2+\dots+x_n^2)^{1/2}$ the Euclidean norm.
@@ -58,8 +63,10 @@ are dominated by $g$ too, and from $\abs{f_k-f}\le\abs{\operatorname{Re}
 
 \begin{corollary}[Limits along a continuous parameter]
 \label{integration:cor:dct-continuous}
-Let $(X,\mu)$ be a measure space, $T$ a metric space, $t_0\in T$, and
-$f_t\colon X\to\C$ measurable for each $t\in T$. Suppose that
+Let $(X,\mu)$ be a measure space, $T$ a subset of a metric space, $t_0$ a
+limit point of $T$ (which may or may not belong to $T$), and
+$f_t\colon X\to\C$ measurable for each $t\in T$. Limits as $t\to t_0$ are
+taken over $t\in T\setminus\{t_0\}$. Suppose that
 $f_t(x)\to f(x)$ as $t\to t_0$ for almost every $x$ (with an exceptional
 set that does not depend on $t$), and that there is an integrable $g$
 with $\abs{f_t}\le g$ a.e.\ for every $t$. Then $\int f_t\dd\mu\to\int
@@ -68,7 +75,8 @@ f\dd\mu$ as $t\to t_0$.
 
 \begin{proof}
 A function $F\colon T\to\C$ tends to $L$ as $t\to t_0$ if and only if
-$F(t_k)\to L$ for every sequence $t_k\to t_0$ (this is the sequential
+$F(t_k)\to L$ for every sequence $t_k\to t_0$ with $t_k\in T\setminus\{t_0
+\}$ (this is the sequential
 characterisation of limits in metric spaces). For a sequence $t_k\to t_0$,
 the functions $f_{t_k}$ satisfy the hypotheses of
 \cref{integration:thm:dct}, so $\int f_{t_k}\dd\mu\to\int f\dd\mu$.
@@ -116,9 +124,9 @@ and $F\colon U\times Y\to\C$ such that
   \item for each $x\in U$, $y\mapsto F(x,y)$ is integrable;
   \item for almost every $y$, the partial derivative
         $\partial_{x_j}F(x,y)$ exists at every $x\in U$;
-  \item there is an integrable $g\colon Y\to[0,\infty)$ with
-        $\abs{\partial_{x_j}F(x,y)}\le g(y)$ for every $x\in U$ and almost
-        every $y$.
+  \item there is an integrable $g\colon Y\to[0,\infty)$ such that, for
+        almost every $y$, $\abs{\partial_{x_j}F(x,y)}\le g(y)$ for every
+        $x\in U$ (one exceptional null set for all $x$).
 \end{enumerate}
 Then $\Phi(x)=\int_YF(x,y)\dd\mu(y)$ has a partial derivative
 $\partial_j\Phi$ at every $x\in U$, and
@@ -142,8 +150,8 @@ from $x$ to $x+he_j$ lies in $U$, and
 Each $q_h$ is integrable, as a combination of two integrable functions.
 For $y\notin N$, $q_h(y)\to\partial_{x_j}F(x,y)$ as $h\to0$, by the
 definition of the partial derivative; this also shows that
-$y\mapsto\partial_{x_j}F(x,y)$ is measurable, as an a.e.\ limit of the
-measurable functions $q_{1/k}$. To dominate $q_h$, apply the mean value
+$y\mapsto\partial_{x_j}F(x,y)$ is measurable, as the limit of the
+measurable functions $q_{1/k}$ outside $N$ (on $N$ we set it to $0$). To dominate $q_h$, apply the mean value
 theorem to the real and imaginary parts of $s\mapsto F(x+se_j,y)$, which
 are differentiable on $(-r,r)$ for $y\notin N$: there are $s_1,s_2$
 between $0$ and $h$ with
@@ -219,8 +227,12 @@ This is proved in [MT], Chapter~8 (Theorems \emph{Tonelli} and
 Fubini to $F$ one first checks, by Tonelli applied to $\abs F$, that the
 iterated integral of $\abs F$ is finite. Lebesgue measure on
 $\R^{n}=\R^{n_1}\times\R^{n_2}$ is the (completed) product of Lebesgue
-measures on $\R^{n_1}$ and $\R^{n_2}$ ([MT], Chapter~8), so the theorem
-applies to integrals over $\R^n$ split into two groups of variables.
+measures on $\R^{n_1}$ and $\R^{n_2}$ ([MT], Chapter~8, Proposition
+\emph{Lebesgue measure is a product}), and the theorem holds for Lebesgue
+measurable functions on $\R^n$ split into two groups of variables ([MT],
+Chapter~8, Corollary \emph{Fubini--Tonelli for Lebesgue measurable
+functions}). For complex $F$, apply the real statements to $\operatorname{Re}
+F$ and $\operatorname{Im}F$, both bounded by $\abs F$.
 
 \begin{theorem}[Change of variables]
 \label{integration:thm:change}
@@ -264,11 +276,27 @@ In particular, if $f(x)=\phi(\abs x)$ depends only on $\abs x$, then
 \]
 \end{theorem}
 
-This is proved in [AC], Part~IV, chapter \emph{Change of Variables}
-(Theorem \emph{Polar coordinates in $\R^n$}). For $n=1$, $S^0=\{-1,1\}$
-and $\sigma$ is counting measure, so $\omega_0=2$; for $n=2$, $\sigma$ is
-arc length on the circle and $\omega_1=2\pi$. The value of $\omega_{n-1}$
-for every $n$ is computed in \cref{integration:prop:sphere}. The radial
+For $n\ge2$ and $f\ge0$ this is proved in [AC], Part~IV, chapter
+\emph{Change of Variables} (Theorem \emph{Polar coordinates in $\R^n$}),
+with $\sigma$ the area measure of the sphere. The other cases follow:
+\begin{itemize}
+  \item for $n=1$, $S^0=\{-1,1\}$; with $\sigma$ the counting measure the
+        formula reads $\int_\R f=\int_0^\infty(f(r)+f(-r))\dd r$, which is
+        the reflection case of \cref{integration:thm:change} applied to
+        $\int_{-\infty}^0f$;
+  \item $\sigma$ is finite: the formula for $f=\ind_{B(0,1)}$ gives
+        $\abs{B(0,1)}=\sigma(S^{n-1})\int_0^1r^{n-1}\dd r=\sigma(S^{n-1})/n$;
+  \item for integrable complex $f$, the formula for $\abs f$ shows that
+        the inner integral of $\abs f$ is finite for almost every $r$ and
+        that the iterated integral of $\abs f$ is finite; then apply the
+        non-negative case to the positive and negative parts of
+        $\operatorname{Re}f$ and $\operatorname{Im}f$ and subtract.
+\end{itemize}
+The formula determines $\sigma$: for continuous $g$ on $S^{n-1}$, taking
+$f(x)=g(x/\abs x)\e^{-\abs x^2}$ gives $\int g\dd\sigma=c_n^{-1}\int f$ with
+$c_n=\int_0^\infty\e^{-r^2}r^{n-1}\dd r>0$. The values $\omega_0=2$,
+$\omega_1=2\pi$, $\omega_2=4\pi$, and $\omega_{n-1}$ for every $n$, are
+computed in \cref{integration:prop:sphere}. The radial
 formula gives the integrability of powers of $\abs x$, which is used in
 nearly every chapter.
 
@@ -278,6 +306,8 @@ Let $\lambda\in\R$ and $R>0$. The function $\abs x^{\lambda}$ is
 integrable on the ball $B(0,R)$ if and only if $\lambda>-n$, and on the
 complement $\{\abs x\ge R\}$ if and only if $\lambda<-n$. In the first
 case $\int_{B(0,R)}\abs x^\lambda\dd x=\omega_{n-1}R^{\lambda+n}/(\lambda+n)$.
+Consequently, for $s\in\R$, the functions $(1+\abs x)^{-s}$ and
+$(1+\abs x^2)^{-s/2}$ are integrable on $\R^n$ if and only if $s>n$.
 \end{corollary}
 
 \begin{proof}
@@ -290,6 +320,11 @@ $\lambda+n-1>-1$, that is $\lambda>-n$, and then equals
 $R^{\lambda+n}/(\lambda+n)$. In the same way
 $\int_{\abs x\ge R}\abs x^\lambda\dd x=\omega_{n-1}\int_R^\infty
 r^{\lambda+n-1}\dd r$, which is finite exactly when $\lambda+n-1<-1$.
+For the last statement: both functions are continuous, hence bounded, on
+$B(0,1)$; for $\abs x\ge1$ we have $\abs x\le1+\abs x\le2\abs x$ and
+$\abs x^2\le1+\abs x^2\le2\abs x^2$, so both lie between $2^{-\abs s}\abs
+x^{-s}$ and $2^{\abs s}\abs x^{-s}$, which is integrable on $\{\abs x\ge1\}$
+if and only if $s>n$.
 \end{proof}
 
 % =====================================================================
@@ -317,12 +352,17 @@ continuous, so by Tonelli (\cref{integration:thm:fubini})
   \iint_{\R^2}\e^{-(x^2+y^2)}\dd x\dd y
   =\int_{\R}\e^{-y^2}\Bigl(\int_{\R}\e^{-x^2}\dd x\Bigr)\dd y=I\cdot I=I^2 .
 \]
-The same integral in polar coordinates (\cref{integration:thm:polar} with
-$n=2$, $\omega_1=2\pi$, $\phi(r)=\e^{-r^2}$) is
+The same integral in planar polar coordinates is
 \[
-  2\pi\int_0^\infty\e^{-r^2}r\dd r
-  =2\pi\Bigl[-\tfrac12\e^{-r^2}\Bigr]_0^\infty=2\pi\cdot\tfrac12=\pi .
+  \int_0^\infty\Bigl(\int_{-\pi}^\pi\e^{-r^2}\dd\theta\Bigr)r\dd r
+  =2\pi\int_0^\infty\e^{-r^2}r\dd r
+  =2\pi\Bigl[-\tfrac12\e^{-r^2}\Bigr]_0^\infty=\pi .
 \]
+Here we used the map $P(r,\theta)=(r\cos\theta,r\sin\theta)$, a $C^1$
+diffeomorphism of $(0,\infty)\times(-\pi,\pi)$ onto the plane minus the
+null half-line $\{(x,0):x\le0\}$, with $\det DP=r$, together with
+\cref{integration:thm:change} and Tonelli ([AC], Part~IV, chapter
+\emph{Change of Variables}, section \emph{Polar coordinates}).
 Hence $I^2=\pi$, and $I=\sqrt\pi$ since $I>0$.
 
 \emph{Any $a>0$, $n=1$.} The change of variables $y=\sqrt a\,x$
@@ -421,7 +461,11 @@ Let $1\le p\le\infty$ with conjugate exponent $q$.
 \end{theorem}
 
 These are proved in [MT], Chapter~12 (Theorems \emph{Hölder's
-inequality}, \emph{Minkowski's inequality}, \emph{Riesz--Fischer}).
+inequality}, \emph{Minkowski's inequality}, \emph{Riesz--Fischer}) for real functions. For complex functions, Hölder's and Minkowski's
+inequalities follow from the real ones applied to $\abs f$ and $\abs g$
+(using $\abs{f+g}\le\abs f+\abs g$), and a sequence is Cauchy, or convergent,
+in complex $L^p$ if and only if its real and imaginary parts are, in real
+$L^p$.
 
 \begin{theorem}[Density of continuous functions with compact support]
 \label{integration:thm:density}
@@ -447,9 +491,11 @@ Let $\eps>0$. By \cref{integration:thm:density} there is a continuous $g$
 vanishing outside a compact set $K$ with $\norm{f-g}_p<\eps$. Let $K'$ be
 the set of points at distance at most $1$ from $K$; it is closed and
 bounded, hence compact, and for $\abs h\le1$ both $g$ and $g(\cdot-h)$
-vanish outside $K'$. Since $g$ is uniformly continuous on the compact set
-$K'$ (and vanishes outside it), $\delta_h=\sup_x\abs{g(x-h)-g(x)}\to0$ as
-$h\to0$. For $\abs h\le1$,
+vanish outside $K'$. Let $K''$ be the set of points at distance at most
+$2$ from $K$, also compact; for $x\in K'$ and $\abs h\le1$, both $x$ and
+$x-h$ lie in $K''$. Since $g$ is uniformly continuous on $K''$,
+$\delta_h=\sup_{x\in K'}\abs{g(x-h)-g(x)}\to0$ as $h\to0$; outside $K'$ the
+difference vanishes. For $\abs h\le1$,
 \[
   \norm{g(\cdot-h)-g}_p=\Bigl(\int_{K'}\abs{g(x-h)-g(x)}^p\dd x\Bigr)^{1/p}
   \le\delta_h\,\abs{K'}^{1/p}\longrightarrow0 .
