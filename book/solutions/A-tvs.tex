@@ -1,0 +1,58 @@
+% Solutions to the exercises of Appendix A (Topological Vector Spaces)
+\solappendix{ch:tvs}{Topological Vector Spaces}
+
+Results quoted by number are those of the book.
+
+% ---------------------------------------------------------------------
+\solution{tvs:exr:norm}
+Suppose a norm $\norm\cdot$ defines the topology of the $p_m$ on
+$E=C^\infty_K(\R)$. The norm ball $\{\norm\varphi<1\}$ is open and contains
+$0$, so it contains a basic neighbourhood $\{p_m<\eps\}$ (the $p_m$
+increase). The set $\{p_{m+1}<1\}$ is open and contains $0$, so it contains a
+norm ball $\{\norm\varphi<\delta\}$. Hence $\{p_m<\eps\delta\}\subset\{\norm
+\varphi<\delta\}\subset\{p_{m+1}<1\}$, and by homogeneity (as in the proof of
+Proposition~\ref*{book-tvs:prop:continuous}) $p_{m+1}(\varphi)\le
+\frac2{\eps\delta}p_m(\varphi)$ for every $\varphi\in E$.
+
+This is false. Let $\varphi\in C^\infty_K$ with $\varphi(x_0)\ne0$ for some
+$x_0$, and $\varphi_\lambda(x)=\varphi(x)\sin(\lambda x)$. By Leibniz's formula,
+each derivative of order $\le m$ of $\varphi_\lambda$ is bounded by
+$C(1+\lambda)^m$, so $p_m(\varphi_\lambda)\le C'(1+\lambda)^m$. The derivative
+of order $m+1$ is $\lambda^{m+1}\varphi(x)\sin^{(m+1)}(\lambda x)$ plus terms
+bounded by $C(1+\lambda)^m$. Choose $\eta>0$ with $\abs\varphi\ge\frac12
+\abs{\varphi(x_0)}$ on $[x_0-\eta,x_0+\eta]$; for $\lambda>\pi/\eta$ this
+interval contains a point where $\abs{\sin^{(m+1)}(\lambda x)}=1$. So
+$p_{m+1}(\varphi_\lambda)\ge\frac12\abs{\varphi(x_0)}\lambda^{m+1}-
+C(1+\lambda)^m$, and $p_{m+1}(\varphi_\lambda)/p_m(\varphi_\lambda)\to\infty$.
+
+% ---------------------------------------------------------------------
+\solution{tvs:exr:counterexample}
+$\pair{T_j}\varphi=j(\varphi(1/j)-\varphi(0))\to\varphi'(0)=\pair{-\delta'}
+\varphi$, so $T_j\to-\delta'$. By the mean value theorem,
+$\abs{\pair{T_j}\varphi}\le\sup\abs{\varphi'}\le p_1(\varphi)$ for every $j$
+and every test function: $C=1$, $m=1$.
+
+With $m=0$: if $\abs{\pair{T_j}\varphi}\le C\,p_0(\varphi)$ for all $j$ and all
+$\varphi\in C^\infty_K$, then letting $j\to\infty$, $\abs{\varphi'(0)}\le
+C\sup\abs\varphi$ on $C^\infty_K$. Take $\chi\in C^\infty_K$ with $0\le\chi
+\le1$ and $\chi=1$ near $0$, and $\varphi_\lambda=\chi\sin(\lambda x)$: then
+$\varphi_\lambda'(0)=\lambda$ while $\sup\abs{\varphi_\lambda}\le1$, a
+contradiction for $\lambda>C$. (Each $T_j$ has order $0$; the limit has
+order $1$, and the uniform estimate must use $p_1$.)
+
+% ---------------------------------------------------------------------
+\solution{tvs:exr:schwartz-not-d}
+Density is part~3 of Proposition~\ref*{book-fourier-schwartz:prop:schwartz-operations}.
+The Gaussian $\e^{-\abs x^2}$ is in $\Ssp$, is the limit in $\Ssp$ of the test
+functions $\kappa(\cdot/j)\e^{-\abs x^2}$ (same proposition), and is not
+compactly supported: so $\Cc^\infty$ is not closed.
+
+Let $\theta\ne0$ be a test function supported in $B(0,1)$ and $\varphi_j=
+\e^{-j}\theta(\cdot-je_1)$. For $\abs\alpha\le k$,
+$(1+\abs x)^k\abs{\partial^\alpha\varphi_j(x)}\le\e^{-j}(2+j)^k
+\sup\abs{\partial^\alpha\theta}$ (on the support, $\abs x\le j+1$), so
+$q_k(\varphi_j)\to0$ for every $k$: $\varphi_j\to0$ in $\Ssp$. But the
+supports $B(je_1,1)$ are not contained in one compact set, so $(\varphi_j)$
+does not converge in $\Dsp(\R^n)$ (Theorem~\ref*{book-tvs:thm:d-sequences}).
+If the two topologies agreed on $\Cc^\infty$, they would have the same
+convergent sequences.

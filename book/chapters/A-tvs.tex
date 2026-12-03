@@ -1,23 +1,427 @@
-% Appendix A: Topological Vector Spaces -- not written yet
+% Appendix A: Topological Vector Spaces
 \chapter{Topological Vector Spaces}
 \label{ch:tvs}
 \chaptersubtitle{The topology behind test functions and distributions}
 
-\begin{chapterplan}
+\begin{chapterintro}
+The body of the book works with sequences: convergence in $\Dsp(\Omega)$
+(\cref{test-functions:def:convergence}), distributions as linear maps
+satisfying seminorm estimates (\cref{distributions:def:distribution}), and
+convergence of distributions tested on each $\varphi$. This appendix explains
+what lies behind these definitions. The spaces $C^\infty_K(\Omega)$ and
+$\Ssp(\R^n)$ are complete metric spaces (Fr\'echet spaces); $\Dsp(\Omega)$
+carries a topology that is not given by any metric, but whose convergent
+sequences are exactly those of \cref{ch:test-functions}, and whose
+continuous linear functionals are exactly the distributions. Baire's theorem
+on the complete metric space $C^\infty_K(\Omega)$ then gives the
+Banach--Steinhaus theorem quoted in \cref{ch:convergence}.
+
+You will learn:
 \begin{itemize}
-  \item seminorms and locally convex spaces
-  \item Fr\'echet spaces: $C^\infty(\Omega)$, $\Dsp_K(\Omega)$, $\Ssp(\R^n)$
-  \item the inductive limit topology of $\Dsp(\Omega)$; why it is not
-        metrizable, and why sequences suffice for distributions
-  \item Baire's theorem and the Banach--Steinhaus theorem
+  \item seminorms, the topology they define, and continuity of linear maps
+        in terms of seminorm estimates;
+  \item that $C^\infty_K(\Omega)$ and $\Ssp(\R^n)$ are Fr\'echet spaces;
+  \item the topology of $\Dsp(\Omega)$, why it is not metrizable, and why
+        sequences suffice for distributions;
+  \item Baire's theorem and the Banach--Steinhaus theorem, with the proof of
+        \cref{convergence:thm:banach-steinhaus}.
 \end{itemize}
-\end{chapterplan}
+\prerequisites{\cref{ch:test-functions,ch:distributions}; metric spaces and
+completeness; open sets, neighbourhoods and continuity in topological
+spaces.}
+\end{chapterintro}
+
+% =====================================================================
+\section{Seminorms}
+\label{tvs:sec:seminorms}
+% =====================================================================
+
+\begin{definition}[Seminorm; the topology of a family of seminorms]
+\label{tvs:def:seminorm}
+A \emph{seminorm} on a complex vector space $E$ is a map $p\colon E\to
+[0,\infty)$ with $p(\lambda x)=\abs\lambda p(x)$ and $p(x+y)\le p(x)+p(y)$.
+Let $\mathcal P$ be a family of seminorms on $E$. A set $O\subset E$ is
+\emph{open} if for every $x\in O$ there are $p_1,\dots,p_N\in\mathcal P$ and
+$\eps>0$ with
+\[
+  \{y\in E:\ p_i(y-x)<\eps\text{ for }i=1,\dots,N\}\subset O .
+\]
+\end{definition}
+
+These sets form a topology: unions of open sets are open, and for a finite
+intersection one takes all the seminorms involved and the smallest $\eps$.
+Each set $\{y:p_i(y-x)<\eps,\ i\le N\}$ is itself open (by the triangle
+inequality) and contains $x$; we call it a \emph{basic neighbourhood} of $x$.
+A sequence converges, $x_j\to x$, if and only if $p(x_j-x)\to0$ for every
+$p\in\mathcal P$: every open set containing $x$ contains a basic
+neighbourhood, and $x_j$ eventually lies in a basic neighbourhood as soon as
+the finitely many $p_i(x_j-x)$ are less than $\eps$.
+
+\begin{proposition}[Continuous linear maps]
+\label{tvs:prop:continuous}
+Let $E$ have the topology of a family $\mathcal P$ of seminorms, and let
+$\Lambda\colon E\to\C$ be linear. Then $\Lambda$ is continuous if and only
+if there are $C\ge0$ and $p_1,\dots,p_N\in\mathcal P$ with
+\[
+  \abs{\Lambda(x)}\le C\max_{i\le N}p_i(x)\qquad(x\in E).
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{If.} At a point $x$: $\abs{\Lambda(y)-\Lambda(x)}=\abs{\Lambda(y-x)}\le
+C\max_ip_i(y-x)$, which is less than $\eps'$ on the basic neighbourhood with
+$\eps=\eps'/(C+1)$.
+
+\emph{Only if.} The set $\{y:\abs{\Lambda(y)}<1\}$ is open and contains $0$,
+so it contains a basic neighbourhood $\{y:\max_ip_i(y)<\delta\}$. Let $y\in
+E$. If $\max_ip_i(y)=0$, then $ty$ lies in that neighbourhood for every
+$t>0$, so $t\abs{\Lambda(y)}<1$ for all $t$, and $\Lambda(y)=0$. Otherwise
+$z=\frac\delta2\,y/\max_ip_i(y)$ lies in it, so $\abs{\Lambda(z)}<1$, that is
+$\abs{\Lambda(y)}<\frac2\delta\max_ip_i(y)$.
+\end{proof}
+
+If the family is increasing, $p_1\le p_2\le\cdots$, the maximum of finitely
+many is the last one, and the estimate reads $\abs{\Lambda(x)}\le C\,p_m(x)$.
+This is the case for the families $(p_m)$ and $(q_k)$ of the book.
+
+\begin{proposition}[Countably many seminorms: a metric]
+\label{tvs:prop:metric}
+Let $p_1\le p_2\le\cdots$ be seminorms on $E$ such that $p_m(x)=0$ for all
+$m$ only if $x=0$. Then
+\[
+  d(x,y)=\sum_{m\ge1}2^{-m}\min\bigl(1,p_m(x-y)\bigr)
+\]
+is a metric on $E$, invariant under translations, whose open sets are those
+of \cref{tvs:def:seminorm}. In particular $x_j\to x$ for $d$ if and only if
+$p_m(x_j-x)\to0$ for every $m$.
+\end{proposition}
+
+\begin{proof}
+$d$ is symmetric, $d(x,y)=0$ only if $x=y$, and the triangle inequality holds
+termwise because $\min(1,a+b)\le\min(1,a)+\min(1,b)$ for $a,b\ge0$.
+\emph{Each $d$-ball contains a basic neighbourhood.} Given $r>0$, choose $M$
+with $2^{-M}<r/2$; if $p_M(y-x)<r/2$, then $p_m(y-x)<r/2$ for $m\le M$, and
+$d(x,y)\le\sum_{m\le M}2^{-m}\frac r2+\sum_{m>M}2^{-m}<\frac r2+2^{-M}<r$.
+\emph{Each basic neighbourhood contains a $d$-ball.} The neighbourhood
+$\{y:p_i(y-x)<\eps,\ i\le N\}$ contains $\{y:p_N(y-x)<\eps\}$, and if
+$\eps\le1$ and $d(x,y)<2^{-N}\eps$, then $2^{-N}\min(1,p_N(y-x))<2^{-N}\eps$,
+so $p_N(y-x)<\eps$.
+\end{proof}
+
+\begin{definition}[Fr\'echet space]
+\label{tvs:def:frechet}
+A space as in \cref{tvs:prop:metric} is a \emph{Fr\'echet space} if it is
+complete for the metric $d$, that is, if every sequence that is Cauchy for
+every $p_m$ converges.
+\end{definition}
+
+(For $d$, a sequence is Cauchy if and only if it is Cauchy for every $p_m$,
+by the two inclusions in the proof above.)
+
+% =====================================================================
+\section{Fr\'echet spaces of smooth functions}
+\label{tvs:sec:frechet}
+% =====================================================================
+
+\begin{lemma}[Uniform limits of derivatives]
+\label{tvs:lem:uniform-derivatives}
+Let $U\subset\R^n$ be open, $f_j\in C^1(U)$, $f_j\to f$ and
+$\partial_if_j\to g_i$ uniformly on $U$, with $g_i$ continuous. Then
+$f\in C^1(U)$ and $\partial_if=g_i$.
+\end{lemma}
+
+\begin{proof}
+For $x\in U$ and $t$ small, $f_j(x+te_i)-f_j(x)=\int_0^t\partial_if_j(x+se_i)
+\dd s$. Letting $j\to\infty$ (uniform convergence), $f(x+te_i)-f(x)=
+\int_0^tg_i(x+se_i)\dd s$; dividing by $t$ and letting $t\to0$ gives
+$\partial_if(x)=g_i(x)$ by continuity of $g_i$. The partial derivatives are
+continuous, so $f\in C^1$.
+\end{proof}
+
+\begin{theorem}[$C^\infty_K(\Omega)$ and $\Ssp(\R^n)$ are Fr\'echet spaces]
+\label{tvs:thm:frechet}
+\begin{enumerate}
+  \item For $K\cc\Omega$, $C^\infty_K(\Omega)=\{\varphi\in\Cc^\infty(\Omega):
+        \supp\varphi\subset K\}$ with the norms $p_m$ is a Fr\'echet space.
+  \item $\Ssp(\R^n)$ with the norms $q_k$ is a Fr\'echet space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. The $p_m$ increase and are norms, so \cref{tvs:prop:metric} applies. Let
+$(\varphi_j)$ be Cauchy for every $p_m$. For each $\alpha$,
+$(\partial^\alpha\varphi_j)$ is uniformly Cauchy, so it converges uniformly
+on $\R^n$ (extend by $0$ outside $\Omega$) to a continuous $g_\alpha$, which
+vanishes outside $K$. By \cref{tvs:lem:uniform-derivatives} and induction on
+$\abs\alpha$, $\varphi=g_0$ is $C^\infty$ with $\partial^\alpha\varphi=
+g_\alpha$. So $\varphi\in C^\infty_K(\Omega)$ and $p_m(\varphi_j-\varphi)\to0$
+for every $m$.
+
+2. Again the $q_k$ increase and are norms. If $(\varphi_j)$ is Cauchy for
+every $q_k$, then as in part~1 $\varphi_j\to\varphi$ with all derivatives,
+uniformly, and $\varphi\in C^\infty$. Given $k$ and $\eps>0$, let $J$ be such
+that $q_k(\varphi_j-\varphi_l)<\eps$ for $j,l\ge J$. For fixed $x$ and
+$\abs\alpha\le k$, letting $l\to\infty$ in $(1+\abs x)^k\abs{\partial^\alpha
+\varphi_j(x)-\partial^\alpha\varphi_l(x)}<\eps$ gives $(1+\abs x)^k\abs{
+\partial^\alpha(\varphi_j-\varphi)(x)}\le\eps$. Hence $\varphi_j-\varphi$, and
+so $\varphi$, has finite $q_k$ for every $k$: $\varphi\in\Ssp$; and
+$q_k(\varphi_j-\varphi)\le(k+1)^n\eps$ (the number of $\alpha$ with
+$\abs\alpha\le k$ is at most $(k+1)^n$) for $j\ge J$.
+\end{proof}
+
+By \cref{tvs:prop:continuous}, the tempered distributions of \cref{ch:tempered}
+are exactly the continuous linear functionals on the Fr\'echet space $\Ssp$,
+and a distribution restricted to $C^\infty_K(\Omega)$ is exactly a continuous
+linear functional on that Fr\'echet space.
+
+% =====================================================================
+\section{The topology of \texorpdfstring{$\Dsp(\Omega)$}{D(Omega)}}
+\label{tvs:sec:d}
+% =====================================================================
+
+$\Cc^\infty(\Omega)$ is the union of the spaces $C^\infty_K(\Omega)$. Its
+topology is chosen so that each inclusion $C^\infty_K(\Omega)\to
+\Cc^\infty(\Omega)$ is continuous, and so that it is as fine as possible
+among topologies defined by convex neighbourhoods.
+
+\begin{definition}[The topology of $\Dsp(\Omega)$]
+\label{tvs:def:d}
+A set $W\subset\Cc^\infty(\Omega)$ is \emph{admissible} if it is convex,
+balanced ($\lambda W\subset W$ for $\abs\lambda\le1$), absorbing (every
+$\varphi$ lies in $tW$ for some $t>0$), and for every $K\cc\Omega$ the set
+$W\cap C^\infty_K(\Omega)$ contains a set $\{\varphi\in C^\infty_K:\
+p_m(\varphi)<\eps\}$ for some $m$ and $\eps>0$. A set $O\subset
+\Cc^\infty(\Omega)$ is \emph{open} if for every $\varphi\in O$ there is an
+admissible $W$ with $\varphi+W\subset O$. The space $\Cc^\infty(\Omega)$ with
+this topology is $\Dsp(\Omega)$.
+\end{definition}
+
+The intersection of two admissible sets is admissible, so these sets form a
+topology (finite intersections and arbitrary unions of open sets are open).
+This is Schwartz's topology on $\Dsp(\Omega)$ (the \emph{inductive limit}
+topology).
+
+\begin{proposition}[Continuous linear functionals on $\Dsp(\Omega)$]
+\label{tvs:prop:d-continuous}
+A linear map $T\colon\Cc^\infty(\Omega)\to\C$ is continuous for the topology
+of $\Dsp(\Omega)$ if and only if, for every $K\cc\Omega$, its restriction to
+the Fr\'echet space $C^\infty_K(\Omega)$ is continuous, that is, if and only
+if $T$ is a distribution in the sense of \cref{distributions:def:distribution}.
+Moreover, each of these conditions is equivalent to sequential continuity:
+$\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in the
+sense of \cref{test-functions:def:convergence}.
+\end{proposition}
+
+\begin{proof}
+\emph{Continuous on $\Dsp$ implies continuous on each $C^\infty_K$.} The set
+$\{\varphi:\abs{\pair T\varphi}<\eps\}$ is open in $\Dsp$ and contains $0$, so
+it contains an admissible $W$, and $W\cap C^\infty_K$ contains a
+$p_m$-ball; so $T$ is continuous at $0$ on $C^\infty_K$, hence everywhere by
+linearity.
+
+\emph{Continuous on each $C^\infty_K$ implies continuous on $\Dsp$.} The set
+$W=\{\varphi:\abs{\pair T\varphi}<\eps\}$ is convex, balanced and absorbing,
+and $W\cap C^\infty_K$ contains a $p_m$-ball by \cref{tvs:prop:continuous}. So
+$W$ is admissible, and $\{\psi:\abs{\pair T\psi-\pair T\varphi}<\eps\}\supset
+\varphi+W$: $T$ is continuous.
+
+\emph{Distributions.} By \cref{tvs:prop:continuous} (with the increasing
+norms $p_m$), continuity on $C^\infty_K$ is the estimate
+\eqref{distributions:eq:estimate}.
+
+\emph{Sequences.} Continuity on each metric space $C^\infty_K$ is equivalent to
+sequential continuity there, which is sequential continuity for the
+convergence of \cref{test-functions:def:convergence}; this is
+\cref{distributions:prop:sequential}.
+\end{proof}
+
+\begin{theorem}[Convergent sequences in $\Dsp(\Omega)$]
+\label{tvs:thm:d-sequences}
+A sequence $(\varphi_j)$ converges to $\varphi$ in the topology of
+$\Dsp(\Omega)$ if and only if it converges in the sense of
+\cref{test-functions:def:convergence}: all supports lie in one compact $K$,
+and $p_m(\varphi_j-\varphi)\to0$ for every $m$.
+\end{theorem}
+
+\begin{proof}
+\emph{If.} Let $W$ be admissible. $W\cap C^\infty_K$ contains a set
+$\{p_m<\eps\}$, and $\varphi_j-\varphi$ lies in it for large $j$. So
+$\varphi_j\in\varphi+W$ eventually.
+
+\emph{Only if.} Replacing $\varphi_j$ by $\varphi_j-\varphi$, we may assume
+$\varphi=0$. Let $K_1\subset K_2\subset\cdots$ be the exhaustion of
+\cref{test-functions:lem:exhaustion}. Suppose that no $K_m$ contains all the
+supports. Then for every $m$ infinitely many $\varphi_j$ have a support not
+contained in $K_m$ (otherwise all supports lie in $K_m$ together with finitely
+many compact supports, hence in some $K_{m'}$). Choose $j_1<j_2<\cdots$ and
+points $x_m\in\Omega\setminus K_m$ with $\varphi_{j_m}(x_m)\ne0$ (a function
+vanishing outside the closed set $K_m$ has its support in $K_m$). Let
+\[
+  W=\bigl\{\psi\in\Cc^\infty(\Omega):\ \abs{\psi(x_m)}<\tfrac1m\abs{
+  \varphi_{j_m}(x_m)}\text{ for every }m\bigr\}.
+\]
+$W$ is convex and balanced. A compact $K$ lies in some $K_M$, and then
+$x_m\notin K$ for $m\ge M$; so for $\psi\in C^\infty_K$ only the finitely many
+conditions with $m<M$ matter. Hence $W$ is absorbing, and $W\cap C^\infty_K$
+contains $\{p_0<\min_{m<M}\frac1m\abs{\varphi_{j_m}(x_m)}\}$: $W$ is
+admissible. Since $\varphi_j\to0$, $\varphi_{j_m}\in W$ for large $m$; but
+$\abs{\varphi_{j_m}(x_m)}\ge\frac1m\abs{\varphi_{j_m}(x_m)}$, a contradiction.
+So all supports lie in one $K=K_M$. Finally, for each $m$ and $\eps$, the set
+$\{\psi:p_m(\psi)<\eps\}$ is admissible, so $p_m(\varphi_j)<\eps$ for large
+$j$.
+\end{proof}
+
+\begin{corollary}[$\Dsp(\Omega)$ is not metrizable]
+\label{tvs:cor:not-metrizable}
+No metric on $\Cc^\infty(\Omega)$ has the topology of $\Dsp(\Omega)$ as its
+topology.
+\end{corollary}
+
+\begin{proof}
+Suppose $d$ is such a metric. With the exhaustion $(K_j)$, choose for each
+$j$ a non-zero test function $\psi_j$ supported in $\Omega\setminus K_j$ (a
+bump around a point of $\Omega\setminus K_{j+1}$, inside the open set
+$\Omega\setminus K_j$). For fixed $j$, $\psi_j/k\to0$ in $\Dsp$ as
+$k\to\infty$ (supports in one compact, $p_m(\psi_j/k)\to0$), hence for $d$;
+choose $k_j$ with $d(\psi_j/k_j,0)<1/j$. Then $\psi_j/k_j\to0$ for $d$, hence
+in $\Dsp$, but no compact contains all their supports, contradicting
+\cref{tvs:thm:d-sequences}.
+\end{proof}
+
+\begin{intuition}
+This is why the book never mentions the topology of $\Dsp(\Omega)$: a
+linear functional on $\Dsp$ is continuous as soon as it is sequentially
+continuous (\cref{tvs:prop:d-continuous}), and the convergent sequences are
+those of \cref{test-functions:def:convergence}. For linear maps between
+spaces of test functions the same reduction to the spaces $C^\infty_K$
+holds, which is why every continuity statement of the book could be phrased
+with sequences.
+\end{intuition}
+
+% =====================================================================
+\section{Baire's theorem and Banach--Steinhaus}
+\label{tvs:sec:banach-steinhaus}
+% =====================================================================
+
+\begin{theorem}[Baire]
+\label{tvs:thm:baire}
+Let $(M,d)$ be a non-empty complete metric space and $A_1,A_2,\dots$ closed
+subsets with $\bigcup_NA_N=M$. Then some $A_N$ contains an open ball.
+\end{theorem}
+
+\begin{proof}
+Suppose no $A_N$ contains a ball. Then $A_1\ne M$; pick a ball $B_1=
+B(x_1,r_1)$ with $\cl{B_1}\cap A_1=\emptyset$ and $r_1<1$ (possible since
+$M\setminus A_1$ is open and non-empty). Inductively, $B_{N-1}$ is not
+contained in $A_N$, so $B_{N-1}\setminus A_N$ is a non-empty open set; pick a
+ball $B_N=B(x_N,r_N)$ with $\cl{B_N}\subset B_{N-1}\setminus A_N$ and
+$r_N<1/N$. The centres satisfy $x_l\in B_N$ for $l\ge N$, so $d(x_l,x_N)<1/N$:
+$(x_N)$ is Cauchy and converges to some $x$. For each $N$, $x\in\cl{B_N}$,
+which does not meet $A_N$. So $x$ lies in no $A_N$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Banach--Steinhaus]
+\label{tvs:thm:banach-steinhaus}
+Let $E$ be a Fr\'echet space with increasing seminorms $(p_m)$, and
+$\mathcal F$ a family of continuous linear functionals on $E$ such that
+$\sup_{\Lambda\in\mathcal F}\abs{\Lambda(x)}<\infty$ for every $x\in E$. Then
+there are $C$ and $m$ with $\abs{\Lambda(x)}\le C\,p_m(x)$ for every
+$\Lambda\in\mathcal F$ and every $x\in E$.
+\end{theorem}
+
+\begin{proof}
+The sets $A_N=\{x:\abs{\Lambda(x)}\le N\text{ for all }\Lambda\in\mathcal F\}$
+are closed (intersections of the closed sets $\{\abs\Lambda\le N\}$) and cover
+$E$. By \cref{tvs:thm:baire}, some $A_N$ contains a ball $B_d(x_0,r)$. By the
+proof of \cref{tvs:prop:metric} there are $m$ and $\eps>0$ with
+$\{y:p_m(y)<\eps\}\subset B_d(0,r)$. If $p_m(y)<\eps$, then $x_0+y\in A_N$ and
+$x_0\in A_N$, so $\abs{\Lambda(y)}\le\abs{\Lambda(x_0+y)}+\abs{\Lambda(x_0)}
+\le2N$ for every $\Lambda\in\mathcal F$. As in the proof of
+\cref{tvs:prop:continuous}, scaling gives $\abs{\Lambda(y)}\le\frac{4N}\eps
+p_m(y)$ for every $y$.
+\end{proof}
+
+\begin{theorem}[Banach--Steinhaus for distributions]
+\label{tvs:thm:banach-steinhaus-distributions}
+Let $(T_j)$ be a sequence in $\Dpr(\Omega)$ such that $\lim_j\pair{T_j}\varphi$
+exists for every test function $\varphi$, and put $\pair T\varphi=\lim_j
+\pair{T_j}\varphi$. Then:
+\begin{enumerate}
+  \item for every $K\cc\Omega$ there are $C$ and $m$ with
+        $\abs{\pair{T_j}\varphi}\le C\,p_m(\varphi)$ for all $j$ and all
+        $\varphi\in C^\infty_K(\Omega)$;
+  \item $T$ is a distribution and $T_j\to T$ in $\Dpr(\Omega)$;
+  \item if $\varphi_j\to\varphi$ in $\Dsp(\Omega)$, then $\pair{T_j}
+        {\varphi_j}\to\pair T\varphi$.
+\end{enumerate}
+This is \cref{convergence:thm:banach-steinhaus} (with its parts~1 and~2
+exchanged).
+\end{theorem}
+
+\begin{proof}
+1. Fix $K$. The restrictions of the $T_j$ to the Fr\'echet space
+$C^\infty_K(\Omega)$ (\cref{tvs:thm:frechet}) are continuous
+(\cref{tvs:prop:d-continuous}), and for each $\varphi$ the convergent
+sequence $(\pair{T_j}\varphi)$ is bounded. Apply \cref{tvs:thm:banach-steinhaus}.
+
+2. $T$ is linear as a pointwise limit of linear maps, and letting $j\to\infty$
+in part~1 gives $\abs{\pair T\varphi}\le C\,p_m(\varphi)$ on $C^\infty_K$. So
+$T\in\Dpr(\Omega)$, and $\pair{T_j}\varphi\to\pair T\varphi$ for every
+$\varphi$ is the definition of $T_j\to T$.
+
+3. Let all $\varphi_j$ and $\varphi$ be supported in $K$, with $C,m$ from
+part~1. Then $\abs{\pair{T_j}{\varphi_j}-\pair T\varphi}\le\abs{\pair{T_j}
+{\varphi_j-\varphi}}+\abs{\pair{T_j}\varphi-\pair T\varphi}\le C\,p_m(
+\varphi_j-\varphi)+\abs{\pair{T_j}\varphi-\pair T\varphi}\to0$.
+\end{proof}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
 Strichartz & --- \\
-Duistermaat \& Kolk & (scattered) \\
-Bony & 2 \\
-Other sources & H 12; W B
+Duistermaat \& Kolk & Chapter~8 (seminorms); Chapter~5 (the statement) \\
+Bony & Appendices~B (Baire) and~C (Fr\'echet spaces) \\
+Other sources & Hulin Chapter~12; Warnick Appendix~B.1
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item A family of seminorms defines a topology; a linear functional is
+        continuous iff it satisfies a seminorm estimate.
+  \item Countably many increasing seminorms give a metric;
+        $C^\infty_K(\Omega)$ and $\Ssp(\R^n)$ are complete: Fr\'echet spaces.
+  \item $\Dsp(\Omega)$ has the inductive limit topology: its continuous linear
+        functionals are the distributions, its convergent sequences those of
+        \cref{test-functions:def:convergence}; it is not metrizable.
+  \item Baire's theorem gives Banach--Steinhaus: pointwise bounded families
+        of continuous functionals on a Fr\'echet space satisfy a uniform
+        estimate; hence pointwise limits of distributions are distributions.
+\end{itemize}
+\end{chaptersummary}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\label{tvs:exr:norm}
+Show that no norm $\norm\cdot$ on $C^\infty_K(\R)$ (with $K=[-1,1]$) defines
+the topology of the seminorms $p_m$.
+\hint{a norm ball would be contained in some $\{p_m<\eps\}$; consider
+$\varphi(x)\sin(\lambda x)$ for large $\lambda$.}
+\end{exercise}
+
+\begin{exercise}
+\label{tvs:exr:counterexample}
+Let $T_j=j\,\delta_{1/j}-j\,\delta_0$ on $\R$. Show that $T_j\to-\delta'$ in
+$\Dpr(\R)$, find a uniform estimate as in part~1 of
+\cref{tvs:thm:banach-steinhaus-distributions} on $K=[-1,1]$, and show that
+no such estimate holds with $m=0$.
+\end{exercise}
+
+\begin{exercise}
+\label{tvs:exr:schwartz-not-d}
+Show that $\Cc^\infty(\R^n)$ is dense but not closed in $\Ssp(\R^n)$. Find
+test functions $\varphi_j$ with $\varphi_j\to0$ in $\Ssp$ but not in
+$\Dsp(\R^n)$; deduce that the topology of $\Ssp$, restricted to
+$\Cc^\infty(\R^n)$, is not the topology of $\Dsp(\R^n)$.
+\end{exercise}

@@ -21,6 +21,11 @@
   \chapter*{Chapter~\ref*{book-#1}. #2}%
   \addcontentsline{toc}{chapter}{Chapter~\ref*{book-#1}. #2}%
   \markboth{Chapter~\ref*{book-#1}. #2}{Chapter~\ref*{book-#1}. #2}}
+% \solappendix{label of the appendix}{title}
+\newcommand{\solappendix}[2]{%
+  \chapter*{Appendix~\ref*{book-#1}. #2}%
+  \addcontentsline{toc}{chapter}{Appendix~\ref*{book-#1}. #2}%
+  \markboth{Appendix~\ref*{book-#1}. #2}{Appendix~\ref*{book-#1}. #2}}
 
 \title{\Huge\bfseries Distribution Theory\\[0.4em]
   \Large Solutions to the Exercises}
@@ -60,5 +65,6 @@ the idea of the argument, then give the details.
 \input{solutions/16-laplace}
 \input{solutions/17-sobolev}
 \input{solutions/18-positive-definite}
+\input{solutions/A-tvs}
 
 \end{document}
