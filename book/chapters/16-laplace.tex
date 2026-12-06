@@ -39,7 +39,7 @@ Throughout, $\Dpr_+$ is the set of $T\in\Dpr(\R)$ with $\supp T\subset
 [0,\infty)$ (\cref{convolution:sec:half-line}), with its convolution. We fix
 $\theta\in C^\infty(\R)$ with $0\le\theta\le1$, $\theta=1$ on
 $[-\frac12,\infty)$ and $\theta=0$ on $(-\infty,-1]$ (for instance
-$\theta(x)=\sigma(2x+2)$ with $\sigma$ the smooth step of part~2 of
+$\theta(x)=\sigma_0(2x+2)$ with $\sigma_0$ the smooth step of part~2 of
 \cref{test-functions:prop:bumps}), and
 put $\theta_\eps(x)=\theta(x/\eps)$ for $0<\eps\le1$. For $s\in\C$ we write
 $s=\sigma+\iu\tau$.
@@ -175,7 +175,10 @@ equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\cdot(-\iu s)}$.
         $\Gamma(\lambda)=\int_0^\infty t^{\lambda-1}\e^{-t}\dd t$, which
         converges absolutely because $\abs{t^{\lambda-1}}=
         t^{\operatorname{Re}\lambda-1}$ (for real $\lambda$ this is
-        \cref{integration:lem:gamma}). For real $s>0$
+        \cref{integration:lem:gamma}). For every $a>0$,
+        $\e^{-ax}\Heav(x)x^{\lambda-1}\in L^1$, so by part~1 of
+        \cref{laplace:prop:examples} every $a>0$ is admissible and the
+        transform is the integral. For real $s>0$
         this is the substitution $y=sx$ in $\int_0^\infty x^{\lambda-1}
         \e^{-sx}\dd x$; for complex $s$ both sides are holomorphic on
         $\{\operatorname{Re}s>0\}$ (\cref{laplace:thm:holomorphic} below) and
@@ -209,9 +212,11 @@ s>a\}$, regarded as an open subset of $\R^2$. The function $\Psi(s,x)=
 $\operatorname{Re}(s-a)\ge c>0$ and $\abs s\le C$, and each derivative
 $\partial_\sigma^{\beta_1}\partial_\tau^{\beta_2}\partial_x^\gamma\Psi$ is a
 sum of terms (derivative of $\theta$)$\times$(polynomial in $x$ and
-$s$)$\times\e^{-(s-a)x}$, bounded on $M\times[-1,\infty)$ by
-$C'(1+\abs x)^{\abs\beta+\abs\gamma}\e^{-cx}\e^{c}$, and zero for
-$x<-1$. So $\Lap T(s)=\pair{\e^{-ax}T}{\Psi(s,\cdot)}$ is $C^\infty$ on $U$
+$s$)$\times\e^{-(s-a)x}$; for $x\ge0$, $\abs{\e^{-(s-a)x}}\le\e^{-cx}$, and
+for $-1\le x\le0$, $\abs{\e^{-(s-a)x}}\le\e^{C+\abs a}$, so each term is
+bounded on $M\times[-1,\infty)$ by $C'(1+\abs x)^{\abs\beta+\abs\gamma}
+\e^{-c\max(x,0)}$, and it is zero for $x<-1$. So
+$\Lap T(s)=\pair{\e^{-ax}T}{\Psi(s,\cdot)}$ is $C^\infty$ on $U$
 with derivatives under the bracket. Since $s\mapsto\e^{-(s-a)x}$ is
 holomorphic, $(\partial_\sigma+\iu\partial_\tau)\Psi=0$, hence
 $(\partial_\sigma+\iu\partial_\tau)\Lap T=0$: $\Lap T$ is holomorphic, and
@@ -265,7 +270,8 @@ $\e^{-\sigma x}T=\Four^{-1}[\Lap T(\sigma+\iu\cdot)]$; multiply by the smooth
 function $\e^{\sigma x}$.
 \end{proof}
 
-When $\Lap T(\sigma+\iu\tau)$ is integrable in $\tau$, the formula becomes
+When $\Lap T(\sigma+\iu\tau)$ is integrable in $\tau$, $T$ is a continuous
+function (\cref{tempered:lem:inverse-l1}) and the formula becomes
 the classical \emph{Bromwich integral} $T(x)=\frac1{2\pi}\int_\R\Lap T(\sigma
 +\iu\tau)\e^{(\sigma+\iu\tau)x}\dd\tau$.
 
@@ -274,7 +280,7 @@ the classical \emph{Bromwich integral} $T(x)=\frac1{2\pi}\int_\R\Lap T(\sigma
 \label{laplace:sec:convolution}
 % =====================================================================
 
-For a test function $\varphi$ on $\R$ and $k\ge0$ put
+For $\varphi\in C^\infty(\R)$ with bounded derivatives and $k\ge0$ put
 \[
   N_k(\varphi)=\sum_{j\le k}\ \sup_{x\ge-1}\abs{\varphi^{(j)}(x)},\qquad
   M_k(\varphi)=\sum_{j\le
@@ -282,7 +288,9 @@ For a test function $\varphi$ on $\R$ and $k\ge0$ put
 \]
 We also fix truncations $\chi_R(x)=\theta(x)\theta(R-x)$ for $R\ge1$: they are
 test functions, equal to $1$ on $[-\frac12,R+\frac12]$, vanishing outside
-$[-1,R+1]$, with $\sup\abs{\chi_R^{(j)}}\le c_j$ independent of $R$.
+$[-1,R+1]$, with $\sup\abs{\chi_R^{(j)}}\le c_j$ independent of $R$
+(Leibniz's formula: the derivatives of $x\mapsto\theta(R-x)$ have the same
+suprema as those of $\theta$).
 
 \begin{lemma}[Damped distributions]
 \label{laplace:lem:damped}
@@ -448,10 +456,13 @@ needed.
 1. $T^{(m)}=\delta^{(m)}*T$ (\cref{convolution:prop:half-line}) and $\delta^{
 (m)}$ has compact support, so every $a$ is admissible for it; apply
 \cref{laplace:thm:convolution} and \cref{laplace:ex:basic}. 2. The same with
-$\Heav$, $\Lap\Heav=1/s$. 3. $\tau_cT=\delta_c*T$; and $\pair{\e^{\lambda x}T}
-{\e^{-sx}}=\pair T{\e^{-(s-\lambda)x}}$ directly from the definition (with
-$\e^{-(a+\operatorname{Re}\lambda)x}\e^{\lambda x}T=\e^{\iu\operatorname{Im}
-\lambda x}\e^{-ax}T\in\Spr$).
+$\Heav$, $\Lap\Heav=1/s$. 3. $\tau_cT=\delta_c*T$.
+For $\e^{\lambda x}T$: with $a$ admissible for $T$
+and $a'=a+\operatorname{Re}\lambda<\operatorname{Re}s$,
+$\e^{-a'x}\e^{\lambda x}T=
+\e^{\iu\operatorname{Im}\lambda\,x}\e^{-ax}T\in\Spr$, and $\pair{\e^{-a'x}
+\e^{\lambda x}T}{\theta\e^{-(s-a')x}}=\pair{\e^{-ax}T}{\theta
+\e^{-(s-\lambda-a)x}}$, which is $\Lap T(s-\lambda)$.
 4. Extend $y$ to a $C^m$ function on $\R$ (for instance by the Taylor
 polynomial of order $m$ at $0$ for $x<0$). The jump formula
 (\cref{derivatives:thm:jump}) applied repeatedly gives
@@ -505,16 +516,24 @@ where $q(s)=\sum_{k=1}^{m}c_k\sum_{j=0}^{k-1}s^{k-1-j}y_j$ (with $c_m=1$).
 $g\in C^\infty(\R)$, $P(D)g=0$, $g^{(i)}(0)=0$ for $i\le m-2$ and
 $g^{(m-1)}(0)=1$. Differentiating under the integral with a variable upper
 limit ($\frac{\dd}{\dd x}\int_0^xG(x,t)\dd t=G(x,x)+\int_0^x\partial_xG(x,t)
-\dd t$ for continuous $G$ and $\partial_xG$), we get by induction
+\dd t$ for continuous $G$ and $\partial_xG$ on $\R\times[0,\infty)$; here
+$G(x,t)=g^{(i)}(x-t)f(t)$), we get by induction
 $w^{(i)}(x)=\int_0^xg^{(i)}(x-t)f(t)\dd t$ for $i\le m-1$ (the boundary terms
 $g^{(i-1)}(0)f(x)$ vanish), and
-$w^{(m)}(x)=g^{(m-1)}(0)f(x)+\int_0^xg^{(m)}(x-t)f(t)\dd t$. Hence $w\in
+$w^{(m)}(x)=g^{(m-1)}(0)f(x)+\int_0^xg^{(m)}(x-t)f(t)\dd t$.
+(The rule: $\Phi(x,u)=\int_0^uG(x,t)\dd t$ has the
+continuous partial derivatives $\partial_u\Phi=G(x,u)$, by the fundamental
+theorem of calculus, and $\partial_x\Phi=\int_0^u\partial_xG(x,t)\dd t$, by
+\cref{integration:cor:smooth} on bounded sets; so $\Phi$ is $C^1$ and the
+chain rule applies to $x\mapsto\Phi(x,x)$.) Hence $w\in
 C^m([0,\infty))$, $w^{(i)}(0)=0$ for $i\le m-1$, and $P(D)w=f+\int_0^x
 (P(D)g)(x-t)f(t)\dd t=f$.
 
-\emph{Existence.} By the theory of linear differential equations with
-constant coefficients, the functions $z_j$ exist (they are combinations of
-$x^r\e^{\lambda_ix}$); then $y=w+\sum_jy_jz_j$ is a $C^m$ solution with the
+\emph{Existence.} The functions $g,g',\dots,g^{(m-1)}$ solve $P(D)z=0$, and
+the matrix $(g^{(i+k)}(0))_{0\le i,k\le m-1}$ has zeros above the
+anti-diagonal ($i+k\le m-2$) and ones on it, so it is invertible; hence
+each $z_j$ exists, as a combination of $g,\dots,g^{(m-1)}$.
+Then $y=w+\sum_jy_jz_j$ is a $C^m$ solution with the
 required initial values.
 
 \emph{Uniqueness.} Let $v\in C^m([0,\infty))$ solve $P(D)v=0$ with
@@ -529,9 +548,10 @@ so $v=0$ on $(0,\infty)$, and on $[0,\infty)$ by continuity.
 (\cref{convolution:prop:half-line-functions}), so by
 \cref{laplace:prop:examples},
 \cref{laplace:prop:fundamental} and \cref{laplace:thm:convolution}, $\Heav w$
-is Laplace-transformable; so are the $\Heav z_j$ (\cref{laplace:ex:basic}
-and part~3 of \cref{laplace:cor:rules}, for the terms $x^r\e^{\lambda x}=
-\e^{\lambda x}x^r$), hence $Y=\Heav y$. By part~4 of \cref{laplace:cor:rules},
+is Laplace-transformable; so are the $\Heav z_j$, combinations of the
+$\Heav g^{(k)}=E^{(k)}$, $k\le m-1$ (jump formula: $g^{(i)}(0)=0$ for
+$i\le m-2$), by part~1 of \cref{laplace:cor:rules}; hence
+$Y=\Heav y$. By part~4 of \cref{laplace:cor:rules},
 $\Lap(\Heav y^{(k)})=s^k\Lap Y-\sum_{j<k}s^{k-1-j}y_j$. Multiplying by $c_k$
 and summing over $k$ ($c_m=1$),
 $\Lap(\Heav f)=\Lap(\Heav P(D)y)=p(s)\Lap Y-q(s)$.
@@ -548,16 +568,21 @@ input $f$ is $\Lap(\Heav f)/p$.
 \label{laplace:ex:oscillator}
 For $y''+\omega^2y=f$, $y(0)=y_0$, $y'(0)=y_1$ ($\omega>0$): $p(s)=s^2+
 \omega^2$, $q(s)=sy_0+y_1$, $g=\sin(\omega x)/\omega$, $z_0=\cos\omega x$,
-$z_1=\sin(\omega x)/\omega$, and
+$z_1=\sin(\omega x)/\omega$ (these satisfy the equation and the required
+initial values, and solutions are unique by \cref{laplace:thm:ivp}), and
 $y(x)=\frac1\omega\int_0^x\sin(\omega(x-t))f(t)\dd t+y_0\cos\omega x+y_1
-\frac{\sin\omega x}\omega$.
+\frac{\sin\omega x}\omega$. \Cref{laplace:fig:resonance} shows two cases
+with $\omega=1$ and $y_0=y_1=0$; both functions plotted there satisfy
+$y''+y=f$ and $y(0)=y'(0)=0$, as one checks by differentiating twice.
 \end{example}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm, height=5.2cm, axis lines=middle, xmin=0,
-  xmax=20.5, ymin=-10.5, ymax=10.5, xtick={5,10,15,20}, ytick={-10,-5,5,10},
+\begin{axis}[width=11cm, height=5.2cm, axis lines=left, xmin=0,
+  xmax=20.5, ymin=-10.5, ymax=10.5, xtick={0,5,10,15,20},
+  ytick={-10,-5,0,5,10}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major},
   samples=400, domain=0:20.5, legend style={draw=none, font=\small,
   at={(0.5,-0.12)}, anchor=north}, legend columns=2,
   legend cell align=left]
@@ -583,8 +608,12 @@ resonates: $\int_0^x\sin(x-t)\cos t\dd t=\frac x2\sin x$ grows linearly
 
 A \emph{convolution equation} in $\Dpr_+$ is $K*Y=F$, with $K,F\in\Dpr_+$
 given. If $K$ has an inverse $K^{-1}$ in $\Dpr_+$ ($K*K^{-1}=\delta$), the
-equation has exactly one solution in $\Dpr_+$, $Y=K^{-1}*F$; the Laplace
-transform helps to find $K^{-1}$, since $\Lap K^{-1}=1/\Lap K$.
+equation has exactly one solution in $\Dpr_+$, $Y=K^{-1}*F$: indeed
+$K*(K^{-1}*F)=F$, and if $K*Y=F$ then $Y=(K^{-1}*K)*Y=K^{-1}*F$, by
+associativity and commutativity in $\Dpr_+$
+(\cref{convolution:prop:half-line}). The Laplace transform helps to find
+$K^{-1}$: when $K$ and $K^{-1}$ are both Laplace-transformable,
+$\Lap K\cdot\Lap K^{-1}=1$ by \cref{laplace:thm:convolution}.
 
 \begin{proposition}[Volterra equations of the second kind]
 \label{laplace:prop:volterra}
@@ -605,9 +634,15 @@ $K^{-1}=\delta+\lambda\Heav\e^{\lambda x}$, and one checks directly that
 $(\delta-\lambda\Heav)*(\delta+\lambda\Heav\e^{\lambda x})=\delta+\lambda
 \Heav\e^{\lambda x}-\lambda\Heav-\lambda^2\Heav*\Heav\e^{\lambda x}=\delta$,
 since $\Heav*\Heav\e^{\lambda x}=\Heav\,(\e^{\lambda x}-1)/\lambda$ for
-$\lambda\ne0$ (and the case $\lambda=0$ is trivial). So $Y=F+\lambda\Heav
-\e^{\lambda x}*F$, which is the formula. Uniqueness among continuous
-functions follows from uniqueness in $\Dpr_+$.
+$\lambda\ne0$ (\cref{convolution:prop:half-line-functions}; the case
+$\lambda=0$ is trivial). So $Y=F+\lambda\Heav\e^{\lambda x}*F$, which is the
+formula (\cref{convolution:prop:half-line-functions} again). Existence: the
+displayed $y$ is continuous on $[0,\infty)$, and the identity
+$(\delta-\lambda\Heav)*Y=F$ is an equality of distributions given by
+functions continuous on $(0,\infty)$, hence holds at every $x>0$, and at
+$0$ by continuity. Uniqueness: two continuous solutions give the same
+$\Heav y$ in $\Dpr_+$, so they agree a.e.\ on $(0,\infty)$, hence everywhere
+on $[0,\infty)$.
 \end{proof}
 
 \begin{theorem}[Abel's integral equation]

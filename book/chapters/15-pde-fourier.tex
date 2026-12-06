@@ -163,9 +163,11 @@ and part~1 of \cref{tempered:thm:rules}),
 \[
   \pair{\Four^{-1}(\psi S)}\varphi=\pair S{\psi\,\Four^{-1}\varphi} .
 \]
-Let $\varphi$ vanish outside $[-A,A]^n$ and, for $0<h\le1$, put
-$R_h(\xi)=(2\pi)^{-n}h^n\sum_j\varphi(hj)\psi(\xi)\e^{\iu hj\cdot\xi}$, a
-finite sum. Then $\pair S{R_h}=h^n\sum_j\varphi(hj)g(hj)$, which tends to
+Let $\varphi$ vanish outside $[-A,A]^n$, with $A\ge1$. For $0<h\le1$ put
+\[
+  R_h(\xi)=(2\pi)^{-n}h^n\sum_j\varphi(hj)\psi(\xi)\e^{\iu hj\cdot\xi},
+\]
+a finite sum. Then $\pair S{R_h}=h^n\sum_j\varphi(hj)g(hj)$, which tends to
 $\int\varphi g$ as $h\to0$ by \cref{pde-fourier:lem:riemann} applied to the
 $C^1$ function $\varphi g$. We show $R_h\to\psi
 \Four^{-1}\varphi$ in $\Ssp$; then $\pair S{\psi\Four^{-1}\varphi}=\int
@@ -236,6 +238,13 @@ r\}$ (Fubini, the integrand being bounded by $\sup\abs h\,\e^{-r^2}r$),
 with $x_3=ru$. Comparing with the first expression gives the result.
 \end{proof}
 
+\begin{definition}[Spheres]
+\label{pde-fourier:def:sphere}
+For $t>0$, $\sigma_t$ is the linear form $\pair{\sigma_t}\varphi=t^2\int_{S^2}
+\varphi(t\omega)\dd\sigma(\omega)$ on $\Cc^\infty(\R^3)$ (the surface measure
+of the sphere of radius $t$).
+\end{definition}
+
 \begin{proposition}[Fourier transforms of spheres and radial functions in
 $\R^3$]
 \label{pde-fourier:prop:radial}
@@ -243,11 +252,9 @@ Let $n=3$ and $\rho=\abs\xi$.
 \begin{enumerate}
   \item $\displaystyle\int_{S^2}\e^{-\iu\omega\cdot\xi}\dd\sigma(\omega)=
         4\pi\frac{\sin\rho}\rho$ for $\xi\ne0$ (and $4\pi$ for $\xi=0$).
-  \item For $t>0$ let $\sigma_t$ be the distribution $\pair{\sigma_t}
-        \varphi=t^2\int_{S^2}\varphi(t\omega)\dd\sigma(\omega)$ (the surface
-        measure of the sphere of radius $t$). Then $\sigma_t\in\Epr(\R^3)$,
-        $\supp\sigma_t\subset\{\abs x=t\}$, and $\hat\sigma_t(\xi)=4\pi t\,
-        \frac{\sin(t\rho)}\rho$.
+  \item For $t>0$, $\sigma_t\in\Epr(\R^3)$, $\supp\sigma_t\subset\{\abs
+        x=t\}$, and $\hat\sigma_t(\xi)=4\pi t\,\frac{\sin(t\rho)}\rho$ for
+        $\xi\ne0$ (and $4\pi t^2$ for $\xi=0$).
   \item If $f(x)=\phi(\abs x)$ is integrable on $\R^3$, then for $\xi\ne0$
         \[
           \hat f(\xi)=\frac{4\pi}\rho\int_0^\infty\phi(r)\,r\sin(r\rho)\dd r.
@@ -289,7 +296,9 @@ $P_m(\xi)\ne0$ for every $\xi\in\R^n\setminus\{0\}$.
 \end{definition}
 
 The Laplacian, $\Delta-\mu^2$, $\Delta^2$ and the Cauchy--Riemann operator
-are elliptic; the heat and wave operators are not ($P_2(\tau,\xi)=-\abs
+are elliptic (their principal symbols $-\abs\xi^2$, $-\abs\xi^2$,
+$\abs\xi^4$ and $\frac\iu2(\xi_1+\iu\xi_2)$ vanish for no real
+$\xi\ne0$); the heat and wave operators are not ($P_2(\tau,\xi)=-\abs
 \xi^2$, resp.\ $\tau^2-\abs\xi^2$, vanishes at $(1,0)$, resp.\ $(1,1,0,\dots)$).
 
 \begin{lemma}[Symbol estimates]
@@ -618,7 +627,9 @@ $\R^n$.
 
 \emph{Step 2: the growth of $M_t$.}
 Let $C(z)=\sum_k(-1)^kz^k/(2k)!$, so that $C(w^2)=\cos w$ for every
-$w\in\C$. Integrating the power series term by term,
+$w\in\C$. Integrating the power series term by term (it converges
+uniformly for $s$ between $0$ and $t$, being dominated by
+$\sum_k\abs t^{2k}\abs{\zeta\cdot\zeta}^k/(2k)!$),
 $M_t(\zeta)=\int_0^tC(s^2\,\zeta\cdot\zeta)\dd s$. Choosing $w$ with
 $w^2=\zeta\cdot\zeta$, $C(s^2\zeta\cdot\zeta)=\cos(sw)$, and
 $\abs{\cos(sw)}=\frac12\abs{\e^{\iu sw}+\e^{-\iu sw}}\le\e^{\abs s\abs{
@@ -679,34 +690,36 @@ $\omega\mapsto-\omega$ preserves $\sigma$ (\cref{pde-fourier:lem:rotation}
 with $A=-I$).
 \end{proof}
 
-For $t<0$, $m_t=-m_{-t}$, so $E_t=-E_{-t}$ by injectivity of $\Four$, and the
-formulas of the proposition give $E_t$ and $u(t,\cdot)$ for negative times as
-well.
+For $t<0$, $m_t=-m_{-t}$, so $E_t=-E_{-t}$ by injectivity of $\Four$, that
+is $E_t=-\frac12\ind_{[t,-t]}$ ($n=1$) and $E_t=\frac1{4\pi t}\sigma_{\abs t}$
+($n=3$); the two formulas for $u(t,x)$ hold unchanged for $t<0$ (the
+integral in part~1 being oriented).
 
 \begin{corollary}[Huygens' principle in dimension three]
 \label{pde-fourier:cor:huygens}
-Let $n=3$ and $g\in\Ssp$ vanish outside $\cl{B(0,\rho)}$. For $t>0$, the
-solution satisfies $u(t,x)=0$ unless $t-\rho\le\abs x\le t+\rho$.
+Let $n=3$ and $g\in\Ssp$ vanish outside $\cl{B(0,R)}$. For $t>0$, the
+solution satisfies $u(t,x)=0$ unless $t-R\le\abs x\le t+R$.
 \end{corollary}
 
 \begin{proof}
 By Kirchhoff's formula $u(t,x)$ depends only on the values of $g$ on the
-sphere $\{y:\abs{y-x}=t\}$, which meets $\cl{B(0,\rho)}$ only if
-$t-\rho\le\abs x\le t+\rho$ (triangle inequality).
+sphere $\{y:\abs{y-x}=t\}$, which meets $\cl{B(0,R)}$ only if
+$t-R\le\abs x\le t+R$ (triangle inequality).
 \end{proof}
 
 In dimension one, by contrast, $u(t,x)=\frac12\int_{x-t}^{x+t}g$ equals
-$\frac12\int g$ for all $t>\abs x+\rho$: behind the wave front, the medium
-does not return to rest (\cref{pde-fourier:exr:no-huygens}).
+$\frac12\int g$ for all $t>\abs x+R$: behind the wave front, the medium
+does not return to rest (\cref{pde-fourier:exr:no-huygens},
+\cref{pde-fourier:fig:huygens}).
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
 \input{figures/ch15-huygens}
 \begin{tikzpicture}
 \begin{axis}[name=one, width=7cm, height=4.6cm, axis lines=left,
   xmin=0, xmax=5, ymin=0, ymax=0.26, xtick={1,2,3,4,5},
   ytick={0.1,0.2}, yticklabel style={/pgf/number format/fixed},
-  xlabel={$\abs x$}, title={$n=1$, $t=3$}]
+  xlabel={$\abs x$}, ylabel={$u(3,x)$}, title={$n=1$, $t=3$}]
   \addplot[thick, bookexample] coordinates {\huygensone};
 \end{axis}
 \begin{axis}[name=three, at={(one.east)}, anchor=west, xshift=1cm,
@@ -714,7 +727,7 @@ does not return to rest (\cref{pde-fourier:exr:no-huygens}).
   ymax=0.015, xtick={1,2,3,4,5}, ytick={0.005,0.01},
   yticklabel style={/pgf/number format/fixed,
   /pgf/number format/precision=3}, scaled y ticks=false,
-  xlabel={$\abs x$}, title={$n=3$, $t=3$}]
+  xlabel={$\abs x$}, ylabel={$u(3,x)$}, title={$n=3$, $t=3$}]
   \addplot[thick, bookaccent] coordinates {\huygensthree};
 \end{axis}
 \end{tikzpicture}
@@ -722,7 +735,8 @@ does not return to rest (\cref{pde-fourier:exr:no-huygens}).
 $\partial_tu(0)=g$, for the radial bump $g(y)=\exp(-1/(1-\abs y^2))$ on the
 unit ball, computed from d'Alembert's and Kirchhoff's formulas
 (\texttt{tools/chapter15\_figures.py}). In dimension one (left) the
-solution stays at $\frac12\int g$ for $\abs x<t-1$, behind the front. In
+solution stays at $\frac12\int g\approx0.222$ for $\abs x<t-1$, behind the
+front. In
 dimension three (right) it vanishes outside the shell $2\le\abs x\le4$,
 as \cref{pde-fourier:cor:huygens} says.}
 \label{pde-fourier:fig:huygens}
@@ -755,10 +769,11 @@ on $\C\setminus(-\infty,0]$.
 1. Both sides are products over the coordinates of the one-dimensional
 expressions (Fubini, and $\exp(\frac n2L)=\exp(\frac12L)^n$), so let $n=1$.
 Fix $\xi$. On $H=\{\operatorname{Re}a>0\}$, $I(a)=\int\e^{-ax^2-\iu x\xi}\dd x$
-is holomorphic: on $\{\operatorname{Re}a>\alpha\}$ the derivatives of the
-integrand with respect to $\operatorname{Re}a$ and $\operatorname{Im}a$ are
-dominated by $x^2\e^{-\alpha x^2}$, so (\cref{integration:thm:differentiation})
-$I$ is $C^1$ with derivatives under the integral, and the integrand satisfies
+is holomorphic: on $\{\operatorname{Re}a>\alpha\}$ the integrand and its
+derivatives with respect to $\operatorname{Re}a$ and $\operatorname{Im}a$
+are dominated by $(1+x^2)\e^{-\alpha x^2}$, so (\cref{integration:cor:smooth}
+with $k=1$) $I$ is $C^1$ there with derivatives under the integral, hence on
+$H$ as $\alpha>0$ is arbitrary; and the integrand satisfies
 the Cauchy--Riemann equation in $a$. The right side is holomorphic on $H$.
 They agree for $a>0$ (\cref{fourier-schwartz:prop:gaussian}), hence on the
 connected open set $H$ by the identity theorem.
@@ -770,7 +785,9 @@ $\abs{\e^{-a_\eps\abs x^2}}\le1$), so $\e^{-a_\eps\abs x^2}\to
 \e^{-\iu t\abs x^2}$ in $\Spr$, and their transforms converge in $\Spr$
 (\cref{tempered:thm:rules}). By part~1 these transforms are the functions
 $(\pi/a_\eps)^{n/2}\e^{-\abs\xi^2/(4a_\eps)}$, bounded by $(\pi/\abs t)^{n/2}$
-(since $\operatorname{Re}(1/a_\eps)>0$) and converging pointwise to
+(the prefactor has modulus $(\pi/\abs{a_\eps})^{n/2}\le(\pi/\abs t)^{n/2}$,
+and the exponential has modulus $\le1$ since
+$\operatorname{Re}(1/a_\eps)>0$) and converging pointwise to
 $(\pi/(\iu t))^{n/2}\e^{-\abs\xi^2/(4\iu t)}$ ($\operatorname{Log}$ is
 continuous at $\pi/(\iu t)$, which is not on $(-\infty,0]$); by dominated
 convergence (\cref{integration:cor:dct-continuous}, against a Schwartz
@@ -801,8 +818,11 @@ Smoothness and the equation follow as in \cref{pde-fourier:thm:wave}: the
 derivatives of the integrand are $(-\iu\abs\xi^2)^j(\iu\xi)^\beta\e^{-\iu t
 \abs\xi^2}\hat u_0\e^{\iu x\cdot\xi}$, dominated by $(1+\abs\xi)^{2j+\abs
 \beta}\abs{\hat u_0}$; $\iu\partial_t$ gives the factor $\abs\xi^2$, as does
-$-\Delta_x$. $u(0,\cdot)=u_0$ by Fourier inversion, and the norm is preserved
-by \cref{fourier-schwartz:thm:plancherel} since $\abs{\e^{-\iu t\abs\xi^2}}=1$.
+$-\Delta_x$. $u(0,\cdot)=u_0$ by Fourier
+inversion. Finally $u(t,\cdot)$ is the inverse
+transform of $\e^{-\iu t\abs\xi^2}\hat u_0\in L^1\cap L^2$, so as in the proof
+of \cref{pde-fourier:thm:wave}, $\norm{u(t,\cdot)}_2=(2\pi)^{-n/2}\norm{\hat
+u_0}_2=\norm{u_0}_2$ (\cref{fourier-schwartz:thm:plancherel}).
 
 \emph{Kernel.} Fix $x$ and $t\ne0$. By part~2 of
 \cref{fourier-schwartz:prop:l1}, $\hat u_0(\xi)\e^{\iu x\cdot\xi}$ is the
@@ -875,9 +895,9 @@ and derive the formula
 
 \begin{exercise}
 \label{pde-fourier:exr:no-huygens}
-Let $n=1$, $g\in\Cc^\infty(\R)$ vanish outside $[-\rho,\rho]$, and $u$ the
+Let $n=1$, $g\in\Cc^\infty(\R)$ vanish outside $[-R,R]$, and $u$ the
 solution of \cref{pde-fourier:thm:wave}. Show that $u(t,x)=\frac12\int g$
-when $t>\abs x+\rho$. Compare with \cref{pde-fourier:cor:huygens}.
+when $t>\abs x+R$. Compare with \cref{pde-fourier:cor:huygens}.
 \end{exercise}
 
 \begin{exercise}

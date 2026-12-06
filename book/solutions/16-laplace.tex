@@ -15,13 +15,18 @@ $\operatorname{Re}s>0$,
   \omega}\Bigr)=\frac s{s^2+\omega^2},\qquad
   \Lap(\Heav\sin\omega x)(s)=\frac\omega{s^2+\omega^2}.
 \]
-For Example~\ref*{book-laplace:ex:oscillator}: $P(D)=D^2+\omega^2$, so $c_2=1$,
+For Example~\ref*{book-laplace:ex:oscillator} (where $\omega>0$, and
+$f\in C([0,\infty))$ with $\e^{-bx}f\in L^1$, for
+$\operatorname{Re}s>\max(b,0)$): $P(D)=D^2+\omega^2$, so $c_2=1$,
 $c_1=0$, $c_0=\omega^2$, and $q(s)=c_1y_0+c_2(sy_0+y_1)=sy_0+y_1$.
-Theorem~\ref*{book-laplace:thm:ivp} gives $\Lap(\Heav y)=(\Lap f+sy_0+y_1)/
-(s^2+\omega^2)$. On the other hand, from the formula for $y$,
+Theorem~\ref*{book-laplace:thm:ivp} gives $\Lap(\Heav y)=(\Lap(\Heav f)+sy_0+
+y_1)/(s^2+\omega^2)$. On the other hand, the
+first term of $y$ gives $\Heav w=E*\Heav f$
+with $E=\Heav\sin(\omega x)/\omega$
+(Proposition~\ref*{book-convolution:prop:half-line-functions}), so by
 Theorem~\ref*{book-laplace:thm:convolution} and the transforms above,
 \[
-  \Lap(\Heav y)=\Lap f\cdot\frac1{s^2+\omega^2}+y_0\frac s{s^2+\omega^2}+
+  \Lap(\Heav y)=\Lap(\Heav f)\cdot\frac1{s^2+\omega^2}+y_0\frac s{s^2+\omega^2}+
   \frac{y_1}\omega\cdot\frac\omega{s^2+\omega^2},
 \]
 which is the same.

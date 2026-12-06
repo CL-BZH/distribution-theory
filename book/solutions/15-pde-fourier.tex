@@ -46,12 +46,12 @@ is bounded by $\sup\abs{\nabla f}$, so we may differentiate under the integral
 % ---------------------------------------------------------------------
 \solution{pde-fourier:exr:no-huygens}
 By Proposition~\ref*{book-pde-fourier:prop:kirchhoff}, $u(t,x)=\frac12
-\int_{x-t}^{x+t}g$. If $t>\abs x+\rho$, then $x-t<-\rho$ and $x+t>\rho$, so
-$[x-t,x+t]\supset[-\rho,\rho]$ and $u(t,x)=\frac12\int_{-\rho}^\rho g=
+\int_{x-t}^{x+t}g$. If $t>\abs x+R$, then $x-t<-R$ and $x+t>R$, so
+$[x-t,x+t]\supset[-R,R]$ and $u(t,x)=\frac12\int_{-R}^R g=
 \frac12\int g$. Unless $\int g=0$, the solution does not return to $0$ after
 the wave has passed. In dimension three
 (Corollary~\ref*{book-pde-fourier:cor:huygens}), $u(t,x)=0$ as soon as
-$\abs x<t-\rho$: the wave leaves no trace behind it.
+$\abs x<t-R$: the wave leaves no trace behind it.
 
 % ---------------------------------------------------------------------
 \solution{pde-fourier:exr:gaussian-packet}
