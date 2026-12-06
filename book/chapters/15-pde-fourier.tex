@@ -670,6 +670,35 @@ In dimension one, by contrast, $u(t,x)=\frac12\int_{x-t}^{x+t}g$ equals
 $\frac12\int g$ for all $t>\abs x+\rho$: behind the wave front, the medium
 does not return to rest (\cref{pde-fourier:exr:no-huygens}).
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch15-huygens}
+\begin{tikzpicture}
+\begin{axis}[name=one, width=7cm, height=4.6cm, axis lines=left,
+  xmin=0, xmax=5, ymin=0, ymax=0.26, xtick={1,2,3,4,5},
+  ytick={0.1,0.2}, yticklabel style={/pgf/number format/fixed},
+  xlabel={$\abs x$}, title={$n=1$, $t=3$}]
+  \addplot[thick, bookexample] coordinates {\huygensone};
+\end{axis}
+\begin{axis}[name=three, at={(one.east)}, anchor=west, xshift=1cm,
+  width=7cm, height=4.6cm, axis lines=left, xmin=0, xmax=5, ymin=0,
+  ymax=0.015, xtick={1,2,3,4,5}, ytick={0.005,0.01},
+  yticklabel style={/pgf/number format/fixed,
+  /pgf/number format/precision=3}, scaled y ticks=false,
+  xlabel={$\abs x$}, title={$n=3$, $t=3$}]
+  \addplot[thick, bookaccent] coordinates {\huygensthree};
+\end{axis}
+\end{tikzpicture}
+\caption{The solution at time $t=3$ of $\partial_t^2u=\Delta u$, $u(0)=0$,
+$\partial_tu(0)=g$, for the radial bump $g(y)=\exp(-1/(1-\abs y^2))$ on the
+unit ball, computed from d'Alembert's and Kirchhoff's formulas
+(\texttt{tools/chapter15\_figures.py}). In dimension one (left) the
+solution stays at $\frac12\int g$ for $\abs x<t-1$, behind the front. In
+dimension three (right) it vanishes outside the shell $2\le\abs x\le4$,
+as \cref{pde-fourier:cor:huygens} says.}
+\label{pde-fourier:fig:huygens}
+\end{figure}
+
 % =====================================================================
 \section{The Schr\"odinger equation}
 \label{pde-fourier:sec:schrodinger}

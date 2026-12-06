@@ -583,6 +583,42 @@ $(-\infty,R]$, only the part of $S\otimes T$ in the triangle
 $\{x\ge0,\ y\ge0,\ x+y\le R\}$ matters, and this triangle is compact. Let
 $\Dpr_+$ denote the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\begin{scope}
+  \fill[bookaccent!12] (-1.6,0.5) rectangle (2.4,1.5);
+  \fill[bookexample!15] (-0.6,1.6) -- (-0.6,1.6) -- (1.4,-0.4) -- (2.4,-0.4)
+    -- (0.4,1.6) -- cycle;
+  \fill[bookaccent!55] (0.5,0.5) -- (1.5,0.5) -- (0.5,1.5) -- (-0.5,1.5)
+    -- cycle;
+  \draw[->] (-1.6,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,1.9) node[above] {$y$};
+  \node[bookaccent, anchor=east, font=\small] at (-1.6,1) {$y\in L$};
+  \node[bookexample, font=\small, anchor=south east] at (-0.1,1.6)
+    {$x+y\in K$};
+  \node[font=\small] at (0.4,-0.75) {$T\in\Epr$, $\supp T\subset L$};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+  \fill[bookaccent!12] (0,0) rectangle (2.6,1.9);
+  \fill[bookaccent!55] (0,0) -- (1.6,0) -- (0,1.6) -- cycle;
+  \draw[bookexample, thick] (-0.3,1.9) -- (2.1,-0.5);
+  \draw[->] (-0.8,0) -- (2.6,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,1.9) node[above] {$y$};
+  \node[bookexample, font=\small, anchor=east] at (-0.35,1.8)
+    {$x+y=R$};
+  \node[font=\small] at (0.9,-0.75) {$S,T\in\Dpr_+$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where $S\otimes T$ meets $\varphi(x+y)$. Left: if $\supp T\subset
+L$ (light horizontal strip) and $\supp\varphi\subset K$ (light diagonal
+strip), only the bounded dark parallelogram matters, whatever the support
+of $S$. Right: if $S$ and $T$ are supported in $[0,\infty)$ (light
+quarter plane) and $\supp\varphi\subset(-\infty,R]$, only the dark
+triangle under the line $x+y=R$ matters.}
+\label{convolution:fig:supports}
+\end{figure}
+
 \begin{proposition}[The algebra $\Dpr_+$]
 \label{convolution:prop:half-line}
 Let $S,T\in\Dpr_+$. For $R>0$ call \emph{admissible cut-off for $R$} any

@@ -483,6 +483,30 @@ states are classical solutions), while the same jump moving with speed $1$
 is not.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  % characteristics: x = x0 + t from the left (u = 1), up to the shock
+  % at t = -2 x0; x = x0 from the right (u = 0), up to t = 2 x0
+  \foreach \a in {-1.25,-1,-0.75,-0.5,-0.25}
+    \draw[bookaccent!70] (\a,0) -- ({\a-2*\a},{-2*\a});
+  \foreach \a in {0.25,0.5,0.75,1,1.25}
+    \draw[bookexample!80] (\a,0) -- (\a,{2*\a});
+  \draw[very thick, bookpitfall] (0,0) -- (1.3,2.6)
+    node[above, font=\small] {$x=t/2$};
+  \draw[->] (-1.6,0) -- (1.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.8) node[above] {$t$};
+  \node[bookaccent, font=\small] at (-0.95,1.6) {$u=1$};
+  \node[bookexample, font=\small] at (1.55,1.0) {$u=0$};
+\end{tikzpicture}
+\caption{The Burgers shock of \cref{jump-green:ex:burgers} in the
+$(x,t)$ plane. On the left, $u=1$ is carried along the characteristics
+$x=x_0+t$; on the right, $u=0$ along the vertical lines $x=x_0$. The two
+families meet on the shock $x=t/2$, whose speed $\frac12$ is the average
+of the two states, as the Rankine--Hugoniot condition requires.}
+\label{jump-green:fig:burgers}
+\end{figure}
+
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
 Strichartz & --- \\

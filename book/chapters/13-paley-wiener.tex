@@ -193,6 +193,29 @@ on $\R$, $\hat T(\zeta)=\int_{-1}^1\e^{-\iu x\zeta}\dd x=\frac{2\sin\zeta}
 \int_{-1}^1\e^{x\eta}\dd x\le2\e^{\abs\eta}$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5.2cm, ymode=log, axis lines=left,
+  xmin=-4.2, xmax=4.2, ymin=1, ymax=150, xtick={-4,-2,0,2,4},
+  xlabel={$\eta$}, legend style={draw=none, font=\small,
+  at={(0.5,0.98)}, anchor=north}, legend cell align=left]
+  \addplot[thick, bookaccent, domain=-4.2:4.2, samples=200]
+    {x==0 ? 2 : 2*sinh(x)/x};
+  \addplot[thick, dashed, bookexample, domain=-4.2:4.2, samples=200]
+    {2*exp(abs(x))};
+  \legend{{$\hat T(\iu\eta)=2\sinh\eta/\eta$}, {$2\e^{\abs\eta}$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The Fourier--Laplace transform of $T=\ind_{[-1,1]}$ on the
+imaginary axis, on a logarithmic scale
+(\cref{paley-wiener:ex:examples}). It grows exponentially, at the rate
+$\e^{\abs\eta}$ set by the radius $R=1$ of the support, and stays below
+the bound $2\e^{\abs\eta}$; on the real axis the same function is
+$2\sin\xi/\xi$, which is bounded.}
+\label{paley-wiener:fig:growth}
+\end{figure}
+
 % =====================================================================
 \section{The Paley--Wiener theorem for test functions}
 \label{paley-wiener:sec:test}

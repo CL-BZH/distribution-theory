@@ -547,6 +547,29 @@ $y(x)=\frac1\omega\int_0^x\sin(\omega(x-t))f(t)\dd t+y_0\cos\omega x+y_1
 \frac{\sin\omega x}\omega$.
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=5.2cm, axis lines=middle, xmin=0,
+  xmax=20.5, ymin=-10.5, ymax=10.5, xtick={5,10,15,20}, ytick={-10,-5,5,10},
+  samples=400, domain=0:20.5, legend style={draw=none, font=\small,
+  at={(0.5,-0.12)}, anchor=north}, legend columns=2,
+  legend cell align=left]
+  \addplot[thick, bookaccent] {x*sin(deg(x))/2};
+  \addplot[thick, bookexample] {(cos(deg(x))-cos(deg(2*x)))/3};
+  \addplot[thin, gray, dashed] {x/2};
+  \addplot[thin, gray, dashed] {-x/2};
+  \legend{{$f=\cos x$: $y=\frac x2\sin x$},
+    {$f=\cos2x$: $y=\frac13(\cos x-\cos2x)$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The formula of \cref{laplace:ex:oscillator} with $\omega=1$,
+$y_0=y_1=0$, for two inputs. Forced at its own frequency, the oscillator
+resonates: $\int_0^x\sin(x-t)\cos t\dd t=\frac x2\sin x$ grows linearly
+(dashed lines $\pm x/2$). Forced at frequency $2$, it stays bounded.}
+\label{laplace:fig:resonance}
+\end{figure}
+
 % =====================================================================
 \section{Convolution equations}
 \label{laplace:sec:volterra}

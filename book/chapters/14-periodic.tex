@@ -309,6 +309,32 @@ contributes (\cref{periodic:lem:period-integral}). 3. The numerator is at most
 $1$, and $\abs{\sin(t/2)}\ge\sin(\delta/2)$ for $\delta\le\abs t\le\pi$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=5.4cm, axis lines=middle,
+  xmin=-3.3, xmax=3.3, ymin=-4.5, ymax=18.5, xtick={-3.1416,3.1416},
+  xticklabels={$-\pi$,$\pi$}, ytick={5,10,15}, legend style={draw=none,
+  font=\small, at={(0.99,0.98)}, anchor=north east},
+  legend cell align=left]
+  \addplot[thick, bookexample, domain=-3.1416:3.1416, samples=400]
+    {x==0 ? 17 : sin(deg(8.5*x))/sin(deg(x/2))};
+  \addplot[thick, bookaccent, domain=-3.1416:3.1416, samples=400]
+    {x==0 ? 9 : (sin(deg(4.5*x))/sin(deg(x/2)))^2/9};
+  \legend{{$\sum_{\abs m\le8}\e^{\iu mt}$}, {Fej\'er kernel $\Phi_8$}}
+\end{axis}
+\end{tikzpicture}
+\caption{The partial sum $\sum_{\abs m\le N}\e^{\iu mt}=\sin((N+\frac12)t)/
+\sin(t/2)$ of the Fourier series of $2\pi\Sha$ (\cref{periodic:ex:comb}),
+and the Fej\'er kernel
+$\Phi_N$ of \cref{periodic:lem:fejer-kernel}, for $N=8$. Both have mean
+value $1$ on $(-\pi,\pi)$. The partial sum takes negative values and its
+side lobes decrease only like $1/\abs t$; the Fej\'er kernel is
+non-negative and small away from $0$, which is what makes $\sigma_Ng\to g$
+uniformly.}
+\label{periodic:fig:fejer}
+\end{figure}
+
 \begin{theorem}[Fej\'er]
 \label{periodic:thm:fejer}
 Let $g$ be continuous and periodic on $\R^n$, with coefficients

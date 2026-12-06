@@ -330,6 +330,35 @@ with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
 (\cref{fourier-schwartz:lem:riemann-lebesgue}).
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.2cm, y=0.62cm]
+  \fill[bookaccent!8] (0.5,-0.6) rectangle (2.6,4.6);
+  \draw[dashed, bookaccent] (0.5,-0.6) -- (0.5,4.6)
+    node[above, font=\small] {$s=\frac12$: continuous beyond};
+  \foreach \lab/\top/\y in {{$\delta'$}/-1.5/4, {$\delta$}/-0.5/3,
+      {$\ind_{[-1,1]}$}/0.5/2, {$\e^{-\abs x}$}/1.5/1} {
+    \draw[very thick, bookexample] (-2.6,\y) -- (\top,\y);
+    \draw[bookexample, fill=white] (\top,\y) circle (2.5pt);
+    \node[anchor=east, font=\small] at (-2.65,\y) {\lab};
+  }
+  \draw[very thick, bookexample, ->] (-2.6,0) -- (2.6,0);
+  \node[anchor=east, font=\small] at (-2.65,0) {$\e^{-x^2}$};
+  \draw[->] (-2.6,-0.8) -- (2.65,-0.8) node[right] {$s$};
+  \foreach \t in {-2,-1.5,-1,-0.5,0,0.5,1,1.5,2}
+    \draw (\t,-0.7) -- (\t,-0.9) node[below, font=\scriptsize] {$\t$};
+\end{tikzpicture}
+\caption{The values of $s$ for which a few functions and distributions on
+$\R$ lie in $H^s(\R)$: all $s$ below the open end of each bar. The
+threshold comes from the decay of $\abs{\hat u}^2$: $1$ for $\delta$,
+$\xi^2$ for $\delta'$, $4\sin^2\xi/\xi^2$ for $\ind_{[-1,1]}$,
+$4/(1+\xi^2)^2$ for $\e^{-\abs x}$, and a Gaussian for $\e^{-x^2}$, which
+lies in every $H^s$. Each jump or corner costs regularity; only the
+functions with a bar entering the shaded region are continuous by
+\cref{sobolev:thm:embedding}.}
+\label{sobolev:fig:scale}
+\end{figure}
+
 \begin{pitfall}
 The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $n\ge2$, a
 function can have all its first derivatives in $L^2$ without being bounded

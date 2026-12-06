@@ -328,6 +328,44 @@ and $\bar T_j\to\bar T$ when $T_j\to T$
 (\cref{distributions:def:conjugate}), with $\pv\frac1x$ and $\delta$ real.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=re, width=7cm, height=5cm, axis lines=middle,
+  xmin=-3, xmax=3, ymin=-3.2, ymax=3.2, xtick={-2,-1,1,2},
+  ytick={-2,2}, title={real part $x/(x^2+\eps^2)$}]
+  \addplot[thick, bookaccent!35, domain=-3:3, samples=161]
+    {x/(x^2+0.25)};
+  \addplot[thick, bookaccent!65, domain=-3:3, samples=201]
+    {x/(x^2+0.0625)};
+  \addplot[thick, bookaccent, domain=-3:3, samples=301]
+    {x/(x^2+0.015625)};
+  \addplot[thin, gray, dashed, domain=0.3:3, samples=60] {1/x};
+  \addplot[thin, gray, dashed, domain=-3:-0.3, samples=60] {1/x};
+\end{axis}
+\begin{axis}[name=im, at={(re.east)}, anchor=west, xshift=0.8cm,
+  width=7cm, height=5cm, axis lines=middle, xmin=-3, xmax=3,
+  ymin=-3.2, ymax=0.6, xtick={-2,-1,1,2}, ytick={-2},
+  xticklabel style={anchor=south, yshift=2pt},
+  title={imaginary part $-\eps/(x^2+\eps^2)$}]
+  \addplot[thick, bookexample!35, domain=-3:3, samples=161]
+    {-0.5/(x^2+0.25)};
+  \addplot[thick, bookexample!65, domain=-3:3, samples=201]
+    {-0.25/(x^2+0.0625)};
+  \addplot[thick, bookexample, domain=-3:3, samples=301]
+    {-0.125/(x^2+0.015625)};
+\end{axis}
+\end{tikzpicture}
+\caption{The two parts of $1/(x+\iu\eps)$ for $\eps=\frac12,\frac14,\frac18$
+(from the lightest curve to the darkest). Left: the real part, odd, tends
+to $1/x$ (dashed) away from $0$ and stays bounded by $1/\abs x$, which
+gives $\pv\frac1x$. Right: the imaginary part is $-\pi P_\eps$, of total
+area $-\pi$, and concentrates at $0$, which gives $-\iu\pi\delta$. (The
+darker curves leave the frame: the real part reaches $\pm1/(2\eps)$ at
+$x=\pm\eps$, the imaginary part $-1/\eps$ at $0$.)}
+\label{convergence:fig:plemelj}
+\end{figure}
+
 The limits are written $\frac1{x\pm\iu0}$. They differ from each other by
 $2\pi\iu\delta$: the two ways of going around the pole of $1/z$ at $0$
 differ by a full turn, which is the residue theorem in disguise.

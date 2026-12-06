@@ -746,6 +746,30 @@ points. (The numbers were computed by solving the $3\times3$ system; the
 reader can check them in a few lines of code.)
 \end{example}
 
+\begin{figure}[ht]
+\centering
+\input{figures/ch18-krr}
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=5.4cm, axis lines=middle, xmin=-1.5,
+  xmax=3.5, ymin=-0.45, ymax=1.25, xtick={0,1,2}, ytick={0.5,1},
+  samples=201, domain=-1.5:3.5]
+  \addplot[thin, dashed, bookexample] {\krralphaone*exp(-abs(x))};
+  \addplot[thin, dashed, bookexample] {\krralphatwo*exp(-abs(x-1))};
+  \addplot[thin, dashed, bookexample] {\krralphathree*exp(-abs(x-2))};
+  \addplot[thick, bookaccent] {\krralphaone*exp(-abs(x))
+    +\krralphatwo*exp(-abs(x-1))+\krralphathree*exp(-abs(x-2))};
+  \addplot[only marks, mark=*, mark size=2pt] coordinates
+    {(0,0) (1,1) (2,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Kernel ridge regression in \cref{positive-definite:ex:krr}: the
+data (dots), the three weighted tents $\alpha_j\e^{-\abs{t-x_j}}$ (dashed)
+and their sum $f^\star$ (solid). The coefficients $\alpha$ are computed by
+\texttt{tools/chapter18\_figures.py}. The predictor has corners at the
+data points and decays like $\e^{-\abs t}$ away from them.}
+\label{positive-definite:fig:krr}
+\end{figure}
+
 % =====================================================================
 \section{Random Fourier features}
 \label{positive-definite:sec:random}

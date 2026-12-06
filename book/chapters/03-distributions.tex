@@ -446,6 +446,44 @@ $\int_\eps^\infty h\to\int_0^\infty h$, with
 $\abs{\int_0^\infty h}=\abs{\int_0^Rh}\le2R\sup\abs{\varphi'}$.
 \end{proof}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L, width=6.6cm, height=5cm, axis lines=middle,
+  xmin=-2.2, xmax=2.2, ymin=-2.2, ymax=2.2, xtick={-2,-1,1,2},
+  ytick={-2,2}, title={$\varphi(x)/x$, with $\abs x<\eps$ removed}]
+  \addplot[name path=Lr, thick, bookaccent, domain=0.25:1.99, samples=120]
+    {(1+x/2)*exp(-1/(1-x^2/4))/x};
+  \addplot[name path=Ll, thick, bookaccent, domain=-1.99:-0.25, samples=120]
+    {(1+x/2)*exp(-1/(1-x^2/4))/x};
+  \path[name path=axisR] (axis cs:0.25,0) -- (axis cs:1.99,0);
+  \path[name path=axisL] (axis cs:-1.99,0) -- (axis cs:-0.25,0);
+  \addplot[bookaccent!20] fill between[of=Lr and axisR];
+  \addplot[bookexample!25] fill between[of=Ll and axisL];
+  \addplot[thin, gray, dashed, domain=0.09:0.25, samples=40]
+    {(1+x/2)*exp(-1/(1-x^2/4))/x};
+  \addplot[thin, gray, dashed, domain=-0.25:-0.09, samples=40]
+    {(1+x/2)*exp(-1/(1-x^2/4))/x};
+\end{axis}
+\begin{axis}[name=R, at={(L.east)}, anchor=west, xshift=0.8cm,
+  width=6.6cm, height=5cm, axis lines=middle, xmin=-0.1, xmax=2.2,
+  ymin=-0.03, ymax=0.45, xtick={1,2}, ytick={0.2},
+  title={$h(x)=(\varphi(x)-\varphi(-x))/x$}]
+  \addplot[thick, bookaccent, domain=0:1.99, samples=120]
+    {exp(-1/(1-x^2/4))};
+\end{axis}
+\end{tikzpicture}
+\caption{The principal value limit for
+$\varphi(x)=(1+\frac x2)\exp\bigl(-1/(1-x^2/4)\bigr)$ on $(-2,2)$,
+extended by $0$.
+Left: $\varphi(x)/x$ outside $(-\eps,\eps)$, $\eps=\frac14$; the shaded
+areas on the two sides grow without bound as $\eps\to0$ (dashed), with
+opposite signs. Right: after the substitution $x\mapsto-x$ the two sides
+combine into $h$, which is bounded (here $h(x)=\exp(-1/(1-x^2/4))$), so
+its integral over $(0,\infty)$ converges.}
+\label{distributions:fig:pv}
+\end{figure}
+
 \begin{definition}[Principal value]
 \label{distributions:def:pv}
 The \emph{principal value of $1/x$} is the linear map
