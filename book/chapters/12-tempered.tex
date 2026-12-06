@@ -58,10 +58,23 @@ $T_j\to T$ \emph{in $\Spr$} if $\pair{T_j}\varphi\to\pair T\varphi$ for every
 $\varphi\in\Ssp$.
 \end{definition}
 
-As in \cref{distributions:prop:sequential}, the estimate is equivalent to:
-$\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in
-$\Ssp$ (the proof is the same, with $q_j$ in place of $p_j$ and no
-support condition).
+\begin{proposition}[Sequential continuity]
+\label{tempered:prop:sequential}
+A linear form $T$ on $\Ssp(\R^n)$ satisfies \eqref{tempered:eq:estimate}
+for some $C,k$ if and only if $\pair T{\varphi_j}\to\pair T\varphi$
+whenever $\varphi_j\to\varphi$ in $\Ssp$.
+\end{proposition}
+
+\begin{proof}
+If the estimate holds, $\abs{\pair T{\varphi_j}-\pair T\varphi}\le
+C\,q_k(\varphi_j-\varphi)\to0$. Conversely, suppose no $C,k$ works. Then for
+every $j\ge1$ there is $\varphi_j\in\Ssp$ with $\abs{\pair T{\varphi_j}}>
+j\,q_j(\varphi_j)$; in particular $\pair T{\varphi_j}\neq0$, so
+$q_j(\varphi_j)>0$ (a norm vanishes only at $0$, and $T$ is linear). Put
+$\psi_j=\varphi_j/(j\,q_j(\varphi_j))$. For $m\le j$, $q_m(\psi_j)\le
+q_j(\psi_j)=1/j$, so $\psi_j\to0$ in $\Ssp$, while $\abs{\pair T{\psi_j}}>1$
+for every $j$: $T$ is not sequentially continuous at $0$.
+\end{proof}
 
 \begin{proposition}[$\Spr\subset\Dpr$]
 \label{tempered:prop:inclusion}
@@ -82,8 +95,11 @@ continuous for the convergence of $\Ssp$. Conversely, if
 $\abs{\pair T\varphi}\le C\,q_k(\varphi)$ on test functions, define
 $\pair T\psi$ for $\psi\in\Ssp$ as $\lim\pair T{\varphi_j}$ for test
 functions $\varphi_j\to\psi$ in $\Ssp$; the limit exists (the sequence is
-Cauchy by the estimate) and does not depend on the sequence; the extension
-is linear and satisfies the estimate.
+Cauchy by the estimate) and does not depend on the sequence: if also
+$\varphi_j'\to\psi$, then $\abs{\pair T{\varphi_j-\varphi_j'}}\le C\,q_k(
+\varphi_j-\varphi_j')\to0$. The extension is linear; it satisfies the
+estimate, since $q_k(\varphi_j)\to q_k(\psi)$; and for a test function
+$\psi$ the constant sequence gives the old value.
 \end{proof}
 
 We therefore regard $\Spr(\R^n)$ as a subspace of $\Dpr(\R^n)$.
@@ -97,11 +113,12 @@ We therefore regard $\Spr(\R^n)$ as a subspace of $\Dpr(\R^n)$.
 \label{tempered:prop:examples}
 The following are tempered.
 \begin{enumerate}
-  \item A measurable $f$ with $\abs{f(x)}\le C(1+\abs x)^N$ a.e.\
-        (\emph{polynomially bounded}); in particular polynomials.
+  \item A measurable $f$ with $\abs{f(x)}\le C(1+\abs x)^N$ a.e.\ for some
+        integer $N\ge0$ (\emph{polynomially
+        bounded}); in particular polynomials.
   \item Every $f\in L^p(\R^n)$, $1\le p\le\infty$.
   \item A Radon measure $\mu$ with $\int(1+\abs x)^{-N}\dd\mu<\infty$ for
-        some $N$; in particular finite measures and the lattice comb
+        some integer $N\ge0$; in particular finite measures and the lattice comb
         $\sum_{k\in\Z^n}\delta_k$ (not to be confused with the comb $\Sha$
         of \cref{ch:periodic}, carried by $2\pi\Z^n$).
   \item Every $T\in\Epr(\R^n)$.
@@ -131,15 +148,15 @@ $\norm\varphi_q\le\norm\varphi_1^{1/q}\norm\varphi_\infty^{1-1/q}
 3. $\abs{\int\varphi\dd\mu}\le\int(1+\abs x)^{-N}\dd\mu\;q_N(\varphi)$. For
 the comb we need $\sum_{k\in\Z^n}(1+\abs k)^{-n-1}<\infty$. The cubes
 $k+[-\frac12,\frac12)^n$ are disjoint and have volume $1$; those with
-$N\le\abs k<N+1$ lie in the shell $\{N-\sqrt n\le\abs x\le N+1+\sqrt n\}$,
-whose volume is at most $C_n(N+1)^{n-1}$: by
+$j\le\abs k<j+1$ lie in the shell $\{j-\sqrt n\le\abs x\le j+1+\sqrt n\}$,
+whose volume is at most $C_n(j+1)^{n-1}$: by
 \cref{integration:cor:powers} the ball of radius $r$ has volume
 $\omega_{n-1}r^n/n$, and $b^n-a^n\le n\,b^{n-1}(b-a)$ for $0\le a\le b$
-(mean value theorem), with $b=N+1+\sqrt n$, $a=\max(N-\sqrt n,0)$,
-$b-a\le1+2\sqrt n$ and $b\le(1+\sqrt n)(N+1)$.
-So there are at most $C_n(N+1)^{n-1}$ such $k$,
-and the sum is at most $\sum_{N\ge0}C_n(N+1)^{n-1}(1+N)^{-n-1}=C_n
-\sum_N(N+1)^{-2}<\infty$.
+(mean value theorem), with $b=j+1+\sqrt n$, $a=\max(j-\sqrt n,0)$,
+$b-a\le1+2\sqrt n$ and $b\le(1+\sqrt n)(j+1)$.
+So there are at most $C_n(j+1)^{n-1}$ such $k$,
+and the sum is at most $\sum_{j\ge0}C_n(j+1)^{n-1}(1+j)^{-n-1}=C_n
+\sum_j(j+1)^{-2}<\infty$.
 
 4. By \cref{support:thm:compact}, $\abs{\pair T\varphi}\le C\sum_{\abs\alpha
 \le m}\sup_L\abs{\partial^\alpha\varphi}\le C\,q_m(\varphi)$ for test
@@ -149,7 +166,9 @@ functions. For $\psi\in\Ssp$, the bracket $\psi\mapsto\pair T{\chi\psi}$ of
 $T$ on test functions; by the uniqueness in \cref{tempered:prop:inclusion} it
 is the extension of $T$ to $\Ssp$.
 
-5. By \cref{distributions:lem:pv} split at $1$:
+5. By \cref{distributions:lem:pv} split at $1$ (for $\varphi\in\Ssp$ the
+same splitting shows that $\int_0^\infty\frac{\varphi(x)-\varphi(-x)}x\dd x$
+converges absolutely; this is the formula on $\Ssp$):
 $\abs{\pair{\pv\frac1x}\varphi}\le\int_0^1\frac{\abs{\varphi(x)-\varphi(-x)}}x
 \dd x+\int_{\abs x\ge1}\frac{\abs\varphi}{\abs x}\dd x\le2\sup\abs{\varphi'}
 +2q_1(\varphi)\int_1^\infty\frac{\dd x}{x(1+x)}$.
@@ -169,9 +188,11 @@ and $1+\abs x\le(1+\norm{A})(1+\abs{Bx})$; so $q_k(\varphi\circ B)\le
 C_Aq_k(\varphi)$. Each of the three distributions is therefore bounded by
 a constant times some $q_j$ on test functions.
 
-In each part the formula on test functions is continuous for the
-$q_j$-estimate just proved, so it is the extension of
-\cref{tempered:prop:inclusion} (which is unique).
+In each part the formula makes sense for $\varphi\in\Ssp$, is linear, and
+satisfies the estimate just proved for all $\varphi\in\Ssp$ (the
+computations did not use compact support); it agrees with $T$ on test
+functions, so it is the extension of \cref{tempered:prop:inclusion} (which
+is unique).
 \end{proof}
 
 \begin{example}[Not tempered]
@@ -244,7 +265,10 @@ Each statement is the transpose of the corresponding statement for
 Schwartz functions. 1: $\pair{\Four^2T}\varphi=\pair T{\Four^2\varphi}=
 (2\pi)^n\pair T{\check\varphi}=(2\pi)^n\pair{\check T}\varphi$, by
 \cref{fourier-schwartz:cor:bijection}; so $(2\pi)^{-n}\check{}\circ\Four$ is a
-two-sided inverse (reflection commutes with $\Four$). 2:
+two-sided inverse, as reflection commutes with $\Four$:
+$\pair{(\hat T)\check{}}\varphi=\pair T{\widehat{\check\varphi}}=\pair
+T{(\hat\varphi)\check{}}=\pair{\widehat{\check T}}\varphi$ (part~3 of
+\cref{fourier-schwartz:prop:l1}). 2:
 $\pair{\hat T_j}\varphi=\pair{T_j}{\hat\varphi}$. 3: by
 \cref{fourier-schwartz:thm:schwartz},
 $\pair{\widehat{\partial^\alpha T}}\varphi=(-1)^{\abs\alpha}\pair T{\partial^
@@ -446,8 +470,9 @@ Let $\varphi\in\Ssp$. The function $(t,x)\mapsto t^{-\lambda/2-1}
 \emph{Step 4: the integral in $t$.}
 The integrand is again absolutely integrable in $(t,\xi)$ (see the
 computation below with $\abs\varphi$), so we may integrate in $t$ first.
-With $s=\abs\xi^2/(4t)$, $t=\abs\xi^2/(4s)$, $\dd t=\abs\xi^2/(4s^2)\dd s$,
-for $\xi\ne0$,
+With $s=\abs\xi^2/(4t)$, $t=\abs\xi^2/(4s)$, $\dd t=-\abs\xi^2/(4s^2)\dd s$,
+and $s$ runs from $\infty$ to $0$ as $t$ runs from $0$ to $\infty$ (the two
+signs cancel), for $\xi\ne0$,
 \[
   \int_0^\infty t^{-\lambda/2-1-n/2}\e^{-\abs\xi^2/(4t)}\dd t
   =\Bigl(\frac{\abs\xi^2}4\Bigr)^{-\frac{\lambda+n}2}\int_0^\infty
@@ -546,8 +571,16 @@ function, as in the proof of \cref{tempered:prop:compact}),
   \cdot\xi}\dd\xi\Bigr\rangle=\pair{T_x}{\hat\varphi(x+y)},
 \]
 which is $(\check T*\hat\varphi)(y)$. Both sides are continuous in
-$\varphi\in\Ssp$ (for the convergence of $\Ssp$, pointwise in $y$), and test
-functions are dense, so the identity holds for $\varphi\in\Ssp$. Hence
+$\varphi\in\Ssp$, pointwise in $y$. Let $\varphi_j\to\varphi$ in $\Ssp$.
+Left side: $\hat T\varphi_j\to\hat T\varphi$ in $\Ssp$ (the estimate
+$q_k(a\varphi)\le Cq_{k+N}(\varphi)$ of part~6 of
+\cref{tempered:prop:examples}), so $\Four(\hat T\varphi_j)\to\Four(\hat
+T\varphi)$ in $\Ssp$ (\cref{fourier-schwartz:thm:schwartz}), in particular
+at $y$. Right side: $\abs{\pair{T_x}{\psi(x+y)}}\le C\sum_{\abs\beta\le m}
+\sup\abs{\partial^\beta\psi}\le C\,q_m(\psi)$ by
+\eqref{support:eq:compact-estimate}, applied to $\psi=\hat\varphi_j-
+\hat\varphi\to0$ in $\Ssp$. Test functions are dense in $\Ssp$, so the
+identity holds for $\varphi\in\Ssp$. Hence
 $\pair{\widehat{S*T}}\varphi=\pair S{\check T*\hat\varphi}=\pair S
 {\Four(\hat T\varphi)}=\pair{\hat S}{\hat T\varphi}=\pair{\hat T\hat S}
 \varphi$.

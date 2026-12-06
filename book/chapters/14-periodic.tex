@@ -325,7 +325,10 @@ $1$, and $\abs{\sin(t/2)}\ge\sin(\delta/2)$ for $\delta\le\abs t\le\pi$.
 \end{axis}
 \end{tikzpicture}
 \caption{The partial sum $\sum_{\abs m\le N}\e^{\iu mt}=\sin((N+\frac12)t)/
-\sin(t/2)$ of the Fourier series of $2\pi\Sha$ (\cref{periodic:ex:comb}),
+\sin(t/2)$ of the Fourier series of $2\pi\Sha$ (\cref{periodic:ex:comb};
+the closed form is a geometric sum,
+$\frac{\e^{\iu(N+1)t}-\e^{-\iu Nt}}{\e^{\iu t}-1}$; factor $\e^{\iu t/2}$ out of
+the numerator and the denominator),
 and the Fej\'er kernel
 $\Phi_N$ of \cref{periodic:lem:fejer-kernel}, for $N=8$. Both have mean
 value $1$ on $(-\pi,\pi)$. The partial sum takes negative values and its
@@ -407,10 +410,10 @@ $\Psi=\sum_kb_ke_k$ is a smooth periodic function, and the partial sums
 $\Psi_R$ converge to $\Psi$ uniformly with all their derivatives. Termwise
 integration gives $c_k(T_\Psi)=b_k$, so $g=\Phi-\Psi$ is continuous,
 periodic, with all coefficients $0$; by \cref{periodic:thm:fejer}, $g=0$.
-So $\Phi_R=\sum_{\abs k\le R}b_ke_k\to\Phi$ uniformly with all derivatives.
+So $\Psi_R=\sum_{\abs k\le R}b_ke_k\to\Phi$ uniformly with all derivatives.
 
 \emph{Step 2: $\pair U{\theta\Phi}=0$ for smooth periodic $\Phi$.} By
-Leibniz's formula, $\theta\Phi_R\to\theta\Phi$ in $\Dsp$ (all supports lie in
+Leibniz's formula, $\theta\Psi_R\to\theta\Phi$ in $\Dsp$ (all supports lie in
 $\supp\theta$). So $\pair U{\theta\Phi}=\lim_R\sum_{\abs k\le R}b_k
 \pair U{\theta e_k}=\lim_R\sum_{\abs k\le R}b_k(2\pi)^nc_{-k}(U)=0$.
 
@@ -621,8 +624,12 @@ so $f_M$ is the $M$-th partial sum of the series. Finally, by
   \e^{\iu x\xi}\dd\xi\Bigr|\le\frac{\sqrt{2W}}{2\pi}\norm{\hat f-P_M}_2
   \to0
 \]
-uniformly in $x$; and $f-f_M$ is the inverse $L^2$ transform of $\hat f-P_M$
-(both are in $L^1\cap L^2$), so $\norm{f-f_M}_2=(2\pi)^{-1/2}\norm{\hat f-
+uniformly in $x$. Next, $P_M\in L^1\cap L^2$ (bounded, vanishing outside
+$[-W,W]$); let $g_M\in L^2$ with $\Four g_M=P_M$
+(\cref{fourier-schwartz:thm:plancherel}). Then $\Four T_{g_M}=T_{P_M}$
+(remark after \cref{tempered:def:fourier}) and $T_{f_M}=\Four^{-1}T_{P_M}$
+(\cref{tempered:lem:inverse-l1}), so $f_M=g_M$ a.e. Hence $f_M\in L^2$,
+$\Four(f-f_M)=\hat f-P_M$, and $\norm{f-f_M}_2=(2\pi)^{-1/2}\norm{\hat f-
 P_M}_2\to0$ by \cref{fourier-schwartz:thm:plancherel}.
 \end{proof}
 
@@ -686,8 +693,8 @@ Other sources & Hulin Chapter~13 (Example~13.17); Warnick \S3.5; \\
         $\Dpr$ and $\Spr$, and $c_k(\partial^\alpha T)=(\iu k)^\alpha c_k$.
   \item Fej\'er's theorem gives uniqueness and the completeness of the
         trigonometric system in $L^2$.
-  \item $\sum_k\e^{\iu kx}=2\pi\sum_m\delta_{2\pi m}$ and $\sum_k\hat
-        \varphi(k)=2\pi\sum_m\varphi(2\pi m)$ (Poisson).
+  \item For $n=1$: $\sum_k\e^{\iu kx}=2\pi\sum_m\delta_{2\pi m}$ and
+        $\sum_k\hat\varphi(k)=2\pi\sum_m\varphi(2\pi m)$ (Poisson).
   \item A function band-limited to $[-W,W]$ is determined by its
         samples at spacing $\pi/W$; sampling more coarsely causes
         aliasing.
