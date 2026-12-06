@@ -75,7 +75,8 @@ $v>0$, and $v$ is smooth.
 \emph{$u\in L^2$.} Since $\ln(1+t)\le t$ for $t\ge0$, $0<v\le-\ln r$. By
 Theorem~\ref*{book-integration:thm:polar} (with $\omega_1=2\pi$),
 $\int_{B(0,1)}(\ln r)^2\dd x=2\pi\int_0^1r(\ln r)^2\dd r=\frac\pi2<\infty$
-(integrate by parts twice). As $\abs u\le v$ on $B(0,1)$ and $u=0$
+(integrate by parts twice). As
+$\abs u\le\sup\abs\psi\cdot v$ on $B(0,1)$ and $u=0$
 outside, $u\in L^2$.
 
 \emph{The classical gradient.} On $0<r<1$, $\nabla v(x)=-\dfrac{x}{r^2(1-\ln
@@ -86,7 +87,8 @@ r)}$, so $\abs{\nabla v}=\dfrac1{r(1-\ln r)}$ and
 \]
 (substitution $t=1-\ln r$, $\dd t=-\dd r/r$). On $\R^2\setminus\{0\}$, $u$ is
 smooth with $g_j=\partial_ju=\psi\,\partial_jv+v\,\partial_j\psi$ (and $g_j=0$
-outside $B(0,1)$), so $\abs{g_j}\le\abs{\nabla v}+\sup\abs{\nabla\psi}\,v$
+outside $B(0,1)$), so
+$\abs{g_j}\le\sup\abs\psi\,\abs{\nabla v}+\sup\abs{\nabla\psi}\,v$
 on $B(0,1)$, and $g_j\in L^2$.
 
 \emph{The weak derivatives.} Let $\sigma$ be the smooth step of

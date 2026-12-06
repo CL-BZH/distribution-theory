@@ -12,7 +12,9 @@ $\langle\Phi(x),\Phi(y)\rangle=\int_0^\infty\ind_{(0,x]}\ind_{(0,y]}=
 
 \emph{The space.} Let $H$ be the set of functions $f(x)=\int_0^xg$ with
 $g\in L^2(0,\infty)$. The function $g$ is determined by $f$: the proof of
-Theorem~\ref*{book-sobolev:thm:h1-continuous} shows that $g$ is the weak
+Theorem~\ref*{book-sobolev:thm:h1-continuous}, with $x_0=0$ (only the case
+$x>x_0$ of that proof occurs, and it applies unchanged because $g\in
+L^1(0,R)$ for every $R$, by Cauchy--Schwarz), shows that $g$ is the weak
 derivative of $f$ on $(0,\infty)$, and weak derivatives are unique a.e. So
 $\langle f_1,f_2\rangle=\int g_1\bar g_2$ is well defined, and $g\mapsto f$ is
 a linear isometry of $L^2(0,\infty)$ onto $H$; hence $H$ is a Hilbert space

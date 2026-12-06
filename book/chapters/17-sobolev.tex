@@ -27,7 +27,8 @@ You will learn:
   \item elliptic regularity in Sobolev spaces.
 \end{itemize}
 \prerequisites{\cref{ch:derivatives,ch:fourier-schwartz,ch:tempered};
-Hilbert spaces (\cref{positive-definite:def:hilbert}; Section~18.2 uses
+Hilbert spaces (\cref{positive-definite:def:hilbert};
+\cref{positive-definite:sec:hilbert} uses
 nothing from this chapter), and, for \cref{sobolev:sec:dirichlet}, the Riesz
 representation theorem (proved in \cref{positive-definite:thm:riesz}).}
 \end{chapterintro}
@@ -63,7 +64,13 @@ $W^{k,p}(\Omega)$ is a Banach space, and $H^k(\Omega)$ is a Hilbert space.
 
 \begin{proof}
 The norm is a norm because it is the $\ell^p$ norm of the vector of
-$L^p$ norms (Minkowski's inequality, \cref{integration:thm:lp}). Let $(u_j)$
+$L^p$ norms: by Minkowski's inequality in $L^p(\Omega)$
+(\cref{integration:thm:lp}), $\norm{\partial^\alpha(u+v)}_p\le\norm{\partial^
+\alpha u}_p+\norm{\partial^\alpha v}_p$ for each $\alpha$, and the $\ell^p$
+norm on $\C^N$ is increasing in each $\abs{a_i}$ and satisfies the triangle
+inequality (Minkowski's inequality for the step function $\sum_ia_i
+\ind_{(i-1,i)}$ on $(0,N)$, whose $L^p$ norm
+is $(\sum_i\abs{a_i}^p)^{1/p}$). Let $(u_j)$
 be Cauchy in $W^{k,p}$. For each $\abs\alpha\le k$, $(\partial^\alpha u_j)$ is
 Cauchy in $L^p$, so it converges in $L^p$ to some $g_\alpha$
 (\cref{integration:thm:lp}); put $u=g_0$. For a test function $\varphi$,
@@ -86,36 +93,51 @@ Let $I=(a,b)$, $-\infty\le a<b\le\infty$.
 
 \begin{theorem}[Functions in $H^1(I)$ are continuous]
 \label{sobolev:thm:h1-continuous}
-Let $u\in H^1(I)$. There is a continuous function $\tilde u$ on $I$ with
-$\tilde u=u$ almost everywhere and
+Let $u\in H^1(I)$. There is a unique continuous function $\tilde u$ on $I$
+with $\tilde u=u$ almost everywhere, and
 \[
   \tilde u(y)-\tilde u(x)=\int_x^yu'(t)\dd t,\qquad
   \abs{\tilde u(y)-\tilde u(x)}\le\abs{y-x}^{1/2}\norm{u'}_2
   \qquad(x,y\in I).
 \]
 If $I$ is bounded, of length $L$, then $\tilde u$ extends continuously to
-$[a,b]$, and $\sup_{[a,b]}\abs{\tilde u}\le L^{-1/2}\norm u_2+L^{1/2}
-\norm{u'}_2$.
+$[a,b]$, the formula holds for $x,y\in[a,b]$, and $\sup_{[a,b]}\abs{\tilde
+u}\le L^{-1/2}\norm u_2+L^{1/2}\norm{u'}_2$.
 \end{theorem}
 
 \begin{proof}
 Fix $x_0\in I$ and put $v(x)=\int_{x_0}^xu'(t)\dd t$ ($u'\in L^2(I)\subset
 \Lloc(I)$). By Cauchy--Schwarz, $\abs{v(y)-v(x)}=\abs{\int_x^yu'}\le
 \abs{y-x}^{1/2}\norm{u'}_2$, so $v$ is continuous. We show that $v'=u'$ in
-$\Dpr(I)$. Let $\varphi\in\Cc^\infty(I)$. By Fubini,
+$\Dpr(I)$. Let $\varphi\in\Cc^\infty(I)$, and $[c,d]\subset I$ an interval
+containing $\supp\varphi$ and $x_0$. The function $(x,t)\mapsto\varphi'(x)
+u'(t)$ is integrable on $[c,d]^2$ ($u'\in L^1(c,d)$), and the integrands
+below vanish outside $[c,d]^2$. By Fubini,
 \[
   \int_{x>x_0}\varphi'(x)\int_{x_0}^xu'(t)\dd t\dd x
   =\int_{t>x_0}u'(t)\int_{x>t}\varphi'(x)\dd x\dd t
   =-\int_{t>x_0}u'(t)\varphi(t)\dd t,
 \]
-and in the same way $\int_{x<x_0}\varphi'(x)v(x)\dd x=-\int_{x<x_0}
-\varphi'(x)\int_x^{x_0}u'\dd x=-\int_{t<x_0}u'(t)\varphi(t)\dd t$. So
+and in the same way
+\begin{align*}
+  \int_{x<x_0}\varphi'(x)v(x)\dd x&=-\int_{x<x_0}\varphi'(x)\int_x^{x_0}
+  u'(t)\dd t\dd x\\
+  &=-\int_{t<x_0}u'(t)\int_{x<t}\varphi'(x)\dd x\dd t
+  =-\int_{t<x_0}u'(t)\varphi(t)\dd t .
+\end{align*}
+So
 $\int v\varphi'=-\int u'\varphi$, that is $v'=u'$. Hence $(u-v)'=0$ in
 $\Dpr(I)$, and by \cref{derivatives:thm:gradient} ($I$ is connected),
 $u-v=c$ almost everywhere for a constant $c$. Put $\tilde u=v+c$.
 
+Uniqueness: two continuous functions on $I$ equal almost everywhere are
+equal, since the set where they differ is open and of measure zero, hence
+empty.
+
 If $I$ is bounded, $\tilde u$ is uniformly continuous (by the H\"older
-estimate), so it has limits at $a$ and $b$. For $x,y\in I$,
+estimate), so it has limits at $a$ and $b$; $u'\in L^1(I)$ (Cauchy--Schwarz,
+$I$ being bounded), so letting $x\to a$, $y\to b$ in the formula gives it
+on $[a,b]$, by dominated convergence. For $x,y\in I$,
 $\abs{\tilde u(x)}\le\abs{\tilde u(y)}+L^{1/2}\norm{u'}_2$; averaging over
 $y\in I$ and using $\int_I\abs u\le L^{1/2}\norm u_2$ gives the bound.
 \end{proof}
@@ -252,8 +274,12 @@ and the corresponding inner product $\langle u,v\rangle_s=(2\pi)^{-n}\int
 \end{proposition}
 
 \begin{proof}
-1. \Cref{fourier-schwartz:thm:plancherel} and the remark after
-\cref{tempered:def:fourier}.
+1. If $u\in L^2$, its transform is the $L^2$ transform (remark after
+\cref{tempered:def:fourier}), so $\hat u\in L^2$. Conversely, if $\hat u\in
+L^2$, let $f\in L^2$ with $\Four f=\hat u$
+(\cref{fourier-schwartz:thm:plancherel}); then $\Four T_f=T_{\hat u}=\Four u$,
+so $u=T_f$ by injectivity of $\Four$ on $\Spr$. In both cases $\norm u_0=
+(2\pi)^{-n/2}\norm{\hat u}_2=\norm u_2$.
 
 2. Let $g$ be in the weighted space. It defines a tempered distribution: for
 $\varphi\in\Ssp$, by Cauchy--Schwarz,
@@ -322,7 +348,8 @@ and the first integral is finite because $\abs\xi^{2\abs\alpha}(1+\abs\xi^2
 $\abs\alpha\le k$. The function $g(x)=(2\pi)^{-n}\int\hat u\,\e^{\iu x\cdot
 \xi}\dd\xi$ is then $C^k$, with $\partial^\alpha g=(2\pi)^{-n}\int(\iu\xi)^
 \alpha\hat u\,\e^{\iu x\cdot\xi}\dd\xi$ (\cref{integration:cor:smooth},
-dominating function $\abs{\xi^\alpha\hat u}$). It equals $u$ as a
+dominating function $\sum_{\abs\beta\le k}\abs{\xi^\beta\hat u}$, integrable
+by the above). It equals $u$ as a
 distribution: $\Four^{-1}$ of an integrable function is given by the
 integral (\cref{tempered:lem:inverse-l1}). The bound is
 $\abs{\partial^\alpha g}\le(2\pi)^{-n}\int\abs{\xi^\alpha\hat u}$ together
@@ -351,9 +378,12 @@ with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
 \end{tikzpicture}
 \caption{The values of $s$ for which a few functions and distributions on
 $\R$ lie in $H^s(\R)$: all $s$ below the open end of each bar. The
-threshold comes from the decay of $\abs{\hat u}^2$: $1$ for $\delta$,
-$\xi^2$ for $\delta'$, $4\sin^2\xi/\xi^2$ for $\ind_{[-1,1]}$,
-$4/(1+\xi^2)^2$ for $\e^{-\abs x}$, and a Gaussian for $\e^{-x^2}$, which
+threshold comes from the size of $\abs{\hat u}^2$ at infinity: $1$ for
+$\delta$ (\cref{sobolev:ex:delta}), $\xi^2$ for $\delta'$ and
+$4\sin^2\xi/\xi^2$ for $\ind_{[-1,1]}$
+(\cref{sobolev:exr:delta-prime,sobolev:exr:indicator}), $4/(1+\xi^2)^2$ for
+$\e^{-\abs x}$ ($(1+\xi^2)^{s-2}$ is integrable exactly when $s<\frac32$,
+\cref{integration:cor:powers}), and a Gaussian for $\e^{-x^2}$, which
 lies in every $H^s$. Each jump or corner costs regularity; only the
 functions with a bar entering the shaded region are continuous by
 \cref{sobolev:thm:embedding}.}
@@ -361,9 +391,9 @@ functions with a bar entering the shaded region are continuous by
 \end{figure}
 
 \begin{pitfall}
-The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $n\ge2$, a
-function can have all its first derivatives in $L^2$ without being bounded
-(\cref{sobolev:exr:loglog}, for $n=2$).
+The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $2$, a
+function of $H^1(\R^2)$ need not be bounded (\cref{sobolev:exr:loglog}):
+$s=1=\frac n2$ is not enough.
 In dimension one, $H^1(\R)\subset C(\R)$, in agreement with
 \cref{sobolev:thm:h1-continuous}.
 \end{pitfall}
@@ -407,8 +437,10 @@ $2s>n$. Together, $\nu(uv)\le C\nu(u)\nu(v)$.
 (\cref{sobolev:prop:hs}, part~5). By the estimate, $(u_jv_j)$ is Cauchy in
 $H^s$: $u_jv_j-u_kv_k=(u_j-u_k)v_j+u_k(v_j-v_k)$. So $u_jv_j\to w$ in $H^s$,
 hence in $\Spr$ (for $\varphi\in\Ssp$, $\abs{\pair{z}\varphi}=(2\pi)^{-n}
-\abs{\int\hat z\,\check{\hat\varphi}}\le C\norm z_s\,q_k(\varphi)$ for large
-$k$, by the computation in part~2 of \cref{sobolev:prop:hs}). By
+\abs{\int\hat z\,\check{\hat\varphi}}\le C\norm z_s\,q_k(\hat\varphi)\le C'
+\norm z_s\,q_{2k+n+1}(\varphi)$ for large $k$, by the computation in part~2
+of \cref{sobolev:prop:hs} and the estimate in the proof of
+\cref{fourier-schwartz:thm:schwartz}). By
 \cref{sobolev:thm:embedding} with $k=0$, $u_j\to u$ and $v_j\to v$
 uniformly, and the sequences are uniformly bounded, so $u_jv_j\to uv$
 uniformly, hence in $\Spr$ (for bounded functions, $\abs{\int(f_j-f)\varphi}

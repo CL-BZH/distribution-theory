@@ -70,15 +70,13 @@ kernels. The second is answered by the RKHS of $k$.
 \label{positive-definite:sec:hilbert}
 % =====================================================================
 
-\begin{definition}[Inner product, Hilbert space]
-\label{positive-definite:def:hilbert}
+\begin{definition}[Inner product]
+\label{positive-definite:def:inner}
 Let $V$ be a complex vector space. A \emph{semi-inner product} on $V$ is a map
 $\langle\cdot,\cdot\rangle\colon V\times V\to\C$ that is linear in the first
 variable, satisfies $\langle g,f\rangle=\overline{\langle f,g\rangle}$, and
 $\langle f,f\rangle\ge0$. It is an \emph{inner product} if moreover
 $\langle f,f\rangle=0$ only for $f=0$. Then $\norm f=\langle f,f\rangle^{1/2}$.
-A \emph{Hilbert space} is an inner product space that is complete for the
-distance $\norm{f-g}$.
 \end{definition}
 
 The map is then conjugate-linear in the second variable:
@@ -99,8 +97,16 @@ For $t\in\C$, $0\le\langle f-tg,f-tg\rangle=\langle f,f\rangle-2
 with $r>0$: $0\le\langle f,f\rangle-2r\abs{\langle f,g\rangle}^2$ for all $r$,
 so $\langle f,g\rangle=0$. For the triangle inequality,
 $\norm{f+g}^2=\norm f^2+2\operatorname{Re}\langle f,g\rangle+\norm g^2\le
-(\norm f+\norm g)^2$.
+(\norm f+\norm g)^2$. Homogeneity, $\norm{af}=\abs a\norm f$, and
+$\norm f=0\Rightarrow f=0$ are immediate from the definition.
 \end{proof}
+
+\begin{definition}[Hilbert space]
+\label{positive-definite:def:hilbert}
+A \emph{Hilbert space} is an inner product space that is complete for the
+distance $\norm{f-g}$ (a distance by
+\cref{positive-definite:prop:cauchy-schwarz}).
+\end{definition}
 
 \begin{theorem}[Orthogonal projection]
 \label{positive-definite:thm:projection}
@@ -209,8 +215,8 @@ Let $k_1,k_2$ be positive definite kernels on $X$.
 \begin{proof}
 1. The two conditions are preserved by these operations.
 
-2. Fix $x_1,\dots,x_N$, $G_1=[k_1(x_i,x_j)]$, $G_2=[k_2(x_i,x_j)]$. $G_2$ is
-Hermitian positive semidefinite, so $G_2=\sum_r\lambda_rv_rv_r^*$ with
+2. Fix $x_1,\dots,x_N$, $K_1=[k_1(x_i,x_j)]$, $K_2=[k_2(x_i,x_j)]$. $K_2$ is
+Hermitian positive semidefinite, so $K_2=\sum_r\lambda_rv_rv_r^*$ with
 $\lambda_r\ge0$ and $v_r\in\C^N$ (an orthonormal eigenbasis); entrywise,
 $k_2(x_i,x_j)=\sum_r\lambda_rv_r(i)\overline{v_r(j)}$. Then
 \[
@@ -444,9 +450,11 @@ $H^s$ of $(1-\Delta)^sk_y=\delta_y$, in the sense that $\widehat{k_y}=
 \begin{proof}
 Evaluation is bounded, as recalled above, so $H^s$ is an RKHS. The function
 $(1+\abs\xi^2)^{-s}$ is integrable ($2s>n$), so $G_s$ is bounded and
-continuous; it is real and even because $(1+\abs\xi^2)^{-s}$ is real and even.
+continuous (\cref{tempered:lem:inverse-l1}); it is real
+and even because $(1+\abs\xi^2)^{-s}$ is real and even.
 Since the inverse transform of an integrable function is given by the
-integral, $G_s=\Four^{-1}\bigl((1+\abs\xi^2)^{-s}\bigr)$ in $\Spr$, so
+integral (\cref{tempered:lem:inverse-l1}),
+$G_s=\Four^{-1}\bigl((1+\abs\xi^2)^{-s}\bigr)$ in $\Spr$, so
 $\hat G_s=(1+\abs\xi^2)^{-s}$. Let $k_y=G_s(\cdot-y)=\tau_yG_s$. By part~4 of
 \cref{tempered:thm:rules}, its Fourier transform is $g_y(\xi)=(1+\abs\xi^2
 )^{-s}\e^{-\iu y\cdot\xi}$, and $\int(1+\abs\xi^2)^s\abs{g_y}^2=\int(1+
@@ -463,7 +471,9 @@ by \cref{sobolev:thm:embedding}. So $k_y$ is the element of
 \begin{example}[$H^1(\R)$]
 \label{positive-definite:ex:h1}
 For $n=1$, $s=1$, the norm is $\norm u_1^2=\int(\abs{u'}^2+\abs u^2)$
-(\cref{sobolev:prop:hs}, part~6, where all coefficients are $1$). Since
+(\cref{sobolev:prop:hs}, part~6, where all coefficients are $1$); hence, by
+polarisation (as in the proof of \cref{positive-definite:thm:moore-aronszajn}),
+$\langle u,v\rangle_1=\int(u'\overline{v'}+u\bar v)$, and $k$ is real. Since
 \[
   \int_\R\e^{-\abs x}\e^{-\iu x\xi}\dd x=\frac1{1+\iu\xi}+\frac1{1-\iu\xi}
   =\frac2{1+\xi^2}
@@ -558,17 +568,21 @@ g(y)}\dd x\dd y\ge0$.
 \begin{proof}
 First let $g\in\Cc(\R^n)$, vanishing outside $[-A,A]^n$. The function
 $F(x,y)=\varphi(x-y)g(x)\overline{g(y)}$ is continuous on $\R^{2n}$ and
-vanishes outside $[-A,A]^{2n}$, hence is uniformly continuous. For $h>0$, the
-Riemann sum
+vanishes outside $[-A,A]^{2n}$, hence is uniformly continuous. For
+$0<h\le1$, the Riemann sum
 \[
   h^{2n}\sum_{i,j\in\Z^n}F(hi,hj)=\sum_{i,j}c_i\bar c_j\varphi(hi-hj),
   \qquad c_i=h^ng(hi),
 \]
 is a finite sum of the form in \cref{positive-definite:def:kernel}, hence
-$\ge0$. As in \cref{pde-fourier:lem:riemann}, but with the modulus of
-continuity $\omega(r)=\sup\{\abs{F(p)-F(q)}:\abs{p-q}\le r\}$ in place of
-$\sup\abs{\nabla F}\cdot r$, the difference between the Riemann sum and
-$\iint F$ is at most $(2A+3)^{2n}\omega(\sqrt{2n}\,h)$, which tends to $0$.
+$\ge0$. Let $\omega(r)=\sup\{\abs{F(p)-F(q)}:\abs{p-q}\le r\}$, which tends
+to $0$ with $r$. The cubes $C_{(i,j)}=h(i,j)+[0,h)^{2n}$ partition
+$\R^{2n}$ and have diameter $\sqrt{2n}\,h$, so $\abs{\int_CF-h^{2n}F(hi,hj)}
+\le h^{2n}\omega(\sqrt{2n}\,h)$; this is $0$ unless $C$ meets
+$[-A,A]^{2n}$, and then $C\subset[-A-1,A+1]^{2n}$, so there are at most
+$(2A+2)^{2n}h^{-2n}$ such cubes. Hence the difference between the Riemann
+sum and $\iint F$ is at most $(2A+2)^{2n}\omega(\sqrt{2n}\,h)$, which tends
+to $0$.
 So $\iint F\ge0$. For $g\in\Ssp$, let $g_m=\kappa(\cdot/m)g\in\Cc$ with
 $\kappa$ a test function equal to $1$ on $B(0,1)$, $0\le\kappa\le1$. Then
 $g_m\to g$ in $L^1$, and since $\abs\varphi\le\varphi(0)$,
@@ -595,7 +609,10 @@ $\widehat{\bar\chi}(\xi)=\overline{\hat\chi(-\xi)}$ (part~4 of
   (\hat\chi*\widehat{\bar\chi})(z)=\int g(z-w)\overline{g(-w)}\dd w=\int
   g(z+u)\overline{g(u)}\dd u .
 \]
-Hence, by the definition of $\Four$ on $\Spr$ and Fubini,
+Hence, by the definition of $\Four$ on $\Spr$, the substitution $x=z+u$ in
+the inner integral and Fubini (justified by $\iint\abs{\varphi(z)g(z+u)
+g(u)}\dd u\dd z\le\varphi(0)\norm g_1^2<\infty$, as
+$\abs\varphi\le\varphi(0)$ by \cref{positive-definite:lem:bounded}),
 \begin{align*}
   \pair T{\abs\chi^2}&=(2\pi)^{-n}\pair\varphi{\Four(\abs\chi^2)}
   =(2\pi)^{-2n}\iint\varphi(z)g(z+u)\overline{g(u)}\dd u\dd z\\
@@ -627,16 +644,16 @@ $m\ge m'$, $\kappa(\cdot/m)\ge\ind_{B(0,m')}$, so $\int_{B(0,m')}\gamma_t\dd
 $\int\gamma_t\dd\mu\le\pair T{\gamma_t}<\infty$. Now $\kappa(\cdot/m)
 \gamma_t\to\gamma_t$ pointwise with the $\mu$-integrable bound $\gamma_t$, so
 by dominated convergence (\cref{integration:thm:dct}) $\pair T{\gamma_t}=
-\int\gamma_t\dd\mu$. On the other hand, let $G_t(x)=(4\pi t)^{-n/2}
+\int\gamma_t\dd\mu$. On the other hand, let $\Gamma_t(x)=(4\pi t)^{-n/2}
 \e^{-\abs x^2/(4t)}$ be the heat kernel of \cref{convergence:ex:heat}; then
-$\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^nG_t$
+$\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^n\Gamma_t$
 (\cref{fourier-schwartz:prop:gaussian}), and
 \[
   \pair T{\gamma_t}=(2\pi)^{-n}\pair\varphi{\hat\gamma_t}=\int\varphi(x)
-  G_t(x)\dd x\longrightarrow\varphi(0)\qquad(t\to0^+)
+  \Gamma_t(x)\dd x\longrightarrow\varphi(0)\qquad(t\to0^+)
 \]
 by \cref{convergence:thm:approx-identity} ($\varphi$ is bounded and
-continuous, and $G_t(x)=\eps^{-n}g(x/\eps)$ with $\eps=\sqrt t$, as in
+continuous, and $\Gamma_t(x)=\eps^{-n}g(x/\eps)$ with $\eps=\sqrt t$, as in
 \cref{convergence:ex:heat}). As $t\downarrow0$,
 $\gamma_t\uparrow1$, so by monotone
 convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
@@ -644,7 +661,9 @@ convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
 \emph{The formula.} $\mu$ is finite, so $\abs{\int\psi\dd\mu}\le\mu(\R^n)
 \sup\abs\psi$: $\mu$ is tempered. $T$ and $\mu$ agree on test functions, so
 they agree on $\Ssp$ (\cref{tempered:prop:inclusion}).
-By Fubini, for $\psi\in\Ssp$,
+By Fubini, for $\psi\in\Ssp$ (justified since $\iint\abs{\psi(x)}\dd x\dd
+\mu(\xi)=\norm\psi_1\mu(\R^n)<\infty$, and $\mu$ is finite, hence
+$\sigma$-finite),
 \[
   \pair{\Four^{-1}\mu}\psi=\int\Four^{-1}\psi\dd\mu=\int\psi(x)\Bigl((2\pi)^{-n}
   \int\e^{\iu x\cdot\xi}\dd\mu(\xi)\Bigr)\dd x .
@@ -703,8 +722,9 @@ $f=\sum_j\alpha_jk_{x_j}$.
 \end{theorem}
 
 \begin{proof}
-$V$ is finite-dimensional, hence closed, and $f=f_0+f_\perp$ with $f_\perp$
-orthogonal to $V$ (\cref{positive-definite:thm:projection}). Then
+Let $e_1,\dots,e_r$ be an orthonormal basis of $V$ (Gram--Schmidt) and
+$f_0=\sum_i\langle f,e_i\rangle e_i\in V$; then $\langle f-f_0,e_i\rangle=0$
+for each $i$, so $f=f_0+f_\perp$ with $f_\perp=f-f_0$ orthogonal to $V$. Then
 $f(x_i)=\langle f,k_{x_i}\rangle=\langle f_0,k_{x_i}\rangle=f_0(x_i)$, so the
 first term of $J$ is the same for $f$ and $f_0$, while
 $\norm f^2=\norm{f_0}^2+\norm{f_\perp}^2$.
@@ -728,15 +748,15 @@ k_{x_i}\rangle=k(x_i,x_j)$; we write $K\beta$ for the vector with entries
 $\sum_jk(x_i,x_j)\beta_j$ and $\beta^*K\beta=\sum_{i,j}\bar\beta_ik(x_i,x_j)
 \beta_j$). $K$ is Hermitian positive semidefinite, so $K+\lambda I$ is
 invertible; let $\alpha$ solve $(K+\lambda I)\alpha=y$. For $\beta=\alpha+
-\delta$,
+\eta$,
 \[
-  J(\alpha+\delta)=J(\alpha)+\norm{K\delta}^2+\lambda\delta^*K\delta-2
-  \operatorname{Re}\bigl(\delta^*K(y-K\alpha-\lambda\alpha)\bigr)
-  =J(\alpha)+\norm{K\delta}^2+\lambda\delta^*K\delta
+  J(\alpha+\eta)=J(\alpha)+\norm{K\eta}^2+\lambda\eta^*K\eta-2
+  \operatorname{Re}\bigl(\eta^*K(y-K\alpha-\lambda\alpha)\bigr)
+  =J(\alpha)+\norm{K\eta}^2+\lambda\eta^*K\eta
 \]
 (expand, using $K^*=K$), and $y-K\alpha-\lambda\alpha=0$. So $J(\alpha+
-\delta)\ge J(\alpha)$, with equality only if $\delta^*K\delta=0$, that is
-$\norm{\sum_j\delta_jk_{x_j}}=0$: the minimising function is unique.
+\eta)\ge J(\alpha)$, with equality only if $\eta^*K\eta=0$, that is
+$\norm{\sum_j\eta_jk_{x_j}}=0$: the minimising function is unique.
 \end{proof}
 
 \begin{example}[A computation with numbers]

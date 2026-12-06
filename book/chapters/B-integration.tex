@@ -301,7 +301,10 @@ with $\sigma$ the area measure of the sphere. The other cases follow:
         non-negative case to the positive and negative parts of
         $\operatorname{Re}f$ and $\operatorname{Im}f$ and subtract.
 \end{itemize}
-The formula determines $\sigma$: for continuous $g$ on $S^{n-1}$, taking
+The formula determines $\sigma$ (a finite Borel measure on a compact
+metric space is determined by the integrals of continuous functions:
+Rudin, \emph{Real and Complex Analysis}, 3rd ed., Theorem~2.18 and the
+uniqueness in Theorem~2.14): for continuous $g$ on $S^{n-1}$, taking
 $f(x)=g(x/\abs x)\e^{-\abs x^2}$ gives $\int g\dd\sigma=c_n^{-1}\int f$ with
 $c_n=\int_0^\infty\e^{-r^2}r^{n-1}\dd r>0$. The values $\omega_0=2$,
 $\omega_1=2\pi$, $\omega_2=4\pi$, and $\omega_{n-1}$ for every $n$, are
@@ -541,7 +544,9 @@ $0\le x<h$, so $\norm{f(\cdot-h)-f}_\infty=1$ for every $h>0$.
 Let $\Omega\subset\R^n$ be open. A \emph{Radon measure} on $\Omega$ is a
 measure $\mu$ on the Borel $\sigma$-algebra of $\Omega$ with
 $\mu(K)<\infty$ for every compact $K\subset\Omega$. (On open subsets of
-$\R^n$ such a measure is automatically regular; we shall not need this.)
+$\R^n$ such a measure is automatically regular, Rudin, \emph{Real and
+Complex Analysis}, 3rd ed., Theorem~2.18; this is used only for the
+uniqueness in \cref{integration:thm:riesz-markov}.)
 Examples: Lebesgue measure; $f\dd x$ for a locally integrable $f\ge0$;
 the Dirac measure $\delta_a(A)=1$ if $a\in A$ and $0$ otherwise; and finite
 sums of these. $\Cc(\Omega)$ denotes the space of continuous functions on
