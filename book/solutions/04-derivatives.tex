@@ -58,9 +58,8 @@ Adding, and writing $\varphi(\eps)+\varphi(-\eps)=2\varphi(0)+r(\eps)$,
 \]
 By the Taylor estimate (Corollary~\ref*{book-test-functions:cor:taylor-estimate}
 with $m=1$), $\abs{\varphi(\pm\eps)-\varphi(0)\mp\eps\varphi'(0)}\le
-\eps^2\sup\abs{\varphi''}$ (the factor $\frac12$ of the estimate is lost by
-treating real and imaginary parts separately), so
-$\abs{r(\eps)}\le2\eps^2\sup\abs{\varphi''}$ and $r(\eps)/\eps\to0$. The
+\frac{\eps^2}2\sup\abs{\varphi''}$, so (the terms in $\varphi'(0)$ cancel)
+$\abs{r(\eps)}\le\eps^2\sup\abs{\varphi''}$ and $r(\eps)/\eps\to0$. The
 left-hand side has the limit $\pair{(\pv\frac1x)'}\varphi$; hence the
 bracket has a limit too, and the formula holds.
 
@@ -102,17 +101,6 @@ $x_1\ge R$) gives $\int_0^\infty\partial_1(\partial_2\varphi)\dd x_1
 $\int_0^\infty-\partial_2\varphi(0,x_2)\dd x_2=\varphi(0,0)$ in the same
 way. So $\pair{\partial_1\partial_2u}\varphi=\varphi(0,0)=\pair{\delta_0}
 \varphi$.
-
-% ---------------------------------------------------------------------
-\solution{derivatives:exr:polynomial}
-By induction on $k$. For $k=1$, $T'=0$ implies $T$ constant
-(Theorem~\ref*{book-derivatives:thm:constant}), a polynomial of degree
-$<1$. Suppose the statement holds for $k$, and $T^{(k+1)}=0$. Then
-$(T')^{(k)}=0$, so $T'$ is a polynomial $P(x)=\sum_{j<k}c_jx^j$. Let
-$Q(x)=\sum_{j<k}c_jx^{j+1}/(j+1)$, a polynomial of degree $<k+1$ with
-$Q'=P$ classically, hence in $\Dpr(I)$
-(Proposition~\ref*{book-derivatives:prop:consistency}). Then $(T-Q)'=0$, so
-$T-Q=c$ is a constant and $T=Q+c$ is a polynomial of degree $<k+1$.
 
 % ---------------------------------------------------------------------
 \solution{derivatives:exr:sqrt-plus}

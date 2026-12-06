@@ -9,16 +9,16 @@ a test function vanishing outside $[-R,R]$.
 First, $\pair{\delta_{1/j}-\delta_{-1/j}}\varphi=\varphi(1/j)-\varphi(-1/j)
 \to\varphi(0)-\varphi(0)=0$ by continuity of $\varphi$. Next, by the Taylor
 estimate (Corollary~\ref*{book-test-functions:cor:taylor-estimate} with
-$m=1$, applied to the real and imaginary parts),
+$m=1$),
 $\varphi(\pm h)=\varphi(0)\pm h\varphi'(0)+r_\pm(h)$ with
-$\abs{r_\pm(h)}\le h^2\sup\abs{\varphi''}$. With $h=1/j$,
+$\abs{r_\pm(h)}\le\frac{h^2}2\sup\abs{\varphi''}$. With $h=1/j$,
 \[
   \frac j2\bigl(\varphi(1/j)-\varphi(-1/j)\bigr)
   =\frac j2\Bigl(\frac2j\varphi'(0)+r_+(1/j)-r_-(1/j)\Bigr)
   =\varphi'(0)+\frac j2\bigl(r_+(1/j)-r_-(1/j)\bigr),
 \]
-and the last term is at most $\frac j2\cdot\frac2{j^2}\sup\abs{\varphi''}
-=\frac1j\sup\abs{\varphi''}\to0$. So the limit is $\varphi'(0)=
+and the last term is at most $\frac j2\cdot\frac1{j^2}\sup\abs{\varphi''}
+=\frac1{2j}\sup\abs{\varphi''}\to0$. So the limit is $\varphi'(0)=
 \pair{-\delta'}\varphi$ (Proposition~\ref*{book-derivatives:prop:basic}).
 
 % ---------------------------------------------------------------------
@@ -91,13 +91,13 @@ gives
   \sum_{k=1}^Na_kb_k=\sum_{k=1}^N(A_k-A_{k-1})b_k
   =A_Nb_N-\sum_{k=1}^{N-1}A_k(b_{k+1}-b_k).
 \]
-As $N\to\infty$, $A_Nb_N\to A\varphi(0)$. By the mean value theorem
-(applied to the real and imaginary parts),
+As $N\to\infty$, $A_Nb_N\to A\varphi(0)$. Since
+$b_k-b_{k+1}=\int_{1/(k+1)}^{1/k}\varphi'(x)\dd x$,
 \[
-  \abs{b_{k+1}-b_k}\le2\sup\abs{\varphi'}\Bigl(\frac1k-\frac1{k+1}\Bigr)
-  =\frac{2\sup\abs{\varphi'}}{k(k+1)},
+  \abs{b_{k+1}-b_k}\le\sup\abs{\varphi'}\Bigl(\frac1k-\frac1{k+1}\Bigr)
+  =\frac{\sup\abs{\varphi'}}{k(k+1)}\le\frac{\sup\abs{\varphi'}}{k^2},
 \]
-so $\sum_k\abs{A_k(b_{k+1}-b_k)}\le2M\sup\abs{\varphi'}\sum_k\frac1{k(k+1)}
+so $\sum_k\abs{A_k(b_{k+1}-b_k)}\le M\sup\abs{\varphi'}\sum_k\frac1{k(k+1)}
 <\infty$ and the last series converges. So
 $\sum_ka_k\varphi(1/k)$ converges for every test function, and by
 Corollary~\ref*{book-convergence:cor:series} (or directly, as the limit is
@@ -117,7 +117,7 @@ $\ln\abs x\le\frac12\ln(x^2+\eps^2)\le\frac12\ln(x^2+1)$, so
 \]
 and $\abs{\arg}\le\pi$. So $\abs{\ln(x+\iu\eps)}\le g(x)=\abs{\ln\abs x}+
 \frac12\ln(x^2+1)+\pi$, which is locally integrable
-(Exercise~\ref*{book-distributions:exr:log}) and does not depend on $\eps$.
+(Lemma~\ref*{book-distributions:lem:log}) and does not depend on $\eps$.
 By Proposition~\ref*{book-convergence:prop:functions} (part~4), applied along
 any sequence $\eps_k\to0^+$, $\ln(x+\iu\eps)\to\ln\abs x+\iu\pi\Heav(-x)$ in
 $\Dpr(\R)$.
@@ -134,4 +134,7 @@ and~\ref*{book-convergence:prop:derivatives},
 \]
 using Proposition~\ref*{book-derivatives:prop:log} and
 $(\Heav(-x))'=-\delta$ (by the jump formula: $\Heav(-x)$ jumps by $-1$ at
-$0$).
+$0$). The second formula follows in the same way from $\ln(x-\iu\eps)$,
+whose argument lies in $(-\pi,0)$ and which tends to $\ln\abs x-\iu\pi
+\Heav(-x)$; its derivative $\frac1{x-\iu\eps}$ tends to $\pv\frac1x+\iu\pi
+\delta$.

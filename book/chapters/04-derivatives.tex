@@ -186,7 +186,7 @@ Finally $\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}
 \begin{proposition}[$(\ln\abs x)'=\pv\frac1x$]
 \label{derivatives:prop:log}
 On $\R$, the derivative of the locally integrable function $\ln\abs x$
-(\cref{distributions:exr:log}) is the principal value of $1/x$.
+(\cref{distributions:lem:log}) is the principal value of $1/x$.
 \end{proposition}
 
 \begin{proof}
@@ -230,15 +230,18 @@ symmetric).
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=L, width=6.2cm, height=4.6cm, axis lines=middle,
-  xmin=-3, xmax=3, ymin=-3, ymax=1.6, xtick={-2,-1,1,2}, ytick={-2,-1,1},
+\begin{axis}[name=L, width=6.2cm, height=4.6cm, axis lines=left,
+  xmin=-3, xmax=3, ymin=-3, ymax=1.6, xtick={-2,-1,0,1,2},
+  ytick={-2,-1,0,1}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major},
   title={$\ln\abs x$}]
   \addplot[thick, bookaccent, domain=0.05:3, samples=100] {ln(x)};
   \addplot[thick, bookaccent, domain=-3:-0.05, samples=100] {ln(-x)};
 \end{axis}
 \begin{axis}[name=P, at={(L.east)}, anchor=west, xshift=0.8cm,
-  width=6.2cm, height=4.6cm, axis lines=middle, xmin=-3, xmax=3, ymin=-3,
-  ymax=3, xtick={-2,-1,1,2}, ytick={-2,-1,1,2},
+  width=6.2cm, height=4.6cm, axis lines=left, xmin=-3, xmax=3, ymin=-3,
+  ymax=3, xtick={-2,-1,0,1,2}, ytick={-2,-1,0,1,2}, extra y ticks={0},
+  extra y tick labels={}, extra y tick style={grid=major},
   title={its derivative: $\pv\frac1x$}]
   \addplot[thick, bookexample, domain=0.34:3, samples=100] {1/x};
   \addplot[thick, bookexample, domain=-3:-0.34, samples=100] {1/x};
@@ -400,7 +403,15 @@ If $T\in\Dpr(I)$ and $T^{(k)}=0$ for some $k\ge1$, then $T$ is a polynomial
 of degree less than $k$.
 \end{corollary}
 
-This is \cref{derivatives:exr:polynomial}.
+\begin{proof}
+By induction on $k$. For $k=1$, $T'=0$ implies $T$ constant
+(\cref{derivatives:thm:constant}), a polynomial of degree $<1$. Suppose the
+statement holds for $k$, and $T^{(k+1)}=0$. Then $(T')^{(k)}=0$, so $T'$ is
+a polynomial $P(x)=\sum_{j<k}c_jx^j$. Let $Q(x)=\sum_{j<k}c_jx^{j+1}/(j+1)$,
+a polynomial of degree $<k+1$ with $Q'=P$ classically, hence in $\Dpr(I)$
+(\cref{derivatives:prop:consistency}). Then $(T-Q)'=0$, so $T-Q=c$ is a
+constant and $T=Q+c$ is a polynomial of degree $<k+1$.
+\end{proof}
 
 \begin{theorem}[Existence of primitives]
 \label{derivatives:thm:primitive}
@@ -493,7 +504,9 @@ $\varphi$.
 
 \begin{proof}
 $F$ is locally integrable (it is bounded on bounded intervals, by its
-values at the end points, and Borel measurable, being monotone). Let
+values at the end points, and Borel measurable, being monotone), and
+$\mu_F$ is a Radon measure: $\mu_F([a,b])\le\mu_F((a-1,b])=F(b)-F(a-1)
+<\infty$. Let
 $\varphi$ vanish outside $[c,d]$. For $x\in[c,d]$, $F(x)=F(c)+\mu_F((c,x])
 =F(c)+\int\ind_{(c,x]}(t)\dd\mu_F(t)$. Since $\int_c^d\varphi'=0$,
 \[
@@ -523,7 +536,8 @@ open interval removed in the construction of the Cantor set $\mathcal C$,
 which has Lebesgue measure $0$ ([MT], Chapter~2). By
 \cref{derivatives:prop:monotone}, $F'=\mu_F$. The measure $\mu_F$ gives
 mass $0$ to each removed interval $J$ (on $J=(a,b)$, $\mu_F(J)=\lim_k
-\mu_F((a,b-1/k])=\lim_k(F(b-1/k)-F(a))=0$ as $F$ is constant on $J$, by
+\mu_F((a,b-1/k])=\lim_k(F(b-1/k)-F(a))=0$ as $F$
+is constant on $J$ and continuous at $a$, by
 continuity of measures from below), hence to their countable union
 $[0,1]\setminus\mathcal C$, and also to $(-\infty,0)$ and $(1,\infty)$
 where $F$ is constant. Its total mass is $F(1)-F(-1)=1$. So
@@ -574,7 +588,9 @@ By induction on $n$. For $n=1$ this is \cref{derivatives:lem:zero-integral}.
 Let $n\ge2$, write $x=(x_1,x')$ with $x'\in Q'=I_2\times\dots\times I_n$,
 and let $\varphi$ vanish outside $[c_1,d_1]\times L'$, with $L'\cc Q'$.
 Put $\varphi_1(x')=\int_{I_1}\varphi(t,x')\dd t$; by
-\cref{integration:cor:smooth} it is $C^\infty$ on $Q'$, it vanishes outside
+\cref{integration:cor:smooth} (each $\partial_{x'}^\beta\varphi(t,x')$ is
+dominated by the integrable function $\sup\abs{\partial^\beta\varphi}\,
+\ind_{[c_1,d_1]}(t)$) it is $C^\infty$ on $Q'$, it vanishes outside
 $L'$, and $\int_{Q'}\varphi_1=\int_Q\varphi=0$ (Fubini).
 
 \emph{Step 2: a primitive in $x_1$.}
@@ -586,8 +602,13 @@ vanishes outside $[a_1,b_1]$. Define
   \psi_1(x_1,x')=\int_{a_1}^{x_1}\bigl(\varphi(t,x')-\theta_1(t)
   \varphi_1(x')\bigr)\dd t .
 \]
-It is $C^\infty$ (differentiation under the integral sign in $x'$, and the
-fundamental theorem of calculus in $x_1$), with
+The integrand $F(t,x')=\varphi(t,x')-\theta_1(t)\varphi_1(x')$ is in
+$\Cc^\infty(Q)$; extend it by $0$ to $\R^n$. The substitution
+$t=a_1+s(x_1-a_1)$ gives $\psi_1(x)=(x_1-a_1)\int_0^1F(a_1+s(x_1-a_1),x')
+\dd s$; each $x$-derivative of the integrand is a polynomial in $s$ times a
+derivative of $F$, hence bounded on $\R^n\times[0,1]$, so $\psi_1$ is
+$C^\infty$ by \cref{integration:cor:smooth} (constants dominate on
+$[0,1]$). By the fundamental theorem of calculus,
 $\partial_1\psi_1=\varphi-\theta_1\varphi_1$. It vanishes
 if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
 $\varphi_1(x')=0$), if $x_1\le a_1$ (the integrand vanishes between $x_1$
@@ -710,12 +731,6 @@ are $a\cos x+b\sin x$; this is proved in \cref{ch:operations}.)
 \label{derivatives:exr:quadrant}
 In $\R^2$, let $u(x_1,x_2)=\Heav(x_1)\Heav(x_2)$, the indicator of the
 quadrant. Show that $\partial_1\partial_2u=\delta_0$.
-\end{exercise}
-
-\begin{exercise}
-\label{derivatives:exr:polynomial}
-Prove \cref{derivatives:cor:polynomial}: if $T\in\Dpr(I)$ satisfies
-$T^{(k)}=0$, then $T$ is a polynomial of degree less than $k$.
 \end{exercise}
 
 \begin{exercise}

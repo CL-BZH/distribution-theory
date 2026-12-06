@@ -70,29 +70,6 @@ exactly $k=\abs\alpha$.
 \end{enumerate}
 
 % ---------------------------------------------------------------------
-\solution{distributions:exr:log}
-The function $\ln\abs x$ is continuous on $\R^n\setminus\{0\}$, hence
-measurable. Every compact set lies in some ball $B(0,R)$, $R\ge1$, so it
-suffices to show $\int_{B(0,R)}\abs{\ln\abs x}\dd x<\infty$. By polar
-coordinates (Theorem~\ref*{book-integration:thm:polar}),
-\[
-  \int_{B(0,R)}\abs{\ln\abs x}\dd x=\omega_{n-1}\int_0^Rr^{n-1}
-  \abs{\ln r}\dd r
-  =\omega_{n-1}\Bigl(\int_0^1r^{n-1}\abs{\ln r}\dd r
-  +\int_1^Rr^{n-1}\ln r\dd r\Bigr).
-\]
-The second integral is that of a continuous function on $[1,R]$. For the
-first, $r^{n-1}\le1$ on $(0,1]$, and
-$\int_\eps^1\abs{\ln r}\dd r=\int_\eps^1(-\ln r)\dd r=\bigl[r-r\ln r
-\bigr]_\eps^1=1-\eps+\eps\ln\eps\to1$ as $\eps\to0$ (since $\eps\ln\eps\to0$:
-put $\eps=\e^{-s}$, then $\eps\ln\eps=-s\e^{-s}\to0$ by
-Lemma~\ref*{book-test-functions:lem:exp-powers}). By monotone convergence
-$\int_0^1\abs{\ln r}\dd r=1$. So $\ln\abs x\in\Lloc(\R^n)$, and it defines
-a distribution of order $0$ by Proposition~\ref*{book-distributions:prop:lloc}.
-(For $n=1$, $\omega_0=2$ and the computation reads
-$\int_{-R}^R\abs{\ln\abs x}\dd x=2\int_0^R\abs{\ln x}\dd x$.)
-
-% ---------------------------------------------------------------------
 \solution{distributions:exr:x-pv}
 Put $\varphi(x)=x\psi(x)$, a test function. For $x\ne0$,
 $\varphi(x)/x=\psi(x)$, so

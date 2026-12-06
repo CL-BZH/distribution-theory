@@ -73,7 +73,8 @@ Let $\varphi\in C^\infty_K(\Omega)$. Then
   \abs{\pair{T_{f_j}}\varphi-\pair{T_f}\varphi}\le\sup\abs\varphi
   \int_K\abs{f_j-f}\dd x,
 \]
-which gives~1. Conditions~2 and~3 imply~1: by Hölder,
+which gives~1. Conditions~2 and~3 imply~1: by Hölder's inequality
+(\cref{integration:thm:lp}),
 $\int_K\abs{f_j-f}\le\norm{f_j-f}_p\abs K^{1/q}$, and
 $\int_K\abs{f_j-f}\le\abs K\sup_K\abs{f_j-f}$. For~4, the functions
 $f_j\varphi$ tend to $f\varphi$ a.e.\ and are dominated by
@@ -83,8 +84,9 @@ convergence.
 
 \begin{pitfall}[Convergence of distributions is weaker]
 The converse fails badly. $f_j(x)=\sin(jx)$ converges to $0$ in $\Dpr(\R)$
-(\cref{convergence:prop:oscillation}), although $f_j(x)$ has no limit for
-most $x$ and $\int_0^{2\pi}\abs{\sin jx}\dd x=4$ for every $j\ge1$. And
+(\cref{convergence:prop:oscillation}), although $f_j(x)$ does not tend to $0$
+(it does only for $x\in\pi\Z$) and $\int_0^{2\pi}\abs{\sin jx}\dd x=
+2j\int_0^{\pi/j}\sin(jx)\dd x=4$ for every $j\ge1$. And
 $f_j=j\ind_{(0,1/j)}$ tends to $0$ at every point, yet converges to
 $\delta\ne0$ in $\Dpr(\R)$ (\cref{convergence:thm:approx-identity}). The
 pointwise limit and the distributional limit are different things.
@@ -244,9 +246,15 @@ $j^k$. This is the distributional form of the Riemann--Lebesgue lemma
 \label{convergence:sec:series}
 % =====================================================================
 
+\begin{definition}[Series of distributions]
+\label{convergence:def:series}
 A series $\sum_kT_k$ of distributions \emph{converges in $\Dpr(\Omega)$} if
 its partial sums converge in $\Dpr(\Omega)$; the limit is written
-$\sum_kT_k$. By \cref{convergence:prop:derivatives} a convergent series can
+$\sum_kT_k$. For a series indexed by $k\in\Z$, the partial sums are the
+symmetric ones, $\sum_{\abs k\le N}T_k$.
+\end{definition}
+
+By \cref{convergence:prop:derivatives} a convergent series can
 be differentiated term by term: $\partial^\alpha\sum_kT_k=\sum_k
 \partial^\alpha T_k$, the series on the right converging.
 
@@ -257,7 +265,9 @@ function $\varphi$ vanishing outside $[-R,R]$, the terms $\varphi(ka)$
 vanish for $\abs k>R/a$, so the partial sums
 $\sum_{\abs k\le N}\varphi(ka)$ are eventually constant. The limit,
 $\pair{\sum_k\delta_{ka}}\varphi=\sum_k\varphi(ka)$, is the \emph{Dirac comb}
-of period $a$. It is a distribution of order $0$.
+of period $a$. It is a distribution of order $0$: for $\varphi\in
+C^\infty_K(\R)$ with $K\subset[-R,R]$, at most $2R/a+1$ terms are non-zero,
+so $\abs{\sum_k\varphi(ka)}\le(2R/a+1)\,p_0(\varphi)$.
 \end{example}
 
 \begin{proposition}[A divergent Fourier series that converges]
@@ -271,7 +281,9 @@ $S_N(x)=\sum_{k=-N}^N\e^{\iu kx}$ converge as $N\to\infty$.
 For $k\ne0$, $\e^{\iu kx}=\frac{\dd^2}{\dd x^2}\Bigl(-\frac{\e^{\iu kx}}
 {k^2}\Bigr)$. Put $F_N(x)=-\sum_{0<\abs k\le N}\e^{\iu kx}/k^2$. Since
 $\abs{\e^{\iu kx}/k^2}=1/k^2$ and $\sum_kk^{-2}<\infty$, $F_N$ converges
-uniformly on $\R$ (Weierstrass M-test) to a continuous function $F$. By
+uniformly on $\R$ to a continuous function $F$ (for $M>N$,
+$\abs{F_M-F_N}\le\sum_{\abs k>N}k^{-2}\to0$, and a uniform limit of
+continuous functions is continuous). By
 \cref{convergence:prop:functions}, $F_N\to F$ in $\Dpr(\R)$, and by
 \cref{convergence:prop:derivatives}, $F_N''\to F''$. By
 \cref{derivatives:prop:consistency}, $F_N''$ is the classical second
@@ -324,16 +336,19 @@ $x/(x^2+\eps^2)\le1/x$. By dominated convergence on $[0,R]$, the integral
 tends to $\int_0^R(\varphi(x)-\varphi(-x))/x\dd x=\pair{\pv\frac1x}\varphi$
 (\cref{distributions:lem:pv}). The second formula is the complex conjugate
 of the first: $\frac1{x-\iu\eps}=\overline{\bigl(\frac1{x+\iu\eps}\bigr)}$,
-and $\bar T_j\to\bar T$ when $T_j\to T$
-(\cref{distributions:def:conjugate}), with $\pv\frac1x$ and $\delta$ real.
+and by \cref{distributions:lem:conjugate} $\bar T_j\to\bar T$ when $T_j\to T$,
+and $\overline{\pv\frac1x-\iu\pi\delta}=\pv\frac1x+\iu\pi\delta$, as
+$\pv\frac1x$ and $\delta$ are real (after
+\cref{distributions:def:conjugate}).
 \end{proof}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=re, width=7cm, height=5cm, axis lines=middle,
-  xmin=-3, xmax=3, ymin=-3.2, ymax=3.2, xtick={-2,-1,1,2},
-  ytick={-2,2}, title={real part $x/(x^2+\eps^2)$}]
+\begin{axis}[name=re, width=7cm, height=5cm, axis lines=left,
+  xmin=-3, xmax=3, ymin=-3.2, ymax=3.2, xtick={-2,-1,0,1,2},
+  ytick={-2,0,2}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, title={real part $x/(x^2+\eps^2)$}]
   \addplot[thick, bookaccent!35, domain=-3:3, samples=161]
     {x/(x^2+0.25)};
   \addplot[thick, bookaccent!65, domain=-3:3, samples=201]
@@ -360,9 +375,11 @@ and $\bar T_j\to\bar T$ when $T_j\to T$
 (from the lightest curve to the darkest). Left: the real part, odd, tends
 to $1/x$ (dashed) away from $0$ and stays bounded by $1/\abs x$, which
 gives $\pv\frac1x$. Right: the imaginary part is $-\pi P_\eps$, of total
-area $-\pi$, and concentrates at $0$, which gives $-\iu\pi\delta$. (The
-darker curves leave the frame: the real part reaches $\pm1/(2\eps)$ at
-$x=\pm\eps$, the imaginary part $-1/\eps$ at $0$.)}
+area $-\pi$, and concentrates at $0$, which gives
+$-\iu\pi\delta$. (The real part reaches $\pm1/(2\eps)$ at
+$x=\pm\eps$, so only the darkest curve leaves the left frame; the
+imaginary part reaches $-1/\eps$ at $0$, so the two darker curves leave
+the right frame.)}
 \label{convergence:fig:plemelj}
 \end{figure}
 
@@ -376,7 +393,8 @@ that reacts only after it is excited) has a Fourier transform that is the
 boundary value of a holomorphic function in a half-plane. The
 Sokhotski--Plemelj formula then splits such a response into a principal
 value part and a point mass, and leads to the Kramers--Kronig relations
-between the real and imaginary parts of the response.
+between the real and imaginary parts of the response (these applications
+are quoted, not proved here).
 \end{mlthread}
 
 % =====================================================================

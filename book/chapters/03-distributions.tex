@@ -25,7 +25,7 @@ You will learn:
         distributions of order $0$, without loss of information;
   \item that positive distributions are exactly the Radon measures;
   \item the principal value $\pv\frac1x$ and the finite parts
-        $\fp x_+^\lambda$, distributions of order $\ge1$ that extend
+        $\fp x_+^\lambda$, distributions not of order $0$ that extend
         non-integrable functions;
   \item how complex conjugation and real distributions work with the
         bilinear pairing $\pair T\varphi$.
@@ -226,28 +226,62 @@ set of measure zero is empty).
 \end{keyidea}
 
 Examples: every continuous function on $\Omega$; every $f\in L^p(\Omega)$,
-$1\le p\le\infty$ (Hölder on each compact set); $\abs x^\lambda$ on $\R^n$
-for $\lambda>-n$ (\cref{integration:cor:powers}); $\ln\abs x$ on $\R$
-(\cref{distributions:exr:log}); the Heaviside function $\Heav$. The
+$1\le p\le\infty$ (Hölder's inequality, \cref{integration:thm:lp},
+on each compact set); $\abs x^\lambda$ on $\R^n$
+for $\lambda>-n$ (\cref{integration:cor:powers}); $\ln\abs x$ on $\R^n$
+(\cref{distributions:lem:log}); the Heaviside function $\Heav$. The
 function $1/x$ on $\R$ is \emph{not} locally integrable
 ($\int_0^1\frac{\dd x}x=\infty$), so it does not define a distribution by
 this formula; \cref{distributions:sec:pv} shows how to repair this.
+
+\begin{lemma}[The logarithm is locally integrable]
+\label{distributions:lem:log}
+For every $n\ge1$, $\ln\abs x\in\Lloc(\R^n)$.
+\end{lemma}
+
+\begin{proof}
+The function $\ln\abs x$ is continuous on $\R^n\setminus\{0\}$, hence
+measurable. Every compact set lies in some ball $B(0,R)$, $R\ge1$, so it
+suffices to show $\int_{B(0,R)}\abs{\ln\abs x}\dd x<\infty$. By
+\cref{integration:thm:polar},
+\[
+  \int_{B(0,R)}\abs{\ln\abs x}\dd x=\omega_{n-1}\int_0^Rr^{n-1}
+  \abs{\ln r}\dd r
+  =\omega_{n-1}\Bigl(\int_0^1r^{n-1}\abs{\ln r}\dd r
+  +\int_1^Rr^{n-1}\ln r\dd r\Bigr).
+\]
+The second integral is that of a continuous function on $[1,R]$. For the
+first, $r^{n-1}\le1$ on $(0,1]$, and
+$\int_\eps^1\abs{\ln r}\dd r=\bigl[r-r\ln r\bigr]_\eps^1=1-\eps+\eps
+\ln\eps\to1$ as $\eps\to0$ (put $\eps=\e^{-s}$: $\eps\ln\eps=-s\e^{-s}
+\to0$ by \cref{test-functions:lem:exp-powers}). By monotone convergence
+$\int_0^1\abs{\ln r}\dd r=1$.
+\end{proof}
 
 % =====================================================================
 \section{The Dirac distribution and its derivatives}
 \label{distributions:sec:dirac}
 % =====================================================================
 
+\begin{lemma}[Evaluation at a point]
+\label{distributions:lem:evaluation}
+For $a\in\Omega$, the linear form $\varphi\mapsto\varphi(a)$ on
+$\Cc^\infty(\Omega)$ is a distribution of order $0$.
+\end{lemma}
+
+\begin{proof}
+It is linear, and $\abs{\varphi(a)}\le p_0(\varphi)$ for every test
+function, so \eqref{distributions:eq:estimate} holds with $C=1$ and $m=0$
+for every $K$.
+\end{proof}
+
 \begin{definition}[Dirac distribution]
 \label{distributions:def:dirac}
-For $a\in\Omega$, the \emph{Dirac distribution} at $a$ is
-$\pair{\delta_a}\varphi=\varphi(a)$. We write $\delta=\delta_0$ when
+For $a\in\Omega$, the \emph{Dirac distribution} at $a$ is the distribution
+$\pair{\delta_a}\varphi=\varphi(a)$ of
+\cref{distributions:lem:evaluation}. We write $\delta=\delta_0$ when
 $0\in\Omega$.
 \end{definition}
-
-It is a distribution of order $0$: $\abs{\varphi(a)}\le p_0(\varphi)$ for
-every test function, so \eqref{distributions:eq:estimate} holds with $C=1$
-and $m=0$ for every $K$.
 
 \begin{proposition}[$\delta_a$ is not a function]
 \label{distributions:prop:dirac-not-function}
@@ -318,9 +352,10 @@ Riesz--Markov theorem (\cref{integration:thm:riesz-markov}).
 
 The Dirac distribution is the distribution of the Dirac measure, and for
 $f\ge0$ locally integrable, $T_f=T_\mu$ with $\dd\mu=f\dd x$. More
-generally, if $\mu$ is a \emph{complex} measure on $\Omega$ (or a
-difference of Radon measures), $\varphi\mapsto\int\varphi\dd\mu$ is a
-distribution of order $0$ by the same estimate.
+generally, if $\mu_1,\dots,\mu_4$ are Radon measures on $\Omega$,
+$\varphi\mapsto\int\varphi\dd\mu_1-\int\varphi\dd\mu_2+\iu\bigl(\int\varphi
+\dd\mu_3-\int\varphi\dd\mu_4\bigr)$ is a distribution of order $0$, as a
+linear combination of such.
 
 % =====================================================================
 \section{Positive distributions are measures}
@@ -517,7 +552,8 @@ p_1(\varphi)$: so it is a distribution of order at most $1$.
 
 \emph{Not of order $0$.} Let $K=[0,2]$. For $k\ge2$ let $\varphi_k\in
 \Cc^\infty(\R)$ with $0\le\varphi_k\le1$, $\varphi_k=1$ on $[\frac1k,1]$
-and $\varphi_k=0$ outside $(\frac1{2k},2)$ (\cref{test-functions:exr:plateau}).
+and $\varphi_k=0$ outside $(\frac1{2k},2)$ (\cref{test-functions:prop:cutoff}
+with $\Omega=(\frac1{2k},2)$ and $K=[\frac1k,1]$).
 Then $\varphi_k\in C^\infty_K(\R)$, $p_0(\varphi_k)=1$, and since
 $\varphi_k$ vanishes on $(-\infty,\frac1{2k}]$,
 \[
@@ -547,8 +583,10 @@ of $\ln\abs x$.
 \begin{mlthread}[The Hilbert transform]
 The Hilbert transform of a signal $f$ is, up to a factor $1/\pi$, the
 convolution of $f$ with $\pv\frac1x$:
-$Hf(t)=\frac1\pi\lim_{\eps\to0}\int_{\abs s\ge\eps}\frac{f(t-s)}{s}\dd s$.
-It turns $\cos$ into $\sin$, and is used in signal processing to build the
+$\mathcal Hf(t)=\frac1\pi\lim_{\eps\to0}\int_{\abs s\ge\eps}\frac{f(t-s)}{s}
+\dd s$. It turns $\cos$ into $\sin$ (expand $\cos(t-s)$; the term in
+$\cos s/s$ is odd, and $\int_{\R}\frac{\sin s}s\dd s=\pi$, the Dirichlet
+integral, quoted here), and is used in signal processing to build the
 analytic signal (instantaneous amplitude and phase). Convolution with a
 distribution is defined in \cref{ch:convolution}.
 \end{mlthread}
@@ -562,7 +600,11 @@ For $\lambda>-1$, $x_+^\lambda$ (equal to $x^\lambda$ for $x>0$ and $0$ for
 $x\le0$) is locally integrable on $\R$, so it is a distribution. For
 $\lambda<-1$ it is not integrable near $0$, and the integral
 $\int_\eps^\infty x^\lambda\varphi(x)\dd x$ diverges as $\eps\to0$ when
-$\varphi(0)\neq0$. Hadamard's idea is to subtract exactly the divergent
+$\varphi(0)\neq0$: for some $\eta>0$, $\operatorname{Re}(\varphi(x)/\varphi(0))
+\ge\frac12$ on $(0,\eta]$, so $\abs{\int_\eps^\eta x^\lambda\varphi\dd x}\ge
+\frac{\abs{\varphi(0)}}2\int_\eps^\eta x^\lambda\dd x\to\infty$, while
+$\int_\eta^\infty x^\lambda\varphi\dd x$ does not depend on
+$\eps$. Hadamard's idea is to subtract exactly the divergent
 terms.
 
 \begin{proposition}[Expansion of the divergent integral]
@@ -669,19 +711,45 @@ $\pair f\varphi=\int f\varphi$, without complex conjugation. This differs
 from the inner product of $L^2$, $(f\mid g)=\int f\bar g$, and the
 difference matters for Fourier transforms (\cref{ch:tempered}).
 
+\begin{lemma}[Conjugation]
+\label{distributions:lem:conjugate}
+For $T\in\Dpr(\Omega)$, the form $\Lambda_T(\varphi)=\overline{\pair
+T{\bar\varphi}}$ is a distribution, with the same constants as $T$ in
+\eqref{distributions:eq:estimate}. Moreover
+$\Lambda_{S+cT}=\Lambda_S+\bar c\,\Lambda_T$ for $S,T\in\Dpr(\Omega)$ and
+$c\in\C$, and if $T_j\to T$ in $\Dpr(\Omega)$ then $\Lambda_{T_j}\to
+\Lambda_T$.
+\end{lemma}
+
+\begin{proof}
+Linearity: $\overline{\pair T{\overline{\varphi+c\psi}}}=\overline{\pair
+T{\bar\varphi}+\bar c\pair T{\bar\psi}}=\Lambda_T(\varphi)+c\Lambda_T(\psi)$.
+The function $\bar\varphi$ has the same support as $\varphi$ and
+$p_m(\bar\varphi)=p_m(\varphi)$, so $\abs{\Lambda_T(\varphi)}=\abs{\pair
+T{\bar\varphi}}\le C\,p_m(\varphi)$ with the constants of $T$. Next,
+$\overline{\pair{S+cT}{\bar\varphi}}=\overline{\pair S{\bar\varphi}}+\bar c\,
+\overline{\pair T{\bar\varphi}}$. Finally $\pair{T_j}{\bar\varphi}\to\pair
+T{\bar\varphi}$, and conjugation is continuous on $\C$.
+\end{proof}
+
 \begin{definition}[Conjugate and real distributions]
 \label{distributions:def:conjugate}
-For $T\in\Dpr(\Omega)$, the \emph{conjugate} $\bar T$ is defined by
-$\pair{\bar T}\varphi=\overline{\pair T{\bar\varphi}}$. A distribution is
-\emph{real} if $\bar T=T$.
+For $T\in\Dpr(\Omega)$, the \emph{conjugate} $\bar T$ is the distribution
+$\pair{\bar T}\varphi=\overline{\pair T{\bar\varphi}}$ of
+\cref{distributions:lem:conjugate}. A distribution is \emph{real} if
+$\bar T=T$.
 \end{definition}
 
-The map $\bar T$ is linear (two conjugations cancel) and satisfies the
-same estimates as $T$, since $p_m(\bar\varphi)=p_m(\varphi)$; so
-$\bar T\in\Dpr(\Omega)$. For a function, $\bar{T_f}=T_{\bar f}$:
-$\overline{\int f\bar\varphi}=\int\bar f\varphi$. So $T_f$ is real
-exactly when $f$ is real a.e.; $\delta_a$, $\pv\frac1x$ and the finite
-parts are real. Every distribution is $T=\operatorname{Re}T+
+By \cref{distributions:lem:conjugate}, $\overline{S+cT}=\bar S+\bar c\,\bar
+T$, and $\bar T_j\to\bar T$ when $T_j\to T$. For a function,
+$\bar{T_f}=T_{\bar f}$: $\overline{\int f\bar\varphi}=\int\bar f\varphi$.
+So $T_f$ is real exactly when $f$ is real a.e.\ (by
+\cref{test-functions:cor:same-averages}). The distributions $\delta_a$,
+$\pv\frac1x$ and the finite parts are real: $\overline{\bar\varphi(a)}=
+\varphi(a)$, $\overline{\int_{\abs x\ge\eps}\bar\varphi(x)/x\dd x}=
+\int_{\abs x\ge\eps}\varphi(x)/x\dd x$ (then let $\eps\to0$), and the
+formula \eqref{distributions:eq:fp} has real coefficients.
+Every distribution is $T=\operatorname{Re}T+
 \iu\operatorname{Im}T$ with $\operatorname{Re}T=\frac12(T+\bar T)$ and
 $\operatorname{Im}T=\frac1{2\iu}(T-\bar T)$ real
 (\cref{distributions:exr:real}).
@@ -706,7 +774,9 @@ Other sources & Golse \S3.2; Hulin Chapter~2; Warnick \S2.1
   \item $f\mapsto T_f$ embeds $\Lloc(\Omega)$ into $\Dpr(\Omega)$; Radon
         measures embed too; both give order $0$.
   \item $\delta_a$ has order $0$ and is not a function;
-        $\varphi\mapsto\partial^\alpha\varphi(a)$ has order $\abs\alpha$.
+        $\varphi\mapsto\partial^\alpha\varphi(a)$ has order at most
+        $\abs\alpha$ (exactly $\abs\alpha$ on $\R^n$:
+        \cref{distributions:exr:order-exact}).
   \item Positive distributions have order $0$ and are Radon measures.
   \item $\pv\frac1x$ (order $1$) and $\fp x_+^\lambda$ (order $\le k$ for
         $-k-1<\lambda<-k$) extend non-integrable functions across $0$.
@@ -737,15 +807,6 @@ the given open set; if it is, give its order.
   \item $\varphi\mapsto\int_0^1\varphi(t,t)\dd t$ on $\R^2$.
   \item $\varphi\mapsto\sum_{k=1}^\infty\varphi'(1/k)/k^3$ on $\R$.
 \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-\label{distributions:exr:log}
-Show that $\ln\abs x$ is locally integrable on $\R$, so that it defines a
-distribution of order $0$. More generally, show that $\ln\abs x$ is locally
-integrable on $\R^n$ for every $n\ge1$.
-\hint{use \cref{integration:thm:polar} and $\int_0^1r^{n-1}\abs{\ln r}
-\dd r<\infty$.}
 \end{exercise}
 
 \begin{exercise}
