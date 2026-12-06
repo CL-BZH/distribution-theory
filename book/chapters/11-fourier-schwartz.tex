@@ -42,6 +42,10 @@ norm of $L^p(\R^n)$.
 \label{fourier-schwartz:sec:l1}
 % =====================================================================
 
+For $f\in L^1(\R^n)$ and $\xi\in\R^n$, the function $x\mapsto f(x)\e^{-\iu
+x\cdot\xi}$ is integrable, as it is measurable and $\abs{f(x)\e^{-\iu x\cdot
+\xi}}=\abs{f(x)}$.
+
 \begin{definition}[Fourier transform]
 \label{fourier-schwartz:def:fourier}
 For $f\in L^1(\R^n)$, the \emph{Fourier transform} of $f$ is the function
@@ -50,8 +54,6 @@ For $f\in L^1(\R^n)$, the \emph{Fourier transform} of $f$ is the function
   \qquad\xi\in\R^n .
 \]
 \end{definition}
-
-The integral exists because $\abs{f(x)\e^{-\iu x\cdot\xi}}=\abs{f(x)}$.
 
 \begin{proposition}[First properties]
 \label{fourier-schwartz:prop:l1}
@@ -65,7 +67,8 @@ Let $f,g\in L^1(\R^n)$.
   \item (Linear changes of variables) For an invertible matrix $A$,
         $\widehat{f\circ A}(\xi)=\abs{\det A}^{-1}\hat f(A^{-\top}\xi)$, where
         $A^{-\top}$ is the inverse of the transpose; in particular
-        $\widehat{f(\lambda\cdot)}(\xi)=\abs\lambda^{-n}\hat f(\xi/\lambda)$ and
+        $\widehat{f(\lambda\cdot)}(\xi)=\abs\lambda^{-n}\hat f(\xi/\lambda)$ for
+        real $\lambda\ne0$, and
         $\widehat{\check f}=\check{\hat f}$.
   \item (Conjugation) $\widehat{\bar f}(\xi)=\overline{\hat f(-\xi)}$.
   \item (Convolution) $f*g\in L^1$ and $\widehat{f*g}=\hat f\,\hat g$.
@@ -132,17 +135,19 @@ convolution equation, becomes multiplication or division of transforms.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[name=f, width=6.6cm, height=4.8cm, axis lines=middle,
-  xmin=-3.2, xmax=3.2, ymin=-0.2, ymax=1.35, xtick={-2,-1,1,2},
-  ytick={1}, title={$f$}]
+\begin{axis}[name=f, width=6.6cm, height=4.8cm, axis lines=left,
+  xmin=-3.2, xmax=3.2, ymin=-0.2, ymax=1.35, xtick={-2,-1,0,1,2},
+  ytick={0,1}, extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major}, title={$f$}]
   \addplot[thick, bookaccent] coordinates
     {(-3.2,0) (-1,0) (-1,1) (1,1) (1,0) (3.2,0)};
   \addplot[thick, bookexample, domain=-3.2:3.2, samples=161]
     {exp(-abs(x))};
 \end{axis}
 \begin{axis}[name=F, at={(f.east)}, anchor=west, xshift=0.8cm,
-  width=6.6cm, height=4.8cm, axis lines=middle, xmin=-12.5, xmax=12.5,
-  ymin=-0.6, ymax=2.3, xtick={-10,-5,5,10}, ytick={1,2},
+  width=6.6cm, height=4.8cm, axis lines=left, xmin=-12.5, xmax=12.5,
+  ymin=-0.6, ymax=2.3, xtick={-10,-5,0,5,10}, ytick={0,1,2},
+  extra y ticks={0}, extra y tick labels={}, extra y tick style={grid=major},
   title={$\hat f$}]
   \addplot[thick, bookaccent, domain=-12.5:12.5, samples=300]
     {2*sin(deg(x))/x};
@@ -155,7 +160,8 @@ $\ind_{[-1,1]}$ and its transform $2\sin\xi/\xi$ (blue), $\e^{-\abs x}$
 and its transform $2/(1+\xi^2)$ (orange). Both transforms equal
 $\int f=2$ at $\xi=0$. The jumps of the indicator make its transform
 decrease only like $1/\abs\xi$, with oscillations, so slowly that it is not
-integrable; the corner of $\e^{-\abs x}$ gives a decrease like $1/\xi^2$.}
+integrable (\cref{fourier-schwartz:exr:sinc}); the corner
+of $\e^{-\abs x}$ gives a decrease like $1/\xi^2$.}
 \label{fourier-schwartz:fig:three}
 \end{figure}
 
@@ -230,7 +236,9 @@ $q_k(\varphi_j-\varphi)\to0$ for every $k$.
 \end{definition}
 
 So $\varphi$ and all its derivatives decrease faster than every power of
-$1/\abs x$. Each $q_k$ is a norm, and $q_0\le q_1\le\cdots$. Since
+$1/\abs x$. Each $q_k$ is a norm (homogeneity and the triangle inequality
+hold for each supremum, and $q_k(\varphi)=0$ forces $\sup\abs\varphi=0$),
+and $q_0\le q_1\le\cdots$. Since
 $\abs{x^\beta}\le\abs x^{\abs\beta}\le(1+\abs x)^{\abs\beta}$ and
 $(1+\abs x)^k\le2^k\max(1,\abs x^k)\le2^k(1+\sum_j\abs{x_j}^k)n^{k}$ (each
 $\abs{x}\le n\max_j\abs{x_j}$), a smooth $\varphi$ is in $\Ssp$ if and only if
@@ -261,6 +269,8 @@ Let $\varphi\in\Ssp(\R^n)$.
   \item $\Cc^\infty(\R^n)$ is dense in $\Ssp(\R^n)$: if $\chi$ is a test
         function equal to $1$ on $B(0,1)$, then $\chi(\cdot/j)\varphi\to\varphi$
         in $\Ssp$.
+  \item If $\psi\in\Ssp(\R^n)$, then $\varphi\psi\in\Ssp(\R^n)$, with
+        $q_k(\varphi\psi)\le2^k\,q_k(\varphi)\,q_k(\psi)$.
 \end{enumerate}
 \end{proposition}
 
@@ -291,6 +301,13 @@ $\abs x\ge j$, $(1+\abs x)^k\abs{\partial^\beta\varphi(x)}\le q_{k+1}(\varphi)
 $\abs{1-\chi_j}$, $j^{-\abs\mu}\abs{\partial^\mu\chi(x/j)}$ are bounded
 independently of $j$. So $q_k(\varphi-\chi_j\varphi)\le C_k\,q_{k+1}
 (\varphi)/j\to0$.
+
+4. By Leibniz's formula, for $\abs\gamma\le k$,
+$(1+\abs x)^k\abs{\partial^\gamma(\varphi\psi)}\le\sum_{\mu\le\gamma}
+\binom\gamma\mu(1+\abs x)^k\abs{\partial^\mu\varphi}\,\abs{\partial^{\gamma-
+\mu}\psi}\le\sum_{\mu\le\gamma}\binom\gamma\mu q_k(\varphi)\,q_k(\psi)$, as
+$\abs{\partial^{\gamma-\mu}\psi}\le q_k(\psi)$; and $\sum_{\mu\le\gamma}
+\binom\gamma\mu=2^{\abs\gamma}\le2^k$.
 \end{proof}
 
 \begin{theorem}[$\Four$ maps $\Ssp$ to $\Ssp$]
@@ -343,7 +360,8 @@ suprema of $\abs{\xi^\gamma\partial^\beta\cdot}$ noted after
 \begin{keyidea}
 Under the Fourier transform, smoothness of $\varphi$ becomes decay of
 $\hat\varphi$, and decay of $\varphi$ becomes smoothness of $\hat\varphi$.
-The Schwartz space, where both hold to every order, is mapped onto itself.
+The Schwartz space, where both hold to every order, is mapped into itself
+(onto itself, by \cref{fourier-schwartz:cor:bijection}).
 \end{keyidea}
 
 % =====================================================================
@@ -405,13 +423,16 @@ $\eps\to0$ because $\int_{\abs y>\eta}\gamma_\eps=\int_{\abs z>\eta/\eps}
 \gamma_1$.
 
 \emph{Step 4: almost everywhere and pointwise limits.}
-So a subsequence converges a.e.\ to $f$
+Fix a sequence $\eps_k\to0$; then a subsequence of
+$(f*\gamma_{\eps_k})$ converges a.e.\ to $f$
 (\cref{integration:thm:lp}); this gives the formula a.e. At a point $x$
 where $f$ is continuous, $(f*\gamma_\eps)(x)\to f(x)$ by the argument of
 \cref{convergence:thm:approx-identity} (split the integral into
 $\abs{y-x}<\eta$, where $f$ is close to $f(x)$, and the rest, where the
 integral is at most $\sup_{\abs z\ge\eta}\gamma_\eps(z)\norm f_1+
-\abs{f(x)}\int_{\abs z\ge\eta}\gamma_\eps\to0$). For $\varphi\in\Ssp$, both
+\abs{f(x)}\int_{\abs z\ge\eta}\gamma_\eps\to0$, since $\sup_{\abs z\ge\eta}
+\gamma_\eps=(2\pi\eps^2)^{-n/2}\e^{-\eta^2/(2\eps^2)}\to0$ by
+\cref{test-functions:lem:exp-powers}). For $\varphi\in\Ssp$, both
 $\varphi$ and $\hat\varphi$ are integrable and $\varphi$ is continuous.
 \end{proof}
 
@@ -433,7 +454,8 @@ By \cref{fourier-schwartz:thm:inversion}, $\varphi=(2\pi)^{-n}
 (\Four\hat\varphi)\check{}$, so $\Four$ is injective, and every
 $\psi\in\Ssp$ is $\Four$ of $(2\pi)^{-n}\check{\hat\psi}\in\Ssp$ (apply the
 same identity to $\check\psi$ and use $\widehat{\check\psi}=\check{\hat\psi}$).
-For products: $\hat\varphi\hat\psi\in\Ssp$, and it is the transform of
+For products: $\hat\varphi\hat\psi\in\Ssp$ (part~4 of
+\cref{fourier-schwartz:prop:schwartz-operations}), and it is the transform of
 $\varphi*\psi\in L^1$ (\cref{fourier-schwartz:prop:l1}); by injectivity on
 $L^1$-functions with integrable transform (part~1 of the theorem),
 $\varphi*\psi=\Four^{-1}(\hat\varphi\hat\psi)$ almost everywhere, hence
@@ -531,9 +553,11 @@ signal processing, ML &
 \end{center}
 In the last convention $\xi$ is a frequency in cycles per unit (hertz)
 rather than an angular frequency, Plancherel reads $\norm{\Four_{2\pi}f}_2
-=\norm f_2$ without constants, $\e^{-\pi\abs x^2}$ is its own transform
-(\cref{fourier-schwartz:exr:convention}), and derivatives become
-multiplication by $2\pi\iu\xi_j$. To convert a formula from a source, write
+=\norm f_2$ without constants, $\e^{-\pi\abs x^2}$
+is its own transform, and derivatives become
+multiplication by $2\pi\iu\xi_j$ (each follows from $\Four_{2\pi}f(\xi)=
+\Four f(2\pi\xi)$; \cref{fourier-schwartz:exr:convention}).
+To convert a formula from a source, write
 the source's transform in terms of $\Four$ using the second column, then
 simplify.
 
@@ -579,7 +603,9 @@ its transform by a function of $\xi$. Gaussian smoothing ($f*\gamma_\eps$,
 as in the proof of \cref{fourier-schwartz:thm:inversion}) multiplies the
 transform by $\e^{-\eps^2\abs\xi^2/2}$, damping high frequencies. Adding
 independent Gaussian noise of variance $\eps^2$ to a random vector with
-density $p$ gives a random vector with density $p*\gamma_\eps$, so the
+density $p$ gives a random vector with density $p*\gamma_\eps$ (the density
+of a sum of independent random vectors is the convolution of their
+densities; quoted from probability theory), so the
 forward (noising) process of a diffusion model performs this smoothing on
 the density of the data (up to a rescaling of the data,
 in most variants). The uncertainty principle is the

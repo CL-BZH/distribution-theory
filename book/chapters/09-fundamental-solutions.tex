@@ -134,7 +134,10 @@ $y^{(m-1)}(0)=\lambda_m\cdot0+z^{(m-2)}(0)=1$.
 \label{fundamental-solutions:ex:oscillator}
 For $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$: the
 function $y$ with $y''+\omega^2y=0$, $y(0)=0$, $y'(0)=1$ is
-$y=\sin(\omega x)/\omega$, so $E=\Heav(x)\sin(\omega x)/\omega$. This is
+$y=\sin(\omega x)/\omega$, so $E=\Heav(x)\sin(\omega x)/\omega$. (Directly,
+by the jump formula \cref{derivatives:thm:jump}: $E$ is continuous, so
+$E'=\Heav\cos(\omega x)$, which jumps by $1$ at $0$, so $E''=-\omega
+\Heav\sin(\omega x)+\delta$ and $E''+\omega^2E=\delta$.) This is
 the motion of an oscillator at rest that receives a unit impulse at time
 $0$; for $\omega=1$ it is \cref{derivatives:exr:hsin}.
 \end{example}
@@ -267,7 +270,10 @@ Away from $0$, $\abs x^{2-n}$ and $\ln\abs x$ are harmonic (the computation
 with $\eps=0$ gives $\Delta=0$ there). All of their Laplacian is
 concentrated at $0$, with total mass $-(n-2)\omega_{n-1}$ or $2\pi$; this
 is the flux of the gradient field $\nabla\abs x^{2-n}=(2-n)x\abs x^{-n}$
-through any sphere around the origin. The physical meaning: $-E_3$ is the
+through any sphere around the origin: on the sphere of radius $r$ the field
+is $(2-n)r^{1-n}$ times the outward normal, and the area is
+$\omega_{n-1}r^{n-1}$ (for $\ln\abs x$,
+$r^{-1}\cdot2\pi r$). The physical meaning: $-E_3$ is the
 potential of a unit point charge, $\frac1{4\pi\abs x}$, and Gauss's law says
 that the flux of its field through a sphere is the enclosed charge.
 \end{intuition}
@@ -331,7 +337,8 @@ and bounded with compact support in $t\ge\eps$, so Fubini applies, and
   -\Delta_xG)\varphi=\int G_\eps(x)\varphi(\eps,x)\dd x .
 \]
 Finally, $\abs{\int G_\eps(x)(\varphi(\eps,x)-\varphi(0,x))\dd x}\le
-\sup_x\abs{\varphi(\eps,x)-\varphi(0,x)}\to0$ (as $\int G_\eps=1$), and
+\sup_x\abs{\varphi(\eps,x)-\varphi(0,x)}\le\eps\sup\abs{\partial_t\varphi}
+\to0$ (as $\int G_\eps=1$, and by the mean value theorem in $t$), and
 $\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ by
 \cref{convergence:ex:heat}. So the limit is $\varphi(0,0)$.
 \end{proof}
@@ -345,14 +352,16 @@ $\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ by
 \label{fundamental-solutions:thm:wave}
 On $\R^2$ with variables $(t,x)$, the function $E(t,x)=\frac12\Heav(t-
 \abs x)$, equal to $\frac12$ in the forward cone $\{t>\abs x\}$ and $0$
-elsewhere, satisfies $(\partial_t^2-\partial_x^2)E=\delta$.
+elsewhere (bounded and measurable, hence locally integrable),
+satisfies $(\partial_t^2-\partial_x^2)E=\delta$.
 \end{theorem}
 
 \begin{proof}
 Let $\varphi$ be a test function and change variables by $\xi=t+x$,
 $\eta=t-x$, that is $t=\frac{\xi+\eta}2$, $x=\frac{\xi-\eta}2$; the
 Jacobian determinant of $(\xi,\eta)\mapsto(t,x)$ has absolute value
-$\frac12$. Put $\tilde\varphi(\xi,\eta)=\varphi(t,x)$. By the chain rule,
+$\frac12$ (\cref{integration:thm:change}). Put
+$\tilde\varphi(\xi,\eta)=\varphi(t,x)$. By the chain rule,
 $\partial_\xi=\frac12(\partial_t+\partial_x)$, $\partial_\eta=\frac12
 (\partial_t-\partial_x)$, so $\partial_\xi\partial_\eta\tilde\varphi=\frac14
 (\partial_t^2-\partial_x^2)\varphi$. The cone $t>\abs x$ is the quadrant
@@ -364,8 +373,11 @@ $\xi>0$, $\eta>0$. Hence
   \frac12\dd\xi\dd\eta=\iint_{\xi,\eta>0}\partial_\xi\partial_\eta
   \tilde\varphi\dd\xi\dd\eta,
 \]
-which is $\tilde\varphi(0,0)=\varphi(0,0)$ by the computation of
-\cref{derivatives:exr:quadrant}.
+and the integrand is continuous with compact support, so Fubini applies.
+For fixed $\eta$, $\int_0^\infty\partial_\xi(\partial_\eta\tilde\varphi)
+\dd\xi=-\partial_\eta\tilde\varphi(0,\eta)$, as $\tilde\varphi$ has compact
+support; and $-\int_0^\infty\partial_\eta\tilde\varphi(0,\eta)\dd\eta=
+\tilde\varphi(0,0)=\varphi(0,0)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -378,7 +390,7 @@ which is $\tilde\varphi(0,0)=\varphi(0,0)$ by the computation of
     {$x=t$};
   \draw[thick, bookpitfall] (0,0) -- (-2.4,2.4) node[left, font=\small]
     {$x=-t$};
-  \node[font=\small] at (0.05,1.6) {$E=\tfrac12$};
+  \node[font=\small] at (0.7,1.9) {$E=\tfrac12$};
   \node[font=\small] at (1.9,0.6) {$E=0$};
   \node[font=\small] at (-1.9,0.6) {$E=0$};
 \end{tikzpicture}
@@ -401,7 +413,8 @@ Identify $\R^2$ with $\C$ by $z=x+\iu y$, and put
 $\partial_{\bar z}=\frac12(\partial_x+\iu\partial_y)$,
 $\partial_z=\frac12(\partial_x-\iu\partial_y)$. A $C^1$ function $f$ is
 holomorphic exactly when $\partial_{\bar z}f=0$ (the Cauchy--Riemann
-equations). For smooth functions, $\partial_{\bar z}$ satisfies the product
+equations; quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed.,
+Theorem~11.2). For smooth functions, $\partial_{\bar z}$ satisfies the product
 and quotient rules (it is a combination of derivations), and
 $\partial_{\bar z}z=0$, $\partial_{\bar z}\bar z=1$.
 
@@ -461,20 +474,14 @@ as in the proof of \cref{test-functions:prop:cutoff}). Decompose
   +(\psi S)*(\theta T).
 \]
 \emph{First term.} $(1-\theta)T$ vanishes near $B$ and is smooth away from
-$B$, so it is a smooth function; it has compact support, so it is a test
+$B$, so it is a smooth function (\cref{support:lem:smooth-gluing});
+it has compact support, so it is a test
 function, and $S*((1-\theta)T)$ is smooth by \cref{convolution:thm:test}.
 
 \emph{Second term.} $(1-\psi)S$ vanishes near $A$ and is smooth away from
-$A$: it is a smooth function $h$. Then $(h*\theta T)(x)=\pair{(\theta T)_y}
-{h(x-y)}$ (\cref{convolution:def:two}, with the extension of
-\cref{support:def:compact}), and this is smooth in $x$ by
-\cref{convolution:thm:diff-bracket} applied to $(y,x)\mapsto\chi(y)h(x-y)$,
-with $\chi$ a cut-off equal to $1$ near $\supp T$. (That this smooth function
-is the distribution $h*(\theta T)$ of \cref{convolution:def:two} follows by
-integrating under the bracket, \cref{convolution:thm:int-bracket}: both
-$\int\pair{(\theta T)_y}{h(x-y)}\varphi(x)\dd x$ and $\pair h{(\theta T)
-\check{}*\varphi}=\int h(x)\pair{(\theta T)_y}{\varphi(x+y)}\dd x$ equal
-$\pair{(\theta T)_y}{\int h(x-y)\varphi(x)\dd x}$.)
+$A$: it is a smooth function $h$ (\cref{support:lem:smooth-gluing}). By
+\cref{convolution:lem:smooth-factor}, $h*(\theta T)$ is the smooth function
+$x\mapsto\pair{(\theta T)_y}{h(x-y)}$.
 
 \emph{Third term.} By \cref{convolution:thm:rules} (part~5) its support lies
 in $A_r+B_r$, which does not meet $B(x_0,d/2)$: if $a'+b'$ with
@@ -554,7 +561,7 @@ respectively. (For odd $n$, $a$ is not an integer; this does not matter.)
   \e^{-c^2/(4t)}=M s^{a+b}\e^{-c^2s/4}\qquad(s=1/t),
 \]
 which tends to $0$ as $t\to0^+$, uniformly in $x$ (an exponential beats a
-power).
+power, \cref{test-functions:lem:exp-powers}).
 
 \emph{Induction.} For each $(j,\beta)$ let $D_{j,\beta}$ be the function on
 $W$ equal to $\partial_t^j\partial_x^\beta G_t(x)$ for $t>0$ and to $0$ for
@@ -585,22 +592,31 @@ hypoelliptic. In particular:
 
 \begin{proof}
 The fundamental solutions found above are smooth away from the origin:
-$\ln\abs x$, $\abs x^{2-n}$, $\frac1{\pi z}$ obviously; $\Heav(t)G_t(x)$
+$\frac12\abs x$ ($n=1$), $\ln\abs x$, $\abs x^{2-n}$, $\frac1{\pi z}$
+obviously; $\Heav(t)G_t(x)$
 because for $(t,x)\ne(0,0)$ either $t>0$ (where it is smooth), or $t<0$
 (where it is $0$), or $t=0$ and $x\ne0$
 (\cref{fundamental-solutions:lem:heat-smooth}). Their
 singular support is $\{0\}$ (it is not empty, since $P(\partial)E=\delta$
 is not smooth at $0$). Apply \cref{fundamental-solutions:thm:hypoelliptic}.
 For~1 and~2: $\singsupp u=\singsupp0=\emptyset$, so $u$ is a smooth
-function, and it satisfies the equation classically.
+function (\cref{support:lem:smooth-gluing}),
+and it satisfies the equation classically.
 \end{proof}
 
 \begin{pitfall}[The wave operator is not hypoelliptic]
-$u(t,x)=\Heav(x-t)$ satisfies $(\partial_t^2-\partial_x^2)u=0$
-(\cref{why-distributions:exr:wave}) but is not smooth across the line
+$u(t,x)=\Heav(x-t)$ satisfies $(\partial_t^2-\partial_x^2)u=0$: with
+$\xi,\eta$ as in the proof of \cref{fundamental-solutions:thm:wave}, $u$
+depends on $\eta$ only, so $\pair u{(\partial_t^2-\partial_x^2)\varphi}=
+2\iint\Heav(-\eta)\,\partial_\xi\partial_\eta\tilde\varphi\dd\xi\dd\eta=0$, as
+$\int\partial_\xi(\partial_\eta\tilde\varphi)\dd\xi=0$ (see also
+\cref{why-distributions:exr:wave}). But $u$ is not smooth across the line
 $x=t$. Correspondingly, the fundamental solution of
 \cref{fundamental-solutions:thm:wave} is singular on the whole boundary of
-the cone. Singularities of solutions of the wave equation travel along
+the cone: near a point of the boundary it takes the values $\frac12$ and
+$0$ on sets of positive measure in every ball, so it is not a.e.\ equal to
+a continuous function there. Singularities of
+solutions of the wave equation travel along
 characteristic lines; they are not smoothed out.
 \end{pitfall}
 
@@ -616,7 +632,8 @@ Other sources & Golse, Chapters~7--8; Hulin \S6.C, \S7.E; Warnick \S2.4.1
 \begin{chaptersummary}
 \begin{itemize}
   \item $P(\partial)E=\delta$; then $u=E*f$ solves $P(\partial)u=f$ for
-        $f\in\Epr$, and it is the only compactly supported solution.
+        $f\in\Epr$; a compactly supported solution, if there is one, is
+        $E*f$.
   \item $P(D)=\prod(D-\lambda_j)$: $E=\Heav y$, with $y$ the solution of
         $P(D)y=0$ with $y^{(m-1)}(0)=1$ and lower derivatives $0$.
   \item $\Delta\ln\abs x=2\pi\delta$ ($n=2$), $\Delta\abs x^{2-n}=

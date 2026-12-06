@@ -492,6 +492,35 @@ $\check T*\varphi=\check\psi*\varphi$ and, by part~3 of
 definitions are consistent (and, by part~2 of \cref{convolution:thm:rules},
 so are they when $\psi$ plays the role of $S$).
 
+\begin{lemma}[Convolution with a smooth function]
+\label{convolution:lem:smooth-factor}
+Let $h\in C^\infty(\R^n)$ and $R\in\Epr(\R^n)$. Then $T_h*R$ is the smooth
+function $x\mapsto\pair{R_y}{h(x-y)}$ (bracket of
+\cref{support:def:compact}).
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a test function equal to $1$ near $\supp R$, so that
+$\pair{R_y}{h(x-y)}=\pair{R_y}{\chi(y)h(x-y)}$. This is smooth in $x$ by
+\cref{convolution:thm:diff-bracket} applied to $(y,x)\mapsto\chi(y)h(x-y)$,
+which vanishes for $y\notin\supp\chi$. Let $\varphi$ be a test function.
+The function $(x,y)\mapsto\chi(y)h(x-y)\varphi(x)$ is a test function on
+$\R^{2n}$ (it vanishes outside $\supp\varphi\times\supp\chi$), so by
+\cref{convolution:thm:int-bracket}
+\[
+  \int\pair{R_y}{\chi(y)h(x-y)}\varphi(x)\dd x=\Bigl\langle R_y,\chi(y)
+  \int h(x-y)\varphi(x)\dd x\Bigr\rangle .
+\]
+Likewise $(x,y)\mapsto\chi(y)h(x)\varphi(x+y)$ vanishes outside $(\supp
+\varphi-\supp\chi)\times\supp\chi$, so
+\[
+  \pair{T_h*R}\varphi=\int h(x)\pair{R_y}{\chi(y)\varphi(x+y)}\dd x
+  =\Bigl\langle R_y,\chi(y)\int h(x)\varphi(x+y)\dd x\Bigr\rangle .
+\]
+The substitution $x\mapsto x-y$ gives $\int h(x)\varphi(x+y)\dd x=\int
+h(x-y)\varphi(x)\dd x$, so the two right sides are equal.
+\end{proof}
+
 \begin{theorem}[Rules of convolution]
 \label{convolution:thm:rules}
 Let $S\in\Dpr(\R^n)$ and $T,R\in\Epr(\R^n)$.

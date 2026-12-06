@@ -107,10 +107,31 @@ The \emph{unit normal} of $\Sigma$ pointing into $\Omega_+$ is
 \[
   \nu(x',h(x'))=\frac{(-\nabla h(x'),1)}{\sqrt{1+\abs{\nabla h(x')}^2}} .
 \]
-For a continuous function $g$ on $\Sigma$, $g\sigma$ is the distribution
-$\varphi\mapsto\int_\Sigma g\varphi\dd\sigma$ (of order $0$, supported in
-$\Sigma$).
 \end{definition}
+
+\begin{lemma}[Surface densities]
+\label{jump-green:lem:density}
+For a continuous function $g$ on $\Sigma$, $\varphi\mapsto\int_\Sigma g
+\varphi\dd\sigma$ is a distribution of order $0$ on $\R^n$, supported in
+$\Sigma$.
+\end{lemma}
+
+\begin{proof}
+For $\varphi$ vanishing outside a compact $K$, with projection $K'$ on
+$\R^{n-1}$ (compact), $g\varphi$ vanishes outside a bounded set and
+\[
+  \Bigl|\int_\Sigma g\varphi\dd\sigma\Bigr|\le\sup\abs\varphi\int_{K'}
+  \abs{g(x',h(x'))}\sqrt{1+\abs{\nabla h(x')}^2}\dd x' ,
+\]
+a finite constant (a continuous function on a compact set) times
+$p_0(\varphi)$. The form is linear. The set $\Sigma$ is closed (the graph
+of a continuous function), and if $\varphi$ vanishes outside a compact
+subset of $\R^n\setminus\Sigma$, then $g\varphi=0$ on $\Sigma$ and the
+integral is $0$.
+\end{proof}
+
+For a continuous $g$ on $\Sigma$, $g\sigma$ denotes the distribution of
+\cref{jump-green:lem:density}.
 
 The factor $\sqrt{1+\abs{\nabla h}^2}$ is the ratio between the area of a
 small piece of $\Sigma$ and the area of its projection on $\R^{n-1}$ (for
@@ -138,9 +159,14 @@ C^1(\cl{\R^n_\pm})$ and
 \begin{proof}
 $\Psi$ is $C^1$ with $C^1$ inverse $(y',y_n)\mapsto(y',y_n+h(y'))$; its
 Jacobian matrix is triangular with $1$ on the diagonal. It maps the sets as
-stated by definition. The formulas are the chain rule applied to
-$u(x)=\tilde u(x',x_n-h(x'))$, first on the open sets and then on the
-closures by continuity.
+stated by definition. On $\R^n_\pm$ the chain rule gives $\partial_n\tilde
+u=(\partial_nu)\circ\Psi^{-1}$ and $\partial_j\tilde u=(\partial_ju+
+\partial_jh\,\partial_nu)\circ\Psi^{-1}$ ($j<n$); the right sides extend
+continuously to $\cl{\R^n_\pm}$, since $\Psi^{-1}$ is a homeomorphism of
+$\cl{\R^n_\pm}$ onto $\cl{\Omega_\pm}$, so $\tilde u\in C^1(\cl{\R^n_\pm})$.
+The formulas of the statement are the chain rule applied to $u(x)=\tilde
+u(x',x_n-h(x'))$, first on the open sets and then on the closures by
+continuity.
 \end{proof}
 
 \begin{theorem}[Divergence theorem for a graph domain]
@@ -158,7 +184,8 @@ $\int_{\Omega_-}\partial_ju\dd x=\int_\Sigma u\,\nu_j\dd\sigma$.
 \emph{Step 1: the normal derivative $\partial_n$.}
 We treat $\Omega_+$; the proof for $\Omega_-$ is the same with the signs
 changed. With $\tilde u$ as in \cref{jump-green:lem:flatten}, $\tilde u$
-vanishes outside a bounded set. By the change of variables
+vanishes outside a bounded set ($\Psi$ maps bounded sets to bounded sets,
+$h$ being bounded on bounded sets). By the change of variables
 $y=\Psi(x)$ (\cref{integration:thm:change}),
 \[
   \int_{\Omega_+}\partial_nu\dd x=\int_{\R^n_+}\partial_n\tilde u\dd y
@@ -227,18 +254,29 @@ $\int_\Sigma f_+\varphi\nu_j\dd\sigma-\int_\Sigma f_-\varphi\nu_j\dd\sigma=
 \label{jump-green:sec:bounded}
 % =====================================================================
 
+\begin{definition}[$C^1$ boundary]
+\label{jump-green:def:c1-boundary}
 A bounded open set $\Omega\subset\R^n$ has \emph{$C^1$ boundary} if every
 point $a\in\partial\Omega$ has a neighbourhood $W$ in which, after a
 rotation of the coordinates, $\Omega\cap W=\{x\in W:x_n>h(x')\}$ for some
-$h\in C^1(\R^{n-1})$. Such a set has a surface measure $\sigma$ on
+$h\in C^1(\R^{n-1})$.
+\end{definition}
+
+Such a set has a surface measure $\sigma$ on
 $\partial\Omega$ and an outward unit normal $\nu$, continuous on
 $\partial\Omega$, which in each such neighbourhood are those of
 \cref{jump-green:def:graph} (with $\nu$ replaced by $-\nu$, as the normal
-must point out of $\Omega$). That these local definitions agree on overlaps,
-and the following theorem, are quoted: see Hulin, Chapter~11
+must point out of $\Omega$). For a continuous $g$ on $\partial\Omega$,
+$\int_{\partial\Omega}g\dd\sigma=\sum_i\int\chi_ig\dd\sigma$, where
+$\chi_1,\dots,\chi_N$ is a partition of unity on $\partial\Omega$
+subordinate to finitely many such neighbourhoods
+(\cref{test-functions:thm:partition}), each term being computed in its
+chart by \cref{jump-green:def:graph}. That these local definitions agree
+on overlaps (so that the sum does not depend on the choices), and the
+following theorem, are quoted: see Hulin, Chapter~11
 (\emph{Formule de Green}), or Golse, Appendix (\emph{Intégration sur les
-surfaces}). For balls and half-spaces everything can be checked directly;
-for graphs it is \cref{jump-green:thm:divergence-graph}.
+surfaces}). For graphs the theorem is
+\cref{jump-green:thm:divergence-graph}.
 
 \emph{The exterior.} Let $\Omega$ be bounded with $C^1$ boundary and
 $\Omega'=\R^n\setminus\cl\Omega$. In a neighbourhood $W$ as above (after
@@ -273,6 +311,11 @@ its outward unit normal and $\sigma$ the surface measure of $\partial U$.
 For every $u\in C^1(\cl U)$ vanishing outside a bounded set,
 $\int_U\partial_ju\dd x=\int_{\partial U}u\,\nu_j\dd\sigma$.
 \end{theorem}
+
+The exterior case follows from the bounded one: if $U=\R^n\setminus
+\cl\Omega$ and $u$ vanishes outside $B(0,R)\supset\cl\Omega$, apply the
+bounded case to $B(0,2R)\setminus\cl\Omega$, whose boundary is
+$\partial\Omega$ together with the sphere of radius $2R$, on which $u=0$.
 
 The proof of \cref{jump-green:thm:graph}, with this theorem in place of
 \cref{jump-green:thm:divergence-graph}, gives the following.
@@ -313,7 +356,7 @@ Testing with a vector field shows again the divergence theorem.
 Let $\Sigma$ be a graph as in \cref{jump-green:sec:graph} or the boundary of
 a bounded open set with $C^1$ boundary, $\nu$ the corresponding unit normal
 (pointing into $\Omega_+$, respectively out of $\Omega$), and $g$ continuous
-on $\Sigma$ (with bounded support in the graph case).
+on $\Sigma$.
 
 \begin{definition}[Single and double layers]
 \label{jump-green:def:layers}
@@ -326,9 +369,11 @@ with density $g$ is $D_g=\sum_{j=1}^n\partial_j(g\nu_j\sigma)$, that is
 \]
 \end{definition}
 
-Both are distributions supported in $\Sigma$, of order $0$ and $1$. In
-dimension one, with $\Sigma=\{0\}$ and $\nu=1$, the single layer is
-$g\delta$ and the double layer is $g\delta'$
+Both are distributions supported in $\Sigma$ (\cref{jump-green:lem:density},
+and part~2 of \cref{support:prop:properties} for the derivatives), of
+order at most $0$ and $1$. In dimension one, where one defines
+$\pair{g\sigma}\varphi=g\varphi(0)$ and $\pair{D_g}\varphi=-g\varphi'(0)$ for
+$\Sigma=\{0\}$ and $\nu=1$, these are $g\delta$ and $g\delta'$
 (\cref{jump-green:exr:one-dimension}). Physically, $g\sigma$ is a charge
 density on the surface, and $D_g$ a layer of dipoles oriented along $\nu$.
 
@@ -372,8 +417,8 @@ Fix $x_0\notin\partial\Omega$, $r>0$ with $\cl{B(x_0,3r)}\cap\partial
 Split $E=\theta E+(1-\theta)E$. The first part has support in
 $\cl{B(0,r)}$, so $(\theta E)*S$ is supported in $\partial\Omega+
 \cl{B(0,r)}$, which does not meet $B(x_0,2r)$. The second part $h=(1-\theta)
-E$ is smooth on $\R^n$, and, as in the second term of the proof of
-\cref{fundamental-solutions:thm:singsupp}, $h*S$ is the smooth function
+E$ is smooth on $\R^n$, and, by
+\cref{convolution:lem:smooth-factor}, $h*S$ is the smooth function
 $x\mapsto\pair{S_y}{h(x-y)}$. For $x\in B(x_0,r)$ and $y$ near
 $\partial\Omega$, $\abs{x-y}>r$, so $h(x-y)=E(x-y)$ there.
 \end{proof}
@@ -402,12 +447,21 @@ inside), and Green's formula gives
 $T_f$ has compact support, so $T_f=E*\Delta T_f$
 (\cref{fundamental-solutions:prop:solve}). For $x\in\Omega$:
 $(E*\ind_\Omega\Delta u)(x)=\int_\Omega E(x-y)\Delta u(y)\dd y$
-(\cref{convolution:prop:functions}; this function is continuous on $\R^n$,
-by dominated convergence, as $E$ is locally integrable and $\Delta u$
-bounded); by \cref{jump-green:lem:layer-potential},
+(\cref{convolution:prop:functions}). This function is continuous on
+$\R^n$: write it as $\int E(z)(\ind_\Omega\Delta u)(x-z)\dd z$; if
+$x_k\to x$, then $(\ind_\Omega\Delta u)(x_k-z)\to(\ind_\Omega\Delta u)(x-z)$
+for every $z$ with $x-z\notin\partial\Omega$, that is for almost every $z$
+($\partial\Omega$ is a null set), and for $x_k$ in a bounded set the
+integrands are dominated by $\sup\abs{\Delta u}\,\abs E\,\ind_M$, $M$ a
+compact set, so dominated convergence applies.
+Next, by \cref{jump-green:lem:layer-potential},
 $(E*(\partial_\nu u)\sigma)(x)=\int_{\partial\Omega}E(x-y)\partial_\nu u(y)
 \dd\sigma(y)$ and $(E*D_u)(x)=\pair{(D_u)_y}{E(x-y)}=-\int_{\partial\Omega}
-u(y)\,\partial_{\nu_y}[E(x-y)]\dd\sigma(y)$. All three are continuous on
+u(y)\,\partial_{\nu_y}[E(x-y)]\dd\sigma(y)$ (the formula of
+\cref{jump-green:def:layers} applied to the test function $\chi(y)E(x-y)$,
+with $\chi=1$ near $\partial\Omega$ and $\chi=0$ near $x$, as in
+\cref{support:def:compact}; its normal derivative on $\partial\Omega$ is
+that of $E(x-y)$). All three are continuous on
 $\Omega$, and so is $u$; the distributions $T_f$ and $E*\Delta T_f$ agree on
 $\Omega$, so the continuous functions agree at every point of $\Omega$.
 \end{proof}
@@ -415,7 +469,7 @@ $\Omega$, so the continuous functions agree at every point of $\Omega$.
 \begin{intuition}
 A function on $\Omega$ is the potential of three sources: the charge
 density $\Delta u$ inside, a single layer of charges $-\partial_\nu u$ on
-the boundary, and a double layer of dipoles of strength $u$ on the boundary.
+the boundary, and a double layer of density $-u$ on the boundary.
 If $u$ is harmonic, only the boundary terms remain: a harmonic function is
 determined by its boundary values and normal derivative, and is smooth
 inside (the boundary integrals are smooth functions of $x\in\Omega$), as
@@ -433,7 +487,8 @@ A scalar \emph{conservation law} in one space dimension is
   \partial_tu+\partial_x\bigl(F(u)\bigr)=0,
 \end{equation}
 with a smooth flux $F$; for Burgers' equation $F(u)=u^2/2$. Its solutions
-develop discontinuities (shocks) in finite time even from smooth data, so
+develop discontinuities (shocks) in finite time even from smooth data
+(quoted from Evans, \emph{Partial Differential Equations}, \S3.4), so
 the equation has to be understood in $\Dpr$: a locally bounded measurable
 $u$ is a \emph{weak solution} if $\partial_tT_u+\partial_xT_{F(u)}=0$, that
 is $\iint\bigl(u\,\partial_t\varphi+F(u)\,\partial_x\varphi\bigr)=0$ for all
@@ -481,8 +536,10 @@ test function equal to $1$ on a neighbourhood of the compact set
 $s(\supp\chi)$. So $\int G\chi=0$ for every $\chi\in\Cc^\infty(\R)$, hence
 $G=0$ a.e.\ (\cref{test-functions:lem:dubois}), and everywhere since $G$ is
 continuous. Multiplying by
-$\sqrt{1+s'^2}$, $-s'[u]+[F(u)]=0$. The converse is the same computation
-read backwards.
+$\sqrt{1+s'^2}$, $-s'[u]+[F(u)]=0$. Conversely,
+if $u$ is a classical solution on each
+side and this condition holds, both terms of the formula of Step~1
+vanish.
 \end{proof}
 
 \begin{example}[A Burgers shock]
@@ -542,7 +599,7 @@ Other sources & Golse \S3.5 and Appendix; Hulin, Chapters~10--11
         \partial_\nu\varphi\dd\sigma$.
   \item Green's representation: $u$ is the potential of $\Delta u$ in
         $\Omega$, of a single layer $-\partial_\nu u$ and of a double layer
-        $u$ on $\partial\Omega$.
+        $-u$ on $\partial\Omega$.
   \item Rankine--Hugoniot: a shock moves with speed
         $s'=[F(u)]/[u]$.
 \end{itemize}

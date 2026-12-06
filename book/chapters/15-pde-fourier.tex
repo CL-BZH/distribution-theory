@@ -433,8 +433,8 @@ $B(x_0,r)$. By \cref{convolution:thm:rules} (parts~3 and~4),
 \[
   \widetilde E*g=(P(\partial)\widetilde E)*(\chi_0u)=\chi_0u-\kappa*(\chi_0u) .
 \]
-The last term is smooth (the second term in the proof of
-\cref{fundamental-solutions:thm:singsupp}, with $h=\kappa$). By
+The last term is smooth (\cref{convolution:lem:smooth-factor}, with
+$h=\kappa$). By
 \cref{fundamental-solutions:thm:singsupp},
 $\singsupp(\widetilde E*g)\subset\{0\}+
 \singsupp g$, which does not meet $B(x_0,r)$. So $\chi_0u=\widetilde E*g+\kappa*
@@ -637,8 +637,8 @@ By \cref{tempered:thm:convolution}, $\widehat{E_t*g}=m_t\hat g$. The function
 $u(t,\cdot)$ is the inverse transform of the integrable function $m_t\hat g$
 (\cref{tempered:lem:inverse-l1}), so $u(t,\cdot)=E_t*g$ as tempered
 distributions. Both are continuous functions ($E_t*g$ is the smooth function
-$x\mapsto\pair{E_t}{g(x-\cdot)}$, as
-in the second term of the proof of \cref{fundamental-solutions:thm:singsupp}),
+$x\mapsto\pair{E_t}{g(x-\cdot)}$, by
+\cref{convolution:lem:smooth-factor}),
 so they are equal. The support
 statement is part~5 of \cref{convolution:thm:rules}.
 \end{proof}
