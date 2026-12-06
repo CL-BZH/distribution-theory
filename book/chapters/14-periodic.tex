@@ -348,6 +348,7 @@ every $k$, then $g=0$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: the Fej\'er means as a convolution.}
 Let $\Phi_N^{(n)}(y)=\prod_j\Phi_N(y_j)$; expanding the product,
 $\Phi_N^{(n)}=\sum_k w_ke_k$ with the weights $w_k$ of the statement. For each
 $k$, substituting $z=x-y$ and using \cref{periodic:lem:period-integral}
@@ -357,13 +358,18 @@ because $Q=-Q$),
   (2\pi)^{-n}\int_Qg(x-y)e_k(y)\dd y=e_k(x)(2\pi)^{-n}\int_{x-Q}g(z)e_{-k}(z)
   \dd z=b_ke_k(x).
 \]
-Hence $\sigma_Ng(x)=(2\pi)^{-n}\int_Qg(x-y)\Phi_N^{(n)}(y)\dd y$. By
+Hence $\sigma_Ng(x)=(2\pi)^{-n}\int_Qg(x-y)\Phi_N^{(n)}(y)\dd y$.
+
+\emph{Step 2: a positive kernel of mass $1$.}
+By
 \cref{periodic:lem:fejer-kernel} and Fubini, $\Phi_N^{(n)}\ge0$ and
 $(2\pi)^{-n}\int_Q\Phi_N^{(n)}=1$, so
 \[
   \abs{\sigma_Ng(x)-g(x)}\le(2\pi)^{-n}\int_Q\abs{g(x-y)-g(x)}\,
   \Phi_N^{(n)}(y)\dd y .
 \]
+
+\emph{Step 3: near $y=0$ and away from it.}
 Let $\eps>0$. A continuous periodic function is uniformly continuous (it is
 uniformly continuous on the compact set $2Q$, and every pair of points at
 distance less than $\pi$ can be translated by some $2\pi l$ into $2Q$). Choose
@@ -383,7 +389,8 @@ So $\sup_x\abs{\sigma_Ng(x)-g(x)}\le\eps+\frac{2n\sup\abs g}{(N+1)
 
 \begin{proof}[Proof of part~3 of \cref{periodic:thm:series}]
 Let $T$ be periodic. By parts~1 and~2, the series $\sum_kc_k(T)e_k$
-converges in $\Dpr$ to a periodic distribution $S$ with $c_k(S)=c_k(T)$. Put $U=T-S$: it is periodic
+converges in $\Dpr$ to a periodic distribution $S$
+with $c_k(S)=c_k(T)$. Put $U=T-S$: it is periodic
 and all its coefficients vanish. We show $U=0$.
 
 \emph{Step 1: smooth periodic functions are sums of their Fourier series.}
@@ -490,7 +497,8 @@ $(-\pi,\pi)^n$, whose complement in $Q$ is a null set) there is a test
 function $\varphi$ supported in $(-\pi,\pi)^n$ with $\norm{h-\varphi}_{L^2(Q)}
 <\eps$. Its periodic extension $g$ is continuous, so by
 \cref{periodic:thm:fejer} there is a trigonometric polynomial
-$P=\sigma_Ng$ with $\sup\abs{g-P}<\eps(2\pi)^{-n/2}$, hence $\norm{g-P}_{L^2(Q)}<
+$P=\sigma_Ng$ with $\sup\abs{g-P}<\eps(2\pi)^{-n/2}$,
+hence $\norm{g-P}_{L^2(Q)}<
 \eps$. $P\in V_R$ for $R\ge\sqrt nN$, and then $\norm{h-P_Rh}\le
 \norm{h-P}<2\eps$. Since $\norm{h-P_Rh}$ decreases with $R$ ($V_R$ grows),
 $\norm{h-P_Rh}\to0$. Then $\sum_k\abs{\langle h,u_k\rangle}^2=\norm h^2$,
@@ -528,7 +536,8 @@ $\Sha$ is the measure $\mu=\sum_m\delta_{2\pi m}$, and
 it is tempered, and its extension to $\Ssp$ is $\varphi\mapsto\int\varphi
 \dd\mu=\sum_m\varphi(2\pi m)$, the series converging absolutely. The right
 side is tempered by part~2 of \cref{periodic:thm:series}. So the two sides
-agree on $\Ssp$ (\cref{tempered:prop:inclusion}). Pairing with $\varphi\in\Ssp$ and using the
+agree on $\Ssp$ (\cref{tempered:prop:inclusion}).
+Pairing with $\varphi\in\Ssp$ and using the
 formula of part~2 of \cref{periodic:thm:series} with $a_k=1$:
 $\sum_k\hat\varphi(-k)=(2\pi)^n\sum_m\varphi(2\pi m)$; replace $k$ by $-k$.
 The left side converges absolutely because $\hat\varphi\in\Ssp$, the right

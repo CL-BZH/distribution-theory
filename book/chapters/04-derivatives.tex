@@ -284,6 +284,7 @@ $\Dpr(I)$,
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: a $C^1$ function on each closed piece.}
 Let $\varphi\in\Cc^\infty(I)$, vanishing outside $[c,d]\subset I$ with
 $c<a_1$ and $d>a_N$. Put $b_0=c$, $b_i=a_i$ for $1\le i\le N$,
 $b_{N+1}=d$. On each $[b_{i-1},b_i]$, $f$ coincides (except possibly at
@@ -292,15 +293,20 @@ continuous extension of $f$ from the open interval, which is differentiable
 at the end points with derivative the limit of $f'$ there (by the mean
 value theorem, $\frac{f_i(b_{i-1}+h)-f_i(b_{i-1})}h=f'(b_{i-1}+\theta h)$ for
 some $\theta\in(0,1)$, which tends to that limit as $h\to0^+$, and similarly
-at $b_i$; for complex $f$ apply this to the real and imaginary parts). Integration
-by parts on that closed interval gives
+at $b_i$; for complex $f$ apply this to the real and imaginary parts).
+
+\emph{Step 2: integration by parts on each piece.}
+Integration by parts on that closed interval gives
 \[
   \int_{b_{i-1}}^{b_i}f\varphi'\dd x
   =f_i(b_i)\varphi(b_i)-f_i(b_{i-1})\varphi(b_{i-1})
   -\int_{b_{i-1}}^{b_i}\{f'\}\varphi\dd x .
 \]
 Here $f_i(b_i)=f(a_i^-)$ and $f_i(b_{i-1})=f(a_{i-1}^+)$ at interior
-points, while $\varphi(c)=\varphi(d)=0$. Summing over $i=1,\dots,N+1$,
+points, while $\varphi(c)=\varphi(d)=0$.
+
+\emph{Step 3: the sum over the pieces.}
+Summing over $i=1,\dots,N+1$,
 the boundary terms are
 $\sum_{i=1}^N\bigl(f(a_i^-)-f(a_i^+)\bigr)\varphi(a_i)=-\sum_i[f]_{a_i}
 \varphi(a_i)$. Hence
@@ -563,11 +569,16 @@ $\varphi=\partial_1\psi_1+\dots+\partial_n\psi_n$.
 
 \begin{proof}
 By induction on $n$. For $n=1$ this is \cref{derivatives:lem:zero-integral}.
+
+\emph{Step 1: integrating out $x_1$.}
 Let $n\ge2$, write $x=(x_1,x')$ with $x'\in Q'=I_2\times\dots\times I_n$,
 and let $\varphi$ vanish outside $[c_1,d_1]\times L'$, with $L'\cc Q'$.
 Put $\varphi_1(x')=\int_{I_1}\varphi(t,x')\dd t$; by
 \cref{integration:cor:smooth} it is $C^\infty$ on $Q'$, it vanishes outside
-$L'$, and $\int_{Q'}\varphi_1=\int_Q\varphi=0$ (Fubini). Let $a_1=\min(c_1,\inf\supp\theta_1)$ and
+$L'$, and $\int_{Q'}\varphi_1=\int_Q\varphi=0$ (Fubini).
+
+\emph{Step 2: a primitive in $x_1$.}
+Let $a_1=\min(c_1,\inf\supp\theta_1)$ and
 $b_1=\max(d_1,\sup\supp\theta_1)$, so that $[a_1,b_1]\subset I_1$ and, for
 every $x'$, the function $t\mapsto\varphi(t,x')-\theta_1(t)\varphi_1(x')$
 vanishes outside $[a_1,b_1]$. Define
@@ -577,12 +588,16 @@ vanishes outside $[a_1,b_1]$. Define
 \]
 It is $C^\infty$ (differentiation under the integral sign in $x'$, and the
 fundamental theorem of calculus in $x_1$), with
-$\partial_1\psi_1=\varphi-\theta_1\varphi_1$. It vanishes if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
+$\partial_1\psi_1=\varphi-\theta_1\varphi_1$. It vanishes
+if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
 $\varphi_1(x')=0$), if $x_1\le a_1$ (the integrand vanishes between $x_1$
 and $a_1$), and if $x_1\ge b_1$ (then the integral covers all of
 $[a_1,b_1]$, and equals $\varphi_1(x')-\varphi_1(x')\int\theta_1=0$); so
 $\psi_1$ vanishes outside $[a_1,b_1]\times L'$ and $\psi_1\in
-\Cc^\infty(Q)$. By the induction hypothesis in $Q'$,
+\Cc^\infty(Q)$.
+
+\emph{Step 3: the induction hypothesis.}
+By the induction hypothesis in $Q'$,
 $\varphi_1=\sum_{j\ge2}\partial_j\psi_j'$ with $\psi_j'\in\Cc^\infty(Q')$.
 Put $\psi_j(x)=\theta_1(x_1)\psi_j'(x')$ for $j\ge2$; these are in
 $\Cc^\infty(Q)$, and $\sum_{j\ge2}\partial_j\psi_j=\theta_1\varphi_1$. So
@@ -686,7 +701,8 @@ Show that for every test function $\varphi$ on $\R$,
 Show that $u(x)=\Heav(x)\sin x$ satisfies $u''+u=\delta$ in $\Dpr(\R)$.
 Find all distributions $v$ on $\R$ with $v''+v=\delta$ that vanish on
 $(-\infty,0)$, that is, with $\pair v\varphi=0$ for every test function
-supported in $(-\infty,0)$. (You may use that the solutions of $w''+w=0$ in $\Dpr(\R)$
+supported in $(-\infty,0)$. (You may use that
+the solutions of $w''+w=0$ in $\Dpr(\R)$
 are $a\cos x+b\sin x$; this is proved in \cref{ch:operations}.)
 \end{exercise}
 

@@ -123,7 +123,8 @@ q_{N+n+1}(\varphi)$, and $(1+\abs x)^{-n-1}$ is integrable
 (\cref{integration:cor:powers}).
 
 2. With $q$ the conjugate exponent, $\abs{\int f\varphi}\le\norm f_p\norm
-\varphi_q$, and $\norm\varphi_q\le\norm\varphi_1^{1/q}\norm\varphi_\infty^{1-1/q}
+\varphi_q$, and
+$\norm\varphi_q\le\norm\varphi_1^{1/q}\norm\varphi_\infty^{1-1/q}
 \le C\,q_{n+1}(\varphi)$ (for $q=\infty$ directly; part~2 of
 \cref{fourier-schwartz:prop:schwartz-operations} for $\norm\varphi_1$).
 
@@ -135,7 +136,8 @@ whose volume is at most $C_n(N+1)^{n-1}$: by
 \cref{integration:cor:powers} the ball of radius $r$ has volume
 $\omega_{n-1}r^n/n$, and $b^n-a^n\le n\,b^{n-1}(b-a)$ for $0\le a\le b$
 (mean value theorem), with $b=N+1+\sqrt n$, $a=\max(N-\sqrt n,0)$,
-$b-a\le1+2\sqrt n$ and $b\le(1+\sqrt n)(N+1)$. So there are at most $C_n(N+1)^{n-1}$ such $k$,
+$b-a\le1+2\sqrt n$ and $b\le(1+\sqrt n)(N+1)$.
+So there are at most $C_n(N+1)^{n-1}$ such $k$,
 and the sum is at most $\sum_{N\ge0}C_n(N+1)^{n-1}(1+N)^{-n-1}=C_n
 \sum_N(N+1)^{-2}<\infty$.
 
@@ -412,10 +414,14 @@ In particular, in $\R^3$, $\Four\bigl(\frac1{\abs x}\bigr)=\frac{4\pi}
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: both functions are tempered.}
 Both $\abs x^\lambda$ and $\abs\xi^{-n-\lambda}$ are locally integrable (the
 exponents are $>-n$, \cref{integration:cor:powers}) and bounded outside the
 unit ball, so each is the sum of an $L^1$ function and a bounded one, hence
-tempered (\cref{tempered:prop:examples}, part~2). The Gamma function and
+tempered (\cref{tempered:prop:examples}, part~2).
+
+\emph{Step 2: $\abs x^\lambda$ as a superposition of Gaussians.}
+The Gamma function and
 $\Gamma(\frac12)=\sqrt\pi$ are recalled in \cref{integration:lem:gamma}. For
 $a>0$ and $r>0$, the substitution $u=tr$ in the definition of $\Gamma$
 gives $\int_0^\infty t^{a-1}\e^{-tr}\dd t=\Gamma(a)r^{-a}$. With
@@ -424,6 +430,8 @@ $a=-\lambda/2>0$ and $r=\abs x^2$:
   \abs x^\lambda=\frac1{\Gamma(-\lambda/2)}\int_0^\infty t^{-\lambda/2-1}
   \e^{-t\abs x^2}\dd t\qquad(x\ne0).
 \]
+
+\emph{Step 3: transforming each Gaussian.}
 Let $\varphi\in\Ssp$. The function $(t,x)\mapsto t^{-\lambda/2-1}
 \e^{-t\abs x^2}\abs{\hat\varphi(x)}$ is integrable on $(0,\infty)\times\R^n$
 (by Tonelli its integral is $\Gamma(-\lambda/2)\int\abs x^\lambda\abs{\hat
@@ -434,6 +442,8 @@ Let $\varphi\in\Ssp$. The function $(t,x)\mapsto t^{-\lambda/2-1}
   =\frac1{\Gamma(-\lambda/2)}\int_0^\infty t^{-\lambda/2-1}\Bigl(\int\Bigl(
   \frac\pi t\Bigr)^{n/2}\e^{-\abs\xi^2/(4t)}\varphi(\xi)\dd\xi\Bigr)\dd t .
 \]
+
+\emph{Step 4: the integral in $t$.}
 The integrand is again absolutely integrable in $(t,\xi)$ (see the
 computation below with $\abs\varphi$), so we may integrate in $t$ first.
 With $s=\abs\xi^2/(4t)$, $t=\abs\xi^2/(4s)$, $\dd t=\abs\xi^2/(4s^2)\dd s$,
@@ -465,7 +475,8 @@ $\abs\xi^2\cdot\frac1{\abs\xi^2}=1=\hat\delta$.
 \begin{proposition}[Transform of a compactly supported distribution]
 \label{tempered:prop:compact}
 Let $T\in\Epr(\R^n)$ satisfy \eqref{support:eq:compact-estimate} with
-constants $C,m$ on a compact $L$ (\cref{support:thm:compact}). Then $\hat T$ is the
+constants $C,m$ on a compact $L$
+(\cref{support:thm:compact}). Then $\hat T$ is the
 function
 \[
   \hat T(\xi)=\pair{T_x}{\e^{-\iu x\cdot\xi}},

@@ -73,7 +73,10 @@ is in $C^\infty(U)$, and $\partial^\beta F(y)=\pair S{\partial_y^\beta
 
 \begin{proof}
 The proof of \cref{convolution:thm:diff-bracket} applies with the seminorms
-$q_k$ in place of $p_k$ and with no support condition. Fix $y_0\in U$ and
+$q_k$ in place of $p_k$ and with no support condition.
+
+\emph{Step 1: continuity.}
+Fix $y_0\in U$ and
 $r>0$ with $M=\cl{B(y_0,2r)}\subset U$. By hypothesis, each $\Psi(y,\cdot)$
 is a Schwartz function. If $y_j\to y_0$ (with $y_j\in M$), the mean value
 inequality in $y$ (integrate the derivative along the segment from $y_0$ to
@@ -81,7 +84,10 @@ $y_j$, which lies in $M$; this works for complex-valued functions) gives
 $(1+\abs\xi)^k\abs{\partial_\xi^\gamma(\Psi(y_j,\xi)-\Psi(y_0,\xi))}\le
 \abs{y_j-y_0}\sup_{M\times\R^n}(1+\abs\xi)^k\abs{\nabla_y\partial_\xi^\gamma
 \Psi}$, so $\Psi(y_j,\cdot)\to\Psi(y_0,\cdot)$ in $\Ssp$ and $F$ is
-continuous. For a basis vector $e_l$ of $\R^p$ and $0<\abs h<r$, Taylor's
+continuous.
+
+\emph{Step 2: the first derivatives.}
+For a basis vector $e_l$ of $\R^p$ and $0<\abs h<r$, Taylor's
 formula with integral remainder in $y_l$ gives
 \[
   (1+\abs\xi)^k\Bigl|\partial_\xi^\gamma\Bigl(\frac{\Psi(y_0+he_l,\xi)-
@@ -90,7 +96,10 @@ formula with integral remainder in $y_l$ gives
   \Psi},
 \]
 so the difference quotients converge in $\Ssp$ and $\partial_{y_l}F(y_0)=
-\pair S{\partial_{y_l}\Psi(y_0,\cdot)}$. The function $\partial_{y_l}\Psi$
+\pair S{\partial_{y_l}\Psi(y_0,\cdot)}$.
+
+\emph{Step 3: higher derivatives.}
+The function $\partial_{y_l}\Psi$
 satisfies the same hypothesis, and induction on $\abs\beta$ finishes the
 proof.
 \end{proof}
@@ -210,7 +219,8 @@ Let $f(x)=h(x_3/\abs x)\e^{-\abs x^2}$ ($x\ne0$), bounded and integrable on
 $\R^3$. By \cref{integration:thm:polar}, $\int f=c\int_{S^2}h(\omega_3)\dd
 \sigma$ with $c=\int_0^\infty\e^{-r^2}r^2\dd r>0$. Now compute $\int f$ with
 Fubini, writing $x=(y,x_3)$, $y\in\R^2$. For fixed $x_3\ne0$, polar
-coordinates in $\R^2$ (with $\omega_1=2\pi$, \cref{integration:prop:sphere}) give
+coordinates in $\R^2$ (with $\omega_1=2\pi$,
+\cref{integration:prop:sphere}) give
 \[
   \int_{\R^2}f(y,x_3)\dd y=2\pi\int_0^\infty h\Bigl(\frac{x_3}{\sqrt{s^2+
   x_3^2}}\Bigr)\e^{-s^2-x_3^2}s\dd s
@@ -369,7 +379,8 @@ $\frac1{4\pi\abs x}$ is the fundamental solution $-E_3$ of $-\Delta$ found in
 \label{pde-fourier:thm:elliptic-regularity}
 Let $P(\partial)$ be elliptic of order $m$.
 \begin{enumerate}
-  \item (Parametrix) There is $\widetilde E\in\Spr(\R^n)$, smooth on $\R^n\setminus
+  \item (Parametrix) There is
+  $\widetilde E\in\Spr(\R^n)$, smooth on $\R^n\setminus
         \{0\}$, with $P(\partial)\widetilde E=\delta-\kappa$ for some $\kappa\in
         \Ssp(\R^n)$.
   \item $P(\partial)$ is hypoelliptic: if $u\in\Dpr(\Omega)$ and
@@ -391,23 +402,29 @@ Let $P(\partial)$ be elliptic of order $m$.
 \end{equation}
 (the derivatives of $1-\chi$ vanish outside a compact set, and on that set
 all terms are bounded). So $a$ is slowly increasing and bounded; put
-$\widetilde E=\Four^{-1}a\in\Spr$. Then $\widehat{P(\partial)\widetilde E}=pa=1-\chi$, so
+$\widetilde E=\Four^{-1}a\in\Spr$. Then
+$\widehat{P(\partial)\widetilde E}=pa=1-\chi$, so
 $P(\partial)\widetilde E=\delta-\kappa$ with $\kappa=\Four^{-1}\chi\in\Ssp$.
 
 \emph{Smoothness away from $0$.} Fix $k\ge0$ and an integer $N$ with
 $2N>k+n-m$. For a multi-index $\gamma$ with $\abs\gamma=2N$, part~3 of
-\cref{tempered:thm:rules} gives $\Four(x^\gamma \widetilde E)=(\iu\partial)^\gamma a$,
-so $x^\gamma \widetilde E=\Four^{-1}b_\gamma$ with $b_\gamma=(\iu\partial)^\gamma a$. By
+\cref{tempered:thm:rules} gives $\Four(x^\gamma \widetilde
+E)=(\iu\partial)^\gamma a$,
+so $x^\gamma \widetilde E=\Four^{-1}b_\gamma$ with
+$b_\gamma=(\iu\partial)^\gamma a$. By
 \eqref{pde-fourier:eq:parametrix-symbol}, $\abs{\xi^\beta b_\gamma(\xi)}\le
 C(1+\abs\xi)^{\abs\beta-m-2N}$, integrable for $\abs\beta\le k$
 (\cref{integration:cor:powers}). Hence the function $(2\pi)^{-n}\int b_\gamma
 (\xi)\e^{\iu x\cdot\xi}\dd\xi$ is $C^k$ (\cref{integration:cor:smooth}), and
 it is $x^\gamma \widetilde E$ by \cref{tempered:lem:inverse-l1}. Summing,
-$\abs x^{2N}\widetilde E=\sum_{\abs\gamma=N}\frac{N!}{\gamma!}x^{2\gamma}\widetilde E$ is a $C^k$
+$\abs x^{2N}\widetilde
+E=\sum_{\abs\gamma=N}\frac{N!}{\gamma!}x^{2\gamma}\widetilde E$ is a $C^k$
 function $G_k$. On the open set $\R^n\setminus\{0\}$, $\abs x^{-2N}$ is
-smooth, so $\widetilde E=\abs x^{-2N}G_k$ there: $\widetilde E$ is a $C^k$ function on
+smooth, so $\widetilde E=\abs x^{-2N}G_k$
+there: $\widetilde E$ is a $C^k$ function on
 $\R^n\setminus\{0\}$. Since $k$ is arbitrary (and two continuous functions
-equal as distributions are equal), $\widetilde E$ is smooth on $\R^n\setminus\{0\}$.
+equal as distributions are equal), $\widetilde E$
+is smooth on $\R^n\setminus\{0\}$.
 
 2. Let $x_0\in V$, $B(x_0,2r)\subset V$, $\chi_0\in\Cc^\infty(B(x_0,2r))$
 equal to $1$ on $B(x_0,r)$, and $g=P(\partial)(\chi_0u)\in\Epr(\R^n)$. As in
@@ -418,7 +435,8 @@ $B(x_0,r)$. By \cref{convolution:thm:rules} (parts~3 and~4),
 \]
 The last term is smooth (the second term in the proof of
 \cref{fundamental-solutions:thm:singsupp}, with $h=\kappa$). By
-\cref{fundamental-solutions:thm:singsupp}, $\singsupp(\widetilde E*g)\subset\{0\}+
+\cref{fundamental-solutions:thm:singsupp},
+$\singsupp(\widetilde E*g)\subset\{0\}+
 \singsupp g$, which does not meet $B(x_0,r)$. So $\chi_0u=\widetilde E*g+\kappa*
 (\chi_0u)$ is smooth on $B(x_0,r)$, and so is $u$.
 \end{proof}
@@ -589,26 +607,37 @@ solution of \cref{pde-fourier:thm:wave} is $u(t,\cdot)=E_t*g$, and
 \end{theorem}
 
 \begin{proof}
-For $t=0$, $m_0=0$ and $E_0=0$. Let $t\ne0$. The series
+For $t=0$, $m_0=0$ and $E_0=0$.
+
+\emph{Step 1: an entire extension of $m_t$.}
+Let $t\ne0$. The series
 $M_t(\zeta)=\sum_k(-1)^kt^{2k+1}(\zeta\cdot\zeta)^k/(2k+1)!$ converges for all
 $\zeta\in\C^n$; it is an entire function of one variable evaluated at the
 polynomial $\zeta\cdot\zeta$, so it is entire on $\C^n$, and $M_t=m_t$ on
-$\R^n$. Let $C(z)=\sum_k(-1)^kz^k/(2k)!$, so that $C(w^2)=\cos w$ for every
+$\R^n$.
+
+\emph{Step 2: the growth of $M_t$.}
+Let $C(z)=\sum_k(-1)^kz^k/(2k)!$, so that $C(w^2)=\cos w$ for every
 $w\in\C$. Integrating the power series term by term,
 $M_t(\zeta)=\int_0^tC(s^2\,\zeta\cdot\zeta)\dd s$. Choosing $w$ with
 $w^2=\zeta\cdot\zeta$, $C(s^2\zeta\cdot\zeta)=\cos(sw)$, and
 $\abs{\cos(sw)}=\frac12\abs{\e^{\iu sw}+\e^{-\iu sw}}\le\e^{\abs s\abs{
 \operatorname{Im}w}}\le\e^{\abs t\abs{\operatorname{Im}\zeta}}$ for $\abs s
 \le\abs t$, by \cref{pde-fourier:lem:sqrt}. So $\abs{M_t(\zeta)}\le\abs t
-\e^{\abs t\abs{\operatorname{Im}\zeta}}$. By \cref{paley-wiener:thm:pws} (with
+\e^{\abs t\abs{\operatorname{Im}\zeta}}$.
+
+\emph{Step 3: Paley--Wiener--Schwartz.}
+By \cref{paley-wiener:thm:pws} (with
 $N=0$, $R=\abs t$), $M_t=\hat E_t$ for some $E_t\in\Epr$ with $\supp E_t
 \subset\cl{B(0,\abs t)}$.
 
+
+\emph{Step 4: the solution as a convolution.}
 By \cref{tempered:thm:convolution}, $\widehat{E_t*g}=m_t\hat g$. The function
 $u(t,\cdot)$ is the inverse transform of the integrable function $m_t\hat g$
 (\cref{tempered:lem:inverse-l1}), so $u(t,\cdot)=E_t*g$ as tempered
-distributions. Both are continuous
-functions ($E_t*g$ is the smooth function $x\mapsto\pair{E_t}{g(x-\cdot)}$, as
+distributions. Both are continuous functions ($E_t*g$ is the smooth function
+$x\mapsto\pair{E_t}{g(x-\cdot)}$, as
 in the second term of the proof of \cref{fundamental-solutions:thm:singsupp}),
 so they are equal. The support
 statement is part~5 of \cref{convolution:thm:rules}.

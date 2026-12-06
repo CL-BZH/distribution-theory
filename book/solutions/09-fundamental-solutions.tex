@@ -5,7 +5,8 @@ Results quoted by number are those of the book.
 
 % ---------------------------------------------------------------------
 \solution{fundamental-solutions:exr:double-root}
-Here $\lambda_1=\lambda_2=1$. By Theorem~\ref*{book-fundamental-solutions:thm:ode},
+Here $\lambda_1=\lambda_2=1$. By
+Theorem~\ref*{book-fundamental-solutions:thm:ode},
 $E=\Heav\e^x*\Heav\e^x$, and for $x\ge0$
 \[
   E(x)=\int_0^x\e^{s}\e^{x-s}\dd s=x\,\e^x ,
@@ -41,7 +42,8 @@ Corollary~\ref*{book-derivatives:cor:jump-second},
 $E''=\frac12\e^{-\abs x}-\delta$, so $-E''+E=\delta$.
 
 \emph{Uniqueness among bounded functions.} Another fundamental solution is
-$E+h$ with $-h''+h=0$; by Theorem~\ref*{book-operations:thm:constant-coefficients}
+$E+h$ with $-h''+h=0$; by
+Theorem~\ref*{book-operations:thm:constant-coefficients}
 (with $P(D)=D^2-1=(D-1)(D+1)$, whose classical solutions are $a\e^x+b\e^{-x}$),
 $h=a\e^x+b\e^{-x}$. If $E+h$ is bounded, so is $h=(E+h)-E$; letting
 $x\to+\infty$ forces $a=0$ and $x\to-\infty$ forces $b=0$. So $E$ is the
@@ -83,7 +85,8 @@ holomorphic function $f$; then $T_u=T_f$, so $u=f$ almost everywhere
 % ---------------------------------------------------------------------
 \solution{fundamental-solutions:exr:wave-solution}
 $f$ is continuous with compact support, so $T_f\in\Epr(\R^2)$ and
-$u=E*f$ solves the equation (Proposition~\ref*{book-fundamental-solutions:prop:solve}).
+$u=E*f$ solves the equation
+(Proposition~\ref*{book-fundamental-solutions:prop:solve}).
 By Proposition~\ref*{book-convolution:prop:functions}, $u$ is the function
 \begin{align*}
   u(t,x)&=\iint E(t-s,x-y)f(s,y)\dd s\dd y

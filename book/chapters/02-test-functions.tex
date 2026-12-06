@@ -483,18 +483,24 @@ $f*\varphi\in\Cc^k(\R^n)$.
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: localisation near $x_0$.}
 By \eqref{test-functions:eq:commutative}, $(f*\varphi)(x)=\int F(x,y)\dd y$
 with $F(x,y)=f(y)\varphi(x-y)$. Let $L=\supp\varphi$, compact, and
 $M_\alpha=\sup\abs{\partial^\alpha\varphi}$, finite for $\abs\alpha\le k$
 (a continuous function with compact support is bounded). Fix $x_0$ and
 consider $x$ in the open ball $U=B(x_0,1)$. If $\partial^\alpha\varphi
 (x-y)\neq0$ then $x-y\in L$, so $y\in x-L\subset L'=\{z:\operatorname{dist}
-(z,x_0-L)\le1\}$, a compact set. Fix a finite $m\le k$ and put $M=\max_{\abs\beta\le m}M_\beta$. For
+(z,x_0-L)\le1\}$, a compact set.
+
+\emph{Step 2: a dominating function.}
+Fix a finite $m\le k$ and put $M=\max_{\abs\beta\le m}M_\beta$. For
 $x\in U$, $\abs\alpha\le m$ and every $y$,
 \[
   \abs{\partial_x^\alpha F(x,y)}=\abs{f(y)}\,\abs{\partial^\alpha
   \varphi(x-y)}\le g(y)=M\,\abs{f(y)}\,\ind_{L'}(y).
 \]
+
+\emph{Step 3: differentiation under the integral.}
 The function $g$ is integrable since $f$ is locally integrable
 and $L'$ is compact. For each $y$, $x\mapsto F(x,y)$ is $C^k$ with
 $\partial_x^\alpha F(x,y)=f(y)\,\partial^\alpha\varphi(x-y)$ (chain rule),
@@ -506,6 +512,8 @@ $\partial^\alpha(f*\varphi)(x)=\int f(y)\partial^\alpha\varphi(x-y)\dd y
 arbitrary, this holds on $\R^n$; and since $m\le k$ is any finite
 order ($m=k$ if $k$ is finite), $f*\varphi\in C^k(\R^n)$.
 
+
+\emph{Step 4: the support.}
 For the support: if $x\notin A+L$, then for every $y$ either $y\notin A$
 or $x-y\notin L$ (otherwise $x=y+(x-y)\in A+L$). So $f(y)\varphi(x-y)=0$
 for almost every $y$ ($f(y)=0$ for a.e.\ $y\notin A$, and $\varphi(x-y)=0$
@@ -578,7 +586,8 @@ combination of four non-negative measurable functions of $(x,y)$ (positive
 and negative parts of its real and imaginary parts), each bounded by
 $\abs{f(x-y)}\abs{g(y)}$; by Tonelli each has an integral in $y$ that is a
 measurable function of $x$, finite for a.e.\ $x$, and $f*g$ is the same
-combination of these four functions. Since $\abs{(f*g)(x)}\le\int\abs{f(x-y)}\abs{g(y)}\dd y$,
+combination of these four functions. Since
+$\abs{(f*g)(x)}\le\int\abs{f(x-y)}\abs{g(y)}\dd y$,
 we get $\norm{f*g}_p^p\le\norm g_1^{p/q+1}\norm f_p^p$. As
 $p/q+1=p(1/q+1/p)=p$, this is $\norm{f*g}_p\le\norm g_1\norm f_p$.
 \end{proof}
@@ -811,6 +820,7 @@ supports in one compact subset of $\Omega$ and $\sup\abs{g_k-g}\to0$.
 \end{corollary}
 
 \begin{proof}
+\emph{Step 1: uniform approximation of a continuous $g$.}
 Let $g\in\Cc(\Omega)$ and $L=\supp g$; extend $g$ by $0$ to $\R^n$, which
 gives a continuous function on $\R^n$ (it vanishes on the open set
 $\R^n\setminus L$ and agrees with $g$ on the open set $\Omega$, and these
@@ -821,8 +831,10 @@ $r=\min(d/2,1)$, and $0<\eps<r$. By
 \Cc^\infty(\R^n)$ is supported in $L_\eps\subset L_r$, a compact
 subset of $\Omega$ (closed, bounded since $r\le1$, and contained in $\Omega$
 since $r<d$), and $\sup\abs{g*\rho_\eps-g}\to0$. This proves the
-second statement, with $g_k=g*\rho_{\eps_k}$ for any $\eps_k\to0$. For the
-first, let $f\in L^p(\Omega)$ and $\eta>0$; by
+second statement, with $g_k=g*\rho_{\eps_k}$ for any $\eps_k\to0$.
+
+\emph{Step 2: approximation in $L^p$.}
+For the first, let $f\in L^p(\Omega)$ and $\eta>0$; by
 \cref{integration:thm:density} there is $g\in\Cc(\Omega)$ with
 $\norm{f-g}_p<\eta$, and then
 $\norm{g*\rho_\eps-g}_p\le\sup\abs{g*\rho_\eps-g}\,\abs{L_r}^{1/p}<\eta$
@@ -921,6 +933,7 @@ $\varphi\in\Cc^\infty(\Omega)$. Then $f=0$ almost everywhere in $\Omega$.
 \end{lemma}
 
 \begin{proof}
+\emph{Step 1: the mollified function vanishes on $K$.}
 Let $K\cc\Omega$, let $d$ be as in \cref{test-functions:lem:distance}, and
 put $U=\{x:\operatorname{dist}(x,K)<d/2\}$ (with $d/2$ replaced by $1$ if
 $d=\infty$). Then $\cl U\subset K_{d/2}$ is a compact subset of $\Omega$,
@@ -933,13 +946,18 @@ hypothesis
   (g*\rho_\eps)(x)=\int_Uf(y)\rho_\eps(x-y)\dd y
   =\int_\Omega f(y)\rho_\eps(x-y)\dd y=0 \qquad(x\in K).
 \]
+
+\emph{Step 2: $f=0$ almost everywhere on $K$.}
 By \cref{test-functions:thm:mollify} (part~2 with $p=1$),
 $\norm{g*\rho_\eps-g}_1\to0$. Hence
 \[
   \int_K\abs f\dd x=\int_K\abs g\dd x=\int_K\abs{g*\rho_\eps-g}\dd x
   \le\norm{g*\rho_\eps-g}_1\longrightarrow0,
 \]
-so $\int_K\abs f=0$ and $f=0$ a.e.\ on $K$. Apply this to the compact sets
+so $\int_K\abs f=0$ and $f=0$ a.e.\ on $K$.
+
+\emph{Step 3: $f=0$ almost everywhere on $\Omega$.}
+Apply this to the compact sets
 $K_j$ of \cref{test-functions:lem:exhaustion}, whose union is $\Omega$: $f$
 vanishes outside a countable union of sets of measure zero, which has
 measure zero.

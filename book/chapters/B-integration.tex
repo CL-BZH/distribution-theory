@@ -138,6 +138,7 @@ $y$, then $\partial_j\Phi$ is continuous on $U$.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: difference quotients.}
 Let $N$ be a set of measure zero outside which hypotheses~2 and~3 hold for
 every $x$. Let $e_j$ be the $j$-th standard basis vector. Fix $x\in U$ and
 $r>0$ with $B(x,r)\subset U$. For real $h$ with $0<\abs h<r$, the segment
@@ -147,12 +148,17 @@ from $x$ to $x+he_j$ lies in $U$, and
   =\int_Yq_h(y)\dd\mu(y),\qquad
   q_h(y)=\frac{F(x+he_j,y)-F(x,y)}{h}.
 \]
+
+\emph{Step 2: pointwise limit.}
 Each $q_h$ is integrable, as a combination of two integrable functions.
 For $y\notin N$, $q_h(y)\to\partial_{x_j}F(x,y)$ as $h\to0$, by the
 definition of the partial derivative; this also shows that
 $y\mapsto\partial_{x_j}F(x,y)$ is measurable, as the limit of the
-measurable functions $q_{1/k}$ outside $N$ (on $N$ we set it to $0$). To dominate $q_h$, apply the mean value
-theorem to the real and imaginary parts of $s\mapsto F(x+se_j,y)$, which
+measurable functions $q_{1/k}$ outside $N$ (on $N$ we set it to $0$).
+
+\emph{Step 3: domination.}
+To dominate $q_h$, apply the mean value theorem to the real and imaginary parts
+of $s\mapsto F(x+se_j,y)$, which
 are differentiable on $(-r,r)$ for $y\notin N$: there are $s_1,s_2$
 between $0$ and $h$ with
 \[
@@ -161,7 +167,10 @@ between $0$ and $h$ with
   \operatorname{Im}q_h(y)=\operatorname{Im}\partial_{x_j}F(x+s_2e_j,y),
 \]
 so $\abs{q_h(y)}\le\abs{\operatorname{Re}q_h(y)}+\abs{\operatorname{Im}
-q_h(y)}\le2g(y)$. By \cref{integration:cor:dct-continuous} (with
+q_h(y)}\le2g(y)$.
+
+\emph{Step 4: the limit.}
+By \cref{integration:cor:dct-continuous} (with
 parameter $h\to0$ and dominating function $2g$),
 $\int q_h\dd\mu\to\int\partial_{x_j}F(x,y)\dd\mu(y)$, which is the
 formula. The last statement follows from
@@ -461,7 +470,8 @@ Let $1\le p\le\infty$ with conjugate exponent $q$.
 \end{theorem}
 
 These are proved in [MT], Chapter~12 (Theorems \emph{Hölder's
-inequality}, \emph{Minkowski's inequality}, \emph{Riesz--Fischer}) for real functions. For complex functions, Hölder's and Minkowski's
+inequality}, \emph{Minkowski's inequality}, \emph{Riesz--Fischer})
+for real functions. For complex functions, Hölder's and Minkowski's
 inequalities follow from the real ones applied to $\abs f$ and $\abs g$
 (using $\abs{f+g}\le\abs f+\abs g$), and a sequence is Cauchy, or convergent,
 in complex $L^p$ if and only if its real and imaginary parts are, in real
@@ -487,8 +497,12 @@ $\norm{f(\cdot-h)-f}_p\to0$ as $h\to0$ in $\R^n$.
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: a continuous approximation.}
 Let $\eps>0$. By \cref{integration:thm:density} there is a continuous $g$
-vanishing outside a compact set $K$ with $\norm{f-g}_p<\eps$. Let $K'$ be
+vanishing outside a compact set $K$ with $\norm{f-g}_p<\eps$.
+
+\emph{Step 2: translates of $g$.}
+Let $K'$ be
 the set of points at distance at most $1$ from $K$; it is closed and
 bounded, hence compact, and for $\abs h\le1$ both $g$ and $g(\cdot-h)$
 vanish outside $K'$. Let $K''$ be the set of points at distance at most
@@ -500,9 +514,11 @@ difference vanishes. For $\abs h\le1$,
   \norm{g(\cdot-h)-g}_p=\Bigl(\int_{K'}\abs{g(x-h)-g(x)}^p\dd x\Bigr)^{1/p}
   \le\delta_h\,\abs{K'}^{1/p}\longrightarrow0 .
 \]
-By the translation invariance of the integral
-(\cref{integration:thm:change}), $\norm{f(\cdot-h)-g(\cdot-h)}_p
-=\norm{f-g}_p<\eps$. By Minkowski's inequality,
+
+\emph{Step 3: the estimate for $f$.}
+The integral is invariant under translation (\cref{integration:thm:change}),
+so $\norm{f(\cdot-h)-g(\cdot-h)}_p=\norm{f-g}_p<\eps$. By Minkowski's
+inequality,
 \[
   \norm{f(\cdot-h)-f}_p\le\norm{f(\cdot-h)-g(\cdot-h)}_p
   +\norm{g(\cdot-h)-g}_p+\norm{g-f}_p

@@ -87,8 +87,9 @@ $\int f(x)\e^{-\iu x\cdot(\xi-\eta)}\dd x$.
 \cdot\xi=y\cdot(A^{-\top}\xi)$, we get
 \[
   \int f(Ax)\e^{-\iu x\cdot\xi}\dd x=\abs{\det A}^{-1}\hat f(A^{-\top}\xi).
-\] For $A=\lambda I$, $A^{-\top}=
-\lambda^{-1}I$; for $A=-I$, $\abs{\det A}=1$ and $A^{-\top}\xi=-\xi$.
+\]
+For $A=\lambda I$, $A^{-\top}=\lambda^{-1}I$; for $A=-I$, $\abs{\det A}=1$ and
+$A^{-\top}\xi=-\xi$.
 
 4. $\int\bar f\e^{-\iu x\cdot\xi}=\overline{\int f\e^{\iu x\cdot\xi}}=
 \overline{\hat f(-\xi)}$.
@@ -101,6 +102,7 @@ $z=x-y$,
   \widehat{f*g}(\xi)=\int g(y)\Bigl(\int f(x-y)\e^{-\iu x\cdot\xi}\dd x\Bigr)
   \dd y=\int g(y)\e^{-\iu y\cdot\xi}\hat f(\xi)\dd y=\hat f(\xi)\hat g(\xi).
 \]
+
 6. $(x,\xi)\mapsto f(x)g(\xi)\e^{-\iu x\cdot\xi}$ is integrable on
 $\R^{2n}$ (its absolute value is $\abs{f(x)}\abs{g(\xi)}$), and Fubini in the
 two orders gives $\int\hat f(\xi)g(\xi)\dd\xi=\int f(x)\hat g(x)\dd x$.
@@ -362,6 +364,7 @@ The Schwartz space, where both hold to every order, is mapped onto itself.
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: a regularised inversion formula.}
 Fix $x$ and $\eps>0$, and put $g(\xi)=\e^{\iu x\cdot\xi}\e^{-\eps^2
 \abs\xi^2/2}$. By \cref{fourier-schwartz:prop:gaussian} and part~2 of
 \cref{fourier-schwartz:prop:l1} (modulation by $\eta=x$),
@@ -379,9 +382,15 @@ integral). The multiplication formula (part~6 of
   (2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\e^{-\eps^2\abs\xi^2/2}\dd\xi
   =\int f(y)\gamma_\eps(y-x)\dd y=(f*\gamma_\eps)(x),
 \end{equation}
-using that $\gamma_\eps$ is even. As $\eps\to0$ the left side tends to
+using that $\gamma_\eps$ is even.
+
+\emph{Step 2: the left side.}
+As $\eps\to0$ the left side tends to
 $(2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot\xi}\dd\xi$ by dominated convergence
-(domination by $\abs{\hat f}$, integrable). On the right (the integral exists for every $x$, by the left side),
+(domination by $\abs{\hat f}$, integrable).
+
+\emph{Step 3: the right side converges in $L^1$.}
+On the right (the integral exists for every $x$, by the left side),
 $f*\gamma_\eps\to f$ in $L^1$: since $\gamma_\eps\ge0$ has integral $1$,
 Minkowski's integral inequality (Tonelli applied to $\int\!\!\int\gamma_\eps(y)
 \abs{f(x-y)-f(x)}\dd y\dd x$) gives, for every $\eta>0$,
@@ -393,7 +402,10 @@ Minkowski's integral inequality (Tonelli applied to $\int\!\!\int\gamma_\eps(y)
 the first term is small for small $\eta$
 (\cref{integration:prop:translation}), and the second tends to $0$ as
 $\eps\to0$ because $\int_{\abs y>\eta}\gamma_\eps=\int_{\abs z>\eta/\eps}
-\gamma_1$. So a subsequence converges a.e.\ to $f$
+\gamma_1$.
+
+\emph{Step 4: almost everywhere and pointwise limits.}
+So a subsequence converges a.e.\ to $f$
 (\cref{integration:thm:lp}); this gives the formula a.e. At a point $x$
 where $f$ is continuous, $(f*\gamma_\eps)(x)\to f(x)$ by the argument of
 \cref{convergence:thm:approx-identity} (split the integral into
@@ -569,7 +581,8 @@ transform by $\e^{-\eps^2\abs\xi^2/2}$, damping high frequencies. Adding
 independent Gaussian noise of variance $\eps^2$ to a random vector with
 density $p$ gives a random vector with density $p*\gamma_\eps$, so the
 forward (noising) process of a diffusion model performs this smoothing on
-the density of the data (up to a rescaling of the data, in most variants). The uncertainty principle is the
+the density of the data (up to a rescaling of the data,
+in most variants). The uncertainty principle is the
 reason a filter cannot be sharp both in time and in frequency.
 \end{mlthread}
 

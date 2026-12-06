@@ -115,6 +115,7 @@ $y\mapsto\pair T{\varphi(\cdot,y)}$ is a test function on $V$, and
 \end{theorem}
 
 \begin{proof}
+\emph{Step 1: $\psi$ and $F$ are test functions.}
 Let $\supp\varphi\subset K\times M$ with $K\cc\Omega$, $M\cc V$ compact (the
 projections of the support). By \cref{integration:cor:smooth}, $\psi\in
 C^\infty$ with $\partial^\alpha\psi(x)=\int\partial_x^\alpha\varphi(x,y)
@@ -123,6 +124,8 @@ C^\infty$ with $\partial^\alpha\psi(x)=\int\partial_x^\alpha\varphi(x,y)
 $F(y)=\pair T{\varphi(\cdot,y)}$ is smooth, and it vanishes for
 $y\notin M$; so $F\in\Cc^\infty(V)$.
 
+
+\emph{Step 2: Riemann sums.}
 Extend $\varphi$ by $0$ to $\R^n\times\R^p$ (a smooth function with compact
 support) and $F$ by $0$ to $\R^p$; this is consistent, since
 $\varphi(\cdot,y)=0$ for $y\notin M$, and the extended $F$ is still
@@ -135,6 +138,8 @@ meet $M$ (finitely many), with lower corners $y_c$, and put
 \]
 These are Riemann sums: for each $x$, $R_N(x)$ is the integral of the step
 function equal to $\varphi(x,y_c)$ on the cube $c$, and similarly for $S_N$.
+
+\emph{Step 3: passage to the limit.}
 Every $\partial_x^\alpha\varphi$ is uniformly continuous on
 $\R^n\times\R^p$ (continuous with compact support), with modulus of
 continuity $\omega_\alpha$; for $y$ in a cube $c$,
@@ -169,14 +174,18 @@ $\sum_k\varphi_{1,k}\otimes\varphi_{2,k}$ with $\varphi_{i,k}\in
 \end{lemma}
 
 \begin{proof}
+\emph{Step 1: a mollifier on the product.}
 Let $L=\supp\varphi$, let $d_0>0$ be its distance to the complement of
 $\Omega_1\times\Omega_2$ (\cref{test-functions:lem:distance}; $d_0=+\infty$
 when $\Omega_1\times\Omega_2=\R^{n_1+n_2}$), and $d=\min(d_0,1)$, so that the
 set $L_{d/2}$ of points within distance $d/2$ of $L$ is a compact subset of
-$\Omega_1\times\Omega_2$. Extend $\varphi$ by $0$. Let $\rho^{(1)}_\eps$, $\rho^{(2)}_\eps$ be the standard
-mollifiers of $\R^{n_1}$ and $\R^{n_2}$, and
+$\Omega_1\times\Omega_2$. Extend $\varphi$ by $0$. Let $\rho^{(1)}_\eps$,
+$\rho^{(2)}_\eps$ be the standard mollifiers of $\R^{n_1}$ and $\R^{n_2}$, and
 $\sigma_\eps=\rho^{(1)}_\eps\otimes\rho^{(2)}_\eps$. It is $\ge0$, has
 integral $1$ (Fubini) and vanishes outside the ball of radius $\eps\sqrt2$.
+
+\emph{Step 2: $\varphi*\sigma_\eps\to\varphi$ in
+$\Dsp(\Omega_1\times\Omega_2)$.}
 We check that $\varphi*\sigma_\eps\to\varphi$ in
 $\Dsp(\Omega_1\times\Omega_2)$ as $\eps\to0$. By
 \cref{test-functions:prop:conv-smooth} (with $f=\sigma_\eps$) and
@@ -196,6 +205,8 @@ modulus of uniform continuity of $\partial^\alpha\varphi$ (continuous with
 compact support). So all derivatives converge uniformly, with supports in
 the fixed compact $L_{d/2}$.
 
+
+\emph{Step 3: Riemann sums of tensor products.}
 Fix such an $\eps$. Then
 \[
   (\varphi*\sigma_\eps)(x,y)=\int\!\!\int\varphi(s,t)\,
@@ -412,7 +423,8 @@ then $\pair{u_j}\psi=\pair{T*\rho_{1/j}}{\chi_j\psi}=\pair{T*\rho_{1/j}}\psi
 For a compactly supported $T$, the reflected distribution $\check T$ has
 compact support too: $\supp\check T=-\supp T$, since $\pair{\check T}\varphi
 =\pair T{\check\varphi}$ and $\check\varphi$ is supported in an open set $U$
-exactly when $\varphi$ is supported in $-U$. Moreover $\check T*\varphi\in\Cc^\infty(\R^n)$ for every test
+exactly when $\varphi$ is supported in $-U$. Moreover
+$\check T*\varphi\in\Cc^\infty(\R^n)$ for every test
 function $\varphi$, with $(\check T*\varphi)(x)=\pair{T_y}{\varphi(x+y)}$.
 
 \begin{lemma}[Estimate for $\check T*\varphi$]
@@ -429,7 +441,8 @@ By the converse part of \cref{support:thm:compact}, $\supp T\subset L$.
 If $x\notin K-L$, that is $(x+L)\cap K=\emptyset$, then the test function
 $\varphi(x+\cdot)$ vanishes on the open set $\{y:x+y\notin K\}$, which
 contains $L\supset\supp T$, so $(\check T*\varphi)(x)=\pair{T_y}{\varphi(x+y)}
-=0$ (part~4 of \cref{support:prop:properties}). By part~1 of \cref{convolution:thm:test} (applied to $\check T$),
+=0$ (part~4 of \cref{support:prop:properties}). By part~1
+of \cref{convolution:thm:test} (applied to $\check T$),
 $\partial^\alpha(\check T*\varphi)(x)=\pair{T_y}{(\partial^\alpha\varphi)
 (x+y)}$, whose absolute value is at most $C\sum_{\abs\beta\le m}\sup
 \abs{\partial^{\alpha+\beta}\varphi}$. Summing over $\abs\alpha\le k$ gives

@@ -107,7 +107,8 @@ terms $\theta_\eps^{(i)}(x)(-(s-a))^{j-i}\e^{-(s-a)x}$, and
 $\abs{\e^{-(s-a)x}}=\e^{-\operatorname{Re}(s-a)x}$ decreases exponentially as
 $x\to\infty$; on $(-\infty,-\eps]$ they vanish. So the function is in
 $\Ssp$. Two values $\eps,\eps'$ give functions whose difference vanishes on
-$(-\frac12\min(\eps,\eps'),\infty)$, a neighbourhood of $\supp(\e^{-ax}T)\subset[0,\infty)$,
+$(-\frac12\min(\eps,\eps'),\infty)$, a neighbourhood
+of $\supp(\e^{-ax}T)\subset[0,\infty)$,
 so the pairings agree by \cref{laplace:lem:support}. If $a<a'<\operatorname
 {Re}s$ are admissible, then by \cref{laplace:lem:damping} (with $c=a'-a$),
 \[
@@ -136,7 +137,8 @@ $\Lap T(s)$.
 \begin{enumerate}
   \item If $f\in\Lloc(\R)$ vanishes on $(-\infty,0)$ and $\e^{-ax}f\in
         L^1(\R)$, then $T_f$ is Laplace-transformable, $a$ is admissible, and
-        $\Lap T_f(s)=\int_0^\infty f(x)\e^{-sx}\dd x$ for $\operatorname{Re}s>a$.
+        $\Lap T_f(s)=\int_0^\infty f(x)\e^{-sx}\dd x$
+        for $\operatorname{Re}s>a$.
   \item If $T\in\Epr(\R)$ and $\supp T\subset[0,\infty)$, then every
         $a\in\R$ is admissible, and $\Lap T(s)=\hat T(-\iu s)$, with the
         Fourier--Laplace transform of \cref{paley-wiener:prop:entire}.
@@ -152,7 +154,8 @@ $\Lap T_f(s)=\int\e^{-ax}f(x)\theta(x)\e^{-(s-a)x}\dd x=\int_0^\infty f
 2. $\e^{-ax}T$ has compact support, hence is tempered. Let $\chi$ be a
 cut-off equal to $1$ near $\supp T$. By \cref{laplace:lem:support}, the pairing
 of $\e^{-ax}T$ with a Schwartz function $\psi$ equals $\pair{\e^{-ax}T}{\chi
-\psi}$; so $\Lap T(s)=\pair{T}{\chi\theta\e^{-sx}}$, which is $\pair T{\e^{-sx}}$
+\psi}$; so $\Lap T(s)=\pair{T}{\chi\theta\e^{-sx}}$,
+which is $\pair T{\e^{-sx}}$
 in the sense of \cref{support:def:compact} ($\chi\theta$ is another cut-off
 equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\cdot(-\iu s)}$.
 \end{proof}
@@ -274,7 +277,8 @@ the classical \emph{Bromwich integral} $T(x)=\frac1{2\pi}\int_\R\Lap T(\sigma
 For a test function $\varphi$ on $\R$ and $k\ge0$ put
 \[
   N_k(\varphi)=\sum_{j\le k}\ \sup_{x\ge-1}\abs{\varphi^{(j)}(x)},\qquad
-  M_k(\varphi)=\sum_{j\le k}\ \sup_{x\in\R}\abs{\varphi^{(j)}(x)}\le q_k(\varphi).
+  M_k(\varphi)=\sum_{j\le
+  k}\ \sup_{x\in\R}\abs{\varphi^{(j)}(x)}\le q_k(\varphi).
 \]
 We also fix truncations $\chi_R(x)=\theta(x)\theta(R-x)$ for $R\ge1$: they are
 test functions, equal to $1$ on $[-\frac12,R+\frac12]$, vanishing outside
@@ -521,7 +525,9 @@ $P(D)(\Heav v)=\Heav\,P(D)v=0$ in $\Dpr_+$. Then $\Heav v=E*P(D)(\Heav v)=0$
 (\cref{convolution:prop:half-line}: $E*P(D)V=(P(D)E)*V=V$ for $V\in\Dpr_+$),
 so $v=0$ on $(0,\infty)$, and on $[0,\infty)$ by continuity.
 
-\emph{Transform.} $\Heav w=E*\Heav f$ (\cref{convolution:prop:half-line-functions}), so by \cref{laplace:prop:examples},
+\emph{Transform.} $\Heav w=E*\Heav f$
+(\cref{convolution:prop:half-line-functions}), so by
+\cref{laplace:prop:examples},
 \cref{laplace:prop:fundamental} and \cref{laplace:thm:convolution}, $\Heav w$
 is Laplace-transformable; so are the $\Heav z_j$ (\cref{laplace:ex:basic}
 and part~3 of \cref{laplace:cor:rules}, for the terms $x^r\e^{\lambda x}=

@@ -233,9 +233,10 @@ part~1, so are the partial sums and their limit.
   \item \emph{Linear}: $x\cdot y$ (feature map $\Phi(x)=x\in\R^n$).
   \item \emph{Polynomial}: $(1+x\cdot y)^d$, $d\ge1$: $1+x\cdot y$ is a sum of
         positive definite kernels, and products are positive definite.
-  \item \emph{Gaussian}: $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
-        \,\e^{x\cdot y/\sigma^2}\,\e^{-\abs y^2/(2\sigma^2)}$: positive definite by
-        parts~3 and~4 of \cref{positive-definite:prop:closure}.
+  \item \emph{Gaussian}:
+        $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
+        \,\e^{x\cdot y/\sigma^2}\,\e^{-\abs y^2/(2\sigma^2)}$: positive
+        definite by parts~3 and~4 of \cref{positive-definite:prop:closure}.
   \item \emph{Laplace}: $\e^{-\abs{x-y}}$ on $\R$. Here no algebraic trick is
         at hand; it follows from Bochner's theorem
         (\cref{positive-definite:ex:spectral}).
@@ -329,9 +330,11 @@ since $f(y_j)=\sum_ia_ik(y_j,x_i)$, $\langle f,g\rangle_0=\sum_j\bar b_jf(y_j)$,
 which involves the representation of $f$ only through the function $f$;
 since $\overline{g(x_i)}=\sum_j\bar b_j\overline{k(x_i,y_j)}=\sum_j\bar b_j
 k(y_j,x_i)$, also $\langle f,g\rangle_0=\sum_ia_i\overline{g(x_i)}$, which
-involves the representation of $g$ only through the function $g$. It is linear in $f$, satisfies
+involves the representation of $g$ only through
+the function $g$. It is linear in $f$, satisfies
 $\langle g,f\rangle_0=\overline{\langle f,g\rangle_0}$ (Hermitian symmetry of
-$k$), and $\langle f,f\rangle_0=\sum_{i,j}a_i\bar a_jk(x_j,x_i)=\sum_{i,j}c_i\bar
+$k$), and
+$\langle f,f\rangle_0=\sum_{i,j}a_i\bar a_jk(x_j,x_i)=\sum_{i,j}c_i\bar
 c_jk(x_i,x_j)\ge0$ with $c_i=\bar a_i$ (exchange the names of $i$ and $j$).
 Taking $g=k_x$ ($b=1$, $y=x$):
 \begin{equation}
@@ -349,7 +352,8 @@ product on $H_0$.
 
 \emph{Step 2: a key lemma.} \emph{If $(f_n)$ is Cauchy in $H_0$ and
 $f_n(x)\to0$ for every $x$, then $\norm{f_n}_0\to0$.} Indeed, a Cauchy sequence
-is bounded, $\norm{f_n}_0\le B$. Let $\eps>0$ and $N$ with $\norm{f_n-f_m}_0<\eps$
+is bounded, $\norm{f_n}_0\le B$. Let $\eps>0$
+and $N$ with $\norm{f_n-f_m}_0<\eps$
 for $n,m\ge N$. Write $f_N=\sum_ia_ik_{x_i}$. For $n\ge N$,
 \[
   \norm{f_n}_0^2=\langle f_n,f_n-f_N\rangle_0+\langle f_n,f_N\rangle_0
@@ -424,7 +428,8 @@ functions, and $\abs{u(x)}\le C_{s,0}\norm u_s$.
 \begin{theorem}[The kernel of $H^s$]
 \label{positive-definite:thm:sobolev-kernel}
 Let $s>\frac n2$. Then $H^s(\R^n)$, with $\langle u,v\rangle_s=(2\pi)^{-n}
-\int(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$, is an RKHS. Its reproducing kernel
+\int(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$,
+is an RKHS. Its reproducing kernel
 is $k(x,y)=G_s(x-y)$, where
 \[
   G_s(x)=(2\pi)^{-n}\int_{\R^n}\frac{\e^{\iu x\cdot\xi}}{(1+\abs\xi^2)^s}
@@ -483,13 +488,15 @@ In Gaussian process regression these kernels are known as the
 \emph{Mat\'ern} covariance functions. Rasmussen and Williams
 (\emph{Gaussian Processes for Machine Learning}, \S4.2.1, eqs.~(4.14)--(4.15))
 give the Mat\'ern covariance with parameters $\nu,\ell$ in dimension $D$ and
-its spectral density, proportional to $(2\nu/\ell^2+4\pi^2\abs s^2)^{-(\nu+D/2)}$
+its spectral density, proportional to
+$(2\nu/\ell^2+4\pi^2\abs s^2)^{-(\nu+D/2)}$
 in their Fourier convention ($\xi=2\pi s$). Comparing with
 $(1+\abs\xi^2)^{-s}$: $G_s$ is, up to a constant factor, the Mat\'ern
 covariance with $\nu=s-\frac n2$ and $\ell=\sqrt{2\nu}$. The smoothness
 parameter $\nu$ of the Mat\'ern family is thus the number of derivatives
 beyond the threshold $\frac n2$ of the Sobolev embedding. For $n=1$, $s=1$
-($\nu=\frac12$) this is the exponential kernel of \cref{positive-definite:ex:h1}.
+($\nu=\frac12$) this is the exponential
+kernel of \cref{positive-definite:ex:h1}.
 \end{remark}
 
 % =====================================================================
@@ -630,12 +637,14 @@ $\hat\gamma_t=(\pi/t)^{n/2}\e^{-\abs x^2/(4t)}=(2\pi)^nG_t$
 \]
 by \cref{convergence:thm:approx-identity} ($\varphi$ is bounded and
 continuous, and $G_t(x)=\eps^{-n}g(x/\eps)$ with $\eps=\sqrt t$, as in
-\cref{convergence:ex:heat}). As $t\downarrow0$, $\gamma_t\uparrow1$, so by monotone
+\cref{convergence:ex:heat}). As $t\downarrow0$,
+$\gamma_t\uparrow1$, so by monotone
 convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
 
 \emph{The formula.} $\mu$ is finite, so $\abs{\int\psi\dd\mu}\le\mu(\R^n)
 \sup\abs\psi$: $\mu$ is tempered. $T$ and $\mu$ agree on test functions, so
-they agree on $\Ssp$ (\cref{tempered:prop:inclusion}). By Fubini, for $\psi\in\Ssp$,
+they agree on $\Ssp$ (\cref{tempered:prop:inclusion}).
+By Fubini, for $\psi\in\Ssp$,
 \[
   \pair{\Four^{-1}\mu}\psi=\int\Four^{-1}\psi\dd\mu=\int\psi(x)\Bigl((2\pi)^{-n}
   \int\e^{\iu x\cdot\xi}\dd\mu(\xi)\Bigr)\dd x .
@@ -660,7 +669,8 @@ positive measure $\nu$, the same Fubini computation gives $\Four\varphi=
         is the standard Gaussian distribution.
   \item \emph{Laplace.} On $\R$, $\Four(\e^{-\abs x})=\frac2{1+\xi^2}$, which is
         integrable, so by \cref{fourier-schwartz:thm:inversion}
-        $\e^{-\abs x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$: the spectral
+        $\e^{-\abs x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$:
+        the spectral
         measure is the Cauchy distribution, and the Laplace kernel is
         positive definite.
   \item \emph{Sobolev.} The kernel $G_s(x-y)$ of
@@ -779,7 +789,8 @@ Kernel ridge regression requires solving an $N\times N$ system, which is
 expensive for large $N$. If $k(x,y)=\varphi(x-y)$ with $\varphi$ continuous,
 positive definite and $\varphi(0)=1$, Bochner's theorem writes $k$ as an
 inner product in $L^2(\mu)$, with $\mu$ a probability measure:
-$k(x,y)=\int\e^{\iu x\cdot\xi}\overline{\e^{\iu y\cdot\xi}}\dd\mu(\xi)$. Replacing
+$k(x,y)=\int\e^{\iu x\cdot\xi}\overline{\e^{\iu y\cdot\xi}}\dd\mu(\xi)$.
+Replacing
 the integral by an average over random samples gives a finite-dimensional
 feature map.
 
@@ -843,7 +854,8 @@ Other sources & Aronszajn (1950); Rahimi \& Recht (2007); \\
 \begin{itemize}
   \item A positive definite kernel has Hermitian positive semidefinite Gram
         matrices; these are exactly the kernels $\langle\Phi(x),\Phi(y)
-        \rangle$ (with $\Phi(x)=k_x$ when $k$ is real); sums, products and limits preserve them.
+        \rangle$ (with $\Phi(x)=k_x$ when $k$ is
+        real); sums, products and limits preserve them.
   \item An RKHS is a Hilbert space of functions with bounded evaluations;
         Riesz gives $k_x$ with $f(x)=\langle f,k_x\rangle$; $L^2$ is not an
         RKHS.

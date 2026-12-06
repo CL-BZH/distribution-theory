@@ -411,6 +411,7 @@ all simple: $g'(x_i)\ne0$. Then, in $\Dpr(I)$,
 \end{proposition}
 
 \begin{proof}
+\emph{Step 1: only neighbourhoods of the zeros count.}
 Let $\varphi\in\Cc^\infty(I)$ with support $L$. Each $x_i$ has an open
 interval $U_i\ni x_i$ on which $\abs{g'}\ge\frac12\abs{g'(x_i)}>0$ (by
 continuity of $g'$); choose them pairwise disjoint, with
@@ -424,6 +425,8 @@ so
   \int_I\rho_\eps(g(x))\varphi(x)\dd x=\sum_{i=1}^N\int_{U_i}
   \rho_\eps(g(x))\varphi(x)\dd x .
 \]
+
+\emph{Step 2: a change of variables near each zero.}
 On $U_i$ change variables $y=g(x)$ (\cref{integration:thm:change}):
 $x=g_i^{-1}(y)$, $\dd x=\dd y/\abs{g'(g_i^{-1}(y))}$, so
 \[
@@ -431,6 +434,8 @@ $x=g_i^{-1}(y)$, $\dd x=\dd y/\abs{g'(g_i^{-1}(y))}$, so
   \psi_i(y)\dd y,\qquad\psi_i(y)=\frac{\varphi(g_i^{-1}(y))}
   {\abs{g'(g_i^{-1}(y))}} .
 \]
+
+\emph{Step 3: the limit.}
 The function $\psi_i$ is continuous on $V_i$ and bounded by
 $2\sup\abs\varphi/\abs{g'(x_i)}$. Choose $\eta_i>0$ with $[-\eta_i,\eta_i]
 \subset V_i$; for $\eps<\eta_i$ the integral is over $[-\eps,\eps]$, and

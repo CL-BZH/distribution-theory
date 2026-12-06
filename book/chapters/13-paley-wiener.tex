@@ -233,13 +233,19 @@ both integrals converging absolutely.
 \end{lemma}
 
 \begin{proof}
+\emph{Step 1: absolute convergence.}
 For $\abs{\operatorname{Im}\zeta}\le A$ we have $\abs\zeta\ge\abs{
 \operatorname{Re}\zeta}$, so $\abs{F(\xi+\iu c)}\le C(1+\abs\xi)^{-n-1}$
 for $\abs c\le A$, which is integrable in $\xi$
-(\cref{integration:cor:powers}); this gives absolute convergence. For
-$k=0,\dots,n$ let $\eta^{(k)}=(\eta_1,\dots,\eta_k,0,\dots,0)$. It suffices
+(\cref{integration:cor:powers}); this gives absolute convergence.
+
+\emph{Step 2: one coordinate at a time.}
+For $k=0,\dots,n$ let $\eta^{(k)}=(\eta_1,\dots,\eta_k,0,\dots,0)$. It suffices
 to show that $I_k=\int F(\xi+\iu\eta^{(k)})\dd\xi$ equals $I_{k-1}$ for each
-$k$. Fix the real variables $\xi_j$, $j\ne k$, and put
+$k$.
+
+\emph{Step 3: Cauchy's theorem on a rectangle.}
+Fix the real variables $\xi_j$, $j\ne k$, and put
 $g(z)=F(\xi_1+\iu\eta_1,\dots,\xi_{k-1}+\iu\eta_{k-1},z,\xi_{k+1},\dots,
 \xi_n)$, an entire function of $z\in\C$. By Cauchy's theorem for the
 rectangle with vertices $-M$, $M$, $M+\iu\eta_k$, $-M+\iu\eta_k$,
@@ -247,6 +253,8 @@ rectangle with vertices $-M$, $M$, $M+\iu\eta_k$, $-M+\iu\eta_k$,
   \int_{-M}^Mg(t)\dd t-\int_{-M}^Mg(t+\iu\eta_k)\dd t
   =\iu\int_0^{\eta_k}\bigl(g(-M+\iu s)-g(M+\iu s)\bigr)\dd s .
 \]
+
+\emph{Step 4: the vertical sides vanish in the limit.}
 On the vertical sides $\abs{\operatorname{Im}}\le\abs\eta$ and the modulus
 of the argument is at least $M$, so with $A=\abs\eta$ the right side is at
 most $2\abs{\eta_k}C(1+M)^{-n-1}\to0$. The integrals on the left converge
@@ -440,7 +448,8 @@ Fourier--Laplace transform is $\hat h(\zeta)=\int h(\xi)\e^{-\iu\xi\zeta}
 \dd\xi$, entire by \cref{paley-wiener:prop:entire}, and $F(z)=
 \frac1{2\pi}\hat h(-z)$; so $F$ is entire. The bound follows from
 $\abs{\e^{\iu z\xi}}=\e^{-y\xi}\le\e^{W\abs y}$ for $\abs\xi\le W$.
-On $\R$, by \cref{tempered:lem:inverse-l1}, $T_{F|_\R}=\Four^{-1}T_h=\Four^{-1}T_{\hat f}$. And $\Four T_f=T_{\hat f}$
+On $\R$, by \cref{tempered:lem:inverse-l1},
+$T_{F|_\R}=\Four^{-1}T_h=\Four^{-1}T_{\hat f}$. And $\Four T_f=T_{\hat f}$
 (the remark after \cref{tempered:def:fourier}), so $T_{F|_\R}=T_f$ and
 $F|_\R=f$ almost everywhere (\cref{distributions:prop:lloc}).
 \end{proof}
