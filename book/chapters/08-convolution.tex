@@ -72,7 +72,8 @@ Fix $y_0\in U$ and $r>0$ with $M=\cl{B(y_0,2r)}\subset U$; let $K$ be the
 compact set given for $M$. All functions $(x,y)\mapsto\partial_x^\alpha
 \partial_y^\beta\varphi(x,y)$ are continuous on the compact set $K\times M$,
 hence bounded and uniformly continuous there, and they vanish for $x\notin
-K$, $y\in M$.
+K$, $y\in M$ (for such $x$, $\varphi(x,\cdot)=0$ on $M$, so its derivatives
+vanish on the interior of $M$, and on $M$ by continuity).
 
 \emph{Continuity.} If $y_j\to y_0$, then for every $\alpha$,
 $\sup_x\abs{\partial_x^\alpha\varphi(x,y_j)-\partial_x^\alpha\varphi(x,
@@ -96,7 +97,12 @@ $\Dsp(\Omega)$, and by linearity and sequential continuity
 $(F(y_0+he_k)-F(y_0))/h\to\pair T{\partial_{y_k}\varphi(\cdot,y_0)}$.
 
 \emph{Higher derivatives.} The function $\partial_{y_k}\varphi$ satisfies
-the same hypotheses as $\varphi$. By the two previous steps applied to it,
+the same hypotheses as $\varphi$: given a compact $M\subset U$, choose
+$r'>0$ such that $M'=\{y:\operatorname{dist}(y,M)\le r'\}$ is a compact
+subset of $U$ (\cref{test-functions:lem:distance}), and let $K'$ be the
+compact set given for $M'$; for $x\notin K'$, $\varphi(x,\cdot)$ vanishes on
+$M'$, a neighbourhood of every point of $M$, so $\partial_{y_k}\varphi(x,y)
+=0$ for $y\in M$. By the two previous steps applied to it,
 $\partial_{y_k}F(y)=\pair T{\partial_{y_k}\varphi(\cdot,y)}$ is continuous
 and differentiable with the analogous formula; by induction on $\abs\beta$,
 $F\in C^\infty(U)$ with the stated derivatives.
@@ -117,7 +123,8 @@ $y\mapsto\pair T{\varphi(\cdot,y)}$ is a test function on $V$, and
 \begin{proof}
 \emph{Step 1: $\psi$ and $F$ are test functions.}
 Let $\supp\varphi\subset K\times M$ with $K\cc\Omega$, $M\cc V$ compact (the
-projections of the support). By \cref{integration:cor:smooth}, $\psi\in
+projections of the support). By \cref{integration:cor:smooth} (with the
+integrable bounds $\sup\abs{\partial_x^\alpha\varphi}\,\ind_M(y)$), $\psi\in
 C^\infty$ with $\partial^\alpha\psi(x)=\int\partial_x^\alpha\varphi(x,y)
 \dd y$, and $\psi$ vanishes outside $K$. By \cref{convolution:thm:diff-bracket}
 (with $U=V$; the support condition holds with this $K$ for all $y$),
@@ -369,7 +376,8 @@ disjoint from $\supp T$, and $(T*\varphi)(x)=0$. If $\supp T$ is compact,
 $\supp T+\supp\varphi$ is compact.
 
 3. The function $(x,y)\mapsto\psi(x)\varphi(x-y)$ is a test function on
-$\R^n\times\R^n$. By \cref{convolution:thm:int-bracket} (integrating in $x$,
+$\R^n\times\R^n$ (it vanishes outside $\supp\psi\times(\supp\psi-
+\supp\varphi)$). By \cref{convolution:thm:int-bracket} (integrating in $x$,
 with $T$ acting in $y$),
 \[
   \int\psi(x)\pair{T_y}{\varphi(x-y)}\dd x=\Bigl\langle T_y,\int\psi(x)
@@ -382,7 +390,9 @@ and $\int\psi(x)\varphi(x-y)\dd x=\int\check\varphi(y-x)\psi(x)\dd x=
 smooth functions. At a point $x$, the left side is
 $\int(T*\varphi)(x-z)\psi(z)\dd z=\int\pair{T_y}{\varphi(x-z-y)}\psi(z)\dd z
 =\pair{T_y}{\int\varphi(x-y-z)\psi(z)\dd z}$ by
-\cref{convolution:thm:int-bracket}, which is $\pair{T_y}{(\varphi*\psi)(x-y)}
+\cref{convolution:thm:int-bracket} (applied to $(y,z)\mapsto\varphi(x-y-z)
+\psi(z)$, which vanishes outside $(x-\supp\varphi-\supp\psi)\times\supp
+\psi$), which is $\pair{T_y}{(\varphi*\psi)(x-y)}
 =(T*(\varphi*\psi))(x)$.
 
 5. $(\delta_a*\varphi)(x)=\varphi(x-a)$.
@@ -449,22 +459,38 @@ $\partial^\alpha(\check T*\varphi)(x)=\pair{T_y}{(\partial^\alpha\varphi)
 the estimate.
 \end{proof}
 
+\begin{corollary}
+\label{convolution:cor:two}
+For $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$, $\varphi\mapsto\pair S{\check
+T*\varphi}$ is a distribution on $\R^n$.
+\end{corollary}
+
+\begin{proof}
+By \cref{support:thm:compact}, $T$ satisfies
+\eqref{support:eq:compact-estimate} with some constants $C,m$ on some
+compact $L$. The map $\varphi\mapsto\check T*\varphi$ is linear and, by
+\cref{convolution:lem:estimate}, satisfies the hypotheses of
+\cref{operations:lem:transpose} (with $K-L$ for $K'$ and $m'=k+m$).
+\end{proof}
+
 \begin{definition}[Convolution $\Dpr*\Epr$]
 \label{convolution:def:two}
 For $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$, the convolutions $S*T$ and $T*S$
-are the distribution
+are the distribution of \cref{convolution:cor:two}
 \[
   \pair{S*T}\varphi=\pair{T*S}\varphi=\pair S{\check T*\varphi}
   =\bigl\langle S_x,\pair{T_y}{\varphi(x+y)}\bigr\rangle .
 \]
 \end{definition}
 
-By \cref{operations:lem:transpose} and \cref{convolution:lem:estimate},
-$S*T$ is a distribution. If $T=T_\psi$ with $\psi$ a test function, then
+When both $S$ and $T$ have compact support, the formula is used with the
+second factor $T$ in the role of the compactly supported one; part~2 of
+\cref{convolution:thm:rules} shows that the other choice gives the same
+distribution. If $T=T_\psi$ with $\psi$ a test function, then
 $\check T*\varphi=\check\psi*\varphi$ and, by part~3 of
 \cref{convolution:thm:test}, $S*T_\psi$ is the smooth function $S*\psi$: the
-definitions are consistent. If both are compactly supported the definition
-is also symmetric, by the next theorem.
+definitions are consistent (and, by part~2 of \cref{convolution:thm:rules},
+so are they when $\psi$ plays the role of $S$).
 
 \begin{theorem}[Rules of convolution]
 \label{convolution:thm:rules}
@@ -705,8 +731,11 @@ in $[R+1,\infty)$, so $(\chi S)*(\chi'T)$ does not meet $\supp\varphi$, and
 $\pair{(S*T)'}\varphi=\pair{(\chi S)*(\chi T')}\varphi=\pair{S*T'}\varphi$.
 By commutativity, also $(S*T)'=S'*T$.
 
-\emph{Agreement.} If $T$ has compact support, take $\chi=1$ near $\supp T$
-in the independence statement.
+\emph{Agreement.} If $T$ has compact support, choose $R'\ge R$ with
+$\supp T\subset[0,R']$ and $\chi$ admissible for $R'$ (allowed, as
+$\supp\varphi\subset(-\infty,R']$). Then $\chi=1$ near $\supp T$, so
+$\chi T=T$, and $\pair{S*T}\varphi=\pair{S*(\chi T)}\varphi$ is the value of
+\cref{convolution:def:two}.
 \end{proof}
 
 \begin{proposition}[Convolution of functions on the half-line]
@@ -808,9 +837,23 @@ $u_\eps=(\chi u)*\rho_\eps$ is smooth and $\partial^\alpha u_\eps\to
 \partial^\alpha(\chi u)$ uniformly for $\abs\alpha\le m$; on $L$,
 $\partial^\alpha(\chi u)=\partial^\alpha u$. By the estimate,
 $(\pair T{u_\eps})$ is Cauchy as $\eps\to0$; put $\pair Tu=\lim\pair T
-{u_\eps}$. Any other smooth approximation of $u$ in the same sense gives the
-same limit (by the estimate), so the value is well defined, extends $T$
-(take $u$ smooth and $u_\eps\to u$), is linear, and satisfies the estimate.
+{u_\eps}$.
+
+\emph{Well defined.} If $v_j$ are smooth with $\sup_L\abs{\partial^\alpha
+(v_j-u)}\to0$ for $\abs\alpha\le m$, then $\abs{\pair T{v_j}-\pair T
+{u_\eps}}\le C\sum_{\abs\alpha\le m}\sup_L\abs{\partial^\alpha(v_j-u_\eps)}
+\to0$ as $j\to\infty$ and $\eps\to0$; so every such approximation gives
+the same limit, which in particular does not depend on $\chi$.
+
+\emph{Properties.} If $u$ is smooth, the constant sequence $v_j=u$ gives
+the old value of $\pair Tu$. Linearity passes to the limit, and so does
+the estimate, since $\sup_L\abs{\partial^\alpha u_\eps}\to\sup_L\abs{
+\partial^\alpha u}$.
+
+\emph{Uniqueness.} A linear form $\Lambda$ on $C^m(\R^n)$ that extends $T$
+and satisfies the estimate has $\abs{\Lambda u-\pair T{u_\eps}}=\abs{\Lambda
+(u-u_\eps)}\le C\sum_{\abs\alpha\le m}\sup_L\abs{\partial^\alpha(u-u_\eps)}
+\to0$, so $\Lambda u=\pair Tu$.
 \end{proof}
 
 \begin{lemma}[Integrating under the bracket, $C^m$ version]
@@ -886,8 +929,11 @@ $L$. Put $k=m+1$ and
 \]
 \emph{$\partial^\kappa E=\delta$.} In one variable,
 $\bigl(x_+^j/j!\bigr)'=x_+^{j-1}/(j-1)!$ for $j\ge1$ (classically for $j\ge2$,
-and as a weak derivative for $j=1$ by the jump formula, $x_+$ being
-continuous), and $(x_+^0)'=\Heav'=\delta$; so the $(k+1)$-th derivative of
+and as a weak derivative for $j=1$ by the jump formula
+\cref{derivatives:thm:jump}, $x_+$ being continuous; the classical
+derivatives are the distributional ones by
+\cref{derivatives:prop:consistency}), and
+$(x_+^0)'=\Heav'=\delta$; so the $(k+1)$-th derivative of
 $x_+^k/k!$ is $\delta$. Write $e(t)=t_+^k/k!$ and $E_j(x_1,\dots,x_j)=
 e(x_1)\cdots e(x_j)$ on $\R^j$, so that $E_1=e$ and $E_{j+1}=E_j\otimes e$.
 By induction on $j$, using parts~1 and~2 of
@@ -962,8 +1008,9 @@ Other sources & Golse \S\S4.2--4.4; Hulin \S\S7.A--7.D; Warnick \S2.4
         $T*\rho_\eps\to T$; test functions are dense in $\Dpr$.
   \item $S*T$ for $T\in\Epr$: $\pair{S*T}\varphi=\pair{S_x}{\pair{T_y}
         {\varphi(x+y)}}$; $\delta$ is a unit, derivatives fall on either
-        factor, supports add; associative when two of three factors have
-        compact support; also defined on $\Dpr_+$.
+        factor, supports add; associative when the last two of three
+        factors have compact support (hence, by commutativity, when any
+        two have); also defined on $\Dpr_+$.
   \item Translation-invariant continuous operators are convolutions.
   \item Locally, $T=\partial^\kappa f$ with $f$ continuous.
 \end{itemize}

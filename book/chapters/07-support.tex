@@ -44,16 +44,25 @@ $\Omega$, and the extension is smooth because it vanishes on the open set
 $\Omega\setminus\supp\varphi$). We use this identification of
 $\Cc^\infty(U)$ with a subspace of $\Cc^\infty(\Omega)$ throughout.
 
+\begin{lemma}[Restriction]
+\label{support:lem:restriction}
+For $T\in\Dpr(\Omega)$ and $U\subset\Omega$ open, $\varphi\mapsto\pair
+T\varphi$, $\varphi\in\Cc^\infty(U)$, is a distribution on $U$. For
+$f\in\Lloc(\Omega)$ it is $T_{f|_U}$.
+\end{lemma}
+
+\begin{proof}
+A compact $K\cc U$ is a compact subset of $\Omega$, and the estimate of $T$
+on $K$ is an estimate of the form on $K$. For $\varphi\in\Cc^\infty(U)$,
+$\int_\Omega f\varphi=\int_Uf|_U\,\varphi$, as $\varphi=0$ outside $U$.
+\end{proof}
+
 \begin{definition}[Restriction]
 \label{support:def:restriction}
 For $T\in\Dpr(\Omega)$ and $U\subset\Omega$ open, the \emph{restriction}
-$T|_U\in\Dpr(U)$ is $\pair{T|_U}\varphi=\pair T\varphi$ for
-$\varphi\in\Cc^\infty(U)$. $T$ \emph{vanishes on $U$} if $T|_U=0$.
+$T|_U\in\Dpr(U)$ is the distribution $\pair{T|_U}\varphi=\pair T\varphi$ of
+\cref{support:lem:restriction}. $T$ \emph{vanishes on $U$} if $T|_U=0$.
 \end{definition}
-
-$T|_U$ is a distribution: a compact $K\cc U$ is a compact subset of
-$\Omega$, and the estimate of $T$ on $K$ is an estimate of $T|_U$. For a
-function, $T_f|_U=T_{f|_U}$.
 
 \begin{theorem}[Gluing]
 \label{support:thm:gluing}
@@ -197,10 +206,15 @@ $\pair{\delta'}\varphi=-\varphi'(0)=-1$.
 
 \begin{example}[Supports]
 \label{support:ex:supports}
-$\supp\Heav=[0,\infty)$; $\supp\pv\frac1x=\R$ (it is $1/x$ on
+$\supp\Heav=[0,\infty)$ (its essential support, see below);
+$\supp\pv\frac1x=\R$ (it is $1/x$ on
 $\R\setminus\{0\}$, which vanishes on no open interval, so the support
 contains $\R\setminus\{0\}$, and it is closed); the support of the Dirac
-comb $\sum_k\delta_{ka}$ is $a\Z$. For $f\in\Lloc$ the support of $T_f$ is
+comb $\sum_k\delta_{ka}$ is $a\Z$ (it vanishes on the open set $\R\setminus
+a\Z$, where every test function supported there is zero at each $ka$; and
+on $(ka-a,ka+a)$ it equals $\delta_{ka}$, whose support is $\{ka\}$ by
+part~3 of \cref{support:prop:properties}).
+For $f\in\Lloc$ the support of $T_f$ is
 the \emph{essential support} of $f$, the complement of the largest open set
 on which $f=0$ a.e.; for $f=\ind_\Q$ it is empty.
 \end{example}
@@ -238,7 +252,13 @@ with $\mathcal W$ as in \cref{support:lem:smooth-gluing}.
 Clearly $\singsupp T\subset\supp T$ (on the open set where $T$ vanishes it
 is the smooth function $0$). Examples: $\singsupp\Heav=\singsupp\abs x=
 \singsupp\pv\frac1x=\singsupp\delta=\{0\}$; for the Dirac comb, the
-singular support equals the support $a\Z$.
+singular support equals the support $a\Z$. Each of these is smooth on the
+complement of the set given. On a neighbourhood of $0$ none of them is a
+smooth function $f$: for $\Heav$, $\abs x$, $\pv\frac1x$, such an $f$ would
+equal $\Heav$, $\abs x$, $1/x$ a.e.\ off $0$, hence everywhere off $0$ by
+continuity, and it would have two different one-sided limits at $0$, not be
+differentiable at $0$, or be unbounded near $0$; for $\delta$, and for the
+comb near each $ka$, use \cref{distributions:prop:dirac-not-function}.
 
 \begin{proposition}[Products with disjoint singular supports]
 \label{support:prop:product}
@@ -313,11 +333,14 @@ $\alpha$.
 \label{support:lem:extension}
 Let $T\in\Dpr(\Omega)$ have compact support. For $\psi\in C^\infty(\Omega)$
 and a cut-off $\chi\in\Cc^\infty(\Omega)$ equal to $1$ on a neighbourhood of
-$\supp T$, the number $\pair T{\chi\psi}$ does not depend on $\chi$.
+$\supp T$, the number $\pair T{\chi\psi}$ does not depend on $\chi$. Such
+cut-offs exist, and $\psi\mapsto\pair T{\chi\psi}$ is linear.
 \end{lemma}
 
 \begin{proof}
-If $\chi_1,\chi_2$ are two such cut-offs, $(\chi_1-\chi_2)\psi$ is a test
+Cut-offs exist by \cref{test-functions:prop:cutoff}, $\supp T$ being a
+compact subset of $\Omega$; linearity is that of $T$. If
+$\chi_1,\chi_2$ are two such cut-offs, $(\chi_1-\chi_2)\psi$ is a test
 function vanishing on a neighbourhood of $\supp T$ (the intersection of the
 two neighbourhoods), so $\pair T{(\chi_1-\chi_2)\psi}=0$ by
 \cref{support:prop:properties}.

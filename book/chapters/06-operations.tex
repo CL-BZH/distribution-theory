@@ -23,8 +23,8 @@ You will learn:
         differential equations with smooth coefficients, and of linear
         equations of any order with constant coefficients, are the classical
         ones (for smooth right-hand sides);
-  \item the solutions of $xT=0$, $x^kT=0$, $xT=1$, and that $xT=S$ is
-        always solvable;
+  \item the solutions of $xT=0$, $xT=1$ (and, in an exercise, $x^kT=0$),
+        and that $xT=S$ is always solvable;
   \item translations, dilations, linear changes of variables, even, odd
         and homogeneous distributions;
   \item $\delta(g(x))=\sum_i\delta_{x_i}/\abs{g'(x_i)}$ for a function with
@@ -102,16 +102,33 @@ $K$ is compact) and $B=\max_{\abs\alpha\le m}\sum_{\beta\le\alpha}
 finitely many $\alpha$ with $\abs\alpha\le m$ gives the constant $C$.
 \end{proof}
 
+\begin{corollary}
+\label{operations:cor:multiplication}
+For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $\varphi\mapsto\pair
+T{a\varphi}$ is a distribution on $\Omega$, of order at most the order of
+$T$.
+\end{corollary}
+
+\begin{proof}
+The map $\varphi\mapsto a\varphi$ is linear and, by
+\cref{operations:lem:multiplication}, satisfies the hypotheses of
+\cref{operations:lem:transpose} with $K'=K$ and $m'=m$. If $T$ has order
+at most $m_0$, with constant $C_K$ on $K$, then $\abs{\pair T{a\varphi}}\le
+C_K\,p_{m_0}(a\varphi)\le C_KC\,p_{m_0}(\varphi)$ for $\varphi\in
+C^\infty_K(\Omega)$.
+\end{proof}
+
 \begin{definition}[Product by a smooth function]
 \label{operations:def:multiplication}
 For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $aT\in\Dpr(\Omega)$ is
-defined by $\pair{aT}\varphi=\pair T{a\varphi}$.
+the distribution $\pair{aT}\varphi=\pair T{a\varphi}$ of
+\cref{operations:cor:multiplication}.
 \end{definition}
 
-By \cref{operations:lem:transpose,operations:lem:multiplication} this is a
-distribution, of order at most the order of $T$. For a function,
-$aT_f=T_{af}$. Clearly $(ab)T=a(bT)$, $1T=T$, and $aT$ is bilinear in
-$(a,T)$.
+For a function, $aT_f=T_{af}$. Moreover $(ab)T=a(bT)$, since
+$\pair{(ab)T}\varphi=\pair T{ab\varphi}=\pair{bT}{a\varphi}=\pair{a(bT)}
+\varphi$; $1T=T$ and the bilinearity of $(a,T)\mapsto aT$ are read off the
+definition.
 
 \begin{example}[Smooth functions times $\delta$ and its derivatives]
 \label{operations:ex:delta}
@@ -145,9 +162,13 @@ a\partial_j\varphi$, so
   =-\pair T{\partial_j(a\varphi)}+\pair T{(\partial_ja)\varphi}
   =\pair{a\partial_jT}\varphi+\pair{(\partial_ja)T}\varphi .
 \]
-The general formula follows by induction exactly as in the proof of
-\cref{test-functions:prop:leibniz}, which only used the rule for one
-derivative and Pascal's identity.
+In one variable $x_j$, $\partial_j^k(aT)=\sum_{i\le k}\binom ki\,
+\partial_j^ia\,\partial_j^{k-i}T$ follows by induction on $k$: apply
+$\partial_j$ to both sides, use the rule for one derivative on each term,
+and Pascal's identity $\binom ki+\binom k{i-1}=\binom{k+1}i$. For a general
+$\alpha$, apply this formula successively in $x_n,\dots,x_1$, as in the
+proof of \cref{test-functions:prop:leibniz} (derivatives in different
+variables commute, on test functions and hence on distributions).
 \end{proof}
 
 % =====================================================================
@@ -228,7 +249,8 @@ $\varphi\in\Cc^\infty(\R)$ put
   (Q\varphi)(x)=\frac{\varphi(x)-\varphi(0)\chi(x)}{x}\ (x\ne0),
   \qquad(Q\varphi)(0)=\varphi'(0).
 \]
-Then $Q\varphi\in\Cc^\infty(\R)$, $\varphi=\varphi(0)\chi+x\,Q\varphi$,
+Then $Q$ is linear, $Q\varphi\in\Cc^\infty(\R)$, $\varphi=\varphi(0)\chi+
+x\,Q\varphi$,
 and $Q(x\psi)=\psi$ for every test function $\psi$. If $\supp\varphi\cup
 \supp\chi\subset[-R,R]$, then $\supp Q\varphi\subset[-R,R]$ and
 $p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$, with $C_m$ depending only on
@@ -282,8 +304,10 @@ large enough that $\supp\chi\subset[-R,R]$, and $K=[-R,R]$). It solves the
 equation: $\pair{xT_0}\varphi=\pair{T_0}{x\varphi}=\pair S{Q(x\varphi)}=
 \pair S\varphi$. If $xT=S$, then $x(T-T_0)=0$, so $T-T_0=c\delta$ by part~1.
 
-3. $x\pv\frac1x=1$ by \cref{distributions:exr:x-pv}; apply part~1 to
-$T-\pv\frac1x$.
+3. $x\pv\frac1x=1$: for a test function $\psi$, $\pair{x\pv\frac1x}\psi=
+\pair{\pv\frac1x}{x\psi}=\lim_{\eps\to0}\int_{\abs x\ge\eps}\psi(x)\dd x=
+\int\psi$, since $\psi$ is integrable (see also
+\cref{distributions:exr:x-pv}). Apply part~1 to $T-\pv\frac1x$.
 \end{proof}
 
 \begin{intuition}
@@ -298,26 +322,40 @@ dividing by a function that vanishes.
 \label{operations:sec:change}
 % =====================================================================
 
-\begin{definition}[Translation, reflection, linear change of variables]
-\label{operations:def:linear}
 For a test function $\varphi$ on $\R^n$, $a\in\R^n$ and an invertible
 $n\times n$ matrix $A$, put $(\tau_a\varphi)(x)=\varphi(x-a)$,
-$\check\varphi(x)=\varphi(-x)$ and $(\varphi\circ A)(x)=\varphi(Ax)$. For
-$T\in\Dpr(\R^n)$ define
+$\check\varphi(x)=\varphi(-x)$ and $(\varphi\circ A)(x)=\varphi(Ax)$.
+
+\begin{lemma}[Translations and linear substitutions of test functions]
+\label{operations:lem:linear}
+Let $T\in\Dpr(\R^n)$. The forms $\varphi\mapsto\pair T{\tau_{-a}\varphi}$,
+$\varphi\mapsto\pair T{\check\varphi}$ and $\varphi\mapsto\pair
+T{\varphi\circ A^{-1}}$ are distributions on $\R^n$.
+\end{lemma}
+
+\begin{proof}
+We apply \cref{operations:lem:transpose}. The three maps are linear and
+send test functions with support in $K'$ to test functions with support in
+$K'-a$, $-K'$ and $AK'$ (compact sets). Clearly
+$p_m(\tau_{-a}\varphi)=p_m(\check\varphi)=p_m(\varphi)$. Put $B=A^{-1}$. By
+the chain rule, $\partial_j(\varphi\circ B)=\sum_iB_{ij}(\partial_i\varphi)
+\circ B$; by induction on $\abs\alpha$, $\partial^\alpha(\varphi\circ B)$
+is a sum of at most $n^{\abs\alpha}$ terms, each a product of
+$\abs\alpha$ entries of $B$ times $(\partial^\gamma\varphi)\circ B$ with
+$\abs\gamma=\abs\alpha$. So $p_m(\varphi\circ B)\le C_m\,p_m(\varphi)$
+with $C_m=\sum_{\abs\alpha\le m}(n\max_{i,j}\abs{B_{ij}})^{\abs\alpha}$.
+\end{proof}
+
+\begin{definition}[Translation, reflection, linear change of variables]
+\label{operations:def:linear}
+For $T\in\Dpr(\R^n)$, $a\in\R^n$ and an invertible matrix $A$, the
+distributions of \cref{operations:lem:linear} define
 \[
   \pair{\tau_aT}\varphi=\pair T{\tau_{-a}\varphi},\qquad
   \pair{\check T}\varphi=\pair T{\check\varphi},\qquad
   \pair{T\circ A}\varphi=\abs{\det A}^{-1}\pair T{\varphi\circ A^{-1}} .
 \]
 \end{definition}
-
-These are distributions by \cref{operations:lem:transpose}: the maps
-$\varphi\mapsto\tau_{-a}\varphi$, $\check\varphi$, $\varphi\circ A^{-1}$
-send test functions with support in $K'$ to test functions with support
-in $K'-a$, $-K'$, $AK'$ (compact), and by the chain rule each derivative of
-$\varphi\circ A^{-1}$ of order $\le m$ is a combination of derivatives of
-$\varphi$ of the same order, with coefficients that are products of
-entries of $A^{-1}$, so $p_m(\varphi\circ A^{-1})\le C_m\,p_m(\varphi)$.
 
 \emph{Consistency.} For a function $f$, $\tau_af=f(\cdot-a)$,
 $\check f=f(-\cdot)$ and $f\circ A$ have, by the change of variables
@@ -336,7 +374,10 @@ $\tau_a\delta=\delta_a$, since $\pair{\tau_a\delta}\varphi=
 (\tau_{-a}\varphi)(0)=\varphi(a)$. For $\lambda\ne0$ and $A=\lambda I$,
 $\pair{\delta(\lambda x)}\varphi=\abs\lambda^{-n}\varphi(0)$: so
 $\delta(\lambda x)=\abs\lambda^{-n}\delta$. In one variable,
-$\delta(2x-1)=\delta(2(x-\tfrac12))=\frac12\delta_{1/2}$.
+$\delta(2x-1)$, meaning $\tau_{1/2}(\delta\circ2)$ (the composition with
+$x\mapsto2(x-\frac12)$), is $\frac12\delta_{1/2}$:
+$\pair{\tau_{1/2}(\delta\circ2)}\varphi=\frac12(\tau_{-1/2}\varphi)(0)=
+\frac12\varphi(\frac12)$.
 \end{example}
 
 \begin{definition}[Even, odd, homogeneous]
@@ -352,7 +393,10 @@ A function $f$ with $f(tx)=t^\lambda f(x)$ for $t>0$, $x\ne0$, and locally
 integrable, is homogeneous in this sense (by consistency). Examples:
 $\abs x^\lambda$ for $\lambda>-n$ (degree $\lambda$); $\delta$ (degree $-n$,
 by \cref{operations:ex:dilation-delta}); $\partial^\alpha\delta$ (degree
-$-n-\abs\alpha$, \cref{operations:exr:homogeneous}); $\pv\frac1x$, which is
+$-n-\abs\alpha$: $\pair{(\partial^\alpha\delta)(tx)}\varphi=t^{-n}(-1)^{\abs
+\alpha}\partial^\alpha[\varphi(\cdot/t)](0)=t^{-n-\abs\alpha}\pair{\partial^
+\alpha\delta}\varphi$, see also
+\cref{operations:exr:homogeneous}); $\pv\frac1x$, which is
 odd and homogeneous of degree $-1$: substituting $x=ty$,
 \[
   \Bigl\langle\pv\frac1x,\varphi(\cdot/t)\Bigr\rangle
@@ -415,8 +459,10 @@ all simple: $g'(x_i)\ne0$. Then, in $\Dpr(I)$,
 Let $\varphi\in\Cc^\infty(I)$ with support $L$. Each $x_i$ has an open
 interval $U_i\ni x_i$ on which $\abs{g'}\ge\frac12\abs{g'(x_i)}>0$ (by
 continuity of $g'$); choose them pairwise disjoint, with
-$\cl{U_i}\subset I$. On $U_i$, $g$ is strictly monotone, hence a $C^\infty$
-diffeomorphism onto an open interval $V_i\ni0$, with inverse $g_i^{-1}$.
+$\cl{U_i}\subset I$. On $U_i$, $g'\ne0$, so $g$ is strictly
+monotone, hence a bijection onto an open interval $V_i\ni0$, whose inverse
+$g_i^{-1}$ is $C^\infty$, with derivative $1/g'\circ g_i^{-1}$ (the
+derivative of an inverse function).
 The set $L'=L\setminus(U_1\cup\dots\cup U_N)$ is compact and contains no
 zero of $g$, so $c=\min_{L'}\abs g>0$ (or $L'=\emptyset$). For $\eps<c$,
 $\rho_\eps(g(x))=0$ on $L'$ (as $\rho_\eps$ vanishes outside $[-\eps,\eps]$),
