@@ -119,27 +119,6 @@ $\rho_\eps\ge0$ and $\int\rho_\eps=1$.
 \end{enumerate}
 
 % ---------------------------------------------------------------------
-\solution{test-functions:exr:positive}
-We follow the proof of Lemma~\ref*{book-test-functions:lem:dubois}. Let
-$K\cc\Omega$, let $d>0$ be as in
-Lemma~\ref*{book-test-functions:lem:distance}, $U=\{x:\operatorname{dist}
-(x,K)<d/2\}$ (with $d/2$ replaced by $1$ if $d=\infty$), and $g=f\ind_U\in
-L^1(\R^n)$, real-valued. For $0<\eps<d/2$ and $x\in K$, the function
-$y\mapsto\rho_\eps(x-y)$ is a test function on $\Omega$, $\ge0$, supported
-in $\cl{B(x,\eps)}\subset U$; so by hypothesis
-\[
-  (g*\rho_\eps)(x)=\int_\Omega f(y)\rho_\eps(x-y)\dd y\ge0\qquad(x\in K).
-\]
-Take $\eps_k\to0$. By Theorem~\ref*{book-test-functions:thm:mollify}
-(part~2), $g*\rho_{\eps_k}\to g$ in $L^1$, and by the Riesz--Fischer
-theorem (Theorem~\ref*{book-integration:thm:lp}, part~3) a subsequence
-converges to $g$ almost everywhere. At almost every $x\in K$, $g(x)$ is
-then a limit of numbers $\ge0$, so $f(x)=g(x)\ge0$. Thus $f\ge0$ a.e.\ on
-$K$. Applying this to the compact sets $K_j$ of
-Lemma~\ref*{book-test-functions:lem:exhaustion}, whose union is $\Omega$,
-gives $f\ge0$ a.e.\ on $\Omega$.
-
-% ---------------------------------------------------------------------
 \solution{test-functions:exr:convergence}
 Write $h$ for $h_j$ and put $D_h(x)=\bigl(\varphi(x+h)-\varphi(x)\bigr)/h$.
 Let $\varphi$ vanish outside $[-R,R]$, and $H=\sup_j\abs{h_j}$, finite since

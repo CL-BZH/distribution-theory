@@ -236,12 +236,49 @@ $f$ vanishes outside a closed set $A$ then $\{f\neq0\}\subset A$, so
 $\supp f\subset A$. In $\R$, this agrees with the recall at the start of
 \cref{ch:why-distributions}.
 
+\begin{lemma}[Extension by zero]
+\label{test-functions:lem:extension}
+Let $k\in\{0,1,2,\dots\}\cup\{\infty\}$ and $\varphi\in\Cc^k(\Omega)$. The
+function $\tilde\varphi$ equal to $\varphi$ on $\Omega$ and to $0$ on
+$\R^n\setminus\Omega$ is in $\Cc^k(\R^n)$, and $\supp\tilde\varphi=
+\supp\varphi$.
+\end{lemma}
+
+\begin{proof}
+The set $\supp\varphi$ is compact, hence closed in $\R^n$, so
+$V=\R^n\setminus\supp\varphi$ is open; $\Omega$ and $V$ cover $\R^n$. On
+$\Omega$, $\tilde\varphi=\varphi$ is $C^k$; on $V$, $\tilde\varphi=0$, since
+$\varphi=0$ on $\Omega\setminus\supp\varphi$. Being $C^k$ is a local
+property, so $\tilde\varphi\in C^k(\R^n)$. Finally
+$\{\tilde\varphi\neq0\}=\{\varphi\neq0\}$. Its closure in $\R^n$ is
+contained in the closed set $\supp\varphi$, and contains the closure in
+$\Omega$, which is $\supp\varphi$; so $\supp\tilde\varphi=\supp\varphi$.
+\end{proof}
+
+We identify $\varphi\in\Cc^k(\Omega)$ with this extension whenever a
+function on $\R^n$ is needed.
+
+\begin{definition}[Locally integrable functions]
+\label{test-functions:def:lloc}
+A measurable function $f\colon\Omega\to\C$ is \emph{locally integrable}
+if $\int_K\abs f\dd x<\infty$ for every $K\cc\Omega$. Two such functions
+equal almost everywhere are identified; the resulting space is
+$\Lloc(\Omega)$.
+\end{definition}
+
+For $\Omega=\R$ this is the space of \cref{ch:why-distributions}: every
+compact set lies in a bounded interval, and every bounded interval in a
+compact one.
+
 \begin{pitfall}[Support relative to $\Omega$]
 The closure is taken in $\Omega$. For $\Omega=(0,1)$ and $f(x)=x(1-x)$,
 the support of $f$ is $(0,1)=\Omega$, which is closed in $\Omega$ but not
 compact, so $f\notin\Cc(\Omega)$, although $f$ vanishes at the end points.
 A function in $\Cc(\Omega)$ vanishes on a whole neighbourhood of the
-boundary of $\Omega$.
+boundary of $\Omega$: with $d$ as in \cref{test-functions:lem:distance}
+below for $K=\supp f$, it vanishes at every $x\in\Omega$ with
+$\operatorname{dist}(x,\R^n\setminus\Omega)<d$, as such an $x$ is not in
+$\supp f$.
 \end{pitfall}
 
 For a set $A\subset\R^n$ and $x\in\R^n$, put
@@ -422,6 +459,20 @@ $t\ge1$ (\cref{test-functions:prop:bumps}).}
 \label{test-functions:fig:bumps}
 \end{figure}
 
+\begin{lemma}[The integral of the bump]
+\label{test-functions:lem:bump-integral}
+$0<\int_{\R^n}\rho_0(x)\dd x<\infty$.
+\end{lemma}
+
+\begin{proof}
+The function $\rho_0$ is continuous, $0\le\rho_0\le1$ (as $\e^{-1/t}<1$
+for $t>0$), and $\rho_0$ vanishes outside $\cl{B(0,1)}\subset[-1,1]^n$; so
+$\int\rho_0\le2^n$. For $\abs x\le\frac12$, $1-\abs x^2\ge\frac34$, and
+$h$ is increasing on $(0,\infty)$, so $\rho_0(x)\ge h(\frac34)=\e^{-4/3}$.
+The ball $B(0,\frac12)$ contains the cube $(-\frac1{2\sqrt n},
+\frac1{2\sqrt n})^n$, so $\int\rho_0\ge\e^{-4/3}n^{-n/2}>0$.
+\end{proof}
+
 \begin{definition}[Standard mollifier]
 \label{test-functions:def:mollifier}
 Let $c=\bigl(\int_{\R^n}\rho_0(x)\dd x\bigr)^{-1}$ and $\rho=c\rho_0$. For
@@ -429,10 +480,9 @@ $\eps>0$ put $\rho_\eps(x)=\eps^{-n}\rho(x/\eps)$. The family
 $(\rho_\eps)_{\eps>0}$ is the \emph{standard mollifier}.
 \end{definition}
 
-The constant $c$ is defined because $\int\rho_0$ is finite (a continuous
-function on the compact ball) and positive (the integral of a continuous
-function that is positive on the open set $B(0,1)$). The mollifier has the
-following properties: $\rho_\eps\in\Cc^\infty(\R^n)$, $\rho_\eps\ge0$,
+The constant $c$ is defined by \cref{test-functions:lem:bump-integral}.
+The mollifier has the following properties:
+$\rho_\eps\in\Cc^\infty(\R^n)$, $\rho_\eps\ge0$,
 $\rho_\eps(x)>0$ exactly when $\abs x<\eps$, so
 $\supp\rho_\eps=\cl{B(0,\eps)}$, $\rho_\eps(-x)=\rho_\eps(x)$, and, by the
 change of variables $y=x/\eps$ (\cref{integration:thm:change}),
@@ -489,7 +539,9 @@ with $F(x,y)=f(y)\varphi(x-y)$. Let $L=\supp\varphi$, compact, and
 $M_\alpha=\sup\abs{\partial^\alpha\varphi}$, finite for $\abs\alpha\le k$
 (a continuous function with compact support is bounded). Fix $x_0$ and
 consider $x$ in the open ball $U=B(x_0,1)$. If $\partial^\alpha\varphi
-(x-y)\neq0$ then $x-y\in L$, so $y\in x-L\subset L'=\{z:\operatorname{dist}
+(x-y)\neq0$ then $x-y\in L$ (all derivatives of $\varphi$ vanish on the
+open set $\R^n\setminus L$, where $\varphi=0$),
+so $y\in x-L\subset L'=\{z:\operatorname{dist}
 (z,x_0-L)\le1\}$, a compact set.
 
 \emph{Step 2: a dominating function.}
@@ -502,7 +554,9 @@ $x\in U$, $\abs\alpha\le m$ and every $y$,
 
 \emph{Step 3: differentiation under the integral.}
 The function $g$ is integrable since $f$ is locally integrable
-and $L'$ is compact. For each $y$, $x\mapsto F(x,y)$ is $C^k$ with
+and $L'$ is compact. With $\alpha=0$, $y\mapsto F(x,y)$ is measurable and
+dominated by $g$, so $(f*\varphi)(x)$ is defined for every $x\in U$, hence
+for every $x\in\R^n$. For each $y$, $x\mapsto F(x,y)$ is $C^k$ with
 $\partial_x^\alpha F(x,y)=f(y)\,\partial^\alpha\varphi(x-y)$ (chain rule),
 and each $y\mapsto\partial_x^\alpha F(x,y)$ is measurable. By
 \cref{integration:cor:smooth} (with $m$ in place of $k$), $f*\varphi\in
@@ -546,8 +600,10 @@ L^p(\R^n)$, and
 
 \begin{proof}
 The function $(x,y)\mapsto f(x-y)g(y)$ is measurable on $\R^n\times\R^n$;
-this is quoted from Rudin, \emph{Real and Complex Analysis}, \S8.14
-(written there for $\R$, with the same proof in $\R^n$). If $g=0$ a.e.\
+this is quoted from Rudin, \emph{Real and Complex Analysis}, 3rd ed.,
+\S8.14 (written there for $\R$, with the same proof in $\R^n$; there $f$
+and $g$ are first replaced by Borel functions equal to them almost
+everywhere, which changes neither side). If $g=0$ a.e.\
 there is nothing to prove, so assume $\norm g_1>0$.
 
 \emph{Case $p=1$.} By Tonelli (\cref{integration:thm:fubini}) and the
@@ -573,7 +629,9 @@ and apply Hölder's inequality (\cref{integration:thm:lp}) in $y$:
   \int\abs{f(x-y)}\abs{g(y)}\dd y
   \le\Bigl(\int\abs{f(x-y)}^p\abs{g(y)}\dd y\Bigr)^{1/p}\norm g_1^{1/q}
 \]
-(both sides may be $+\infty$). Raise to the power $p$ and integrate in
+(if the first factor on the right is $+\infty$ the inequality is trivial,
+since $\norm g_1>0$; otherwise \cref{integration:thm:lp}
+applies). Raise to the power $p$ and integrate in
 $x$; by Tonelli and translation invariance, as in the case $p=1$,
 \[
   \int\Bigl(\int\abs{f(x-y)}\abs{g(y)}\dd y\Bigr)^p\dd x
@@ -618,8 +676,8 @@ $f$ by its averages over balls of radius $\eps$, with the weight $\rho_\eps$.
 dimension one: $\Heav*\rho_\eps$ for $\eps=1$, $\frac12$, $\frac14$ (from
 the lightest curve to the darkest). Each is smooth, equals $0$ for
 $x\le-\eps$ and $1$ for $x\ge\eps$, and increases in between; as
-$\eps\to0$ it converges to $\Heav$ at every $x\neq0$, and in $L^1$ on
-bounded intervals (\cref{test-functions:thm:mollify}). The values are
+$\eps\to0$ it converges to $\Heav$ at every $x\neq0$, and in $L^1(\R)$
+(see the formula below the figure). The values are
 computed by \texttt{tools/chapter2\_figures.py}.}
 \label{test-functions:fig:mollified-step}
 \end{figure}
@@ -631,7 +689,11 @@ The figure can be read off the formula: by
   =\int_{-\infty}^x\rho_\eps(y)\dd y,
 \]
 the mass of $\rho_\eps$ to the left of
-$x$, which is $0$ for $x\le-\eps$, $1$ for $x\ge\eps$, and increases.
+$x$, which is $0$ for $x\le-\eps$, $1$ for $x\ge\eps$, and increases. So
+$(\Heav*\rho_\eps)(x)=\Heav(x)$ for $\abs x\ge\eps$; hence
+$\Heav*\rho_\eps\to\Heav$ at every $x\neq0$, and
+$\int_{\R}\abs{\Heav*\rho_\eps-\Heav}\dd x\le2\eps$, as the difference lies
+in $[-1,1]$ and vanishes outside $[-\eps,\eps]$.
 
 \begin{theorem}[Mollification]
 \label{test-functions:thm:mollify}
@@ -684,12 +746,12 @@ Tonelli:
 since $\rho_\eps$ vanishes for $\abs y>\eps$ and has integral $1$. The
 right-hand side tends to $0$ by \cref{integration:prop:translation}.
 
-3. By \cref{test-functions:prop:conv-smooth} (with the roles of the two
-factors exchanged, using \eqref{test-functions:eq:commutative}: $f$ is
+3. By \cref{test-functions:prop:conv-smooth} ($f$ is
 locally integrable and $\rho_\eps\in\Cc^\infty$), $f_\eps\in C^\infty$ and
 $\supp f_\eps\subset\supp f+\cl{B(0,\eps)}$, the set of points within
 distance $\eps$ of $\supp f$, which is compact. Using the proposition the
-other way round ($\rho_\eps$ is locally integrable, $f\in\Cc^k$),
+other way round, with \eqref{test-functions:eq:commutative} ($\rho_\eps$
+is locally integrable, $f\in\Cc^k$),
 $\partial^\alpha f_\eps=\partial^\alpha(\rho_\eps*f)=\rho_\eps*
 \partial^\alpha f=(\partial^\alpha f)*\rho_\eps$ for $\abs\alpha\le k$. The
 function $\partial^\alpha f$ is continuous and vanishes outside the compact
@@ -790,7 +852,9 @@ is empty take $\psi_j=0$ and $V_j=\emptyset$).
 
 \emph{Step 3: the partition.} Put $\chi_1=\psi_1$ and, for $2\le j\le m$,
 $\chi_j=\psi_j(1-\psi_1)\cdots(1-\psi_{j-1})$. Each $\chi_j$ is
-$C^\infty$, $\ge0$, and vanishes outside $\supp\psi_j$, so
+$C^\infty$ (each $\psi_i$ is extended by $0$ to $\R^n$,
+\cref{test-functions:lem:extension}), $\ge0$, and vanishes outside
+$\supp\psi_j$, so
 $\chi_j\in\Cc^\infty(U_j)$. By induction on $j$,
 \[
   \chi_1+\dots+\chi_j=1-(1-\psi_1)(1-\psi_2)\cdots(1-\psi_j):
@@ -822,16 +886,16 @@ supports in one compact subset of $\Omega$ and $\sup\abs{g_k-g}\to0$.
 \begin{proof}
 \emph{Step 1: uniform approximation of a continuous $g$.}
 Let $g\in\Cc(\Omega)$ and $L=\supp g$; extend $g$ by $0$ to $\R^n$, which
-gives a continuous function on $\R^n$ (it vanishes on the open set
-$\R^n\setminus L$ and agrees with $g$ on the open set $\Omega$, and these
-two open sets cover $\R^n$). Let $d$ be the distance of
+gives a function in $\Cc(\R^n)$
+(\cref{test-functions:lem:extension}). Let $d$ be the distance of
 \cref{test-functions:lem:distance} for $L$ (possibly $+\infty$),
 $r=\min(d/2,1)$, and $0<\eps<r$. By
 \cref{test-functions:thm:mollify} (part~3 with $k=0$), $g*\rho_\eps\in
 \Cc^\infty(\R^n)$ is supported in $L_\eps\subset L_r$, a compact
 subset of $\Omega$ (closed, bounded since $r\le1$, and contained in $\Omega$
 since $r<d$), and $\sup\abs{g*\rho_\eps-g}\to0$. This proves the
-second statement, with $g_k=g*\rho_{\eps_k}$ for any $\eps_k\to0$.
+second statement, with $g_k=g*\rho_{\eps_k}$ for any sequence $\eps_k\to0$ with
+$0<\eps_k<r$.
 
 \emph{Step 2: approximation in $L^p$.}
 For the first, let $f\in L^p(\Omega)$ and $\eta>0$; by
@@ -900,12 +964,14 @@ Let $\varphi\in\Cc^\infty(\R)$ be non-zero with support in $[-1,1]$
 \end{enumerate}
 \end{example}
 
-In the second and third examples, a limit $\varphi$ would have to be $0$
+In the second and third examples, a limit $\psi$ would have to be $0$
 (it is the uniform limit), and the conditions fail: for $\psi_j$, a point
 $x_j$ with $\psi_j(x_j)\ne0$ has $x_j\ge j-1$, so condition~1 fails; for
 $\theta_j$, $\sup\abs{\theta_j'-0}\not\to0$. That $\varphi'\not\equiv0$ in
 the third example holds because a $C^1$ function with $\varphi'=0$ is
-constant, and a constant with compact support is $0$.
+constant, and a constant with compact support is $0$; likewise
+$\varphi''\not\equiv0$, since otherwise $\varphi'$ would be a constant with
+compact support, hence $0$.
 
 \begin{remark}[A topology]
 \Cref{test-functions:def:convergence} only says which \emph{sequences}
@@ -971,6 +1037,35 @@ $\varphi\in\Cc^\infty(\Omega)$, then $f=g$ almost everywhere.
 
 \begin{proof}
 Apply \cref{test-functions:lem:dubois} to $f-g$.
+\end{proof}
+
+\begin{lemma}[Positive averages]
+\label{test-functions:lem:positive}
+Let $f\in\Lloc(\Omega)$ be real-valued with $\int f\varphi\ge0$ for every
+$\varphi\in\Cc^\infty(\Omega)$ with $\varphi\ge0$. Then $f\ge0$ almost
+everywhere.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the mollified function is $\ge0$ on $K$.}
+Let $K\cc\Omega$, and let $d$, $U$ and $g=f\ind_U\in L^1(\R^n)$ be as in
+Step~1 of the proof of \cref{test-functions:lem:dubois}; $g$ is
+real-valued. For $0<\eps<d/2$ and $x\in K$, the function
+$y\mapsto\rho_\eps(x-y)$ is a test function on $\Omega$, $\ge0$, supported
+in $\cl{B(x,\eps)}\subset U$; so by hypothesis
+\[
+  (g*\rho_\eps)(x)=\int_\Omega f(y)\rho_\eps(x-y)\dd y\ge0\qquad(x\in K).
+\]
+
+\emph{Step 2: passage to the limit.}
+Take $\eps_k\to0$ with $0<\eps_k<d/2$. By \cref{test-functions:thm:mollify}
+(part~2), $g*\rho_{\eps_k}\to g$ in $L^1$, and by \cref{integration:thm:lp}
+(part~3) a subsequence converges to $g$ almost everywhere. At almost every
+$x\in K$, $g(x)$ is then a limit of numbers $\ge0$, so $f(x)=g(x)\ge0$.
+
+\emph{Step 3: all of $\Omega$.}
+Apply this to the compact sets $K_j$ of
+\cref{test-functions:lem:exhaustion}, whose union is $\Omega$.
 \end{proof}
 
 \begin{intuition}
@@ -1059,15 +1154,6 @@ Let $f\in\Lloc(\R^n)$ and $\eps>0$. Show that
   \item if $\abs f\le M$ a.e., then $\abs{f*\rho_\eps}\le M$;
   \item if $f\in L^1(\R^n)$, then $\int f*\rho_\eps=\int f$.
 \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-\label{test-functions:exr:positive}
-Let $f\in\Lloc(\Omega)$ be real-valued with $\int f\varphi\ge0$ for every
-$\varphi\in\Cc^\infty(\Omega)$ with $\varphi\ge0$. Show that $f\ge0$
-almost everywhere.
-\hint{follow the proof of \cref{test-functions:lem:dubois}: $g*\rho_\eps\ge0$
-on $K$, and a subsequence of $g*\rho_{\eps}$ converges a.e.}
 \end{exercise}
 
 \begin{exercise}

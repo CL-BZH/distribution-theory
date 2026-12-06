@@ -176,24 +176,24 @@ Since $\varphi\in\Cc^2(\R^2)$, its mixed partial derivatives are equal
   =\partial_t^2\varphi-\partial_x^2\varphi
   =(\partial_t-\partial_x)(\partial_t+\partial_x)\varphi .
 \]
-\emph{The term $F(x-t)$.} Put $\theta=\partial_t\varphi-\partial_x\varphi$,
+\emph{The term $F_1(x-t)$.} Put $\theta=\partial_t\varphi-\partial_x\varphi$,
 which is in $\Cc^1(\R^2)$.
 Proposition~\ref*{book-why-distributions:prop:transport}
-with $g=F$ and $c=1$ gives
+with $g=F_1$ and $c=1$ gives
 \[
-  \iint F(x-t)\,\bigl(\partial_t\theta+\partial_x\theta\bigr)\dd x\dd t=0,
+  \iint F_1(x-t)\,\bigl(\partial_t\theta+\partial_x\theta\bigr)\dd x\dd t=0,
   \quad\text{that is}\quad
-  \iint F(x-t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
+  \iint F_1(x-t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
   \dd x\dd t=0 .
 \]
-\emph{The term $G(x+t)$.} Write $G(x+t)=G(x-ct)$ with $c=-1$ and put
+\emph{The term $F_2(x+t)$.} Write $F_2(x+t)=F_2(x-ct)$ with $c=-1$ and put
 $\tilde\theta=\partial_t\varphi+\partial_x\varphi\in\Cc^1(\R^2)$. The
-proposition with $g=G$ and $c=-1$ gives
+proposition with $g=F_2$ and $c=-1$ gives
 \[
-  \iint G(x+t)\,\bigl(\partial_t\tilde\theta-\partial_x\tilde\theta\bigr)
+  \iint F_2(x+t)\,\bigl(\partial_t\tilde\theta-\partial_x\tilde\theta\bigr)
   \dd x\dd t=0,
   \quad\text{that is}\quad
-  \iint G(x+t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
+  \iint F_2(x+t)\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
   \dd x\dd t=0 .
 \]
 Adding the two identities gives the result.

@@ -58,7 +58,8 @@ $\varphi$, written $\supp\varphi$, is the closure of the set
 $\{x:\varphi(x)\neq0\}$ where $\varphi$ does not vanish, and $\varphi$
 has \emph{compact support} when $\supp\varphi$ is compact. In $\R$ (and in
 $\R^n$) a set is compact exactly when it is closed and bounded
-(Heine--Borel, quoted from any first course in analysis). Since
+(Heine--Borel, quoted from Rudin, \emph{Principles of Mathematical
+Analysis}, 3rd ed., Theorem~2.41). Since
 $\supp\varphi$ is closed by definition, $\varphi$ has compact support
 exactly when $\supp\varphi$ is bounded, and this happens exactly when
 $\varphi$ vanishes outside some bounded interval. Indeed, if
@@ -151,7 +152,8 @@ Let $f\in C^1(\R)$ and $\varphi\in\Cc^1(\R)$. Then
 
 \begin{proof}
 Choose $a<b$ such that $\varphi$ vanishes outside $[a,b]$; then
-$\varphi(a)=\varphi(b)=0$, and both integrands of
+$\varphi(a)=\varphi(b)=0$ (by continuity, as $\varphi=0$ on $(b,\infty)$
+and on $(-\infty,a)$), and both integrands of
 \eqref{why-distributions:eq:ibp} vanish outside $[a,b]$, so both
 integrals are integrals over $[a,b]$ of continuous functions. The product
 $f\varphi$ is $C^1$ with $(f\varphi)'=f'\varphi+f\varphi'$. By the
@@ -248,9 +250,9 @@ that no function does that.
 \begin{mlthread}[ReLU networks]
 A network built from ReLU units is a piecewise linear function of its
 input (and a piecewise polynomial function of its
-weights), and gradient descent uses its derivative,
-which is the Heaviside function and is undefined at the kinks;
-frameworks such as PyTorch simply choose the value $0$ there.
+weights), and gradient descent uses the derivative of $\mathrm{ReLU}$,
+which is $\Heav$ away from $0$ and is undefined at the kink; a value is
+simply chosen there (commonly $0$).
 Formula \eqref{why-distributions:eq:relu} shows why this choice is
 harmless for anything that is integrated: a single point does not change
 an integral. The second derivative is another matter: by
@@ -496,7 +498,7 @@ is very small. A ``density'' that puts mass $1$ on the single point $0$
 would have to defeat this, and no function can. The proof only uses
 test functions that are tents; \cref{ch:test-functions} builds smooth
 tents (bump functions), so the result stays true when $\varphi$ is only
-allowed to be smooth.
+allowed to be smooth (\cref{distributions:prop:dirac-not-function}).
 \end{intuition}
 
 And yet \cref{why-distributions:prop:approx-identity} says that the
@@ -602,7 +604,8 @@ Let $\varphi$ vanish outside $[-R,R]$. Since $G(x)=-\abs{x}/2$,
   \int_{\R}G\,(-\varphi'')\dd x=\frac12\int_{\R}\abs{x}\varphi''(x)\dd x
   =\frac12\Bigl(\int_0^R x\varphi''\dd x-\int_{-R}^0 x\varphi''\dd x\Bigr).
 \]
-Integrate by parts on $[0,R]$, using $\varphi(R)=\varphi'(R)=0$:
+Integrate by parts on $[0,R]$, using $\varphi(R)=\varphi'(R)=0$ ($\varphi$
+and $\varphi'$ vanish on $(R,\infty)$, hence at $R$ by continuity):
 \[
   \int_0^R x\varphi''\dd x=\bigl[x\varphi'(x)\bigr]_0^R
   -\int_0^R\varphi'\dd x
@@ -692,7 +695,7 @@ there, although it is the physically correct solution.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1.1]
-  \fill[bookaccent!15] (-0.4,0) -- (3,0) -- (3,2.6) -- (2.6,2.6) -- cycle;
+  \fill[bookaccent!15] (0,0) -- (3,0) -- (3,2.6) -- (2.6,2.6) -- cycle;
   \draw[-{Stealth}] (-2.6,0) -- (3.3,0) node[right] {$x$};
   \draw[-{Stealth}] (0,0) -- (0,2.9) node[above] {$t$};
   \draw[thick, bookpitfall] (0,0) -- (2.6,2.6)
@@ -761,23 +764,29 @@ $\varphi\in\Cc^1(\R^2)$,
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: a change of variables along the characteristics.}
+\emph{Step 1: an integrable function.}
 Let $\varphi$ vanish outside the rectangle $[-R,R]\times[-R,R]$ (in the
 variables $(t,x)$), and put $\theta=\partial_t\varphi+c\,\partial_x\varphi$,
-which is continuous and vanishes outside the same rectangle. Change
-variables by $(s,y)=(t,x-ct)$, whose inverse is $(t,x)=(s,y+cs)$; this
-linear map has determinant $1$, so $\dd x\dd t=\dd y\dd s$:
+which is continuous and vanishes outside the same rectangle. The function
+$(s,y)\mapsto g(y)\,\theta(s,y+cs)$ is measurable (a measurable function of
+$y$ times a continuous function of $(s,y)$). It vanishes unless
+$\abs{s}\le R$ and $\abs{y+cs}\le R$, hence unless $\abs{s}\le R$ and
+$\abs{y}\le R(1+\abs{c})$; it is bounded there by
+$\sup\abs{\theta}\,\abs{g(y)}$, which is integrable on this rectangle since
+$g$ is locally integrable. So it is integrable on $\R^2$.
+
+\emph{Step 2: a change of variables along the characteristics.}
+The linear map $(t,x)\mapsto(s,y)=(t,x-ct)$, whose inverse is
+$(s,y)\mapsto(t,x)=(s,y+cs)$, has determinant $1$. By
+\cref{integration:thm:change}, applied to its inverse and to the function
+of Step~1 (first to its absolute value, then to the function itself),
+$(t,x)\mapsto g(x-ct)\,\theta(t,x)$ is integrable on $\R^2$ (so
+the integral of the statement exists), and
 \[
   \iint_{\R^2}g(x-ct)\,\theta(t,x)\dd x\dd t
   =\iint_{\R^2}g(y)\,\theta(s,y+cs)\dd y\dd s .
 \]
-
-\emph{Step 2: Fubini's theorem applies.}
-The integrand on the right vanishes unless $\abs{s}\le R$ and
-$\abs{y+cs}\le R$, hence unless $\abs{s}\le R$ and $\abs{y}\le
-R(1+\abs{c})$; it is bounded there by $\sup\abs{\theta}\,\abs{g(y)}$, which
-is integrable on this rectangle since $g$ is locally integrable. So
-Fubini's theorem applies, and we may integrate in $s$ first.
+By Fubini's theorem we may integrate the right side in $s$ first.
 
 \emph{Step 3: the inner integral vanishes.}
 Put $\psi(s,y)=\varphi(s,y+cs)$. By the chain rule,
@@ -944,14 +953,14 @@ $\varphi(x)-\varphi(-x)=\int_{-x}^{x}\varphi'(s)\dd s$.}
 
 \begin{exercise}
 \label{why-distributions:exr:wave}
-Let $F,G\in\Lloc(\R)$ and $u(t,x)=F(x-t)+G(x+t)$. Show that
+Let $F_1,F_2\in\Lloc(\R)$ and $u(t,x)=F_1(x-t)+F_2(x+t)$. Show that
 \[
   \iint_{\R^2}u\,\bigl(\partial_t^2\varphi-\partial_x^2\varphi\bigr)
   \dd x\dd t=0
   \qquad\text{for every }\varphi\in\Cc^2(\R^2),
 \]
 so that $u$ solves the wave equation $\partial_t^2u-\partial_x^2u=0$ in
-the integrated sense, even when $F$ and $G$ have jumps.
+the integrated sense, even when $F_1$ and $F_2$ have jumps.
 \hint{$\partial_t^2-\partial_x^2=(\partial_t+\partial_x)(\partial_t
 -\partial_x)$; apply \cref{why-distributions:prop:transport} with
 $c=\pm1$ to suitable first derivatives of $\varphi$.}

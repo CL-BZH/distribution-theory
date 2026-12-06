@@ -336,8 +336,14 @@ $\pair T\varphi$ is real.)
 \end{definition}
 
 Examples: $T_f$ with $f\ge0$ a.e.; $\delta_a$; $T_\mu$ for a Radon measure
-$\mu$. By \cref{test-functions:exr:positive}, $T_f\ge0$ implies $f\ge0$
-a.e.
+$\mu$. Conversely, $T_f\ge0$ implies $f\ge0$ a.e.: for real $\varphi\ge0$,
+$\int f\varphi$ is real, so $\int\varphi\operatorname{Im}f=0$; every real
+test function is a difference of two such $\varphi$ (for instance
+$\varphi=(\varphi+c\chi)-c\chi$ with $\chi\ge0$ equal to $1$ on
+$\supp\varphi$ and $c=\sup\abs\varphi$), and every test function is
+$\varphi_1+\iu\varphi_2$ with $\varphi_1,\varphi_2$ real, so
+$\operatorname{Im}f=0$ a.e.\ by \cref{test-functions:lem:dubois}, and then
+$f\ge0$ a.e.\ by \cref{test-functions:lem:positive}.
 
 \begin{lemma}[A positive distribution has order $0$]
 \label{distributions:lem:positive-order}
@@ -394,8 +400,9 @@ $(\lambda g+\mu h)*\rho_\eps=\lambda g_\eps+\mu h_\eps$ and $T$ is linear.
 For a test function $\varphi$, $\varphi_\eps\to\varphi$ uniformly with
 supports in a fixed compact set, so $\pair T{\varphi_\eps}\to\pair
 T\varphi$ by the estimate of \cref{distributions:lem:positive-order}:
-$\Lambda\varphi=\pair T\varphi$. If $g\ge0$, then $g_\eps\ge0$
-(\cref{test-functions:exr:mollify-props}), so $\pair T{g_\eps}\ge0$ and
+$\Lambda\varphi=\pair T\varphi$. If $g\ge0$, then
+$g_\eps(x)=\int g(x-y)\rho_\eps(y)\dd y\ge0$ since
+$\rho_\eps\ge0$, so $\pair T{g_\eps}\ge0$ and
 $\Lambda g\ge0$. (The choice of $K$ above depends on $g$; for two functions
 take a compact set that works for both.)
 
