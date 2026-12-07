@@ -1,0 +1,166 @@
+% Essentials of Chapter 17: Sobolev Spaces
+\esschapter{ch:sobolev}{Sobolev Spaces}{Sobolev spaces measure
+regularity in $L^2$ or $L^p$: $W^{k,p}$ through weak derivatives, $H^s$
+through the weight $(1+\abs\xi^2)^s$ on the Fourier side, for every real
+$s$. In one variable $H^1$ functions are continuous, $H^1_0$ is
+characterised by zero boundary values, and the Poincar\'e inequality with
+the Riesz representation theorem solves the Dirichlet problem weakly. In
+$\R^n$, $H^s$ embeds in $C^k$ when $s>k+\frac n2$, is an algebra when
+$s>\frac n2$, and elliptic operators of order $m$ gain $m$ derivatives.}
+
+\esssection{Weak derivatives and $W^{k,p}$}
+
+\begin{essdef}[3]{Sobolev spaces $W^{k,p}$, $H^k$}{sobolev:def:wkp}
+Let $\Omega\subset\R^n$ be open, $k\ge0$ an integer and $1\le p<\infty$.
+$W^{k,p}(\Omega)$ is the space of $u\in L^p(\Omega)$ whose weak
+derivatives $\partial^\alpha u$, $\abs\alpha\le k$, exist and are in
+$L^p(\Omega)$, with $\norm u_{W^{k,p}}=(\sum_{\abs\alpha\le k}\norm{\partial
+^\alpha u}_p^p)^{1/p}$; $H^k(\Omega)=W^{k,2}(\Omega)$, with the inner
+product $\sum_{\abs\alpha\le k}\int_\Omega\partial^\alpha u\,\overline
+{\partial^\alpha v}$. It is a Banach space, and $H^k$ a Hilbert space
+(\bk{sobolev:prop:complete}).
+\end{essdef}
+
+\esssection{One variable}
+
+\begin{essthm}[3]{Functions in $H^1(I)$ are continuous}{sobolev:thm:h1-continuous}
+Let $I=(a,b)$, $-\infty\le a<b\le\infty$, and $u\in H^1(I)$. There is a
+unique continuous $\tilde u$ on $I$ with $\tilde u=u$ a.e., and $\tilde u
+(y)-\tilde u(x)=\int_x^yu'$, $\abs{\tilde u(y)-\tilde u(x)}\le\abs{y-x}^{1
+/2}\norm{u'}_2$. If $I$ is bounded, of length $L$, $\tilde u$ extends
+continuously to $[a,b]$ and $\sup\abs{\tilde u}\le L^{-1/2}\norm u_2+L^{1
+/2}\norm{u'}_2$.
+\end{essthm}
+
+\begin{essdef}[2]{$H^1_0(I)$}{sobolev:def:h10}
+For a bounded interval $I$, $H^1_0(I)$ is the closure of $\Cc^\infty(I)$
+in $H^1(I)$.
+\end{essdef}
+
+\begin{essthm}[2]{Boundary values and Poincar\'e}{sobolev:thm:h10}
+Let $I=(a,b)$ be bounded and $u\in H^1(I)$. Then $u\in H^1_0(I)$ if and
+only if $u(a)=u(b)=0$, these being the values of the continuous
+representative of $u$ on $[a,b]$ (\bk{sobolev:thm:h1-continuous}). For $u\in
+H^1_0(a,b)$, $\norm u_2\le\frac{b-a}{\sqrt
+2}\norm{u'}_2$ (Poincar\'e, \bk{sobolev:prop:poincare}).
+\end{essthm}
+
+\begin{essthm}[3]{Weak solutions of the Dirichlet problem}{sobolev:thm:dirichlet}
+Let $I=(a,b)$ be bounded, $c\ge0$ and $f\in L^2(I)$. There is exactly one
+$u\in H^1_0(I)$ with $\int_I(u'\overline{v'}+cu\bar v)=\int_If\bar v$ for
+every $v\in H^1_0(I)$. This $u$ is in $H^2(I)$ and $-u''+cu=f$ in $\Dpr
+(I)$. If $f$ is continuous on $[a,b]$, then $u\in C^2([a,b])$ is a
+classical solution with $u(a)=u(b)=0$.
+\end{essthm}
+
+\begin{essproof}[3]{Poincar\'e, then Riesz}{sobolev:thm:dirichlet}
+$B(u,v)=\int(u'\overline{v'}+cu\bar v)$ is an inner product on $H^1_0
+(I)$, and by Poincar\'e its norm is equivalent to the $H^1$ norm; $H^1_0$
+is closed in $H^1$, hence a Hilbert space for $B$. The linear functional
+$\Lambda(v)=\int v\bar f$ is bounded, so the Riesz representation theorem
+gives a unique $u$ with $B(v,u)=\Lambda(v)$; taking complex conjugates,
+this is the weak formulation. Then
+$u''=cu-f$ in $\Dpr(I)$ is in $L^2$.
+\end{essproof}
+
+\begin{essmethod}[3]{solve a boundary value problem weakly}
+\begin{steps}
+  \item Multiply by $\bar v$, $v\in H^1_0$, and integrate by parts: the
+        weak form $B(u,v)=\int f\bar v$ needs only first derivatives.
+  \item Check that $B$ is an inner product equivalent to the $H^1$ norm
+        (Poincar\'e), and that the right side is bounded.
+  \item Apply the Riesz representation theorem, then recover regularity
+        from the equation: $u''=cu-f$.
+\end{steps}
+\end{essmethod}
+
+\esssection{$H^s(\R^n)$}
+
+\begin{essdef}[3]{$H^s(\R^n)$}{sobolev:def:hs}
+For $s\in\R$, $H^s(\R^n)$ is the space of $u\in\Spr(\R^n)$ with $\hat u\in
+\Lloc$ and $\norm u_s^2=(2\pi)^{-n}\int(1+\abs\xi^2)^s\abs{\hat u}^2\dd\xi
+<\infty$, with the inner product $\langle u,v\rangle_s=(2\pi)^{-n}\int(1+
+\abs\xi^2)^s\hat u\,\overline{\hat v}$.
+\end{essdef}
+
+\begin{essthm}[3]{Basic properties}{sobolev:prop:hs}
+$H^0=L^2$ with $\norm u_0=\norm u_2$; $H^s$ is a Hilbert space,
+isomorphic through $u\mapsto\hat u$ to the weighted $L^2$ space; $H^t
+\subset H^s$ for $s\le t$, with $\norm u_s\le\norm u_t$; $\partial^\alpha$
+maps $H^s$ into $H^{s-\abs\alpha}$ with norm at most $1$; $\Ssp$ is dense
+in $H^s$; and for an integer $k\ge0$, $H^k(\R^n)=W^{k,2}(\R^n)$ with
+equivalent norms.
+\end{essthm}
+
+\begin{essex}[3]{$\delta$ and compactly supported distributions}{sobolev:ex:delta}
+$\hat\delta=1$, so $\delta\in H^s(\R^n)$ exactly when $s<-\frac n2$. A
+compactly supported distribution of order $m$ lies in $H^s$ for every $s<
+-m-\frac n2$, so $\Epr\subset\bigcup_sH^s$.
+\end{essex}
+
+\begin{essthm}[3]{Sobolev embedding}{sobolev:thm:embedding}
+Let $k\ge0$ be an integer and $s>k+\frac n2$. Every $u\in H^s(\R^n)$ is a
+$C^k$ function, $u(x)=(2\pi)^{-n}\int\hat u(\xi)\e^{\iu x\cdot\xi}\dd\xi$;
+for $\abs\alpha\le k$, $\partial^\alpha u$ tends to $0$ at infinity and
+$\sup\abs{\partial^\alpha u}\le C_{s,\alpha}\norm u_s$ with $C_{s,\alpha}
+=(2\pi)^{-n/2}(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2)^{-s}\dd\xi)^{1/2}$.
+\end{essthm}
+
+\begin{essproof}[3]{Cauchy--Schwarz makes $\xi^\alpha\hat u$ integrable}{sobolev:thm:embedding}
+$\int\abs{\xi^\alpha\hat u}\le(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2)^{-s})
+^{1/2}\norm u_s(2\pi)^{n/2}$, and the first integral is finite since $2(s-
+\abs\alpha)>n$. So the inversion integral and its derivatives up to order
+$k$ converge absolutely: it is a $C^k$ function equal to $u$, with the
+bound, and its derivatives tend to $0$ by Riemann--Lebesgue.
+\end{essproof}
+
+\begin{essthm}[2]{$H^s$ is an algebra for $s>n/2$}{sobolev:thm:algebra}
+Let $s>\frac n2$ and $u,v\in H^s(\R^n)$. Then $uv\in H^s(\R^n)$ and $\norm
+{uv}_s\le C_s\norm u_s\norm v_s$.
+\end{essthm}
+
+\begin{essthm}[3]{Elliptic regularity in $H^s$}{sobolev:thm:elliptic}
+Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$ have
+constant coefficients and be elliptic: $\sum_{\abs\alpha=m}a_\alpha
+\xi^\alpha\ne0$ for real $\xi\ne0$. Let $s,t\in\R$ and $u\in H^t
+(\R^n)$ with $P(\partial)u\in H^s(\R^n)$. Then $u\in H^{s+m}(\R^n)$ and
+$\norm u_{s+m}\le C(\norm{P(\partial)u}_s+\norm u_t)$, $C$ depending only on
+$P$, $s$, $t$. If $u\in H^t$ for some $t$ and $P(\partial)u\in H^s$ for
+every $s$, then $u$ is smooth
+with all derivatives bounded and tending to $0$ at infinity
+(\bk{sobolev:cor:smooth}). Example: $u,\Delta u\in L^2$ imply $u\in H^2$,
+continuous and bounded if $n\le3$ (\bk{sobolev:ex:laplace}).
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The embedding needs $s>k+\frac n2$, not $s\ge k$: with
+        $\psi\in\Cc^\infty
+        (B(0,1))$ equal to $1$ on $B(0,\frac12)$, $u=\psi(x)\ln(1-\ln\abs
+        x)$ for $0<\abs x<1$ and $u=0$ elsewhere is in $H^1(\R^2)$ but not
+        bounded
+        (\exr{sobolev:exr:loglog}). In dimension one, $H^1\subset C$.
+  \item $H^s$ for negative $s$ contains distributions that are not
+        functions: $\delta\in H^s(\R^n)$ for $s<-\frac n2$.
+  \item A jump costs half a derivative: $\ind_{[-1,1]}\in H^s(\R)$ only for
+        $s<\frac12$ (\exr{sobolev:exr:indicator}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{sobolev:exr:indicator}: the $s$ with $\ind_{[-1,1]}\in H^s
+        (\R)$ (\stars{3}).
+  \item \exr{sobolev:exr:delta-prime}: the $s$ with $\delta'\in H^s(\R)$
+        and $\delta_{(0,0)}\in H^s(\R^2)$ (\stars{2}).
+  \item \exr{sobolev:exr:dirichlet-example}: the weak solution of $-u''=1$
+        on $(0,1)$ with zero boundary values (\stars{2}).
+  \item \exr{sobolev:exr:sharp-constant}: $\sup\abs u\le\frac1{\sqrt2}
+        \norm u_{H^1}$ on $\R$, with equality for $\e^{-\abs x}$
+        (\stars{1}).
+  \item \exr{sobolev:exr:loglog}: an unbounded function in $H^1(\R^2)$
+        (\stars{2}).
+  \item \exr{sobolev:exr:second-derivatives}: $\norm{\partial_j\partial_k
+        u}_2\le\norm{\Delta u}_2$ on $H^2(\R^n)$ (\stars{2}).
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,156 @@
+% Essentials of Chapter 1: Why Distributions?
+\esschapter{ch:why-distributions}{Why Distributions?}{Integration by
+parts against functions with compact support turns derivatives into
+something that can be tested: $\abs x$ has derivative $\sgn$ and $\Heav$
+has derivative $\delta$ ``in the integrated sense''. Approximate
+identities $k\,g(kx)$ recover point values, so a continuous function is
+determined by its integrals against test functions; but no locally
+integrable function acts as the Dirac $\delta$. This is the motivation for
+replacing a function $f$ by the linear map $\varphi\mapsto\int f\varphi$.}
+
+\esssection{Derivatives in the integrated sense}
+
+\begin{essthm}[3]{Integration by parts against a function with compact support}{why-distributions:lem:ibp}
+Let $f\in C^1(\R)$ and $\varphi\in\Cc^1(\R)$. Then $\int_\R f'\varphi\dd x
+=-\int_\R f\varphi'\dd x$: there is no boundary term, because $\varphi$
+vanishes outside a bounded interval.
+\end{essthm}
+
+\begin{essthm}[2]{Three integrated derivatives}{why-distributions:prop:three}
+For every $\varphi\in\Cc^1(\R)$, with $\Heav$ the Heaviside function and
+$\mathrm{ReLU}(x)=\max(x,0)$,
+\[
+-\int_\R\Heav\varphi'\dd x=\varphi(0),\qquad
+-\int_\R\abs x\,\varphi'\dd x=\int_\R\sgn(x)\varphi\dd x,\qquad
+-\int_\R\mathrm{ReLU}\,\varphi'\dd x=\int_\R\Heav\varphi\dd x.
+\]
+So in the integrated sense $\abs x'=\sgn$, $\mathrm{ReLU}'=\Heav$, and
+$\Heav'$ is the map $\varphi\mapsto\varphi(0)$.
+\end{essthm}
+
+\esssection{Approximate identities and the Dirac delta}
+
+\begin{essdef}[2]{Approximate identity}{why-distributions:def:approx-identity}
+Let $g\in L^1(\R)$ with $\int_\R g=1$. The approximate identity built
+from $g$ is the sequence $g_k(x)=k\,g(kx)$, $k=1,2,\dots$
+\end{essdef}
+
+\begin{essthm}[3]{Approximate identities recover point values}{why-distributions:prop:approx-identity}
+Let $(g_k)$ be the approximate identity built from $g\in L^1(\R)$ with
+$\int g=1$, and let $\varphi\colon\R\to\C$ be measurable, bounded and
+continuous at $0$. Then $\int_\R g_k\varphi\dd x\to\varphi(0)$ as
+$k\to\infty$.
+\end{essthm}
+
+\begin{essproof}[3]{Change variables, then dominated convergence}{why-distributions:prop:approx-identity}
+With $y=kx$, $\int g_k\varphi\dd x=\int g(y)\varphi(y/k)\dd y$. The
+integrand tends to $g(y)\varphi(0)$ for each $y$, since $\varphi$ is
+continuous at $0$, and is bounded by $\sup\abs\varphi\,\abs g$, which is
+integrable. Dominated convergence gives the limit $\varphi(0)\int g=
+\varphi(0)$.
+\end{essproof}
+
+\begin{essex}[1]{Two approximate identities, with numbers}{why-distributions:ex:two-approx}
+For the box $g=\ind_{[-1/2,1/2]}$ and $\varphi=\cos$, $\int g_k\varphi=
+2k\sin\frac1{2k}$: about $0.9589$ for $k=1$ and $0.99958$ for $k=10$,
+tending to $\cos0=1$. The Gaussian $g(x)=\frac1{\sqrt{2\pi}}\e^{-x^2/2}$
+gives $g_k(x)=\frac k{\sqrt{2\pi}}\e^{-k^2x^2/2}$.
+\end{essex}
+
+\begin{essthm}[2]{A continuous function is determined by its averages}{why-distributions:cor:determined}
+Let $f,h\colon\R\to\C$ be continuous with $\int_\R f\varphi\dd x=\int_\R
+h\varphi\dd x$ for every $\varphi\in\Cc(\R)$. Then $f=h$.
+\end{essthm}
+
+\begin{essthm}[3]{No function is a Dirac delta}{why-distributions:prop:no-dirac}
+There is no $f\in\Lloc(\R)$ with $\int_\R f\varphi\dd x=\varphi(0)$ for
+every $\varphi\in\Cc(\R)$.
+\end{essthm}
+
+\begin{essproof}[3]{Test against shrinking tents}{why-distributions:prop:no-dirac}
+For $0<\eps\le1$ let $\tau_\eps(x)=\max(1-\abs x/\eps,0)$, continuous, between
+$0$ and
+$1$, vanishing outside $[-\eps,\eps]$, with $\tau_\eps(0)=1$. Then
+$1=\abs{\int f\tau_\eps}\le\int_{-\eps}^\eps\abs f$. As $\eps\to0$, the
+right side tends to $0$ by dominated convergence (bound
+$\abs f\ind_{[-1,1]}$), a contradiction.
+\end{essproof}
+
+\begin{essthm}[2]{The key idea}{}
+Replace a function $f$ by the linear map $\varphi\mapsto\int f\varphi$ on
+test functions. Nothing is lost, since $f$ is determined by these
+integrals; something is gained, since some linear maps, such as
+$\delta\colon\varphi\mapsto\varphi(0)$, come from no function.
+\end{essthm}
+
+\esssection{Green's function and weak solutions}
+
+\begin{essthm}[2]{$G$ solves $-u''=\delta$}{why-distributions:prop:green}
+Let $G(x)=-\frac{\abs x}2$. For every $\varphi\in\Cc^2(\R)$,
+$\int_\R G\,(-\varphi'')\dd x=\varphi(0)$.
+\end{essthm}
+
+\begin{essthm}[2]{Solving $-u''=f$ by superposition}{why-distributions:prop:superposition}
+Let $f\in\Cc(\R)$ and $u(x)=\int_\R G(x-y)f(y)\dd y=-\frac12\int_\R
+\abs{x-y}f(y)\dd y$. Then $u\in C^2(\R)$ and $-u''=f$.
+\end{essthm}
+
+\begin{essthm}[1]{Travelling profiles are integrated solutions}{why-distributions:prop:transport}
+Let $g\in\Lloc(\R)$, $c\in\R$ and $u(t,x)=g(x-ct)$. For every $\varphi\in
+\Cc^1(\R^2)$, $\iint_{\R^2}u\,(\partial_t\varphi+c\,\partial_x\varphi)\dd
+x\dd t=0$: $u$ solves $\partial_tu+c\,\partial_xu=0$ in the integrated
+sense, even when $g$ has jumps. This rests on integration by parts in the
+plane against $\varphi\in\Cc^1(\R^2)$
+(\bk{why-distributions:lem:ibp-plane}).
+\end{essthm}
+
+\begin{essmethod}[2]{show that $u$ solves $Pu=f$ in the integrated sense}
+\begin{steps}
+  \item Multiply by a test function $\varphi$ and move every derivative
+        onto $\varphi$ by integration by parts, with a sign $-1$ per
+        derivative and no boundary terms.
+  \item Show that the resulting identity, with $u$ undifferentiated,
+        equals $\int f\varphi$ for every test function $\varphi$.
+  \item For a non-smooth $u$, split the integral where $u$ is smooth and
+        integrate by parts on each piece; the jumps give point values of
+        $\varphi$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The notation $\delta(x)$, as in $\int\delta(x)\varphi(x)\dd x=
+        \varphi(0)$, is a shorthand: taken literally it is false, since no
+        locally integrable function does this. Manipulations that use
+        ``values'' of $\delta$, such as $\delta(x)^2$, have no meaning.
+  \item Pointwise limits say nothing here: the dipoles $d_j$ ($j^2$ on
+        $(0,1/j)$, $-j^2$ on $(-1/j,0)$) tend to $0$ at every point, but
+        $\int d_j\varphi\to\varphi'(0)$ for every $\varphi\in\Cc^2(\R)$
+        (\exr{why-distributions:exr:dipole}).
+  \item $1/x$ is not locally integrable, so $\int\varphi(x)/x\dd x$ makes
+        no sense; only the symmetric limit $\lim_{\eps\to0^+}\int_{\abs
+        x\ge\eps}\varphi(x)/x\dd x$ exists
+        (\exr{why-distributions:exr:pv}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{why-distributions:exr:abs-second}: $\int\abs x\,\varphi''\dd
+        x=2\varphi(0)$, so $\abs x''=2\delta$ (\stars{2}).
+  \item \exr{why-distributions:exr:relu}: $\int\mathrm{ReLU}\,\varphi''
+        \dd x=\varphi(0)$, so $\mathrm{ReLU}''=\delta$ (\stars{2}).
+  \item \exr{why-distributions:exr:dipole}: dipoles tend to $0$ pointwise
+        and $\int d_j\varphi\to\varphi'(0)$ for every $\varphi\in\Cc^2(\R)$
+        (\stars{2}).
+  \item \exr{why-distributions:exr:no-dipole}: no locally integrable $f$
+        gives $\int f\varphi=\varphi'(0)$ (\stars{1}).
+  \item \exr{why-distributions:exr:pv}: the principal value of $1/x$
+        exists, with $\abs{\cdot}\le2R\sup\abs{\varphi'}$ (\stars{2}).
+  \item \exr{why-distributions:exr:wave}: $F_1(x-t)+F_2(x+t)$ solves the
+        wave equation in the integrated sense (\stars{1}).
+  \item \exr{why-distributions:exr:helmholtz}: $\frac12\e^{-\abs x}$
+        solves $-E''+E=\delta$, and gives the solution of $-u''+u=f$
+        (\stars{2}).
+\end{tight}
+\end{essexercises}

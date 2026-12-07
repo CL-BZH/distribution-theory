@@ -1,0 +1,163 @@
+% Essentials of Chapter 5: Convergence of Distributions
+\esschapter{ch:convergence}{Convergence of Distributions}{Distributions
+converge when their values on every test function converge. This is weak:
+every usual mode of convergence of functions implies it, and
+differentiation is continuous for it, so limits can be differentiated term
+by term. Approximate identities, the heat and Poisson kernels tend to
+$\delta$; fast oscillations tend to $0$; divergent Fourier series converge;
+$\frac1{x\pm\iu\eps}\to\pv\frac1x\mp\iu\pi\delta$. By Banach--Steinhaus, a
+pointwise limit of distributions is a distribution.}
+
+Throughout, $\Omega$ is an open subset of $\R^n$.
+
+\esssection{Convergence and differentiation}
+
+\begin{essdef}[3]{Convergence in $\Dpr(\Omega)$}{convergence:def:convergence}
+$T_j\to T$ in $\Dpr(\Omega)$ if $\pair{T_j}\varphi\to\pair T\varphi$ for
+every $\varphi\in\Cc^\infty(\Omega)$; likewise for families $T_\eps$ as
+$\eps\to0$.
+\end{essdef}
+
+\begin{essthm}[3]{Convergence of functions implies convergence of distributions}{convergence:prop:functions}
+Let $f_j,f\in\Lloc(\Omega)$. Each of the following implies $f_j\to f$ in
+$\Dpr(\Omega)$: $\int_K\abs{f_j-f}\to0$ for every $K\cc\Omega$; $f_j\to f$
+in $L^p(\Omega)$ for some $1\le p\le\infty$; uniform convergence on every
+compact subset; $f_j\to f$ almost everywhere with $\abs{f_j}\le g$ a.e.\
+for some $g\in\Lloc(\Omega)$.
+\end{essthm}
+
+\begin{essthm}[3]{Differentiation is continuous}{convergence:prop:derivatives}
+If $T_j\to T$ in $\Dpr(\Omega)$, then $\partial^\alpha T_j\to\partial^
+\alpha T$ for every multi-index $\alpha$, since $\pair{\partial^\alpha
+T_j}\varphi=(-1)^{\abs\alpha}\pair{T_j}{\partial^\alpha\varphi}$.
+\end{essthm}
+
+\esssection{Classic limits}
+
+\begin{essthm}[3]{Approximate identities in $\R^n$}{convergence:thm:approx-identity}
+Let $g\in L^1(\R^n)$ with $\int g=1$ and $g_\eps(x)=\eps^{-n}g(x/\eps)$.
+Then $g_\eps\to\delta$ in $\Dpr(\R^n)$ as $\eps\to0$; more precisely
+$\int g_\eps\varphi\to\varphi(0)$ for every bounded measurable $\varphi$
+continuous at $0$.
+\end{essthm}
+
+\begin{essex}[3]{The heat and Poisson kernels}{convergence:ex:heat}
+$G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$ is $\eps^{-n}g(x/\eps)$ with
+$\eps=\sqrt t$ and $g$ a Gaussian of integral $1$, so $G_t\to\delta$ in
+$\Dpr(\R^n)$ as $t\to0^+$. On $\R$, $P_y(x)=\frac1\pi\frac y{x^2+y^2}$ is
+$\eps^{-1}g(x/\eps)$ with $\eps=y$ and $g=\frac1\pi\frac1{1+x^2}$, so
+$P_y\to\delta$ as $y\to0^+$ (\bk{convergence:ex:poisson}).
+\end{essex}
+
+\begin{essthm}[3]{Fast oscillations}{convergence:prop:oscillation}
+For every integer $k\ge0$, $j^k\e^{\iu jx}\to0$ in $\Dpr(\R)$ as $j\to
+\infty$; so $j^k\sin(jx)\to0$ and $j^k\cos(jx)\to0$.
+\end{essthm}
+
+\begin{essproof}[3]{Integrate by parts $k+1$ times}{convergence:prop:oscillation}
+Since $\e^{\iu jx}=\frac1{\iu j}(\e^{\iu jx})'$, each integration by parts
+gains a factor $\frac1{\iu j}$: $\int j^k\e^{\iu jx}\varphi=j^k(-\frac1
+{\iu j})^{k+1}\int\e^{\iu jx}\varphi^{(k+1)}$, of modulus at most $\frac1j
+\int\abs{\varphi^{(k+1)}}$.
+\end{essproof}
+
+\begin{essdef}[2]{Series of distributions}{convergence:def:series}
+$\sum_kT_k$ converges in $\Dpr(\Omega)$ if its partial sums do; for
+series indexed by $\Z$, the partial sums are the symmetric ones
+$\sum_{\abs k\le N}T_k$.
+\end{essdef}
+
+\begin{essex}[2]{The Dirac comb}{convergence:ex:comb}
+For $a>0$, $\sum_{k\in\Z}\delta_{ka}$ converges in $\Dpr(\R)$, since for
+a given test function only finitely many terms are non-zero; its value is
+$\sum_k\varphi(ka)$, and it is a distribution of order $0$.
+\end{essex}
+
+\begin{essthm}[2]{A divergent Fourier series that converges}{convergence:prop:fourier-series}
+The series $\sum_{k\in\Z}\e^{\iu kx}$, whose terms tend to $0$ at no
+point, converges in $\Dpr(\R)$.
+\end{essthm}
+
+\begin{essproof}[2]{Twice the derivative of a uniformly convergent series}{convergence:prop:fourier-series}
+For $k\ne0$, $\e^{\iu kx}=(-\e^{\iu kx}/k^2)''$. The series $F_N=-\sum_
+{0<\abs k\le N}\e^{\iu kx}/k^2$ converges uniformly to a continuous $F$,
+hence in $\Dpr(\R)$; differentiating twice, $S_N=1+F_N''\to1+F''$.
+\end{essproof}
+
+\begin{essthm}[2]{Sokhotski--Plemelj}{convergence:thm:plemelj}
+In $\Dpr(\R)$, as $\eps\to0^+$, $\frac1{x+\iu\eps}\to\pv\frac1x-\iu\pi
+\delta$ and $\frac1{x-\iu\eps}\to\pv\frac1x+\iu\pi\delta$.
+\end{essthm}
+
+\begin{essproof}[2]{Real part to $\pv$, imaginary part to a Poisson kernel}{convergence:thm:plemelj}
+$\frac1{x+\iu\eps}=\frac x{x^2+\eps^2}-\iu\pi P_\eps(x)$ with the Poisson
+kernel $P_\eps(x)=\frac1\pi\frac\eps{x^2+\eps^2}\to\delta$
+(\bk{convergence:ex:poisson}). For a test function $\varphi$ vanishing
+outside $[-R,R]$, by oddness, $\int\frac{x\varphi}{x^2+\eps^2}=\int_0^R\frac x
+{x^2+\eps^2}(\varphi(x)-\varphi(-x))\dd x$, which tends to $\pair{\pv\frac
+1x}\varphi$ by dominated convergence (bound $2\sup\abs{\varphi'}$). The
+second formula is the conjugate of the first.
+\end{essproof}
+
+\esssection{Banach--Steinhaus}
+
+\begin{essthm}[3]{Banach--Steinhaus for distributions}{convergence:thm:banach-steinhaus}
+Let $(T_j)$ be a sequence in $\Dpr(\Omega)$ such that $\lim_j\pair{T_j}
+\varphi$ exists for every $\varphi\in\Cc^\infty(\Omega)$, and put $\pair T
+\varphi=\lim_j\pair{T_j}\varphi$. Then $T$ is a distribution and $T_j\to
+T$; for every $K\cc\Omega$ the estimate $\abs{\pair{T_j}\varphi}\le C\,
+p_m(\varphi)$ on $C^\infty_K(\Omega)$ holds with $C$, $m$ independent of
+$j$; and $\pair{T_j}{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to
+\varphi$ in $\Dsp(\Omega)$. In particular, if $\sum_k\pair{T_k}\varphi$
+converges for every test function, then $\sum_kT_k$ converges in
+$\Dpr(\Omega)$ (\bk{convergence:cor:series}).
+\end{essthm}
+
+\begin{essmethod}[3]{find the limit of a sequence in $\Dpr$}
+\begin{steps}
+  \item If $f_\eps(x)=\eps^{-n}g(x/\eps)$ with $g\in L^1(\R^n)$ and
+        $\int g=1$, the limit as $\eps\to0$ is $\delta$ (approximate
+        identity); for $\int g=c\ne0$ apply this to $g/c$.
+  \item If $f_j$ converges in $L^1_{\mathrm{loc}}$, $L^p$, or a.e.\ with
+        a locally integrable bound, the limit is the function limit.
+  \item Otherwise compute $\pair{f_j}\varphi$: change variables, expand
+        $\varphi$ by Taylor's formula at the concentration point, or
+        integrate by parts against oscillations.
+  \item Write $f_j$ as a derivative of a better-behaved sequence and use
+        continuity of differentiation.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Convergence in $\Dpr$ is much weaker than pointwise or $L^1$
+        convergence: $\sin(jx)\to0$ in $\Dpr(\R)$, though it tends to $0$
+        only at the points of $\pi\Z$ and $\int_0^{2\pi}\abs{\sin jx}=4$
+        for all $j$; and $j\ind_{(0,1/j)}\to\delta$ while tending to $0$ at
+        every point.
+  \item Limits in $\Dpr$ do not commute with products: $\sin(jx)\to0$, but
+        $\sin^2(jx)\to\frac12$ (\exr{convergence:exr:not-lloc}).
+  \item Banach--Steinhaus needs convergence on every test function:
+        $j\delta_0$ converges to $0$ on test functions vanishing near $0$,
+        but diverges on any $\varphi$ with $\varphi(0)\ne0$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{convergence:exr:dipole}: $\frac j2(\delta_{1/j}-\delta_{-1/
+        j})\to-\delta'$, while $\delta_{1/j}-\delta_{-1/j}\to0$
+        (\stars{3}).
+  \item \exr{convergence:exr:odd-limit}: $j^3x\,\ind_{[-1/j,1/j]}\to-
+        \frac23\delta'$ in $\Dpr(\R)$ (\stars{2}).
+  \item \exr{convergence:exr:poisson}: the Poisson kernel is harmonic in
+        $y>0$ and has integral $1$ (\stars{1}).
+  \item \exr{convergence:exr:not-lloc}: $\sin(jx)\to0$ in $\Dpr$ but not in
+        $\Lloc$; $\sin^2(jx)\to\frac12$ (\stars{2}).
+  \item \exr{convergence:exr:sum-points}: $\sum a_k\delta_{1/k}$ converges
+        in $\Dpr(\R)$ if and only if $\sum a_k$ converges (\stars{1}).
+  \item \exr{convergence:exr:plemelj-log}: $\ln(x+\iu\eps)\to\ln\abs x+
+        \iu\pi\Heav(-x)$, hence Sokhotski--Plemelj by differentiation
+        (\stars{1}).
+\end{tight}
+\end{essexercises}

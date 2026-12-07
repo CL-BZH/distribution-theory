@@ -1,0 +1,195 @@
+% Essentials of Chapter 3: Distributions
+\esschapter{ch:distributions}{Distributions}{A distribution is a linear
+form on test functions bounded, on each compact set, by finitely many
+derivatives; equivalently, it is sequentially continuous on
+$\Dsp(\Omega)$. Locally integrable functions and Radon measures are
+distributions of order $0$, and the map $f\mapsto T_f$ is injective, so
+nothing is lost in regarding them as distributions. $\delta_a$ is not a
+function; positive distributions are exactly the Radon measures.
+Divergent integrals such as $\int\varphi(x)/x\dd x$ or $\int x_+^\lambda
+\varphi$ are given a meaning by principal values and finite parts.}
+
+Throughout, $\Omega$ is an open subset of $\R^n$, and $p_m(\varphi)=
+\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
+
+\esssection{Definition and first examples}
+
+\begin{essdef}[3]{Distribution}{distributions:def:distribution}
+A distribution on $\Omega$ is a linear map $T\colon\Cc^\infty(\Omega)\to
+\C$ such that for every $K\cc\Omega$ there are $C\ge0$ and an integer
+$m\ge0$ with $\abs{T(\varphi)}\le C\,p_m(\varphi)$ for every $\varphi\in
+C^\infty_K(\Omega)$. One writes $\pair T\varphi=T(\varphi)$; the
+distributions on $\Omega$ form $\Dpr(\Omega)$.
+\end{essdef}
+
+\begin{essthm}[3]{Sequential continuity}{distributions:prop:sequential}
+A linear $T\colon\Cc^\infty(\Omega)\to\C$ is a distribution if and only
+if $\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in
+$\Dsp(\Omega)$.
+\end{essthm}
+
+\begin{essproof}[3]{Normalise a sequence that violates the estimate}{distributions:prop:sequential}
+If the estimate holds, $\abs{\pair T{\varphi_j-\varphi}}\le C\,p_m
+(\varphi_j-\varphi)\to0$. Conversely, if it fails for some $K$, choose
+$\varphi_j\in C^\infty_K(\Omega)$ with $\abs{\pair T{\varphi_j}}>j\,p_j
+(\varphi_j)$ and put $\psi_j=\varphi_j/(j\,p_j(\varphi_j))$. Then $p_m
+(\psi_j)\le1/j$ for $j\ge m$, so $\psi_j\to0$ in $\Dsp(\Omega)$, while
+$\abs{\pair T{\psi_j}}>1$.
+\end{essproof}
+
+\begin{essdef}[2]{Order}{distributions:def:order}
+$T\in\Dpr(\Omega)$ has order at most $m$ if the estimate holds with this
+$m$ (and a constant $C_K$) for every $K\cc\Omega$. Its order is the
+smallest such $m$, if one exists; otherwise $T$ has infinite order.
+\end{essdef}
+
+\begin{essex}[1]{A distribution of infinite order}{distributions:ex:infinite-order}
+$\pair T\varphi=\sum_{k\ge0}\varphi^{(k)}(k)$ on $\R$ is a finite sum for
+each test function, and $\abs{\pair T\varphi}\le p_m(\varphi)$ with
+$m=\lfloor R\rfloor$ when $\supp\varphi\subset[-R,R]$; but no single $m$
+works for all compact sets.
+\end{essex}
+
+\begin{essthm}[3]{Locally integrable functions}{distributions:prop:lloc}
+For $f\in\Lloc(\Omega)$, $\pair{T_f}\varphi=\int_\Omega f\varphi\dd x$
+defines a distribution of order $0$. The map $f\mapsto T_f$ is linear and
+injective: $T_f=T_g$ if and only if $f=g$ almost everywhere. One writes
+$f$ for $T_f$. For instance $\ln\abs x\in\Lloc(\R^n)$ for every $n\ge1$
+(\bk{distributions:lem:log}).
+\end{essthm}
+
+\begin{essdef}[3]{Dirac distribution}{distributions:def:dirac}
+For $a\in\Omega$, $\pair{\delta_a}\varphi=\varphi(a)$, a distribution of
+order $0$ (\bk{distributions:lem:evaluation}); $\delta=\delta_0$ when $0
+\in\Omega$.
+\end{essdef}
+
+\begin{essthm}[2]{$\delta_a$ is not a function; derivatives at a point}{distributions:prop:dirac-not-function}
+For $a\in\Omega$ there is no $f\in\Lloc(\Omega)$ with $T_f=\delta_a$. For
+a multi-index $\alpha$, $\varphi\mapsto\partial^\alpha\varphi(a)$ is a
+distribution of order at most $\abs\alpha$
+(\bk{distributions:prop:point-derivatives}), and exactly $\abs\alpha$
+(\exr{distributions:exr:order-exact}).
+\end{essthm}
+
+\esssection{Measures and positive distributions}
+
+\begin{essthm}[3]{Radon measures}{distributions:prop:radon}
+Let $\mu$ be a Radon measure on $\Omega$. Then $\pair{T_\mu}\varphi=
+\int_\Omega\varphi\dd\mu$ is a distribution of order $0$, and $T_\mu=
+T_\nu$ implies $\mu=\nu$.
+\end{essthm}
+
+\begin{essdef}[2]{Positive distribution}{distributions:def:positive}
+$T\in\Dpr(\Omega)$ is positive, $T\ge0$, if $\pair T\varphi\ge0$ (in
+particular real) for every test function $\varphi\ge0$.
+\end{essdef}
+
+\begin{essthm}[2]{Positive distributions are Radon measures}{distributions:thm:positive}
+Let $T\in\Dpr(\Omega)$ be positive. Then $T$ has order $0$: for $K\cc
+\Omega$ and $\chi\in\Cc^\infty(\Omega)$ with $0\le\chi\le1$ and $\chi=1$
+on $K$, $\abs{\pair T\varphi}\le2\pair T\chi\,p_0
+(\varphi)$ on $C^\infty_K(\Omega)$ (\bk{distributions:lem:positive-order}).
+There is a unique Radon measure
+$\mu$ on $\Omega$ with $\pair T\varphi=\int\varphi\dd\mu$ for every test
+function $\varphi$.
+\end{essthm}
+
+\esssection{Principal values and finite parts}
+
+\begin{essthm}[3]{The principal value limit}{distributions:lem:pv}
+Let $\varphi\in\Cc^1(\R)$ vanish outside $[-R,R]$. The limit
+$\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac{\varphi(x)}x\dd x$ exists and
+equals the absolutely convergent integral $\int_0^\infty\frac{\varphi(x)-
+\varphi(-x)}x\dd x$, whose modulus is at most $2R\sup\abs{\varphi'}$.
+\end{essthm}
+
+\begin{essdef}[3]{Principal value of $1/x$}{distributions:def:pv}
+$\pair{\pv\frac1x}\varphi=\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac
+{\varphi(x)}x\dd x$ for $\varphi\in\Cc^\infty(\R)$.
+\end{essdef}
+
+\begin{essthm}[2]{$\pv\frac1x$ is a distribution of order $1$}{distributions:prop:pv}
+$\pv\frac1x\in\Dpr(\R)$, its order is exactly $1$, and it agrees with
+$1/x$ on $\R\setminus\{0\}$: if $\supp\varphi\subset\R\setminus\{0\}$,
+then $\pair{\pv\frac1x}\varphi=\int\varphi(x)/x\dd x$.
+\end{essthm}
+
+\begin{essdef}[2]{Finite part of $x_+^\lambda$}{distributions:def:fp}
+Let $\lambda<-1$, $\lambda\notin\Z$, and $k\ge1$ the integer with $-k-1<
+\lambda<-k$. The finite part $\fp x_+^\lambda$ is the linear map on
+$\Cc^\infty(\R)$
+\[
+\varphi\mapsto\int_0^1x^\lambda\Bigl(\varphi(x)-\sum_{j<k}\frac{\varphi^
+{(j)}(0)}{j!}x^j\Bigr)\dd x+\int_1^\infty x^\lambda\varphi\dd x+\sum_{j<k}
+\frac{\varphi^{(j)}(0)}{j!\,(\lambda+j+1)}.
+\]
+\end{essdef}
+
+\begin{essthm}[2]{The finite part}{distributions:prop:fp}
+Let $\lambda<-1$, $\lambda\notin\Z$, and $k\ge1$ the integer with $-k-1<
+\lambda<-k$. Then $\fp x_+^\lambda$ is a distribution of order at most
+$k$ that agrees with $x_+^\lambda$ on $\R\setminus\{0\}$. It is what
+remains of $\int_\eps^\infty x^\lambda\varphi\dd x$ after the divergent
+terms $-\frac{\varphi^{(j)}(0)}{j!}\frac{\eps^{\lambda+j+1}}{\lambda+j+
+1}$, $j<k$, are removed and $\eps\to0$
+(\bk{distributions:prop:fp-expansion}). Example: $\pair{\fp x_+^{-3/2}}
+\varphi=\int_0^1\frac{\varphi(x)-\varphi(0)}{x^{3/2}}\dd x+\int_1^\infty
+\frac{\varphi(x)}{x^{3/2}}\dd x-2\varphi(0)$
+(\bk{distributions:ex:fp-three-halves}).
+\end{essthm}
+
+\begin{essdef}[1]{Conjugate and real distributions}{distributions:def:conjugate}
+For $T\in\Dpr(\Omega)$, $\pair{\bar T}\varphi=\overline{\pair T{\bar
+\varphi}}$, a distribution (\bk{distributions:lem:conjugate}); $T$ is
+real if $\bar T=T$.
+\end{essdef}
+
+\begin{essmethod}[3]{show that a linear form is a distribution and find its order}
+\begin{steps}
+  \item Fix $K\cc\Omega$ and $\varphi\in C^\infty_K(\Omega)$; bound
+        $\abs{\pair T\varphi}$ by a constant depending on $K$ times
+        $p_m(\varphi)$, with Taylor's formula or the mean value theorem
+        where an integral diverges.
+  \item The order is at most the $m$ that works for all $K$.
+  \item To show the order is not smaller, test against functions whose
+        derivatives up to order $m-1$ are small but whose value of $T$ is
+        not, such as $\eps^m\psi(x/\eps)$.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $\pv\frac1x$ is not ``the function $1/x$'': it is one choice of a
+        distribution that agrees with $1/x$ away from $0$; $\pv\frac1x+
+        c\,\delta$ is another, for every constant $c$.
+  \item A formula need not define a distribution: $\varphi\mapsto\varphi
+        (0)^2$ is not linear; and $\varphi\mapsto\sum_{k\ge1}\varphi(1/k)$
+        is a distribution of order $0$ on $(0,\infty)$ but is not even
+        defined on $\R$, where the series diverges when $\varphi(0)\ne0$
+        (\exr{distributions:exr:which}).
+  \item $\varphi\mapsto\varphi'(0)$ is a distribution but not a positive
+        one, and no Radon measure gives it
+        (\exr{distributions:exr:positive}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{distributions:exr:order-exact}: $\varphi\mapsto\partial^
+        \alpha\varphi(a)$ has order exactly $\abs\alpha$ (\stars{2}).
+  \item \exr{distributions:exr:which}: $\varphi(0)^2$ is not a
+        distribution; $\sum\varphi(1/k)$ is one of order $0$ on $(0,
+        \infty)$ but not on $\R$; $\int_0^1\varphi(t,t)\dd t$ has order $0$;
+        $\sum\varphi'(1/k)/k^3$ has order $1$ (\stars{3}).
+  \item \exr{distributions:exr:x-pv}: $\pair{\pv\frac1x}{x\psi}=\int\psi$,
+        that is, $x\cdot\pv\frac1x=1$ (\stars{2}).
+  \item \exr{distributions:exr:fp}: for $-2<\lambda<-1$, $\pair{\fp
+        x_+^\lambda}\varphi=\int_0^\infty x^\lambda(\varphi(x)-\varphi(0))
+        \dd x$ (\stars{1}).
+  \item \exr{distributions:exr:positive}: $\varphi\mapsto\varphi'(0)$ is
+        not positive; $\delta_a$ is the point mass at $a$ (\stars{1}).
+  \item \exr{distributions:exr:real}: real and imaginary parts of a
+        distribution.
+\end{tight}
+\end{essexercises}

@@ -1,0 +1,220 @@
+% Essentials of Chapter 18: Kernels, RKHS and Bochner's Theorem
+\esschapter{ch:positive-definite}{Kernels, Reproducing Kernel Hilbert
+Spaces and Bochner's Theorem}{A positive definite kernel is one whose
+Gram matrices are positive semidefinite; inner products of feature maps
+are exactly such kernels, and sums, products and exponentials of kernels
+are kernels. A reproducing kernel Hilbert space is a Hilbert space of
+functions with bounded point evaluations; each has a unique positive
+definite kernel, and each kernel a unique RKHS (Moore--Aronszajn). $H^s
+(\R^n)$ for $s>\frac n2$ is an RKHS with kernel the inverse transform of
+$(1+\abs\xi^2)^{-s}$. Bochner: continuous positive definite functions are
+Fourier transforms of finite positive measures. The representer theorem
+reduces regularised learning to the span of the kernels at the data,
+which gives kernel ridge regression; random Fourier features sample the
+spectral measure.}
+
+\esssection{Hilbert spaces}
+
+\begin{essdef}[2]{Inner product, Hilbert space}{positive-definite:def:hilbert}
+A semi-inner product on a complex vector space $V$ is linear in the first
+variable, Hermitian, and has $\langle f,f\rangle\ge0$; it is an inner
+product if moreover $\langle f,f\rangle=0$ only for $f=0$
+(\bk{positive-definite:def:inner}), and then $\norm f=\langle f,f\rangle^
+{1/2}$ is a norm by Cauchy--Schwarz
+(\bk{positive-definite:prop:cauchy-schwarz}). A Hilbert space is an inner
+product space complete for the
+distance $\norm{f-g}$.
+\end{essdef}
+
+\begin{essthm}[3]{Projection and Riesz representation}{positive-definite:thm:riesz}
+Let $H$ be a Hilbert space. For a closed subspace $M$ and $f\in H$ there
+is a unique $m=P_Mf\in M$ with $\norm{f-m}=\inf_{v\in M}\norm{f-v}$, and
+$f-m\perp M$ (\bk{positive-definite:thm:projection}). If $\Lambda\colon H
+\to\C$ is linear with $\abs{\Lambda(f)}\le C\norm f$, there is exactly one
+$z\in H$ with $\Lambda(f)=\langle f,z\rangle$ for all $f$, and $\norm z\le
+C$.
+\end{essthm}
+
+\esssection{Positive definite kernels and RKHS}
+
+\begin{essdef}[3]{Positive definite kernel}{positive-definite:def:kernel}
+Let $X$ be a set. $k\colon X\times X\to\C$ is a positive definite kernel
+if for every $N\ge1$ and $x_1,\dots,x_N\in X$ the Gram matrix $[k(x_i,
+x_j)]$ is Hermitian and positive semidefinite: $k(x_j,x_i)=\overline{k(x_
+i,x_j)}$ and $\sum_{i,j}c_i\bar c_jk(x_i,x_j)\ge0$ for all $c\in\C^N$.
+\end{essdef}
+
+\begin{essthm}[3]{Feature maps}{positive-definite:thm:feature}
+If $F$ is an inner product space and $\Phi\colon X\to F$ any map, $k(x,y)
+=\langle\Phi(x),\Phi(y)\rangle_F$ is a positive definite kernel.
+Conversely every positive definite kernel is of this form; for real $k$,
+with $F$ the RKHS of $k$ and $\Phi(x)=k_x$.
+\end{essthm}
+
+\begin{essthm}[3]{Building positive definite kernels}{positive-definite:prop:closure}
+Let $k_1$, $k_2$ be positive definite kernels on $X$. Then $ak_1+bk_2$
+($a,b\ge0$) and pointwise limits of positive definite kernels are positive
+definite; so is $k_1k_2$ (Schur), and $f(x)k_1(x,y)\overline{f(y)}$ for any
+$f\colon X\to\C$; if $k_1$ is real and $\sum a_rt^r$ has $a_r\ge0$ and
+converges on $\R$, $\sum a_rk_1^r$ is positive definite, in particular
+$\e^{k_1}$.
+\end{essthm}
+
+\begin{essex}[3]{Standard kernels on $\R^n$}{positive-definite:ex:kernels}
+Let $d\ge1$ be an integer and $\sigma>0$. The linear kernel $x\cdot y$;
+the polynomial kernel $(1+x\cdot y)^d$; the
+Gaussian kernel $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
+\e^{x\cdot y/\sigma^2}\e^{-\abs y^2/(2\sigma^2)}$, by the closure rules;
+the Laplace kernel $\e^{-\abs{x-y}}$ on $\R$, by Bochner's theorem.
+\end{essex}
+
+\begin{essdef}[3]{RKHS}{positive-definite:def:rkhs}
+A reproducing kernel Hilbert space on a set $X$ is a Hilbert space $H$ of
+functions $X\to\C$, with the pointwise operations, such that for every
+$x\in X$, $\abs{f(x)}\le C_x\norm f$ for all $f\in H$.
+\end{essdef}
+
+\begin{essthm}[3]{The reproducing kernel}{positive-definite:thm:rkhs-kernel}
+Let $H$ be an RKHS on $X$. For each $x$ there is exactly one $k_x\in H$
+with $f(x)=\langle f,k_x\rangle$ for all $f\in H$ (reproducing property).
+$k(y,x)=k_x(y)=\langle k_x,k_y\rangle$ is a positive definite kernel, the
+reproducing kernel of $H$, and the span of the $k_x$ is dense in $H$.
+\end{essthm}
+
+\begin{essthm}[3]{Moore--Aronszajn}{positive-definite:thm:moore-aronszajn}
+Let $k$ be a positive definite kernel on a set $X$. There is exactly one
+RKHS on $X$ with reproducing kernel $k$; it contains the functions $k_y=
+k(\cdot,y)$, and their span is dense in it.
+\end{essthm}
+
+\begin{essthm}[2]{The kernel of $H^s$}{positive-definite:thm:sobolev-kernel}
+Let $s>\frac n2$. $H^s(\R^n)$, with $\langle u,v\rangle_s=(2\pi)^{-n}\int
+(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$, is an RKHS with kernel $k(x,y)=
+G_s(x-y)$, where $G_s(x)=(2\pi)^{-n}\int\frac{\e^{\iu x\cdot\xi}}{(1+\abs
+\xi^2)^s}\dd\xi$ is bounded, continuous, real and even; $k_y$ solves
+$(1-\Delta)^sk_y=\delta_y$ in the sense $\widehat{k_y}=(1+\abs\xi^2)^{-s}
+\e^{-\iu y\cdot\xi}$. For $n=s=1$, $k(x,y)=\frac12\e^{-\abs{x-y}}$
+(\bk{positive-definite:ex:h1}).
+\end{essthm}
+
+\esssection{Bochner's theorem}
+
+\begin{essdef}[2]{Positive definite function}{positive-definite:def:function}
+$\varphi\colon\R^n\to\C$ is positive definite if $k(x,y)=\varphi(x-y)$ is
+a positive definite kernel on $\R^n$.
+\end{essdef}
+
+\begin{essthm}[3]{Bochner}{positive-definite:thm:bochner}
+A continuous $\varphi\colon\R^n\to\C$ is positive definite if and only if
+$\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$ for a finite positive Borel
+measure $\mu$. The measure, the spectral measure of $\varphi$, is unique,
+with $\mu(\R^n)=\varphi(0)$ and $\mu=(2\pi)^{-n}\Four\varphi$ in $\Spr$.
+\end{essthm}
+
+\begin{essproof}[2]{The transform is a positive distribution}{positive-definite:thm:bochner}
+\emph{Step 1.} $\abs\varphi\le\varphi(0)$ and $\varphi(-x)=\overline
+{\varphi(x)}$ (\bk{positive-definite:lem:bounded}), so $\varphi$ is
+tempered.
+
+\emph{Step 2.} Positive definiteness gives $\iint\varphi(x-y)g(x)
+\overline{g(y)}\dd x\dd y\ge0$ for $g\in\Ssp$
+(\bk{positive-definite:lem:integral}), hence $(2\pi)^{-n}\Four\varphi$ is
+a positive distribution (\bk{positive-definite:lem:positive}).
+
+\emph{Step 3.} A positive distribution is a Radon measure $\mu$
+(\bk{distributions:thm:positive}). Testing against $\e^{-t\abs\xi^2}$,
+whose transform is $(2\pi)^n\Gamma_t$ with the heat kernel $\Gamma_t(x)=
+(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$, gives $\int\e^{-t\abs\xi^2}\dd\mu=
+\int\varphi\,\Gamma_t\to\varphi(0)$ as $t\to0$, so $\mu(\R^n)=\varphi(0)$.
+So $\mu$ is finite, hence tempered, and $\Four^{-1}\mu=(2\pi)^{-n}\int\e^{
+\iu x\cdot\xi}\dd\mu$ by Fubini, so $\varphi=(2\pi)^n\Four^{-1}\mu$. The
+converse is a direct computation of $\sum c_i\bar c_j\varphi(x_i-x_j)=\int
+\abs{\sum c_i\e^{\iu x_i\cdot\xi}}^2\dd\mu$.
+\end{essproof}
+
+\begin{essex}[2]{Spectral measures}{positive-definite:ex:spectral}
+The Gaussian $\e^{-\abs x^2/2}$ has spectral measure the standard Gaussian
+distribution $(2\pi)^{-n/2}\e^{-\abs\xi^2/2}\dd\xi$. On $\R$, $\e^{-\abs
+x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$: the Laplace kernel has
+the Cauchy distribution as spectral measure. $G_s$ has spectral density
+$(2\pi)^{-n}(1+\abs\xi^2)^{-s}$.
+\end{essex}
+
+\esssection{Learning with kernels}
+
+\begin{essthm}[3]{Representer theorem}{positive-definite:thm:representer}
+Let $H$ be an RKHS on $X$ with kernel $k$, $x_1,\dots,x_N\in X$, $\lambda>
+0$, $L\colon\C^N\to[0,\infty)$ any function, and $J(f)=L(f(x_1),\dots,
+f(x_N))+\lambda\norm f^2$. For every $f\in H$, its projection $f_0$ onto
+$\operatorname{span}\{k_{x_1},\dots,k_{x_N}\}$ has $J(f_0)\le J(f)$, with
+strict inequality if $f\ne f_0$; so every minimiser lies in that span.
+\end{essthm}
+
+\begin{essthm}[3]{Kernel ridge regression}{positive-definite:thm:krr}
+Let $H$ be an RKHS on $X$ with kernel $k$, $x_1,\dots,x_N\in X$, $y\in
+\C^N$, $\lambda>0$, and $K=[k(x_i,x_j)]$. The function $J(f)=
+\sum_i\abs{y_i-f(x_i)}^2+\lambda\norm f^2$ has a unique minimiser on $H$:
+$f^\star=\sum_j\alpha_jk_{x_j}$ with $(K+\lambda I)\alpha=y$.
+\end{essthm}
+
+\begin{essex}[2]{A computation with numbers}{positive-definite:ex:krr}
+Laplace kernel $\e^{-\abs{x-y}}$, points $0,1,2$, values $0,1,0$, $\lambda
+=0.1$: $\alpha\approx(-0.33806,1.13521,-0.33806)$, and $f^\star(0)\approx
+0.0338$, $f^\star(0.5)\approx0.4081$, $f^\star(1)\approx0.8865$.
+\end{essex}
+
+\begin{essthm}[2]{Random Fourier features}{positive-definite:thm:random-features}
+Let $\varphi$ be continuous and positive definite with $\varphi(0)=1$,
+$\mu$ its spectral measure, $\xi_1,\dots,\xi_D$ independent with law
+$\mu$, $z(x)=D^{-1/2}(\e^{\iu x\cdot\xi_1},\dots,\e^{\iu x\cdot\xi_D})$ and
+$k_D(x,y)=\langle z(x),z(y)\rangle$. For fixed $x,y$, $\mathbb Ek_D(x,y)=
+\varphi(x-y)$, $\mathbb E\abs{k_D-\varphi(x-y)}^2=\frac{1-\abs{\varphi
+(x-y)}^2}D$, and $\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps
+^2}$.
+\end{essthm}
+
+\begin{essmethod}[3]{show that a kernel is positive definite}
+\begin{steps}
+  \item Exhibit a feature map: $k(x,y)=\langle\Phi(x),\Phi(y)\rangle$.
+  \item Or build it from known kernels with sums, products, limits,
+        $f(x)k(x,y)\overline{f(y)}$ and exponentials.
+  \item For $k(x,y)=\varphi(x-y)$ with continuous $\varphi$: compute $\hat
+        \varphi$ and check that it is a positive measure (Bochner).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $L^2$ is not an RKHS: evaluation at $0$ is not bounded on $\Cc(\R)$
+        for the $L^2$ norm (\bk{positive-definite:prop:l2}): the tents
+        $f_\eps(x)=(1-\abs x/\eps)_+$ have $f_\eps(0)=1$ and $\norm
+        {f_\eps}_2^2=\frac{2\eps}3\to0$.
+  \item The proof that $H^s(\R^n)$ is an RKHS needs $s>\frac n2$
+        (continuity and bounded evaluations): $H^1(\R^2)$ contains the
+        unbounded $\psi(x)\ln(1-\ln\abs x)$ (\exr{sobolev:exr:loglog}).
+  \item The closure rules do not obviously give the Laplace kernel $\e^{-
+        \abs{x-y}}$; its positive definiteness comes from Bochner's
+        theorem, with spectral measure $\frac{\dd\xi}{\pi(1+\xi^2)}$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{positive-definite:exr:min}: $\min(x,y)$ is a kernel on
+        $(0,\infty)$, with RKHS the primitives of $L^2$ functions
+        (\stars{2}).
+  \item \exr{positive-definite:exr:metric}: the kernel distance $\norm{k_x
+        -k_y}$, and $\abs{f(x)-f(y)}\le\norm f\,d(x,y)$ (\stars{1}).
+  \item \exr{positive-definite:exr:matern}: $G_2(x)=\frac14(1+\abs x)\e^
+        {-\abs x}$ and the Mat\'ern kernel with $\nu=\frac32$ (\stars{1}).
+  \item \exr{positive-definite:exr:laplace-3d}: $\Four(\e^{-\abs x})=\frac
+        {8\pi}{(1+\abs\xi^2)^2}$ on $\R^3$; the kernel of $H^2(\R^3)$
+        (\stars{2}).
+  \item \exr{positive-definite:exr:dirichlet-kernel}: $H^1_0(0,1)$ has
+        kernel $\min(t,x)-tx$, the Green's function of $-u''$ (\stars{2}).
+  \item \exr{positive-definite:exr:paley-wiener}: band-limited functions
+        form an RKHS with the sinc kernel (\stars{1}).
+  \item \exr{positive-definite:exr:krr-value}: the minimum value $\lambda
+        y^*\alpha$ of kernel ridge regression (\stars{1}).
+\end{tight}
+\end{essexercises}

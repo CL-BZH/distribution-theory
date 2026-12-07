@@ -1,0 +1,240 @@
+% Essentials of Chapter 2: Test Functions
+\esschapter{ch:test-functions}{Test Functions}{Test functions are
+$C^\infty$ functions with compact support in $\Omega$; they exist because
+$\e^{-1/t}$ is smooth, and from it come bumps, smooth steps, mollifiers,
+cut-off functions and partitions of unity. Convolution with a mollifier
+smooths any locally integrable function while changing it as little as
+desired. Convergence in $\Dsp(\Omega)$ asks for supports in one fixed
+compact set and uniform convergence of every derivative. A locally
+integrable function whose integrals against all test functions vanish is
+zero almost everywhere (du Bois-Reymond).}
+
+Throughout, $\Omega$ is an open subset of $\R^n$.
+
+\esssection{Multi-indices and Taylor's formula}
+
+\begin{essdef}[2]{Multi-index notation}{test-functions:def:multi-index}
+A multi-index is $\alpha=(\alpha_1,\dots,\alpha_n)$ with non-negative
+integer entries; $\abs\alpha=\alpha_1+\dots+\alpha_n$, $\alpha!=\alpha_1!
+\cdots\alpha_n!$, $x^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$ and
+$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$;
+$\beta\le\alpha$ means $\beta_j\le\alpha_j$ for all $j$, and
+$\binom\alpha\beta=\prod_j\binom{\alpha_j}{\beta_j}$.
+\end{essdef}
+
+\begin{essthm}[2]{Leibniz's formula}{test-functions:prop:leibniz}
+Let $U\subset\R^n$ be open, $f,g\in C^k(U)$ and $\abs\alpha\le k$. Then
+$\partial^\alpha(fg)=\sum_{\beta\le\alpha}\binom\alpha\beta\,\partial^
+\beta f\,\partial^{\alpha-\beta}g$.
+\end{essthm}
+
+\begin{essthm}[3]{Taylor's formula and estimate}{test-functions:cor:taylor-estimate}
+Let $U\subset\R^n$ be open, $m\ge0$, $f\in C^{m+1}(U)$, and $a,h\in\R^n$
+with the segment $[a,a+h]$ in $U$. Then $f(a+h)=\sum_{\abs\alpha\le m}
+\frac{\partial^\alpha f(a)}{\alpha!}h^\alpha+R$, where the remainder is
+$\sum_{\abs\alpha=m+1}\frac{m+1}{\alpha!}h^\alpha\int_0^1(1-t)^m
+\partial^\alpha f(a+th)\dd t$ (\bk{test-functions:prop:taylor}) and
+satisfies $\abs R\le\sum_{\abs\alpha=m+1}\frac{\abs{h^\alpha}}{\alpha!}
+\sup_{0\le t\le1}\abs{\partial^\alpha f(a+th)}$.
+\end{essthm}
+
+\esssection{Supports and test functions}
+
+\begin{essdef}[3]{Support; test functions}{test-functions:def:support}
+The support $\supp f$ of a continuous $f\colon\Omega\to\C$ is the
+closure in $\Omega$ of $\{f\ne0\}$. For $k\in\{0,1,\dots\}\cup\{\infty\}$,
+$\Cc^k(\Omega)$ is the set of $f\in C^k(\Omega)$ whose support is a
+compact subset of $\Omega$; elements of $\Cc^\infty(\Omega)$ are test
+functions. $K\cc\Omega$ means that $K$ is a compact subset of $\Omega$,
+and $C^\infty_K(\Omega)=\{\varphi\in\Cc^\infty(\Omega):\supp\varphi
+\subset K\}$.
+\end{essdef}
+
+\begin{essdef}[3]{Locally integrable functions}{test-functions:def:lloc}
+A measurable $f\colon\Omega\to\C$ is locally integrable if $\int_K\abs f
+\dd x<\infty$ for every $K\cc\Omega$; with functions equal almost
+everywhere identified, these form $\Lloc(\Omega)$.
+\end{essdef}
+
+\begin{essthm}[3]{Compact subsets keep away from the boundary}{test-functions:lem:distance}
+Let $K\cc\Omega$. Then $d=\inf_{x\in K}\operatorname{dist}(x,\R^n
+\setminus\Omega)>0$ ($d=+\infty$ if $\Omega=\R^n$), and for $0<r<d$ the
+set $K_r=\{x:\operatorname{dist}(x,K)\le r\}$ is a compact subset of
+$\Omega$. Moreover the compact sets $K_j=\{x\in\Omega:\abs x\le j,\
+\operatorname{dist}(x,\R^n\setminus\Omega)\ge1/j\}$ exhaust $\Omega$:
+$K_j$ lies in the interior of $K_{j+1}$, and every compact subset of
+$\Omega$ lies in some $K_j$ (\bk{test-functions:lem:exhaustion}).
+\end{essthm}
+
+\begin{essthm}[3]{Smooth functions with compact support exist}{test-functions:prop:bumps}
+The function $h(t)=\e^{-1/t}$ for $t>0$, $h(t)=0$ for $t\le0$, is
+$C^\infty$ on $\R$ with all derivatives $0$ for $t\le0$
+(\bk{test-functions:prop:h}), using $s^m\e^{-s}\to0$ as $s\to\infty$
+(\bk{test-functions:lem:exp-powers}). Hence:
+\begin{tight}
+  \item the bump $\rho_0(x)=h(1-\abs x^2)$ is in $\Cc^\infty(\R^n)$,
+        positive on the open unit ball, with support the closed unit ball;
+  \item the smooth step $\sigma(t)=\frac{h(t)}{h(t)+h(1-t)}$ is
+        $C^\infty$, with $0\le\sigma\le1$, $\sigma=0$ on $(-\infty,0]$ and
+        $\sigma=1$ on $[1,\infty)$.
+\end{tight}
+\end{essthm}
+
+\begin{essdef}[3]{Standard mollifier}{test-functions:def:mollifier}
+Let $\rho_0(x)=h(1-\abs x^2)$ be the bump of
+\bk{test-functions:prop:bumps}. With $c=(\int\rho_0)^{-1}$ (finite and
+positive,
+\bk{test-functions:lem:bump-integral}) and $\rho=c\rho_0$, the standard
+mollifier is $\rho_\eps(x)=\eps^{-n}\rho(x/\eps)$, $\eps>0$.
+\end{essdef}
+
+\esssection{Convolution and mollification}
+
+\begin{essdef}[3]{Convolution of functions}{test-functions:def:convolution}
+For measurable $f,g\colon\R^n\to\C$ and $x$ such that $y\mapsto f(x-y)
+g(y)$ is integrable, $(f*g)(x)=\int_{\R^n}f(x-y)g(y)\dd y$.
+\end{essdef}
+
+\begin{essthm}[3]{Convolution with a $\Cc^k$ function}{test-functions:prop:conv-smooth}
+Let $f\in\Lloc(\R^n)$ and $\varphi\in\Cc^k(\R^n)$, $0\le k\le\infty$.
+Then $f*\varphi$ is defined everywhere, is $C^k$, and $\partial^\alpha
+(f*\varphi)=f*\partial^\alpha\varphi$ for $\abs\alpha\le k$. If $f$
+vanishes a.e.\ outside a closed set $A$, then $f*\varphi$ vanishes outside
+the closed set $A+\supp\varphi$; in particular, if $f$ vanishes a.e.\
+outside a compact set, $f*\varphi\in\Cc^k(\R^n)$.
+\end{essthm}
+
+\begin{essthm}[3]{Young's inequality, $L^1*L^p$}{test-functions:prop:young}
+Let $1\le p<\infty$, $f\in L^p(\R^n)$ and $g\in L^1(\R^n)$. Then $f*g$ is
+defined almost everywhere, $f*g\in L^p(\R^n)$, and $\norm{f*g}_p\le\norm
+f_p\norm g_1$.
+\end{essthm}
+
+\begin{essthm}[3]{Mollification}{test-functions:thm:mollify}
+Let $(\rho_\eps)$ be the standard mollifier and $f_\eps=f*\rho_\eps$.
+\begin{tight}
+  \item If $f\in C(\R^n)$, then $f_\eps\to f$ uniformly on every compact
+        set as $\eps\to0$.
+  \item If $f\in L^p(\R^n)$, $1\le p<\infty$, then $f_\eps\in L^p\cap
+        C^\infty$ and $\norm{f_\eps-f}_p\to0$.
+  \item If $f\in\Cc^k(\R^n)$, $k$ finite, then $f_\eps\in\Cc^\infty$, its
+        support lies within distance $\eps$ of $\supp f$, and
+        $\partial^\alpha f_\eps\to\partial^\alpha f$ uniformly for
+        $\abs\alpha\le k$.
+\end{tight}
+\end{essthm}
+
+\begin{essthm}[3]{Cut-off functions}{test-functions:prop:cutoff}
+Let $K\cc\Omega$. There is $\chi\in\Cc^\infty(\Omega)$ with $0\le\chi\le
+1$ and $\chi=1$ on an open set containing $K$.
+\end{essthm}
+
+\begin{essproof}[3]{Mollify the indicator of a neighbourhood of $K$}{test-functions:prop:cutoff}
+Let $d=\inf_{x\in K}\operatorname{dist}(x,\R^n\setminus\Omega)>0$ and
+$K_r=\{x:\operatorname{dist}(x,K)\le r\}$
+(\bk{test-functions:lem:distance}); take $\delta>0$ with $3\delta<d$
+($\delta=1$ if $d=+\infty$), and $\chi=\ind_{K_{2\delta}}
+*\rho_\delta$. It is $C^\infty$ and vanishes outside $K_{2\delta}+\cl{B(0,
+\delta)}\subset K_{3\delta}\cc\Omega$; $0\le\chi\le1$ because $\rho_\delta
+\ge0$ has integral $1$; and $\chi=1$ on $\{\operatorname{dist}(x,K)<
+\delta\}$, where $\ind_{K_{2\delta}}(x-y)=1$ for $\abs y\le\delta$.
+\end{essproof}
+
+\begin{essthm}[3]{Smooth partition of unity}{test-functions:thm:partition}
+Let $K\subset\R^n$ be compact and $U_1,\dots,U_m$ open with $K\subset
+U_1\cup\dots\cup U_m$. There are $\chi_j\in\Cc^\infty(U_j)$ with $\chi_j
+\ge0$, $\sum_j\chi_j\le1$ on $\R^n$, and $\sum_j\chi_j=1$ on an open set
+containing $K$.
+\end{essthm}
+
+\begin{essthm}[3]{Density of test functions}{test-functions:cor:density}
+Let $1\le p<\infty$. $\Cc^\infty(\Omega)$ is dense in $L^p(\Omega)$. For
+every $g\in\Cc(\Omega)$ there are $g_k\in\Cc^\infty(\Omega)$, with
+supports in one compact subset of $\Omega$, converging uniformly to $g$.
+\end{essthm}
+
+\esssection{The space $\Dsp(\Omega)$}
+
+\begin{essdef}[3]{Convergence in $\Dsp(\Omega)$}{test-functions:def:convergence}
+For $m\ge0$ let $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup_x\abs{\partial^
+\alpha\varphi(x)}$. A sequence $(\varphi_j)$ in $\Cc^\infty(\Omega)$
+converges in $\Dsp(\Omega)$ to $\varphi\in\Cc^\infty(\Omega)$ if there is one
+$K\cc\Omega$
+with $\supp\varphi_j\subset K$ for all $j$, and $p_m(\varphi_j-\varphi)
+\to0$ for every $m$. $\Dsp(\Omega)$ is $\Cc^\infty(\Omega)$ with this
+convergence.
+\end{essdef}
+
+\begin{essex}[3]{Three sequences}{test-functions:ex:three-sequences}
+Let $\varphi\in\Cc^\infty(\R)$, non-zero, with support in $[-1,1]$.
+$\varphi/j\to0$ in $\Dsp(\R)$. $\varphi(x-j)/j$ does not converge in
+$\Dsp(\R)$, although all its derivatives tend to $0$ uniformly: the
+supports escape every compact set. $\varphi(jx)/j$ does not converge in
+$\Dsp(\R)$ either, although it tends to $0$ uniformly with supports in
+$[-1,1]$: its derivative $\varphi'(jx)$ keeps the supremum
+$\sup\abs{\varphi'}>0$.
+\end{essex}
+
+\begin{essthm}[3]{du~Bois-Reymond}{test-functions:lem:dubois}
+Let $f\in\Lloc(\Omega)$ with $\int_\Omega f\varphi\dd x=0$ for every
+$\varphi\in\Cc^\infty(\Omega)$. Then $f=0$ almost everywhere. Hence two
+locally integrable functions with the same integrals against all test
+functions are equal a.e.\ (\bk{test-functions:cor:same-averages}), and a
+real $f\in\Lloc$ with $\int f\varphi\ge0$ for all test functions
+$\varphi\ge0$ is $\ge0$ a.e.\ (\bk{test-functions:lem:positive}).
+\end{essthm}
+
+\begin{essproof}[3]{Mollify near a compact set}{test-functions:lem:dubois}
+\emph{Step 1.} For $K\cc\Omega$, let $U$ be a small neighbourhood of $K$
+with compact closure in $\Omega$ and $g=f\ind_U\in L^1$. For small $\eps$
+and $x\in K$, $y\mapsto\rho_\eps(x-y)$ is a test function supported in
+$U$, so $(g*\rho_\eps)(x)=0$.
+
+\emph{Step 2.} Then $\int_K\abs f=\int_K\abs{g*\rho_\eps-g}\le\norm{g*
+\rho_\eps-g}_1\to0$ by mollification, so $f=0$ a.e.\ on $K$.
+
+\emph{Step 3.} Apply this to the exhausting compact sets $K_j$.
+\end{essproof}
+
+\begin{essmethod}[3]{build a test function with given properties}
+\begin{steps}
+  \item On $\R$: combine smooth steps, for instance $\sigma(\frac{x-a}
+        {b-a})\,\sigma(\frac{d-x}{d-c})$ equals $1$ on $[b,c]$ and $0$
+        outside $(a,d)$.
+  \item Near a compact set $K\cc\Omega$: mollify the indicator of a
+        neighbourhood of $K$ (cut-off functions).
+  \item To localise: multiply by a partition of unity subordinate to a
+        finite open cover of the support.
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The support is the closure in $\Omega$: for $\Omega=(0,1)$ and
+        $f(x)=x(1-x)$, $\supp f=(0,1)$ is not compact, so $f\notin\Cc
+        (\Omega)$, although $f$ vanishes at the end points. A function in
+        $\Cc(\Omega)$ vanishes on a neighbourhood of the boundary.
+  \item Uniform convergence of all derivatives is not convergence in
+        $\Dsp$: $\varphi(x-j)/j$ escapes to infinity.
+  \item A test function is never analytic unless it is zero
+        (\exr{test-functions:exr:not-analytic}): $\e^{-1/t}$ has all
+        derivatives $0$ at $0$ without being $0$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{test-functions:exr:leibniz}: Leibniz's formula for
+        $\alpha=(2,1)$, term by term.
+  \item \exr{test-functions:exr:not-analytic}: an analytic test function
+        on $\R$ is zero (\stars{2}).
+  \item \exr{test-functions:exr:plateau}: an explicit $\chi$ equal to $1$
+        on $[b,c]$ and $0$ outside $(a,d)$ (\stars{2}).
+  \item \exr{test-functions:exr:young-infty}: $\sup\abs{f*g}\le\norm f_p
+        \norm g_q$, and $f*g$ is uniformly continuous (\stars{2}).
+  \item \exr{test-functions:exr:mollify-props}: mollification preserves
+        positivity, bounds and the integral (\stars{1}).
+  \item \exr{test-functions:exr:convergence}: difference quotients
+        converge to $\varphi'$ in $\Dsp(\R)$ (\stars{2}).
+\end{tight}
+\end{essexercises}

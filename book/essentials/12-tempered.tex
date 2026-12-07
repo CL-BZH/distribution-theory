@@ -1,0 +1,181 @@
+% Essentials of Chapter 12: Tempered Distributions
+\esschapter{ch:tempered}{Tempered Distributions}{Tempered distributions
+are the continuous linear forms on the Schwartz space: polynomially
+bounded functions, $L^p$ functions, compactly supported distributions and
+their derivatives are tempered, $\e^x$ is not. The Fourier transform is
+defined by transposition, $\pair{\hat T}\varphi=\pair T{\hat\varphi}$,
+and is a continuous bijection of $\Spr$ with the same rules as on $\Ssp$:
+$\hat\delta=1$, $\hat1=(2\pi)^n\delta$. The transform of a compactly
+supported distribution is the smooth function $\pair{T_x}{\e^{-\iu x\cdot
+\xi}}$, and convolution becomes multiplication. A harmonic tempered
+distribution is a polynomial.}
+
+Throughout, $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs x)^k
+\abs{\partial^\alpha\varphi(x)}$.
+
+\esssection{Tempered distributions}
+
+\begin{essdef}[3]{Tempered distribution}{tempered:def:tempered}
+A tempered distribution on $\R^n$ is a linear map $T\colon\Ssp(\R^n)\to
+\C$ with $\abs{\pair T\varphi}\le C\,q_k(\varphi)$ for all $\varphi\in
+\Ssp$, for some $C\ge0$ and $k\ge0$; equivalently, $\pair T{\varphi_j}\to
+\pair T\varphi$ whenever $\varphi_j\to\varphi$ in $\Ssp$
+(\bk{tempered:prop:sequential}). They form $\Spr(\R^n)$, and $T_j\to T$ in
+$\Spr$ if $\pair{T_j}\varphi\to\pair T\varphi$ for every $\varphi\in
+\Ssp$.
+\end{essdef}
+
+\begin{essthm}[3]{$\Spr\subset\Dpr$}{tempered:prop:inclusion}
+The restriction of $T\in\Spr(\R^n)$ to test functions is a distribution
+that determines $T$. A distribution $T\in\Dpr(\R^n)$ extends to a
+tempered distribution if and only if $\abs{\pair T\varphi}\le C\,q_k
+(\varphi)$ for all test functions $\varphi$, for some $C$, $k$.
+\end{essthm}
+
+\begin{essthm}[3]{Tempered distributions}{tempered:prop:examples}
+The following are tempered:
+\begin{tight}
+  \item measurable $f$ with $\abs{f(x)}\le C(1+\abs x)^N$ a.e., in
+        particular polynomials; every $f\in L^p(\R^n)$, $1\le p\le\infty$;
+  \item Radon measures $\mu$ with $\int(1+\abs x)^{-N}\dd\mu<\infty$ for
+        some $N$, in particular finite measures and $\sum_{k\in\Z^n}
+        \delta_k$;
+  \item every $T\in\Epr(\R^n)$, and $\pv\frac1x$ on $\R$;
+  \item $\partial^\alpha T$, $x^\beta T$, and $aT$ for $T\in\Spr$ and $a\in
+        C^\infty$ with all derivatives polynomially bounded;
+  \item $\tau_aT$, $\check T$ and $T\circ A$ for $T\in\Spr$, $a\in\R^n$
+        and $A$ an invertible real $n\times n$ matrix.
+\end{tight}
+\end{essthm}
+
+\begin{essex}[2]{Not tempered}{tempered:ex:exp}
+$\e^x$ is not tempered on $\R$: with $\chi\ge0$ a non-zero test function
+on $[0,1]$ and $\varphi_j=\chi(\cdot-j)$, $\int\e^x\varphi_j\ge c\,\e^j$,
+while $q_k(\varphi_j)$ grows only like a power of $j$.
+\end{essex}
+
+\esssection{The Fourier transform on $\Spr$}
+
+\begin{essdef}[3]{Fourier transform of a tempered distribution}{tempered:def:fourier}
+For $T\in\Spr(\R^n)$, $\hat T=\Four T$ is the tempered distribution
+$\pair{\hat T}\varphi=\pair T{\hat\varphi}$ (\bk{tempered:lem:transpose}).
+\end{essdef}
+
+This extends the earlier transforms: $\Four T_f=T_{\hat f}$ for $f\in
+L^1(\R^n)$, and $\Four T_f=T_{\Four f}$ for $f\in L^2(\R^n)$ with the
+Plancherel transform (multiplication formula, and density of $\Ssp$ in
+$L^2$).
+
+\begin{essthm}[3]{Inversion and rules on $\Spr$}{tempered:thm:rules}
+Let $T\in\Spr(\R^n)$, $a,\eta\in\R^n$ and $A$ an invertible real $n\times
+n$ matrix.
+\begin{tight}
+  \item $\Four$ is a bijection of $\Spr$, with $\Four^{-1}T=(2\pi)^{-n}
+        \check{\hat T}$ and $\Four^2T=(2\pi)^n\check T$.
+  \item $T_j\to T$ in $\Spr$ implies $\hat T_j\to\hat T$.
+  \item $\widehat{\partial^\alpha T}=(\iu\xi)^\alpha\hat T$ and
+        $\widehat{x^\beta T}=(\iu\partial_\xi)^\beta\hat T$.
+  \item $\widehat{\tau_aT}=\e^{-\iu a\cdot\xi}\hat T$, $\widehat{\e^{\iu
+        \eta\cdot x}T}=\tau_\eta\hat T$, $\widehat{T\circ A}=\abs{\det
+        A}^{-1}\hat T\circ A^{-\top}$, $\widehat{\check T}=\check{\hat
+        T}$.
+\end{tight}
+For $b\in L^1(\R^n)$, $\Four^{-1}b$ is the bounded continuous function
+$(2\pi)^{-n}\int b(\xi)\e^{\iu x\cdot\xi}\dd\xi$
+(\bk{tempered:lem:inverse-l1}).
+\end{essthm}
+
+\begin{essthm}[3]{Dirac, constants, polynomials, exponentials}{tempered:prop:basic}
+$\hat\delta=1$, $\hat1=(2\pi)^n\delta$, $\widehat{\partial^\alpha\delta}=
+(\iu\xi)^\alpha$, $\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$,
+$\widehat{\e^{\iu\eta\cdot x}}=(2\pi)^n\delta_\eta$; on $\R$, $\widehat{
+\cos ax}=\pi(\delta_a+\delta_{-a})$ and $\widehat{\sin ax}=-\iu\pi(\delta_a
+-\delta_{-a})$.
+\end{essthm}
+
+\begin{essproof}[3]{$\hat\delta$ first, then inversion and the rules}{tempered:prop:basic}
+$\pair{\hat\delta}\varphi=\hat\varphi(0)=\int\varphi$, so $\hat\delta=1$.
+Then $\hat1=\Four^2\delta=(2\pi)^n\check\delta=(2\pi)^n\delta$; the others
+follow from the rules for derivatives and modulations, and Euler's
+formulas for $\cos$ and $\sin$.
+\end{essproof}
+
+\begin{essthm}[2]{Heaviside, sign, principal value}{tempered:prop:heaviside}
+On $\R$: $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$, $\widehat{\sgn}=-2\iu\pv
+\frac1\xi$, and $\widehat{\pv\frac1x}=-\iu\pi\sgn\xi$.
+\end{essthm}
+
+\begin{essthm}[2]{Homogeneity and powers}{tempered:prop:homogeneous}
+If $T\in\Spr(\R^n)$ is homogeneous of degree $\lambda$, $\hat T$ is
+homogeneous of degree $-n-\lambda$; if $T$ is rotation invariant, so is
+$\hat T$. For $-n<\lambda<0$, $\Four(\abs x^\lambda)=c_{n,\lambda}\abs\xi
+^{-n-\lambda}$ with $c_{n,\lambda}=2^{\lambda+n}\pi^{n/2}\Gamma(\frac{n+
+\lambda}2)/\Gamma(-\frac\lambda2)$ (\bk{tempered:thm:power}); in $\R^3$,
+$\Four(\frac1{\abs x})=\frac{4\pi}{\abs\xi^2}$.
+\end{essthm}
+
+\esssection{Compact support and convolution}
+
+\begin{essthm}[3]{Transform of a compactly supported distribution}{tempered:prop:compact}
+Let $T\in\Epr(\R^n)$, of order $m$. Then $\hat T$ is the $C^\infty$
+function $\hat T(\xi)=\pair{T_x}{\e^{-\iu x\cdot\xi}}$, with $\partial^
+\beta\hat T(\xi)=\pair{T_x}{(-\iu x)^\beta\e^{-\iu x\cdot\xi}}$ and
+$\abs{\partial^\beta\hat T(\xi)}\le C_\beta(1+\abs\xi)^m$.
+\end{essthm}
+
+\begin{essthm}[3]{Convolution theorem}{tempered:thm:convolution}
+Let $S\in\Spr(\R^n)$ and $T\in\Epr(\R^n)$. Then $S*T\in\Spr(\R^n)$ and
+$\widehat{S*T}=\hat T\,\hat S$, with $\hat T$ the smooth function above.
+\end{essthm}
+
+\begin{essthm}[3]{Liouville's theorem for harmonic tempered distributions}{tempered:cor:liouville}
+If $u\in\Spr(\R^n)$ and $\Delta u=0$, then $u$ is a polynomial.
+\end{essthm}
+
+\begin{essproof}[3]{The transform is supported at $0$}{tempered:cor:liouville}
+$\widehat{\Delta u}=-\abs\xi^2\hat u=0$. Off $0$, $\abs\xi^{-2}$ is
+smooth, so $\hat u=0$ there and $\supp\hat u\subset\{0\}$. Hence $\hat u=
+\sum c_\alpha\partial^\alpha\delta$ (\bk{support:thm:point}), and $u$ is a
+polynomial.
+\end{essproof}
+
+\begin{essmethod}[3]{solve $P(\partial)u=f$ in $\Spr$}
+\begin{steps}
+  \item Transform: $P(\iu\xi)\hat u=\hat f$.
+  \item Where $P(\iu\xi)\ne0$, divide; if $P(\iu\xi)$ never vanishes and
+        $1/P(\iu\xi)$ is smooth with polynomially bounded derivatives, the
+        solution is unique: $\hat u=\hat f/P(\iu\xi)$.
+  \item At the zeros of $P(\iu\xi)$, add solutions of the homogeneous
+        equation, whose transforms are supported there (for $\Delta$:
+        the harmonic polynomials, \bk{tempered:cor:liouville}).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Tempered is not a bound on the size: $\e^x\cos(\e^x)$ grows
+        exponentially at some points, but it is the derivative of the
+        bounded $\sin(\e^x)$, hence tempered.
+  \item Not every distribution has a Fourier transform in this sense:
+        $\e^x$ is not tempered.
+  \item The transform of a function need not be a function: $\hat1=(2\pi)
+        ^n\delta$ and $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{tempered:exr:oscillating}: $\e^x\cos(\e^x)$ is tempered, as
+        a derivative (\stars{2}).
+  \item \exr{tempered:exr:abs}: $\Four(\abs x)$ in terms of $(\pv\frac1
+        \xi)'$ (\stars{2}).
+  \item \exr{tempered:exr:trig}: the transforms of $x\cos x$, $\Heav(x)\cos
+        x$ and $\sin^2x$ (\stars{3}).
+  \item \exr{tempered:exr:coulomb}: $\abs\xi^2\Four(\frac1{4\pi\abs x})=1$
+        in $\R^3$, so $-\Delta\frac1{4\pi\abs x}=\delta$ (\stars{2}).
+  \item \exr{tempered:exr:liouville}: all tempered solutions of $\Delta u=
+        \delta$ (\stars{2}).
+  \item \exr{tempered:exr:heat-uniqueness}: $(\Delta-1)u=f$ has a unique
+        tempered solution, $\hat u=-\hat f/(1+\abs\xi^2)$ (\stars{2}).
+\end{tight}
+\end{essexercises}

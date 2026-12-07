@@ -41,12 +41,18 @@ jobs:
           root_file: main.tex
           working_directory: book
 
-      # The solutions read their numbers from book/main.aux, so they are
-      # compiled after the book.
+      # The solutions and the Essentials read their numbers from
+      # book/main.aux, so they are compiled after the book.
       - name: Compile the solutions
         uses: xu-cheng/latex-action@v3
         with:
           root_file: solutions.tex
+          working_directory: book
+
+      - name: Compile the Essentials
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: essentials.tex
           working_directory: book
 
       - name: Rename PDFs
@@ -54,6 +60,7 @@ jobs:
           mkdir -p out
           cp book/main.pdf out/Distribution_Theory.pdf
           cp book/solutions.pdf out/Distribution_Theory_Solutions.pdf
+          cp book/essentials.pdf out/Distribution_Theory_Essentials.pdf
 
       - name: Upload PDFs as build artifact
         uses: actions/upload-artifact@v4

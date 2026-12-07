@@ -36,6 +36,14 @@ The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
 - [the book](https://github.com/CL-BZH/distribution-theory/releases/download/latest/Distribution_Theory.pdf)
 - [solutions to the exercises](https://github.com/CL-BZH/distribution-theory/releases/download/latest/Distribution_Theory_Solutions.pdf)
+- [the Essentials](https://github.com/CL-BZH/distribution-theory/releases/download/latest/Distribution_Theory_Essentials.pdf) (revision volume)
+
+The Essentials (`book/essentials.tex`) are a revision volume: for each
+chapter of the book, the definitions, statements, methods, proofs worth
+knowing, classic examples, pitfalls and typical exercises, ranked by
+stars (0 to 3), without the full proofs. Every box can be read on its
+own; its corner gives the number and page of the result in the book. The
+two appendices have no Essentials.
 
 ## Prerequisites
 
@@ -125,9 +133,11 @@ book/
   chapters.tex        one \include per chapter
   chapters/           one file per chapter and appendix
   solutions/          one file of solutions per drafted chapter
+  essentials.tex      the Essentials volume (reads numbers from main.aux)
+  essentials/         one file of Essentials per chapter
   frontmatter/        preface
   figures/            TikZ fragments
-tex/                  packages and visual style shared by both volumes
+tex/                  packages and visual style shared by all volumes
 tools/                scripts (chapter placeholders, data of figures)
 references/           the sources, with links and access terms (no PDFs)
 STYLE.md              environments, notation and writing conventions
@@ -135,15 +145,16 @@ STYLE.md              environments, notation and writing conventions
 
 ## Building
 
-A TeX Live installation with `latexmk` is enough. The solutions volume
-reads chapter and result numbers from `book/main.aux`, so the book is
-built first (the Makefile does it).
+A TeX Live installation with `latexmk` is enough. The solutions and
+Essentials volumes read chapter and result numbers from `book/main.aux`,
+so the book is built first (the Makefile does it).
 
 ```sh
 cd book
 make                                            # the book -> main.pdf
 make chapter CH=chapters/01-why-distributions   # one chapter -> chapter.pdf
 make solutions                                  # the book, then solutions.pdf
+make essentials                                 # the book, then essentials.pdf
 ```
 
 ## Conventions

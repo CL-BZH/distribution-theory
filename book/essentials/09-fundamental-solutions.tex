@@ -1,0 +1,177 @@
+% Essentials of Chapter 9: Fundamental Solutions
+\esschapter{ch:fundamental-solutions}{Fundamental Solutions}{A
+fundamental solution $E$ of a constant-coefficient operator $P(\partial)$
+solves $P(\partial)E=\delta$; then $E*f$ solves $P(\partial)u=f$ for
+compactly supported $f$. The classical ones: $\Heav\,y$ for ODEs, $\frac1
+{2\pi}\ln\abs x$ and $-\frac{\abs x^{2-n}}{(n-2)\omega_{n-1}}$ for the
+Laplacian, $\Heav(t)G_t(x)$ for the heat operator, $\frac12\Heav(t-\abs
+x)$ for the wave operator in one space dimension, and $\frac1{\pi z}$ for
+$\partial_{\bar z}$. An operator with a fundamental solution smooth away
+from $0$ is hypoelliptic: the Laplacian, heat and Cauchy--Riemann
+operators have only smooth solutions where the right side is smooth.}
+
+Throughout, $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$
+is a linear differential operator with constant coefficients on $\R^n$,
+and $\omega_{n-1}$ is the area of the unit sphere of $\R^n$.
+
+\esssection{Fundamental solutions}
+
+\begin{essdef}[3]{Fundamental solution}{fundamental-solutions:def:fundamental}
+A fundamental solution of $P(\partial)$ is a distribution $E\in\Dpr
+(\R^n)$ with $P(\partial)E=\delta$.
+\end{essdef}
+
+\begin{essthm}[3]{Solving with a fundamental solution}{fundamental-solutions:prop:solve}
+Let $E$ be a fundamental solution of $P(\partial)$. For every $f\in\Epr
+(\R^n)$, $u=E*f$ solves $P(\partial)u=f$. If $u\in\Epr(\R^n)$ and
+$P(\partial)u=f$, then $u=E*f$; so $P(\partial)u=f$ has at most one
+compactly supported solution.
+\end{essthm}
+
+\begin{essproof}[3]{Move $P(\partial)$ across the convolution}{fundamental-solutions:prop:solve}
+$P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f$. If $u$ has compact
+support, $u=u*\delta=u*P(\partial)E=(P(\partial)u)*E=f*E$, every
+convolution having a compactly supported factor.
+\end{essproof}
+
+\begin{essthm}[3]{Causal fundamental solution in dimension one}{fundamental-solutions:thm:ode}
+Let $P(D)=(D-\lambda_1)\cdots(D-\lambda_m)$ with $D=\frac{\dd}{\dd x}$ and
+$\lambda_j\in\C$, and $E_\lambda=\Heav(x)\e^{\lambda x}$. Then $E=
+E_{\lambda_1}*\cdots*E_{\lambda_m}$ (in $\Dpr_+$) is a fundamental
+solution of $P(D)$ supported in $[0,\infty)$, and $E=\Heav\,y$ where $y\in
+C^\infty(\R)$ solves $P(D)y=0$, $y(0)=\dots=y^{(m-2)}(0)=0$, $y^{(m-1)}(0)
+=1$. Example: for $D^2+\omega^2$, $\omega>0$, $E=\Heav(x)\frac{\sin(\omega
+x)}\omega$ (\bk{fundamental-solutions:ex:oscillator}).
+\end{essthm}
+
+\begin{essmethod}[3]{find the causal fundamental solution of an ODE}
+\begin{steps}
+  \item Solve $P(D)y=0$ with $y(0)=\dots=y^{(m-2)}(0)=0$ and $y^{(m-1)}
+        (0)=1$.
+  \item Put $E=\Heav\,y$.
+  \item Check with the jump formula: only the jump of $E^{(m-1)}$, equal
+        to $1$, produces $\delta$.
+\end{steps}
+\end{essmethod}
+
+\esssection{The Laplace, heat and wave operators}
+
+\begin{essthm}[3]{Fundamental solution of the Laplacian}{fundamental-solutions:thm:laplace}
+Let $\omega_{n-1}$ be the area of the unit sphere of $\R^n$. In $\Dpr
+(\R^n)$, $\Delta\ln\abs x=2\pi\delta$ for $n=2$, and $\Delta\abs
+x^{2-n}=-(n-2)\omega_{n-1}\delta$ for $n\ge3$. So $E_2=\frac1{2\pi}\ln
+\abs x$ and $E_n=-\frac{\abs x^{2-n}}{(n-2)\omega_{n-1}}$ are fundamental
+solutions of $\Delta$; for $n=3$, $E_3=-\frac1{4\pi\abs x}$.
+\end{essthm}
+
+\begin{essproof}[3]{Regularise with $\abs x^2+\eps^2$}{fundamental-solutions:thm:laplace}
+For $n\ge3$ let $u_\eps=(\abs x^2+\eps^2)^{-(n-2)/2}$. A computation gives
+$\Delta u_\eps=-(n-2)n\,\eps^2(\abs x^2+\eps^2)^{-(n+2)/2}=-(n-2)
+\omega_{n-1}g_\eps$, with $g_\eps(x)=\eps^{-n}g(x/\eps)$ and
+$g(y)=\frac n{\omega_{n-1}}(1+\abs y^2)^{-(n+2)/2}$, of integral $1$
+(\bk{fundamental-solutions:lem:integrals}); so $\Delta u_\eps\to-(n-2)
+\omega_{n-1}\delta$. And $u_\eps\to\abs x^{2-n}$ in $\Dpr$ by dominated
+convergence, since $0<u_\eps\le\abs x^{2-n}\in\Lloc(\R^n)$, so $\Delta
+u_\eps\to\Delta\abs x^{2-n}$. For $n=2$ the same
+argument works with $\frac12\ln(\abs x^2+\eps^2)$, whose Laplacian is
+$2\eps^2(\abs x^2+\eps^2)^{-2}$.
+\end{essproof}
+
+\begin{essthm}[2]{Poisson's equation}{fundamental-solutions:cor:poisson}
+Let $n\ge2$, $E_2=\frac1{2\pi}\ln\abs x$ and $E_n=-\frac{\abs x^{2-n}}
+{(n-2)\omega_{n-1}}$ for $n\ge3$ (\bk{fundamental-solutions:thm:laplace}),
+and $f\in L^1(\R^n)$ vanish outside a compact set. Then $u(x)=\int E_n(x-
+y)f(y)\dd y$ is locally integrable and solves $\Delta u=
+f$ in $\Dpr(\R^n)$.
+\end{essthm}
+
+\begin{essthm}[3]{Fundamental solution of the heat operator}{fundamental-solutions:thm:heat}
+With $G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$, the function $E(t,x)=
+\Heav(t)G_t(x)$ (equal to $0$ for $t\le0$) is locally integrable on
+$\R^{1+n}$ and $(\partial_t-\Delta_x)E=\delta$.
+\end{essthm}
+
+\begin{essthm}[3]{Fundamental solution of the wave operator}{fundamental-solutions:thm:wave}
+On $\R^2$ with variables $(t,x)$, $E(t,x)=\frac12\Heav(t-\abs x)$, equal
+to $\frac12$ in the forward cone $\{t>\abs x\}$ and $0$ elsewhere,
+satisfies $(\partial_t^2-\partial_x^2)E=\delta$.
+\end{essthm}
+
+\begin{essthm}[2]{Fundamental solution of $\partial_{\bar z}$}{fundamental-solutions:thm:cauchy-riemann}
+The function $\frac1{\pi z}$ is locally integrable on $\R^2$ and
+$\partial_{\bar z}\frac1{\pi z}=\delta$, with $\partial_{\bar z}=\frac12
+(\partial_x+\iu\partial_y)$.
+\end{essthm}
+
+\esssection{Hypoellipticity}
+
+\begin{essthm}[2]{Singular support of a convolution}{fundamental-solutions:thm:singsupp}
+Let $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$. Then $\singsupp(S*T)\subset
+\singsupp S+\singsupp T$.
+\end{essthm}
+
+\begin{essdef}[2]{Hypoelliptic operator}{fundamental-solutions:def:hypoelliptic}
+$P(\partial)$ is hypoelliptic if $\singsupp u=\singsupp P(\partial)u$ for
+every open $\Omega$ and every $u\in\Dpr(\Omega)$.
+\end{essdef}
+
+\begin{essthm}[3]{Fundamental solutions smooth away from $0$}{fundamental-solutions:thm:hypoelliptic}
+If $P(\partial)$ has a fundamental solution $E$ with $\singsupp E=\{0\}$,
+then $P(\partial)$ is hypoelliptic.
+\end{essthm}
+
+\begin{essproof}[3]{Localise, then $\chi u=E*P(\partial)(\chi u)$}{fundamental-solutions:thm:hypoelliptic}
+Let $\Omega$ be open, $u\in\Dpr(\Omega)$, and $P(\partial)u$ smooth on a
+ball $B(x_0,2r)\subset\Omega$; let $\chi\in\Cc^\infty(B(x_0,2r))$ equal
+$1$ on $B(x_0,r)$, and extend $\chi u$ by $0$ to $\R^n$
+(\bk{support:lem:extension-zero}). Then $g=P(\partial)(\chi u)=\chi P(\partial)u
++w$, where $w$ collects terms with derivatives of $\chi$ and vanishes on
+$B(x_0,r)$; so $g\in\Epr$ is smooth on $B(x_0,r)$. Since $\chi u$ has
+compact support, $\chi u=E*g$, and $\singsupp(\chi u)\subset\{0\}+
+\singsupp g$ misses $B(x_0,r)$; since $u=\chi u$ on $B(x_0,r)$, $u$ is
+smooth there.
+\end{essproof}
+
+\begin{essthm}[3]{Weyl's lemma, and two more}{fundamental-solutions:cor:weyl}
+The Laplacian, the heat operator and the Cauchy--Riemann operator are
+hypoelliptic, their fundamental solutions being smooth off the origin
+(\bk{fundamental-solutions:lem:heat-smooth} for the heat kernel). In
+particular, on an open $\Omega$, every $u\in\Dpr(\Omega)$ with $\Delta u=
+0$ is a $C^\infty$ harmonic function (Weyl's lemma), and for $\Omega
+\subset\C$ every $u\in\Dpr(\Omega)$ with $\partial_{\bar z}u=0$ is a
+holomorphic function.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item The wave operator is not hypoelliptic: $u(t,x)=\Heav(x-t)$ solves
+        $(\partial_t^2-\partial_x^2)u=0$ but is not smooth across the line
+        $x=t$; singularities travel along characteristic lines.
+  \item Fundamental solutions are not unique: adding any solution of
+        $P(\partial)u=0$ gives another; for $D$ on $\R$ they are $\Heav+c$
+        (\exr{fundamental-solutions:exr:all-derivative}).
+  \item The uniqueness of $E*f$ holds only among compactly supported
+        solutions: $\Delta u=0$ has the non-zero solutions $u=$ constant.
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{fundamental-solutions:exr:double-root}: the causal
+        fundamental solution $\Heav(x)x\e^x$ of $(D-1)^2$ (\stars{3}).
+  \item \exr{fundamental-solutions:exr:all-derivative}: the fundamental
+        solutions of $D$ are $\Heav+c$, those of $D^2$ are $x_++ax+b$
+        (\stars{2}).
+  \item \exr{fundamental-solutions:exr:helmholtz-1d}: $\frac12\e^{-\abs
+        x}$ is the only bounded fundamental solution of $-D^2+1$
+        (\stars{2}).
+  \item \exr{fundamental-solutions:exr:bilaplace}: $\Delta\abs x=2/\abs x$
+        in $\R^3$, so $-\frac{\abs x}{8\pi}$ is a fundamental solution of
+        $\Delta^2$ in $\R^3$ (\stars{1}).
+  \item \exr{fundamental-solutions:exr:holomorphic}: a weak solution of
+        $\partial_{\bar z}u=0$ is a.e.\ holomorphic (\stars{1}).
+  \item \exr{fundamental-solutions:exr:wave-solution}: $u(t,x)=\frac12
+        \iint_{\{s<t,\ \abs{y-x}<t-s\}}f(s,y)\dd y\dd s$, an integral over
+        the backward cone (\stars{2}).
+\end{tight}
+\end{essexercises}

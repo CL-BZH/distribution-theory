@@ -1,0 +1,164 @@
+% Essentials of Chapter 14: Periodic Distributions and Fourier Series
+\esschapter{ch:periodic}{Periodic Distributions and Fourier Series}{A
+periodic distribution is exactly the sum of a Fourier series whose
+coefficients grow at most polynomially; it is tempered and determined by
+its coefficients. Differentiation multiplies the coefficients by $\iu k$,
+smoothness means rapid decay of the coefficients, and the Fourier
+transform is a comb of Dirac masses. Fej\'er means converge uniformly for
+continuous functions, and Fourier series converge in $L^2$ with Parseval.
+The Fourier series of the Dirac comb gives the Poisson summation formula,
+hence aliasing and the Shannon sampling theorem; the heat equation takes
+any periodic distribution as initial datum.}
+
+Throughout, $Q=[-\pi,\pi]^n$ and $e_k(x)=\e^{\iu k\cdot x}$ for $k\in
+\Z^n$.
+
+\esssection{Periodic distributions and their coefficients}
+
+\begin{essdef}[2]{Periodic distribution}{periodic:def:periodic}
+$T\in\Dpr(\R^n)$ is periodic if $\tau_{2\pi l}T=T$ for every $l\in\Z^n$;
+a function $g$ is periodic if $g(x+2\pi l)=g(x)$ for all $x$ and $l\in
+\Z^n$.
+\end{essdef}
+
+\begin{essdef}[2]{Periodic partition of unity}{periodic:def:partition}
+A periodic partition of unity is $\theta\in\Cc^\infty(\R^n)$ with
+$\sum_{l\in\Z^n}\theta(x-2\pi l)=1$ for every $x$; one exists, with
+$\theta\ge0$ (\bk{periodic:lem:partition}).
+\end{essdef}
+
+\begin{essthm}[2]{Integrals over a period}{periodic:lem:period-integral}
+Let $g\in\Lloc(\R^n)$ be periodic and $\theta$ a periodic partition of
+unity. Then $\int\theta g=\int_{a+Q}g$ for every $a\in\R^n$. In particular
+$\int_Qe_k=(2\pi)^n$ if $k=0$ and $0$ otherwise.
+\end{essthm}
+
+\begin{essdef}[3]{Periodic pairing, Fourier coefficients}{periodic:def:coefficients}
+For periodic $T$ and periodic $\Phi\in C^\infty(\R^n)$, $\pair T\Phi_
+{\mathrm{per}}=\pair T{\theta\Phi}$ with any periodic partition of unity
+$\theta$; this does not depend on $\theta$ (\bk{periodic:lem:pairing}).
+The Fourier coefficients of $T$ are $c_k(T)=(2\pi)^{-n}\pair T{e_{-k}}_
+{\mathrm{per}}$, $k\in\Z^n$.
+\end{essdef}
+
+\begin{essex}[2]{The Dirac comb}{periodic:ex:comb}
+$\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$ is a periodic distribution of order
+$0$, and $c_k(\Sha)=(2\pi)^{-n}$ for every $k$.
+\end{essex}
+
+\begin{essthm}[3]{Periodic distributions are Fourier series}{periodic:thm:series}
+If $T$ is periodic, $\abs{c_k(T)}\le C(1+\abs k)^N$ for some $C$, $N$.
+Conversely, if $\abs{a_k}\le C(1+\abs k)^N$, then $\sum_ka_ke_k$ converges
+in $\Dpr$ and in $\Spr$ to a periodic tempered $T$ with $c_k(T)=a_k$, and
+$\pair T\varphi=\sum_ka_k\hat\varphi(-k)$ for $\varphi\in\Ssp$, absolutely.
+A periodic $T$ equals $\sum_kc_k(T)e_k$ in $\Dpr$; so it is tempered and
+determined by its coefficients. The proofs use $\sum_k(1+\abs k)^{-s}<
+\infty$ for $s>n$ (\bk{periodic:lem:lattice}).
+\end{essthm}
+
+\begin{essthm}[3]{Derivatives, smoothness, Fourier transform}{periodic:cor:derivatives}
+Let $T$ be periodic with coefficients $c_k$. Then $c_k(\partial^\alpha T)
+=(\iu k)^\alpha c_k$; $T$ is a smooth function if and only if $\abs{c_k}
+\le C_s(1+\abs k)^{-s}$ for every $s$, and a constant if and only if $c_k
+=0$ for $k\ne0$; and $\hat T=(2\pi)^n\sum_kc_k\delta_k$ in $\Spr$.
+\end{essthm}
+
+\esssection{Convergence of Fourier series}
+
+\begin{essthm}[2]{Fej\'er}{periodic:thm:fejer}
+Let $g$ be continuous and periodic on $\R^n$, with $b_k=(2\pi)^{-n}
+\int_Qg\,e_{-k}$, and $\sigma_Ng=\sum_{\max_j\abs{k_j}\le N}\prod_j(1-
+\frac{\abs{k_j}}{N+1})b_ke_k$. Then $\sigma_Ng\to g$ uniformly on $\R^n$;
+in particular, if all $b_k$ vanish, $g=0$. The proof uses the Fej\'er
+kernel $\Phi_N(t)=\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr)
+^2\ge0$, of mean $1$ and concentrating at $0$
+(\bk{periodic:lem:fejer-kernel}).
+\end{essthm}
+
+\begin{essthm}[3]{Fourier series in $L^2$}{periodic:thm:l2}
+The functions $(2\pi)^{-n/2}e_k$ are orthonormal in $L^2(Q)$. For $h\in
+L^2(Q)$ with $b_k=(2\pi)^{-n}\int_Qh\,e_{-k}$, $\norm{h-\sum_{\abs k\le
+R}b_ke_k}_{L^2(Q)}\to0$ as $R\to\infty$, and $\int_Q\abs h^2=(2\pi)^n
+\sum_k\abs{b_k}^2$ (Parseval).
+\end{essthm}
+
+\esssection{Poisson summation and sampling}
+
+\begin{essthm}[3]{Fourier series of the Dirac comb; Poisson summation}{periodic:thm:poisson}
+In $\Dpr(\R^n)$ and $\Spr(\R^n)$, $\sum_{k\in\Z^n}\e^{\iu k\cdot x}=(2\pi)^n
+\sum_{m\in\Z^n}\delta_{2\pi m}$. Consequently, for $\varphi\in\Ssp(\R^n)$,
+$\sum_k\hat\varphi(k)=(2\pi)^n\sum_m\varphi(2\pi m)$, both series
+converging absolutely; and for $a>0$, $\sum_m\varphi(am)=a^{-n}\sum_k
+\hat\varphi(2\pi k/a)$.
+\end{essthm}
+
+\begin{essproof}[3]{$\Sha$ has all coefficients $(2\pi)^{-n}$}{periodic:thm:poisson}
+Since $c_k(\Sha)=(2\pi)^{-n}$, $\Sha=(2\pi)^{-n}\sum_ke_k$ in $\Dpr$. Both
+sides are tempered ($\Sha$ is a measure with $\int(1+\abs x)^{-n-1}\dd
+\Sha<\infty$), so they agree on $\Ssp$; pair with $\varphi$, using $\pair
+{\sum_ke_k}\varphi=\sum_k\hat\varphi(-k)$. For $a>0$ apply this to
+$\varphi(ax/(2\pi))$.
+\end{essproof}
+
+\begin{essthm}[2]{Sampling and periodisation}{periodic:cor:aliasing}
+Let $\varphi\in\Ssp(\R)$ and $h>0$. For every $\xi\in\R$, $h\sum_m
+\varphi(mh)\e^{-\iu mh\xi}=\sum_j\hat\varphi(\xi+\frac{2\pi j}h)$:
+sampling with step $h$ periodises the transform with period $2\pi/h$.
+\end{essthm}
+
+\begin{essthm}[3]{Shannon--Whittaker--Kotel'nikov sampling theorem}{periodic:thm:sampling}
+Let $W>0$, $h=\pi/W$, and $f\in L^2(\R)$ band-limited with band $[-W,W]$,
+that is $\hat f=0$ a.e.\ outside $[-W,W]$; such $f$ has a continuous
+representative (\bk{paley-wiener:prop:band-limited}), which is used. Then
+$f(x)=\sum_{m\in\Z}f(mh)\frac{\sin(W(x-mh))}{W(x-
+mh)}$ (the quotient being $1$ at $x=mh$), the symmetric partial sums
+converging uniformly on $\R$ and in $L^2(\R)$.
+\end{essthm}
+
+\begin{essthm}[2]{Heat equation with periodic distributional data}{periodic:thm:heat}
+Let $T$ be periodic with coefficients $c_k$, and $u(t,x)=\sum_kc_k\e^{-t
+\abs k^2}\e^{\iu k\cdot x}$ for $t>0$. Then $u\in C^\infty((0,\infty)
+\times\R^n)$ is periodic in $x$, $\partial_tu=\Delta_xu$, and $u(t,\cdot)
+\to T$ in $\Dpr(\R^n)$ as $t\to0^+$.
+\end{essthm}
+
+\begin{essmethod}[3]{work with a periodic distribution}
+\begin{steps}
+  \item Compute the coefficients $c_k=(2\pi)^{-n}\int_Qg\,e_{-k}$ for a
+        function, or $(2\pi)^{-n}\pair T{\theta e_{-k}}$ in general.
+  \item Differentiate term by term: $c_k(\partial^\alpha T)=(\iu k)^\alpha
+        c_k$; jumps of $g$ appear as combs of $\delta$.
+  \item Solve linear equations coefficient by coefficient; for $T'=S$
+        this requires $c_0(S)=0$ (\exr{periodic:exr:primitive}).
+\end{steps}
+\end{essmethod}
+
+\begin{esspitfall}
+\begin{tight}
+  \item A Fourier series whose terms do not tend to $0$ may still
+        converge in $\Dpr$: $\sum_ke_k=(2\pi)^n\Sha$.
+  \item A periodic distribution has a primitive that is periodic only if
+        its mean $c_0$ vanishes: $1$ is periodic, but its primitives $x+c$
+        are not (\exr{periodic:exr:primitive}).
+  \item Sampling at step $h$ cannot distinguish frequencies that differ
+        by multiples of $2\pi/h$: $\e^{\iu\omega x}$ and $\e^{\iu(\omega+2
+        \pi/h)x}$ take the same values at all points $mh$, $m\in\Z$, and
+        the periodisation sums their transforms (aliasing).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{periodic:exr:sawtooth}: the coefficients of the sawtooth,
+        and its derivative in $\Dpr(\R)$, with a comb of jumps
+        (\stars{3}).
+  \item \exr{periodic:exr:primitive}: a periodic primitive exists if and
+        only if $c_0(S)=0$ (\stars{2}).
+  \item \exr{periodic:exr:jacobi}: $\sum_k\e^{-tk^2}=\sqrt{\pi/t}\sum_m
+        \e^{-\pi^2m^2/t}$ by Poisson summation (\stars{2}).
+  \item \exr{periodic:exr:heat-kernel}: the periodic heat kernel as a sum
+        of Gaussians, hence positive (\stars{1}).
+  \item \exr{periodic:exr:basel}: $\sum_{k\ge1}k^{-2}=\frac{\pi^2}6$ by
+        Parseval (\stars{2}).
+\end{tight}
+\end{essexercises}

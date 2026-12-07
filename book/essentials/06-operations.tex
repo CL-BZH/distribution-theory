@@ -1,0 +1,190 @@
+% Essentials of Chapter 6: Operations on Distributions
+\esschapter{ch:operations}{Operations on Distributions}{Every operation
+on distributions is defined by transposing the corresponding operation on
+test functions. A distribution can be multiplied by a $C^\infty$ function
+(with Leibniz's rule), translated, reflected and composed with an
+invertible linear map; $\delta$ can be composed with a function with
+simple zeros. Linear ODEs with smooth coefficients have only the classical
+solutions, plus Dirac masses where a coefficient vanishes: $xT=0$ forces
+$T=c\delta$. There is no reasonable product of two distributions.}
+
+Throughout, $\Omega$ is an open subset of $\R^n$ and $I$ an open interval
+of $\R$.
+
+\esssection{Transposition and products by smooth functions}
+
+\begin{essthm}[2]{Transposition}{operations:lem:transpose}
+Let $\Omega,\Omega'$ be open and $L\colon\Cc^\infty(\Omega')\to\Cc^\infty
+(\Omega)$ linear. Suppose that for every $K'\cc\Omega'$ there is $K\cc
+\Omega$ with $L(C^\infty_{K'}(\Omega'))\subset C^\infty_K(\Omega)$ and,
+for every $m$, constants $C_m$, $m'$ with $p_m(L\varphi)\le C_m\,p_{m'}
+(\varphi)$ on $C^\infty_{K'}(\Omega')$. Then for every $T\in\Dpr(\Omega)$,
+$\varphi\mapsto\pair T{L\varphi}$ is a distribution on $\Omega'$.
+\end{essthm}
+
+\begin{essdef}[3]{Product by a smooth function}{operations:def:multiplication}
+For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $\pair{aT}\varphi=
+\pair T{a\varphi}$; this is a distribution of order at most that of $T$
+(\bk{operations:cor:multiplication}).
+\end{essdef}
+
+\begin{essex}[3]{Smooth functions times $\delta$ and its derivatives}{operations:ex:delta}
+For $a\in C^\infty(\R^n)$, $a\delta_b=a(b)\delta_b$; in particular
+$x_j\delta=0$. On $\R$, $a\delta'=a(0)\delta'-a'(0)\delta$; in particular
+$x\delta'=-\delta$.
+\end{essex}
+
+\begin{essthm}[3]{Leibniz's rule}{operations:prop:leibniz}
+For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $\partial_j(aT)=
+(\partial_ja)T+a\,\partial_jT$, and $\partial^\alpha(aT)=\sum_{\beta\le
+\alpha}\binom\alpha\beta\partial^\beta a\,\partial^{\alpha-\beta}T$.
+\end{essthm}
+
+\esssection{Differential equations and division}
+
+\begin{essthm}[3]{First-order linear equations}{operations:thm:first-order}
+Let $a\in C^\infty(I)$, $A$ a primitive of $a$, and $S\in\Dpr(I)$. The
+solutions $T\in\Dpr(I)$ of $T'=aT$ are the functions $c\,\e^A$, $c\in\C$.
+The solutions of $T'=aT+S$ are $T=\e^AU$ with $U$ any primitive of
+$\e^{-A}S$; if $S$ is a $C^k$ function, every solution is $C^{k+1}$.
+\end{essthm}
+
+\begin{essthm}[2]{Constant coefficients}{operations:thm:constant-coefficients}
+Let $P(D)=D^m+c_{m-1}D^{m-1}+\dots+c_0$ with $D=\frac{\dd}{\dd x}$, $c_j\in
+\C$ and $m\ge1$. If $T\in\Dpr(I)$ and $P(D)T=g$ with $g\in C^\infty(I)$,
+then $T$ is a $C^\infty$ function and a classical solution. So the
+solutions of $T''+T=0$ in $\Dpr(I)$ are $a\cos x+b\sin x$.
+\end{essthm}
+
+\begin{essthm}[2]{Dividing a test function by $x$}{operations:lem:division}
+Fix $\chi\in\Cc^\infty(\R)$ with $\chi=1$ near $0$. For $\varphi\in\Cc^
+\infty(\R)$ let $Q\varphi(x)=\frac{\varphi(x)-\varphi(0)\chi(x)}x$ for
+$x\ne0$ and $Q\varphi(0)=\varphi'(0)$. Then $Q\varphi\in\Cc^\infty(\R)$,
+$\varphi=\varphi(0)\chi+x\,Q\varphi$, and $Q(x\psi)=\psi$; if $\supp
+\varphi\cup\supp\chi\subset[-R,R]$, then $\supp Q\varphi\subset[-R,R]$
+and $p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$ with $C_m$ depending only on
+$m$, $R$, $\chi$.
+\end{essthm}
+
+\begin{essthm}[3]{The division problem}{operations:thm:division}
+Fix $\chi\in\Cc^\infty(\R)$ with $\chi=1$ near $0$, and let $Q\varphi=
+(\varphi-\varphi(0)\chi)/x$ be the division operator of
+\bk{operations:lem:division}, so that $\varphi=\varphi(0)\chi+x\,Q
+\varphi$. If $T\in\Dpr(\R)$ and $xT=0$, then $T=c\delta$. For every
+$S\in\Dpr(\R)$
+the equation $xT=S$ has the solutions $T_0+c\delta$, $c\in\C$, where
+$\pair{T_0}\varphi=\pair S{Q\varphi}$. The solutions of $xT=1$ are
+$\pv\frac1x+c\delta$.
+\end{essthm}
+
+\begin{essproof}[3]{Split $\varphi=\varphi(0)\chi+xQ\varphi$}{operations:thm:division}
+Fix $\chi\in\Cc^\infty(\R)$ with $\chi=1$ near $0$, and let $Q\varphi=
+(\varphi-\varphi(0)\chi)/x$ be the division operator of
+\bk{operations:lem:division}, so that $\varphi=\varphi(0)\chi+x\,Q
+\varphi$. If $xT=0$, $\pair T\varphi=\varphi(0)\pair
+T\chi+\pair{xT}{Q\varphi}=c\,
+\varphi(0)$ with $c=\pair T\chi$. $T_0$ is a distribution by transposition
+and solves $xT_0=S$, since $Q(x\varphi)=\varphi$; any other solution
+differs from it by a solution of $xT=0$. Finally $x\pv\frac1x=1$, since
+$\pair{\pv\frac1x}{x\psi}=\int\psi$.
+\end{essproof}
+
+\begin{essmethod}[3]{solve an ODE in $\Dpr$}
+\begin{steps}
+  \item Away from the points where the leading coefficient vanishes, or
+        where the right side is singular, the solutions are classical.
+  \item For $T'=aT+S$: multiply by $\e^{-A}$, take a primitive, multiply
+        back.
+  \item For $x^kT=S$: find one solution with $Q$ (or by inspection), then
+        add $\sum_{j<k}c_j\delta^{(j)}$ (\exr{operations:exr:xk}).
+  \item For a right side $\delta$: glue classical solutions on each side
+        so that the jump formula produces exactly $\delta$.
+\end{steps}
+\end{essmethod}
+
+\esssection{Changes of variables}
+
+\begin{essdef}[3]{Translation, reflection, linear change of variables}{operations:def:linear}
+For $T\in\Dpr(\R^n)$, $a\in\R^n$ and an invertible matrix $A$, with
+$\tau_{-a}\varphi(x)=\varphi(x+a)$ and $\check\varphi(x)=\varphi(-x)$:
+$\pair{\tau_aT}\varphi=\pair T{\tau_{-a}\varphi}$, $\pair{\check T}
+\varphi=\pair T{\check\varphi}$, and $\pair{T\circ A}\varphi=\abs{\det
+A}^{-1}\pair T{\varphi\circ A^{-1}}$. These are distributions
+(\bk{operations:lem:linear}).
+\end{essdef}
+
+\begin{essex}[2]{Translating and dilating $\delta$}{operations:ex:dilation-delta}
+$\tau_a\delta=\delta_a$; $\delta(\lambda x)=\abs\lambda^{-n}\delta$ for
+$\lambda\ne0$; on $\R$, $\delta(2x-1)=\frac12\delta_{1/2}$.
+\end{essex}
+
+\begin{essdef}[2]{Even, odd, homogeneous}{operations:def:homogeneous}
+$T\in\Dpr(\R^n)$ is even if $\check T=T$ and odd if $\check T=-T$. For
+$t>0$, $\pair{T(tx)}\varphi=t^{-n}\pair T{\varphi(\cdot/t)}$, and $T$ is
+homogeneous of degree $\lambda\in\C$ if $T(tx)=t^\lambda T$ for every
+$t>0$. For instance $\delta$ is homogeneous of degree $-n$
+(\bk{operations:ex:dilation-delta}).
+\end{essdef}
+
+\begin{essthm}[2]{Translation-invariant distributions}{operations:thm:translation-invariant}
+If $T\in\Dpr(\R^n)$ and $\tau_aT=T$ for every $a\in\R^n$, then $T$ is a
+constant function.
+\end{essthm}
+
+\begin{essthm}[2]{$\delta$ composed with a function with simple zeros}{operations:prop:delta-composition}
+Let $I\subset\R$ be an open interval, $(\rho_\eps)$ the standard
+mollifier on $\R$, and $g\in C^\infty(I)$ real-valued with finitely many
+zeros $x_1,\dots,x_N$ in $I$ (possibly none, in which case the limit is
+$0$), all simple ($g'(x_i)\ne0$). Then $\rho_\eps\circ g\to\sum_i
+\delta_{x_i}/\abs{g'(x_i)}$ in $\Dpr(I)$ as $\eps\to0$; this limit is
+called $\delta(g(x))$ (\bk{operations:def:delta-composition}). Example:
+$\delta(x^2-a^2)=\frac1{2a}(\delta_a+\delta_{-a})$ for $a>0$
+(\bk{operations:ex:delta-square}).
+\end{essthm}
+
+\esssection{No product of distributions}
+
+\begin{essthm}[3]{Schwartz's impossibility result}{operations:thm:no-product}
+There is no bilinear, associative product $\star$ on $\Dpr(\R)$ with
+$a\star T=T\star a=aT$ for every $a\in C^\infty(\R)$ and $T\in\Dpr(\R)$.
+\end{essthm}
+
+\begin{essproof}[3]{$x$ kills $\delta$ but inverts $\pv\frac1x$}{operations:thm:no-product}
+$\delta=\delta\star1=\delta\star(x\star\pv\frac1x)=(\delta\star x)\star
+\pv\frac1x=(x\delta)\star\pv\frac1x=0\star\pv\frac1x=0$, a contradiction.
+\end{essproof}
+
+\begin{esspitfall}
+\begin{tight}
+  \item $a\delta'$ is not $a(0)\delta'$: $\delta'$ also sees $a'(0)$, and
+        $a\delta'=a(0)\delta'-a'(0)\delta$, so $x\delta'=-\delta\ne0$. The
+        rule $a\delta_b=a(b)\delta_b$ is special to order $0$.
+  \item The division $xT=S$ has many solutions: $\pv\frac1x+c\delta$ all
+        solve $xT=1$.
+  \item $\delta(g(x))$ needs simple zeros: on $(-1,1)$, $\int\rho_\eps
+        (x^2)\varphi\dd x=\eps^{-1/2}\int\rho(y^2)\varphi(\sqrt\eps\,y)\dd
+        y$, which diverges when $\varphi(0)\ne0$, so $\rho_\eps(x^2)$ has
+        no limit in $\Dpr((-1,1))$ (\exr{operations:exr:delta-cos}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{operations:exr:a-delta-second}: $a\delta''=a(0)\delta''-2a'
+        (0)\delta'+a''(0)\delta$, so $x\delta''=-2\delta'$ and $x^2\delta''=
+        2\delta$ (\stars{3}).
+  \item \exr{operations:exr:xk}: the solutions of $x^kT=0$ are
+        $\sum_{j<k}c_j\delta^{(j)}$ (\stars{3}).
+  \item \exr{operations:exr:x-delta}: the solutions of $xT=\delta$ are
+        $-\delta'+c\delta$ (\stars{2}).
+  \item \exr{operations:exr:first-order}: the solutions of $T'+T=\delta$
+        are $(\Heav+c)\e^{-x}$; the one vanishing on $(-\infty,0)$ is
+        $\Heav\e^{-x}$ (\stars{3}).
+  \item \exr{operations:exr:homogeneous}: $\partial^\alpha\delta$ is
+        homogeneous of degree $-n-\abs\alpha$; differentiation lowers the
+        degree by $1$ (\stars{1}).
+  \item \exr{operations:exr:delta-cos}: $\delta(\cos x)=\delta_{\pi/2}+
+        \delta_{3\pi/2}$ on $(0,2\pi)$; $\rho_\eps(x^2)$ has no limit
+        (\stars{1}).
+\end{tight}
+\end{essexercises}

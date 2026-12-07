@@ -1,0 +1,177 @@
+% Essentials of Chapter 16: The Laplace Transform of Distributions
+\esschapter{ch:laplace}{The Laplace Transform of Distributions}{A
+distribution supported in $[0,\infty)$ is Laplace-transformable when an
+exponential damping $\e^{-ax}T$ makes it tempered; its transform
+$\pair T{\e^{-sx}}$ is holomorphic and polynomially bounded on a
+half-plane, and on each vertical line it is a Fourier transform, which
+gives uniqueness and inversion. The transform turns convolution in
+$\Dpr_+$ into a product, derivatives into multiplication by $s$, and the
+causal fundamental solution of $P(D)$ into $1/p(s)$. This solves initial
+value problems (Duhamel's principle) and the Volterra and Abel integral
+equations.}
+
+Throughout, $\Dpr_+$ is the set of distributions on $\R$ supported in
+$[0,\infty)$, $\theta\in C^\infty(\R)$ is a fixed function with $0\le
+\theta\le1$, $\theta=1$ on $[-\frac12,\infty)$ and $\theta=0$ on
+$(-\infty,-1]$, and $\theta_\eps(x)=\theta(x/\eps)$.
+
+\esssection{Definition}
+
+\begin{essdef}[3]{Laplace-transformable distribution}{laplace:def:transformable}
+$T\in\Dpr_+$ is Laplace-transformable if $\e^{-ax}T\in\Spr(\R)$ for some
+$a\in\R$, called admissible; then every $b\ge a$ is admissible
+(\bk{laplace:lem:damping}). The abscissa of $T$ is $a_T=\inf\{a:a\text{
+admissible}\}\in[-\infty,\infty)$.
+\end{essdef}
+
+\begin{essdef}[3]{Laplace transform}{laplace:def:laplace}
+For Laplace-transformable $T$ and $\operatorname{Re}s>a_T$, $\Lap T(s)=
+\pair{\e^{-ax}T}{\theta_\eps(x)\e^{-(s-a)x}}$ for any admissible $a<
+\operatorname{Re}s$ and $0<\eps\le1$; this does not depend on $a$ or
+$\eps$ (\bk{laplace:lem:well-defined}). One writes $\pair T{\e^{-sx}}$
+for $\Lap T(s)$.
+\end{essdef}
+
+\begin{essthm}[2]{Functions and compactly supported distributions}{laplace:prop:examples}
+If $f\in\Lloc(\R)$ vanishes on $(-\infty,0)$ and $\e^{-ax}f\in L^1$, then
+$f$ is Laplace-transformable, $a$ is admissible, and $\Lap f(s)=\int_0^
+\infty f(x)\e^{-sx}\dd x$ for $\operatorname{Re}s>a$. If $T\in\Epr(\R)$
+with $\supp T\subset[0,\infty)$, every $a$ is admissible and $\Lap T(s)=
+\hat T(-\iu s)$.
+\end{essthm}
+
+\begin{essex}[3]{Basic transforms}{laplace:ex:basic}
+$\Lap\delta^{(m)}(s)=s^m$ and $\Lap\delta_c(s)=\e^{-cs}$ ($c\ge0$), for all
+$s$. $\Lap(\Heav\e^{\lambda x})(s)=\frac1{s-\lambda}$ for $\operatorname{Re}
+s>\operatorname{Re}\lambda$; in particular $\Lap\Heav=\frac1s$. For
+$\operatorname{Re}\lambda>0$, $\Lap(\Heav(x)x^{\lambda-1})(s)=\Gamma
+(\lambda)s^{-\lambda}$ for $\operatorname{Re}s>0$.
+\end{essex}
+
+\begin{essthm}[2]{The Laplace transform is holomorphic}{laplace:thm:holomorphic}
+Let $T$ be Laplace-transformable. Then $\Lap T$ is holomorphic on
+$\{\operatorname{Re}s>a_T\}$, with $(\Lap T)'=\Lap(-xT)$, and for every
+$b>a_T$ there are $C$, $k$ with $\abs{\Lap T(s)}\le C(1+\abs s)^k$ on
+$\{\operatorname{Re}s\ge b\}$.
+\end{essthm}
+
+\begin{essthm}[3]{Fourier transform on a vertical line; inversion}{laplace:cor:inversion}
+Let $T$ be Laplace-transformable and $\sigma>a_T$. Then $\e^{-\sigma x}T
+\in\Spr$ and its Fourier transform is $\tau\mapsto\Lap T(\sigma+\iu\tau)$
+(\bk{laplace:prop:fourier}). Hence $T=\e^{\sigma x}\Four^{-1}[\tau\mapsto
+\Lap T(\sigma+\iu\tau)]$: if $\Lap T$ vanishes on a vertical line
+$\operatorname{Re}s=\sigma>a_T$, then $T=0$, and two transformable
+distributions whose transforms agree on a half-plane are equal.
+\end{essthm}
+
+\esssection{Convolution and operational rules}
+
+\begin{essthm}[3]{Laplace transform of a convolution}{laplace:thm:convolution}
+Let $S,T\in\Dpr_+$ be Laplace-transformable and $a>\max(a_S,a_T)$. Then
+$S*T$ is Laplace-transformable, $a$ is admissible, and $\Lap(S*T)=\Lap S\,
+\Lap T$ on $\{\operatorname{Re}s>a\}$.
+\end{essthm}
+
+\begin{essproof}[2]{Damp both factors, then use Fourier}{laplace:thm:convolution}
+$\e^{-ax}(S*T)=(\e^{-ax}S)*(\e^{-ax}T)$ (\bk{laplace:lem:exp-convolution}).
+With $\sigma=\operatorname{Re}s>a$, choose $a'$ admissible for $S$ and
+$T$ with $a'<a$, and $\eps=\sigma-a'>0$: then $\e^{\eps x}\e^{-\sigma x}S
+=\e^{-a'x}S$ and $\e^{\eps x}\e^{-\sigma x}T$ are tempered, so the
+convolution of $\e^{-\sigma x}S$ and $\e^{-\sigma x}T$ is tempered with Fourier
+transform the product of theirs
+(\bk{laplace:prop:damped-convolution}); on the line $\operatorname{Re}s=
+\sigma$ these transforms are $\Lap S$ and $\Lap T$.
+\end{essproof}
+
+\begin{essthm}[3]{Operational rules}{laplace:cor:rules}
+Let $T$ be Laplace-transformable.
+\begin{tight}
+  \item $\Lap(T^{(m)})(s)=s^m\Lap T(s)$ for $\operatorname{Re}s>a_T$.
+  \item $\Lap(\Heav*T)(s)=\Lap T(s)/s$ for $\operatorname{Re}s>\max(a_T,
+        0)$.
+  \item $\Lap(\tau_cT)(s)=\e^{-cs}\Lap T(s)$ for $c\ge0$, and $\Lap(\e^
+        {\lambda x}T)(s)=\Lap T(s-\lambda)$ for $\operatorname{Re}s>a_T+
+        \operatorname{Re}\lambda$.
+  \item If $y\in C^m([0,\infty))$ and $\Heav y$ is Laplace-transformable,
+        $\Lap(\Heav y^{(m)})(s)=s^m\Lap(\Heav y)(s)-\sum_{j<m}s^{m-1-j}
+        y^{(j)}(0)$.
+\end{tight}
+\end{essthm}
+
+\esssection{Initial value problems and integral equations}
+
+\begin{essthm}[2]{Initial value problems and Duhamel's principle}{laplace:thm:ivp}
+Let $P(D)=D^m+c_{m-1}D^{m-1}+\dots+c_0$ with roots $\lambda_j$, $p(s)=s^m+
+\dots+c_0$, and $E=\Heav g$ its causal fundamental solution, where $P(D)g
+=0$, $g(0)=\dots=g^{(m-2)}(0)=0$ and $g^{(m-1)}(0)=1$
+(\bk{fundamental-solutions:thm:ode}); $\Lap E=1/p$
+(\bk{laplace:prop:fundamental}). Let $f\in C([0,\infty))$ with $\e^{-bx}f
+\in L^1(0,\infty)$ for some $b\in\R$, and $y_0,\dots,y_{m-1}\in\C$. Then
+$y(x)=\int_0^xg(x-t)
+f(t)\dd t+\sum_jy_jz_j(x)$, where $P(D)z_j=0$ and $z_j^{(i)}(0)=\delta_
+{ij}$, is the unique solution in $C^m([0,\infty))$ of $P(D)y=f$ with
+$y^{(j)}(0)=y_j$. Its transform is $\Lap(\Heav y)=\frac{\Lap(\Heav f)+q}
+p$ with $q(s)=\sum_{k=1}^mc_k\sum_{j<k}s^{k-1-j}y_j$ ($c_m=1$), for
+$\operatorname{Re}s>\max(b,\max_j\operatorname{Re}\lambda_j)$.
+\end{essthm}
+
+\begin{essex}[2]{The forced oscillator}{laplace:ex:oscillator}
+For $y''+\omega^2y=f$, $y(0)=y_0$, $y'(0)=y_1$ ($\omega>0$): $p(s)=s^2+
+\omega^2$, $q(s)=sy_0+y_1$, $g=\sin(\omega x)/\omega$, $z_0=\cos\omega x$,
+$z_1=\sin(\omega x)/\omega$, so $y=y_0\cos\omega x+y_1\frac{\sin\omega x}
+\omega+\int_0^x\frac{\sin(\omega(x-t))}\omega f(t)\dd t$.
+\end{essex}
+
+\begin{essmethod}[3]{solve an initial value problem with the Laplace transform}
+\begin{steps}
+  \item Transform the equation with $\Lap(\Heav y^{(j)})=s^j\Lap(\Heav y)
+        -\dots$, which brings in the initial values.
+  \item Solve for $\Lap(\Heav y)=(\Lap(\Heav f)+q)/p$.
+  \item Invert: $1/p$ is the transform of the causal fundamental solution
+        $\Heav g$, products are convolutions, and $q/p$ gives the
+        homogeneous part.
+\end{steps}
+\end{essmethod}
+
+\begin{essthm}[1]{Volterra equations of the second kind}{laplace:prop:volterra}
+Let $\lambda\in\C$ and $f\in C([0,\infty))$. The unique continuous
+solution on $[0,\infty)$ of $y(x)-\lambda\int_0^xy=f(x)$ is $y(x)=f(x)+
+\lambda\int_0^x\e^{\lambda(x-t)}f(t)\dd t$.
+\end{essthm}
+
+\begin{essthm}[2]{Abel's integral equation}{laplace:thm:abel}
+Let $K=\Heav(x)x^{-1/2}$. Then $K*K=\pi\Heav$, $K$ is invertible in
+$\Dpr_+$ with inverse $\frac1\pi K'$, and for every $F\in\Dpr_+$ the
+equation $K*Y=F$ has the unique solution $Y=\frac1\pi(K*F)'$ in
+$\Dpr_+$. For $F=\Heav f$ with $f$ continuous on $[0,\infty)$, $Y=\frac1
+\pi\frac{\dd}{\dd x}\int_0^x\frac{f(t)}{\sqrt{x-t}}\dd t$.
+\end{essthm}
+
+\begin{esspitfall}
+\begin{tight}
+  \item Not every distribution in $\Dpr_+$ is Laplace-transformable:
+        $\Heav(x)\e^{x^2}$ is not (\exr{laplace:exr:not-transformable}).
+  \item The transform is only defined to the right of the abscissa: the
+        comb $\sum_{k\ge0}\delta_k$ has abscissa $0$ and transform
+        $1/(1-\e^{-s})$ for $\operatorname{Re}s>0$
+        (\exr{laplace:exr:comb}).
+  \item Growth limits the possible transforms: no transformable $T$ has
+        $\Lap T(s)=\e^{s^2}$ on a half-plane, since transforms are
+        polynomially bounded there (\exr{laplace:exr:growth}).
+\end{tight}
+\end{esspitfall}
+
+\begin{essexercises}
+\begin{tight}
+  \item \exr{laplace:exr:trig}: $\Lap(\Heav\cos\omega x)$ and $\Lap(\Heav
+        \sin\omega x)$, and the oscillator checked two ways (\stars{3}).
+  \item \exr{laplace:exr:comb}: the comb $\sum_{k\ge0}\delta_k$ has
+        transform $1/(1-\e^{-s})$ (\stars{2}).
+  \item \exr{laplace:exr:not-transformable}: $\Heav(x)\e^{x^2}$ is not
+        Laplace-transformable (\stars{2}).
+  \item \exr{laplace:exr:gamma-convolution}: $Y_\alpha*Y_\beta=Y_{\alpha+
+        \beta}$ by Laplace transform, and the Beta integral (\stars{2}).
+  \item \exr{laplace:exr:growth}: $\e^{s^2}$ is not a Laplace transform
+        (\stars{1}).
+\end{tight}
+\end{essexercises}
