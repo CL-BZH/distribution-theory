@@ -10,51 +10,42 @@ $\partial_{\bar z}$. An operator with a fundamental solution smooth away
 from $0$ is hypoelliptic: the Laplacian, heat and Cauchy--Riemann
 operators have only smooth solutions where the right side is smooth.}
 
-Throughout, $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$
-is a linear differential operator with constant coefficients on $\R^n$,
-and $\omega_{n-1}$ is the area of the unit sphere of $\R^n$.
-
 \esssection{Fundamental solutions}
 
 \begin{essdef}[3]{Fundamental solution}{fundamental-solutions:def:fundamental}
 Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$,
-$a_\alpha\in\C$, be a linear differential operator with constant
-coefficients on $\R^n$.
-A fundamental solution of $P(\partial)$ is a distribution $E\in\Dpr
+$a_\alpha\in\C$, be a linear differential operator with constant coefficients
+on $\R^n$. A fundamental solution of $P(\partial)$ is a distribution $E\in\Dpr
 (\R^n)$ with $P(\partial)E=\delta$.
 \end{essdef}
 
 \begin{essthm}[1]{Existence and non-uniqueness}{}
 Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$,
-$a_\alpha\in\C$, be a linear differential operator with constant
-coefficients on $\R^n$.
-If $E\in\Dpr(\R^n)$ is a fundamental solution of $P(\partial)$, that is,
-$P(\partial)E=\delta$, so is $E+h$ for every
-$h\in\Dpr(\R^n)$ with $P(\partial)h=0$. Every non-zero operator
-$P(\partial)$ with constant coefficients has a fundamental solution: this
-is the Malgrange--Ehrenpreis theorem, quoted without proof in the book,
-which computes the fundamental solutions it uses instead.
+$a_\alpha\in\C$, be a linear differential operator with constant coefficients
+on $\R^n$. If $E\in\Dpr(\R^n)$ is a fundamental solution of $P(\partial)$,
+that is, $P(\partial)E=\delta$, so is $E+h$ for every $h\in\Dpr(\R^n)$ with
+$P(\partial)h=0$. Every non-zero operator $P(\partial)$ with constant
+coefficients has a fundamental solution: this is the Malgrange--Ehrenpreis
+theorem, quoted without proof in the book, which computes the fundamental
+solutions it uses instead.
 \end{essthm}
 
 \begin{essthm}[3]{Solving with a fundamental solution}{fundamental-solutions:prop:solve}
 Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$,
-$a_\alpha\in\C$, be a linear differential operator with constant
-coefficients on $\R^n$.
-Let $E\in\Dpr(\R^n)$ be a fundamental solution of $P(\partial)$:
-$P(\partial)E=\delta$. For every $f\in\Epr(\R^n)$ (compact support),
-$u=E*f$ solves $P(\partial)u=f$. If $u\in\Epr(\R^n)$ and
-$P(\partial)u=f$, then $u=E*f$; so $P(\partial)u=f$ has at most one
-compactly supported solution.
+$a_\alpha\in\C$, be a linear differential operator with constant coefficients
+on $\R^n$. Let $E\in\Dpr(\R^n)$ be a fundamental solution of $P(\partial)$:
+$P(\partial)E=\delta$. For every $f\in\Epr(\R^n)$ (compact support), $u=E*f$
+solves $P(\partial)u=f$. If $u\in\Epr(\R^n)$ and $P(\partial)u=f$, then
+$u=E*f$; so $P(\partial)u=f$ has at most one compactly supported solution.
 \end{essthm}
 
 \begin{essproof}[3]{Move $P(\partial)$ across the convolution}{fundamental-solutions:prop:solve}
-Let $P(\partial)$ be a linear differential operator with constant
-coefficients on $\R^n$, $E\in\Dpr(\R^n)$ with $P(\partial)E=\delta$, and
-$f\in\Epr(\R^n)$.
+Let $P(\partial)$ be a linear differential operator with constant coefficients
+on $\R^n$, $E\in\Dpr(\R^n)$ with $P(\partial)E=\delta$, and $f\in\Epr(\R^n)$.
 $P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f$. If $u\in\Dpr(\R^n)$ has
 compact support and $P(\partial)u=f$,
-$u=u*\delta=u*P(\partial)E=(P(\partial)u)*E=f*E$, every
-convolution having a compactly supported factor.
+$u=u*\delta=u*P(\partial)E=(P(\partial)u)*E=f*E$, every convolution having a
+compactly supported factor.
 \end{essproof}
 
 \begin{essthm}[3]{Causal fundamental solution in dimension one}{fundamental-solutions:thm:ode}
@@ -62,12 +53,12 @@ Let $P(D)=(D-\lambda_1)\cdots(D-\lambda_m)$ with $D=\frac{\dd}{\dd x}$ and
 $\lambda_j\in\C$, and $E_\lambda=\Heav(x)\e^{\lambda x}$. Then $E=
 E_{\lambda_1}*\cdots*E_{\lambda_m}$ (convolution in $\Dpr_+$, the
 distributions on $\R$ supported in $[0,\infty)$,
-\bk{convolution:prop:half-line}) is a fundamental
-solution of $P(D)$, that is, $P(D)E=\delta$ in $\Dpr(\R)$, supported in
-$[0,\infty)$, and $E=\Heav\,y$ where $y\in
-C^\infty(\R)$ solves $P(D)y=0$, $y(0)=\dots=y^{(m-2)}(0)=0$, $y^{(m-1)}(0)
-=1$. Example: for $D^2+\omega^2$, $\omega>0$, $E=\Heav(x)\frac{\sin(\omega
-x)}\omega$ (\bk{fundamental-solutions:ex:oscillator}).
+\bk{convolution:prop:half-line}) is a fundamental solution of $P(D)$, that is,
+$P(D)E=\delta$ in $\Dpr(\R)$, supported in $[0,\infty)$, and $E=\Heav\,y$
+where $y\in C^\infty(\R)$ solves $P(D)y=0$, $y(0)=\dots=y^{(m-2)}(0)=0$,
+$y^{(m-1)}(0) =1$. Example: for $D^2+\omega^2$, $\omega>0$,
+$E=\Heav(x)\frac{\sin(\omega x)}\omega$
+(\bk{fundamental-solutions:ex:oscillator}).
 \end{essthm}
 
 \begin{essmethod}[3]{find the causal fundamental solution of an ODE}
@@ -94,20 +85,17 @@ $E_3=-\frac1{4\pi\abs x}$.
 \end{essthm}
 
 \begin{essproof}[3]{Regularise with $\abs x^2+\eps^2$}{fundamental-solutions:thm:laplace}
-The claim is $\Delta\abs x^{2-n}=-(n-2)\omega_{n-1}\delta$ in
-$\Dpr(\R^n)$, $n\ge3$, with $\omega_{n-1}$ the area of the unit sphere.
-For $\eps>0$ let $u_\eps=(\abs x^2+\eps^2)^{-(n-2)/2}$. A computation
-gives
-$\Delta u_\eps=-(n-2)n\,\eps^2(\abs x^2+\eps^2)^{-(n+2)/2}=-(n-2)
-\omega_{n-1}g_\eps$, with $g_\eps(x)=\eps^{-n}g(x/\eps)$ and
-$g(y)=\frac n{\omega_{n-1}}(1+\abs y^2)^{-(n+2)/2}$, of integral $1$
-(\bk{fundamental-solutions:lem:integrals}); so $\Delta u_\eps\to-(n-2)
-\omega_{n-1}\delta$ in $\Dpr(\R^n)$ as $\eps\to0$
+The claim is $\Delta\abs x^{2-n}=-(n-2)\omega_{n-1}\delta$ in $\Dpr(\R^n)$,
+$n\ge3$, with $\omega_{n-1}$ the area of the unit sphere. For $\eps>0$ let
+$u_\eps=(\abs x^2+\eps^2)^{-(n-2)/2}$. A computation gives $\Delta
+u_\eps=-(n-2)n\,\eps^2(\abs x^2+\eps^2)^{-(n+2)/2}=-(n-2) \omega_{n-1}g_\eps$,
+with $g_\eps(x)=\eps^{-n}g(x/\eps)$ and $g(y)=\frac n{\omega_{n-1}}(1+\abs
+y^2)^{-(n+2)/2}$, of integral $1$ (\bk{fundamental-solutions:lem:integrals});
+so $\Delta u_\eps\to-(n-2) \omega_{n-1}\delta$ in $\Dpr(\R^n)$ as $\eps\to0$
 (\bk{convergence:thm:approx-identity}). And $u_\eps\to\abs x^{2-n}$ in
-$\Dpr(\R^n)$ by dominated
-convergence, since $0<u_\eps\le\abs x^{2-n}\in\Lloc(\R^n)$, so $\Delta
-u_\eps\to\Delta\abs x^{2-n}$. For $n=2$ the same
-argument works with $\frac12\ln(\abs x^2+\eps^2)$, whose Laplacian is
+$\Dpr(\R^n)$ by dominated convergence, since $0<u_\eps\le\abs
+x^{2-n}\in\Lloc(\R^n)$, so $\Delta u_\eps\to\Delta\abs x^{2-n}$. For $n=2$ the
+same argument works with $\frac12\ln(\abs x^2+\eps^2)$, whose Laplacian is
 $2\eps^2(\abs x^2+\eps^2)^{-2}$.
 \end{essproof}
 
@@ -166,44 +154,42 @@ and $u\in\Dpr(\Omega)$.
 \end{essthm}
 
 \begin{essproof}[3]{Localise, then $\chi u=E*P(\partial)(\chi u)$}{fundamental-solutions:thm:hypoelliptic}
-Let $P(\partial)$ have constant coefficients on $\R^n$ and $E\in
-\Dpr(\R^n)$ with $P(\partial)E=\delta$, $\singsupp E=\{0\}$.
-Let $\Omega\subset\R^n$ be open, $u\in\Dpr(\Omega)$, and $P(\partial)u$
-smooth on a
-ball $B(x_0,2r)\subset\Omega$; let $\chi\in\Cc^\infty(B(x_0,2r))$ equal
-$1$ on $B(x_0,r)$, and extend $\chi u$ by $0$ to $\R^n$
-(\bk{support:lem:extension-zero}). Then $g=P(\partial)(\chi u)=\chi P(\partial)u
-+w$, where $w$ collects terms with derivatives of $\chi$ and vanishes on
-$B(x_0,r)$; so $g\in\Epr(\R^n)$ is smooth on $B(x_0,r)$. Since $\chi u$
-has compact support, $\chi u=E*g$
+Let $P(\partial)$ have constant coefficients on $\R^n$ and $E\in \Dpr(\R^n)$
+with $P(\partial)E=\delta$, $\singsupp E=\{0\}$. Let $\Omega\subset\R^n$ be
+open, $u\in\Dpr(\Omega)$, and $P(\partial)u$ smooth on a ball
+$B(x_0,2r)\subset\Omega$; let $\chi\in\Cc^\infty(B(x_0,2r))$ equal $1$ on
+$B(x_0,r)$, and extend $\chi u$ by $0$ to $\R^n$
+(\bk{support:lem:extension-zero}). Then $g=P(\partial)(\chi u)=\chi
+P(\partial)u +w$, where $w$ collects terms with derivatives of $\chi$ and
+vanishes on $B(x_0,r)$; so $g\in\Epr(\R^n)$ is smooth on $B(x_0,r)$. Since
+$\chi u$ has compact support, $\chi u=E*g$
 (\bk{fundamental-solutions:prop:solve}), and $\singsupp(\chi u)\subset\{0\}+
-\singsupp g$ misses $B(x_0,r)$; since $u=\chi u$ on $B(x_0,r)$, $u$ is
-smooth there.
+\singsupp g$ misses $B(x_0,r)$; since $u=\chi u$ on $B(x_0,r)$, $u$ is smooth
+there.
 \end{essproof}
 
 \begin{essthm}[3]{Weyl's lemma, and two more}{fundamental-solutions:cor:weyl}
-The Laplacian $\Delta$ on $\R^n$, the heat operator $\partial_t-\Delta_x$
-on $\R^{1+n}$ and the Cauchy--Riemann operator $\partial_{\bar z}=\frac12
+The Laplacian $\Delta$ on $\R^n$, the heat operator $\partial_t-\Delta_x$ on
+$\R^{1+n}$ and the Cauchy--Riemann operator $\partial_{\bar z}=\frac12
 (\partial_x+\iu\partial_y)$ on $\R^2=\C$ are hypoelliptic
-(\bk{fundamental-solutions:def:hypoelliptic}), their fundamental solutions being
-smooth off the origin
-(\bk{fundamental-solutions:lem:heat-smooth} for the heat kernel). In
-particular, on an open $\Omega\subset\R^n$, every $u\in\Dpr(\Omega)$ with
-$\Delta u=0$ is a $C^\infty$ harmonic function (Weyl's lemma), and for $\Omega
-\subset\C$ every $u\in\Dpr(\Omega)$ with $\partial_{\bar z}u=0$ is a
-holomorphic function.
+(\bk{fundamental-solutions:def:hypoelliptic}), their fundamental solutions
+being smooth off the origin (\bk{fundamental-solutions:lem:heat-smooth} for
+the heat kernel). In particular, on an open $\Omega\subset\R^n$, every
+$u\in\Dpr(\Omega)$ with $\Delta u=0$ is a $C^\infty$ harmonic function (Weyl's
+lemma), and for $\Omega \subset\C$ every $u\in\Dpr(\Omega)$ with
+$\partial_{\bar z}u=0$ is a holomorphic function.
 \end{essthm}
 
 \begin{esspitfall}
 \begin{tight}
   \item The wave operator is not hypoelliptic: $u(t,x)=\Heav(x-t)$ solves
         $(\partial_t^2-\partial_x^2)u=0$ in $\Dpr(\R^2)$ but is not smooth
-        across the line
-        $x=t$; singularities travel along characteristic lines.
+        across the line $x=t$; singularities travel along characteristic
+        lines.
   \item Fundamental solutions $E\in\Dpr(\R^n)$ of a constant-coefficient
         operator $P(\partial)$ are not unique: adding any solution of
-        $P(\partial)u=0$ gives another; for $D=\frac{\dd}{\dd x}$ on $\R$
-        they are $\Heav+c$, $c\in\C$
+        $P(\partial)u=0$ gives another; for $D=\frac{\dd}{\dd x}$ on $\R$ they
+        are $\Heav+c$, $c\in\C$
         (\exr{fundamental-solutions:exr:all-derivative}).
   \item The uniqueness of the solution $E*f$ of $P(\partial)u=f$,
         $f\in\Epr(\R^n)$, holds only among compactly supported solutions:

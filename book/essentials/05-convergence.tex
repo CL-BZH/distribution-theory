@@ -8,8 +8,6 @@ $\delta$; fast oscillations tend to $0$; divergent Fourier series converge;
 $\frac1{x\pm\iu\eps}\to\pv\frac1x\mp\iu\pi\delta$. By Banach--Steinhaus, a
 pointwise limit of distributions is a distribution.}
 
-Throughout, $\Omega$ is an open subset of $\R^n$.
-
 \esssection{Convergence and differentiation}
 
 \begin{essdef}[3]{Convergence in $\Dpr(\Omega)$}{convergence:def:convergence}
@@ -25,26 +23,23 @@ Let $\Omega\subset\R^n$ be open and $f_j,f\in\Lloc(\Omega)$. Each of the
 following implies $f_j\to f$ in $\Dpr(\Omega)$, that is, $\int_\Omega f_j
 \varphi\dd x\to\int_\Omega f\varphi\dd x$ for every $\varphi\in
 \Cc^\infty(\Omega)$: $\int_K\abs{f_j-f}\to0$ for every compact $K\subset
-\Omega$; $f_j\to f$
-in $L^p(\Omega)$ for some $1\le p\le\infty$; uniform convergence on every
-compact subset of $\Omega$; $f_j\to f$ almost everywhere with
-$\abs{f_j}\le g$ a.e.\ for every $j$, for some $g\in\Lloc(\Omega)$.
+\Omega$; $f_j\to f$ in $L^p(\Omega)$ for some $1\le p\le\infty$; uniform
+convergence on every compact subset of $\Omega$; $f_j\to f$ almost everywhere
+with $\abs{f_j}\le g$ a.e.\ for every $j$, for some $g\in\Lloc(\Omega)$.
 \end{essthm}
 
 \begin{essthm}[3]{Differentiation is continuous}{convergence:prop:derivatives}
-Let $\Omega\subset\R^n$ be open and $T_j,T\in\Dpr(\Omega)$.
-If $T_j\to T$ in $\Dpr(\Omega)$, then $\partial^\alpha T_j\to\partial^
-\alpha T$ in $\Dpr(\Omega)$ for every multi-index $\alpha$, since
-$\pair{\partial^\alpha
+Let $\Omega\subset\R^n$ be open and $T_j,T\in\Dpr(\Omega)$. If $T_j\to T$ in
+$\Dpr(\Omega)$, then $\partial^\alpha T_j\to\partial^ \alpha T$ in
+$\Dpr(\Omega)$ for every multi-index $\alpha$, since $\pair{\partial^\alpha
 T_j}\varphi=(-1)^{\abs\alpha}\pair{T_j}{\partial^\alpha\varphi}$.
 \end{essthm}
 
 \esssection{Classic limits}
 
 \begin{essthm}[3]{Approximate identities in $\R^n$}{convergence:thm:approx-identity}
-Let $g\in L^1(\R^n)$ with $\int g=1$ and $g_\eps(x)=\eps^{-n}g(x/\eps)$
-for $\eps>0$.
-Then $g_\eps\to\delta$ in $\Dpr(\R^n)$ as $\eps\to0$; more precisely
+Let $g\in L^1(\R^n)$ with $\int g=1$ and $g_\eps(x)=\eps^{-n}g(x/\eps)$ for
+$\eps>0$. Then $g_\eps\to\delta$ in $\Dpr(\R^n)$ as $\eps\to0$; more precisely
 $\int g_\eps\varphi\to\varphi(0)$ for every bounded measurable $\varphi
 \colon\R^n\to\C$ continuous at $0$.
 \end{essthm}
@@ -52,12 +47,12 @@ $\int g_\eps\varphi\to\varphi(0)$ for every bounded measurable $\varphi
 \begin{essex}[3]{The heat and Poisson kernels}{convergence:ex:heat}
 For $t>0$, the heat kernel $G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$,
 $x\in\R^n$, is $\eps^{-n}g(x/\eps)$ with $\eps=\sqrt t$ and $g(y)=
-(4\pi)^{-n/2}\e^{-\abs y^2/4}$, a Gaussian of integral $1$, so
-$G_t\to\delta$ in $\Dpr(\R^n)$ as $t\to0^+$ by
-\bk{convergence:thm:approx-identity}. On $\R$, for $y>0$, the Poisson
-kernel $P_y(x)=\frac1\pi\frac y{x^2+y^2}$ is $\eps^{-1}g(x/\eps)$ with
-$\eps=y$ and $g(x)=\frac1\pi\frac1{1+x^2}$, of integral $1$, so
-$P_y\to\delta$ in $\Dpr(\R)$ as $y\to0^+$ (\bk{convergence:ex:poisson}).
+(4\pi)^{-n/2}\e^{-\abs y^2/4}$, a Gaussian of integral $1$, so $G_t\to\delta$
+in $\Dpr(\R^n)$ as $t\to0^+$ by \bk{convergence:thm:approx-identity}. On $\R$,
+for $y>0$, the Poisson kernel $P_y(x)=\frac1\pi\frac y{x^2+y^2}$ is
+$\eps^{-1}g(x/\eps)$ with $\eps=y$ and $g(x)=\frac1\pi\frac1{1+x^2}$, of
+integral $1$, so $P_y\to\delta$ in $\Dpr(\R)$ as $y\to0^+$
+(\bk{convergence:ex:poisson}).
 \end{essex}
 
 \begin{essthm}[3]{Fast oscillations}{convergence:prop:oscillation}
@@ -76,11 +71,10 @@ gains a factor $\frac1{\iu j}$: $\int j^k\e^{\iu jx}\varphi=j^k(-\frac1
 
 \begin{essdef}[2]{Series of distributions}{convergence:def:series}
 Let $\Omega\subset\R^n$ be open and $T_k\in\Dpr(\Omega)$. The series
-$\sum_kT_k$ converges in $\Dpr(\Omega)$ if its partial sums do, that is,
-if their values on every $\varphi\in\Cc^\infty(\Omega)$ converge to those
-of a distribution; for
-series indexed by $\Z$, the partial sums are the symmetric ones
-$\sum_{\abs k\le N}T_k$.
+$\sum_kT_k$ converges in $\Dpr(\Omega)$ if its partial sums do, that is, if
+their values on every $\varphi\in\Cc^\infty(\Omega)$ converge to those of a
+distribution; for series indexed by $\Z$, the partial sums are the symmetric
+ones $\sum_{\abs k\le N}T_k$.
 \end{essdef}
 
 \begin{essex}[2]{The Dirac comb}{convergence:ex:comb}
@@ -97,11 +91,11 @@ $S_N(x)=\sum_{k=-N}^N\e^{\iu kx}$ converge in $\Dpr(\R)$ as $N\to\infty$.
 \end{essthm}
 
 \begin{essproof}[2]{Twice the derivative of a uniformly convergent series}{convergence:prop:fourier-series}
-Let $S_N(x)=\sum_{k=-N}^N\e^{\iu kx}$, $x\in\R$; the claim is that
-$S_N$ converges in $\Dpr(\R)$.
-For $k\ne0$, $\e^{\iu kx}=(-\e^{\iu kx}/k^2)''$. The sums $F_N=-\sum_
-{0<\abs k\le N}\e^{\iu kx}/k^2$ converge uniformly to a continuous $F$,
-hence in $\Dpr(\R)$; differentiating twice, $S_N=1+F_N''\to1+F''$.
+Let $S_N(x)=\sum_{k=-N}^N\e^{\iu kx}$, $x\in\R$; the claim is that $S_N$
+converges in $\Dpr(\R)$. For $k\ne0$, $\e^{\iu kx}=(-\e^{\iu kx}/k^2)''$. The
+sums $F_N=-\sum_ {0<\abs k\le N}\e^{\iu kx}/k^2$ converge uniformly to a
+continuous $F$, hence in $\Dpr(\R)$; differentiating twice,
+$S_N=1+F_N''\to1+F''$.
 \end{essproof}
 
 \begin{essthm}[2]{Sokhotski--Plemelj}{convergence:thm:plemelj}
@@ -124,19 +118,18 @@ second formula is the conjugate of the first.
 \esssection{Banach--Steinhaus}
 
 \begin{essthm}[3]{Banach--Steinhaus for distributions}{convergence:thm:banach-steinhaus}
-Let $\Omega\subset\R^n$ be open and
-$(T_j)$ a sequence in $\Dpr(\Omega)$ such that $\lim_j\pair{T_j}
-\varphi$ exists for every $\varphi\in\Cc^\infty(\Omega)$, and put $\pair T
-\varphi=\lim_j\pair{T_j}\varphi$. Then $T$ is a distribution and $T_j\to
-T$ in $\Dpr(\Omega)$; for every compact $K\subset\Omega$ the estimate
-$\abs{\pair{T_j}\varphi}\le C\,p_m(\varphi)$ on $C^\infty_K(\Omega)$,
-where $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha
-\varphi}$, holds with $C$, $m$ independent of $j$; and
-$\pair{T_j}{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to
-\varphi$ in $\Dsp(\Omega)$. In particular, if $T_k\in\Dpr(\Omega)$ and
-$\sum_k\pair{T_k}\varphi$ converges for every $\varphi\in
-\Cc^\infty(\Omega)$, then $\sum_kT_k$ converges in
-$\Dpr(\Omega)$ (\bk{convergence:cor:series}).
+Let $\Omega\subset\R^n$ be open and $(T_j)$ a sequence in $\Dpr(\Omega)$ such
+that $\lim_j\pair{T_j} \varphi$ exists for every
+$\varphi\in\Cc^\infty(\Omega)$, and put $\pair T
+\varphi=\lim_j\pair{T_j}\varphi$. Then $T$ is a distribution and $T_j\to T$ in
+$\Dpr(\Omega)$; for every compact $K\subset\Omega$ the estimate
+$\abs{\pair{T_j}\varphi}\le C\,p_m(\varphi)$ on $C^\infty_K(\Omega)$, where
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha \varphi}$, holds
+with $C$, $m$ independent of $j$; and $\pair{T_j}{\varphi_j}\to\pair T\varphi$
+whenever $\varphi_j\to \varphi$ in $\Dsp(\Omega)$. In particular, if
+$T_k\in\Dpr(\Omega)$ and $\sum_k\pair{T_k}\varphi$ converges for every
+$\varphi\in \Cc^\infty(\Omega)$, then $\sum_kT_k$ converges in $\Dpr(\Omega)$
+(\bk{convergence:cor:series}).
 \end{essthm}
 
 \begin{essmethod}[3]{find the limit of a sequence in $\Dpr$}

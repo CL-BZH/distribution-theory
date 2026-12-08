@@ -9,30 +9,24 @@ each jump. On an interval, a distribution with zero derivative is
 constant and every distribution has a primitive; on a connected open set,
 zero gradient means constant.}
 
-Throughout, $\Omega$ is an open subset of $\R^n$ and $I$ an open interval
-of $\R$.
-
 \esssection{Definition and consistency}
 
 \begin{essdef}[3]{Derivative of a distribution}{derivatives:def:derivative}
-Let $\Omega\subset\R^n$ be open.
-For $T\in\Dpr(\Omega)$ and a multi-index $\alpha$, $\partial^\alpha T$ is
-defined by $\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair
-T{\partial^\alpha\varphi}$ for $\varphi\in\Cc^\infty(\Omega)$; it is a
-distribution on $\Omega$, of order at most
-$m+\abs\alpha$ if $T$ has order at most $m$
-(\bk{derivatives:lem:transpose}). For $n=1$ one writes $T'$, $T''$,
-$T^{(k)}$.
+Let $\Omega\subset\R^n$ be open. For $T\in\Dpr(\Omega)$ and a multi-index
+$\alpha$, $\partial^\alpha T$ is defined by $\pair{\partial^\alpha
+T}\varphi=(-1)^{\abs\alpha}\pair T{\partial^\alpha\varphi}$ for
+$\varphi\in\Cc^\infty(\Omega)$; it is a distribution on $\Omega$, of order at
+most $m+\abs\alpha$ if $T$ has order at most $m$
+(\bk{derivatives:lem:transpose}). For $n=1$ one writes $T'$, $T''$, $T^{(k)}$.
 \end{essdef}
 
 \begin{essthm}[3]{Consistency with classical derivatives}{derivatives:prop:consistency}
-Let $\Omega\subset\R^n$ be open, $f\in C^k(\Omega)$ and $\abs\alpha\le
-k$; write $T_g$ for the distribution $\varphi\mapsto\int_\Omega g\varphi
-\dd x$ of $g\in\Lloc(\Omega)$. Then $\partial^\alpha T_f=
-T_{\partial^\alpha f}$. The proof is integration by parts, $\int_\Omega
-\partial_jf\,\varphi\dd x=-\int_\Omega f\,\partial_j\varphi\dd x$ for
-$f\in C^1(\Omega)$ and $\varphi\in\Cc^1(\Omega)$
-(\bk{derivatives:lem:ibp}).
+Let $\Omega\subset\R^n$ be open, $f\in C^k(\Omega)$ and $\abs\alpha\le k$;
+write $T_g$ for the distribution $\varphi\mapsto\int_\Omega g\varphi \dd x$ of
+$g\in\Lloc(\Omega)$. Then $\partial^\alpha T_f= T_{\partial^\alpha f}$. The
+proof is integration by parts, $\int_\Omega \partial_jf\,\varphi\dd
+x=-\int_\Omega f\,\partial_j\varphi\dd x$ for $f\in C^1(\Omega)$ and
+$\varphi\in\Cc^1(\Omega)$ (\bk{derivatives:lem:ibp}).
 \end{essthm}
 
 \begin{essdef}[3]{Weak derivative}{derivatives:def:weak}
@@ -55,24 +49,24 @@ on $\R$ (\bk{derivatives:prop:log}).
 \esssection{The jump formula}
 
 \begin{essdef}[2]{Piecewise $C^1$ function, jump}{derivatives:def:piecewise}
-Let $I\subset\R$ be an open interval and $a_1<\dots<a_N$ points of $I$.
-A function $f$ on $I\setminus\{a_1,\dots,a_N\}$ is piecewise $C^1$ with
-jumps at the $a_i$ if it is $C^1$ on each of the $N+1$ open intervals into
-which the $a_i$ cut $I$, and $f$ and $f'$ have finite one-sided limits at
-each $a_i$. One writes $f(a_i^\pm)$ for
-the one-sided limits, $[f]_{a_i}=f(a_i^+)-f(a_i^-)$ for the jump, and
-$\{f'\}$ for the pointwise derivative off the $a_i$.
+Let $I\subset\R$ be an open interval and $a_1<\dots<a_N$ points of $I$. A
+function $f$ on $I\setminus\{a_1,\dots,a_N\}$ is piecewise $C^1$ with jumps at
+the $a_i$ if it is $C^1$ on each of the $N+1$ open intervals into which the
+$a_i$ cut $I$, and $f$ and $f'$ have finite one-sided limits at each $a_i$.
+One writes $f(a_i^\pm)$ for the one-sided limits,
+$[f]_{a_i}=f(a_i^+)-f(a_i^-)$ for the jump, and $\{f'\}$ for the pointwise
+derivative off the $a_i$.
 \end{essdef}
 
 \begin{essthm}[3]{Jump formula}{derivatives:thm:jump}
-Let $I\subset\R$ be an open interval and $f$ piecewise $C^1$ on $I$ with
-jumps at $a_1<\dots<a_N$ (\bk{derivatives:def:piecewise}), with jumps
-$[f]_{a_i}=f(a_i^+)-f(a_i^-)$ and pointwise derivative $\{f'\}$ off the
-$a_i$. Then in
-$\Dpr(I)$, $f'=\{f'\}+\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}$. If moreover
-$\{f'\}$ is piecewise $C^1$ with jumps at the same points, $f''=\{f''\}+
-\sum_i[f']_{a_i}\delta_{a_i}+\sum_i[f]_{a_i}\delta'_{a_i}$, where $[f']_
-{a_i}$ is the jump of $\{f'\}$ (\bk{derivatives:cor:jump-second}).
+Let $I\subset\R$ be an open interval and $f$ piecewise $C^1$ on $I$ with jumps
+at $a_1<\dots<a_N$ (\bk{derivatives:def:piecewise}), with jumps
+$[f]_{a_i}=f(a_i^+)-f(a_i^-)$ and pointwise derivative $\{f'\}$ off the $a_i$.
+Then in $\Dpr(I)$, $f'=\{f'\}+\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}$. If
+moreover $\{f'\}$ is piecewise $C^1$ with jumps at the same points,
+$f''=\{f''\}+ \sum_i[f']_{a_i}\delta_{a_i}+\sum_i[f]_{a_i}\delta'_{a_i}$,
+where $[f']_ {a_i}$ is the jump of $\{f'\}$
+(\bk{derivatives:cor:jump-second}).
 \end{essthm}
 
 \begin{essproof}[3]{Integrate by parts on each piece}{derivatives:thm:jump}
@@ -80,10 +74,9 @@ Let $f$ be piecewise $C^1$ on an open interval $I$ with jumps at $a_1<
 \dots<a_N$, $[f]_{a_i}=f(a_i^+)-f(a_i^-)$, and $\{f'\}$ its pointwise
 derivative.
 
-\emph{Step 1.} For a test function $\varphi\in\Cc^\infty(I)$ vanishing
-outside $[c,d]\subset I$, with $c<a_1$ and $a_N<d$, $f$ is a $C^1$ function on
-each closed piece
-between consecutive points of $c,a_1,\dots,a_N,d$.
+\emph{Step 1.} For a test function $\varphi\in\Cc^\infty(I)$ vanishing outside
+$[c,d]\subset I$, with $c<a_1$ and $a_N<d$, $f$ is a $C^1$ function on each
+closed piece between consecutive points of $c,a_1,\dots,a_N,d$.
 
 \emph{Step 2.} Integration by parts on each piece gives $\int f\varphi'=
 [\text{boundary terms}]-\int\{f'\}\varphi$, with $\varphi(c)=\varphi(d)=
@@ -119,41 +112,37 @@ $\Dpr(\R)$.
 \begin{essthm}[2]{Test functions that are derivatives}{derivatives:lem:zero-integral}
 Let $I\subset\R$ be an open interval and $\varphi\in\Cc^\infty(I)$. Then
 $\varphi=\psi'$ with $\psi\in\Cc^\infty(I)$ if and only if $\int_I\varphi=0$.
-Then $\psi$ is unique, and if
-$\varphi$ vanishes outside $[c,d]\subset I$, so does $\psi(x)=\int_c^x
-\varphi$.
+Then $\psi$ is unique, and if $\varphi$ vanishes outside $[c,d]\subset I$, so
+does $\psi(x)=\int_c^x \varphi$.
 \end{essthm}
 
 \begin{essthm}[3]{Distributions with zero derivative}{derivatives:thm:constant}
-Let $I\subset\R$ be an open interval.
-If $T\in\Dpr(I)$ and $T'=0$, then $T$ is a constant $c\in\C$: $\pair
-T\varphi=c\int_I\varphi$ for every $\varphi\in\Cc^\infty(I)$.
-Consequently, if $T\in\Dpr(I)$ and $T^{(k)}=0$ for some
-$k\ge1$, $T$ is a polynomial of degree less than $k$
+Let $I\subset\R$ be an open interval. If $T\in\Dpr(I)$ and $T'=0$, then $T$ is
+a constant $c\in\C$: $\pair T\varphi=c\int_I\varphi$ for every
+$\varphi\in\Cc^\infty(I)$. Consequently, if $T\in\Dpr(I)$ and $T^{(k)}=0$ for
+some $k\ge1$, $T$ is a polynomial of degree less than $k$
 (\bk{derivatives:cor:polynomial}).
 \end{essthm}
 
 \begin{essproof}[3]{Subtract a multiple of a fixed bump}{derivatives:thm:constant}
-Let $I\subset\R$ be an open interval and $T\in\Dpr(I)$ with $T'=0$.
-Fix $\theta\in\Cc^\infty(I)$ with $\int\theta=1$. For $\varphi\in
-\Cc^\infty(I)$, $\varphi-(\int\varphi)\theta$ has integral $0$, so it is
-$\psi'$ with $\psi\in\Cc^\infty(I)$
-(\bk{derivatives:lem:zero-integral}), and $\pair T{\psi'}=-\pair{T'}\psi=
-0$. Hence $\pair T\varphi=c\int\varphi$ with $c=\pair T\theta$.
+Let $I\subset\R$ be an open interval and $T\in\Dpr(I)$ with $T'=0$. Fix
+$\theta\in\Cc^\infty(I)$ with $\int\theta=1$. For $\varphi\in \Cc^\infty(I)$,
+$\varphi-(\int\varphi)\theta$ has integral $0$, so it is $\psi'$ with
+$\psi\in\Cc^\infty(I)$ (\bk{derivatives:lem:zero-integral}), and $\pair
+T{\psi'}=-\pair{T'}\psi= 0$. Hence $\pair T\varphi=c\int\varphi$ with $c=\pair
+T\theta$.
 \end{essproof}
 
 \begin{essthm}[2]{Existence of primitives}{derivatives:thm:primitive}
-Let $I\subset\R$ be an open interval.
-For every $S\in\Dpr(I)$ there is $T\in\Dpr(I)$ with $T'=S$; two such
-primitives differ by a constant.
+Let $I\subset\R$ be an open interval. For every $S\in\Dpr(I)$ there is
+$T\in\Dpr(I)$ with $T'=S$; two such primitives differ by a constant.
 \end{essthm}
 
 \begin{essthm}[2]{Primitives of functions}{derivatives:prop:primitive-function}
-Let $I\subset\R$ be an open interval,
-$g\in\Lloc(I)$, $x_0\in I$ and $G(x)=\int_{x_0}^xg$. Then $G$ is
-continuous and $G'=g$ in $\Dpr(I)$. If $T\in\Dpr(I)$ and $T'=g$, then
-$T=G+c$ for a constant $c$; if moreover $g$ is continuous, $T$ is a $C^1$
-function with classical derivative $g$.
+Let $I\subset\R$ be an open interval, $g\in\Lloc(I)$, $x_0\in I$ and
+$G(x)=\int_{x_0}^xg$. Then $G$ is continuous and $G'=g$ in $\Dpr(I)$. If
+$T\in\Dpr(I)$ and $T'=g$, then $T=G+c$ for a constant $c$; if moreover $g$ is
+continuous, $T$ is a $C^1$ function with classical derivative $g$.
 \end{essthm}
 
 \begin{essthm}[1]{The derivative of a non-decreasing function}{derivatives:prop:monotone}
@@ -185,11 +174,10 @@ functions on $Q$ (\bk{derivatives:lem:box}).
 
 \begin{esspitfall}
 \begin{tight}
-  \item The derivative almost everywhere is not the distributional
-        derivative: the Cantor function $F$ has derivative $0$ almost
-        everywhere, but its derivative in $\Dpr(\R)$ is the non-zero
-        Lebesgue--Stieltjes measure $\mu_F$
-        (\bk{derivatives:ex:cantor}).
+  \item The derivative almost everywhere is not the distributional derivative:
+        the Cantor function $F$ has derivative $0$ almost everywhere, but its
+        derivative in $\Dpr(\R)$ is the non-zero Lebesgue--Stieltjes measure
+        $\mu_F$ (\bk{derivatives:ex:cantor}).
   \item Connectedness matters: on $(-1,0)\cup(0,1)$ the function equal to
         $0$ on $(-1,0)$ and $1$ on $(0,1)$ has derivative $0$ but is not
         constant; on $(-1,1)$ it is $\Heav$, with derivative $\delta$.

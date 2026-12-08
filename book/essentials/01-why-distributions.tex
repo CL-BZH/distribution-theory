@@ -70,24 +70,21 @@ every $\varphi\in\Cc(\R)$.
 \end{essthm}
 
 \begin{essproof}[3]{Test against shrinking tents}{why-distributions:prop:no-dirac}
-Suppose that $f\in\Lloc(\R)$ had $\int_\R f\varphi\dd x=\varphi(0)$ for
-every $\varphi\in\Cc(\R)$.
-For $0<\eps\le1$ let $\tau_\eps(x)=\max(1-\abs x/\eps,0)$, continuous,
-between $0$ and $1$, vanishing outside $[-\eps,\eps]$, with
-$\tau_\eps(0)=1$. Then
-$1=\abs{\int f\tau_\eps}\le\int_{-\eps}^\eps\abs f$. As $\eps\to0$, the
-right side tends to $0$ by dominated convergence (bound
+Suppose that $f\in\Lloc(\R)$ had $\int_\R f\varphi\dd x=\varphi(0)$ for every
+$\varphi\in\Cc(\R)$. For $0<\eps\le1$ let $\tau_\eps(x)=\max(1-\abs
+x/\eps,0)$, continuous, between $0$ and $1$, vanishing outside $[-\eps,\eps]$,
+with $\tau_\eps(0)=1$. Then $1=\abs{\int f\tau_\eps}\le\int_{-\eps}^\eps\abs
+f$. As $\eps\to0$, the right side tends to $0$ by dominated convergence (bound
 $\abs f\ind_{[-1,1]}$), a contradiction.
 \end{essproof}
 
 \begin{essthm}[2]{The key idea}{}
 Replace a continuous function $f\colon\R\to\C$ by the linear map
-$\varphi\mapsto\int_\R f\varphi\dd x$ on test functions $\varphi\in
-\Cc(\R)$. Nothing is lost, since $f$ is determined by these integrals
+$\varphi\mapsto\int_\R f\varphi\dd x$ on test functions $\varphi\in \Cc(\R)$.
+Nothing is lost, since $f$ is determined by these integrals
 (\bk{why-distributions:cor:determined}); something is gained, since some
-linear maps, such as
-$\delta\colon\varphi\mapsto\varphi(0)$, come from no locally integrable
-function (\bk{why-distributions:prop:no-dirac}).
+linear maps, such as $\delta\colon\varphi\mapsto\varphi(0)$, come from no
+locally integrable function (\bk{why-distributions:prop:no-dirac}).
 \end{essthm}
 
 \esssection{Green's function and weak solutions}
@@ -104,11 +101,10 @@ Let $f\in\Cc(\R)$ and $u(x)=\int_\R G(x-y)f(y)\dd y=-\frac12\int_\R
 
 \begin{essthm}[1]{Travelling profiles are integrated solutions}{why-distributions:prop:transport}
 Let $g\in\Lloc(\R)$, $c\in\R$ and $u(t,x)=g(x-ct)$. For every $\varphi\in
-\Cc^1(\R^2)$, $\iint_{\R^2}u\,(\partial_t\varphi+c\,\partial_x\varphi)\dd
-x\dd t=0$: $u$ solves $\partial_tu+c\,\partial_xu=0$ in the integrated
-sense, even when $g$ has jumps. This rests on integration by parts in the
-plane against $\varphi\in\Cc^1(\R^2)$
-(\bk{why-distributions:lem:ibp-plane}).
+\Cc^1(\R^2)$, $\iint_{\R^2}u\,(\partial_t\varphi+c\,\partial_x\varphi)\dd x\dd
+t=0$: $u$ solves $\partial_tu+c\,\partial_xu=0$ in the integrated sense, even
+when $g$ has jumps. This rests on integration by parts in the plane against
+$\varphi\in\Cc^1(\R^2)$ (\bk{why-distributions:lem:ibp-plane}).
 \end{essthm}
 
 \begin{essmethod}[2]{show that $u$ solves $Pu=f$ in the integrated sense}
@@ -127,20 +123,17 @@ plane against $\varphi\in\Cc^1(\R^2)$
 \begin{esspitfall}
 \begin{tight}
   \item The notation $\delta(x)$, as in $\int_\R\delta(x)\varphi(x)\dd x
-        =\varphi(0)$ for $\varphi\in\Cc(\R)$, is a shorthand: taken
-        literally it is false, since no
-        $f\in\Lloc(\R)$ does this. Manipulations that use
-        ``values'' of $\delta$, such as $\delta(x)^2$, have no meaning.
+        =\varphi(0)$ for $\varphi\in\Cc(\R)$, is a shorthand: taken literally
+        it is false, since no $f\in\Lloc(\R)$ does this. Manipulations that
+        use ``values'' of $\delta$, such as $\delta(x)^2$, have no meaning.
   \item Pointwise limits say nothing here: the dipoles $d_j$ ($j^2$ on
-        $(0,1/j)$, $-j^2$ on $(-1/j,0)$, $0$ elsewhere on $\R$) tend to
-        $0$ at every point, but
-        $\int d_j\varphi\to\varphi'(0)$ for every $\varphi\in\Cc^2(\R)$
-        (\exr{why-distributions:exr:dipole}).
-  \item $1/x$ is not locally integrable on $\R$, so $\int_\R\varphi(x)/x
-        \dd x$ makes no sense for a general $\varphi\in\Cc^1(\R)$; only the
-        symmetric limit $\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi(x)/x
-        \dd x$ exists
-        (\exr{why-distributions:exr:pv}).
+        $(0,1/j)$, $-j^2$ on $(-1/j,0)$, $0$ elsewhere on $\R$) tend to $0$ at
+        every point, but $\int d_j\varphi\to\varphi'(0)$ for every
+        $\varphi\in\Cc^2(\R)$ (\exr{why-distributions:exr:dipole}).
+  \item $1/x$ is not locally integrable on $\R$, so $\int_\R\varphi(x)/x \dd
+        x$ makes no sense for a general $\varphi\in\Cc^1(\R)$; only the
+        symmetric limit $\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi(x)/x \dd
+        x$ exists (\exr{why-distributions:exr:pv}).
 \end{tight}
 \end{esspitfall}
 

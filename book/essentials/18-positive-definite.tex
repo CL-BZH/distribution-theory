@@ -17,26 +17,22 @@ spectral measure.}
 
 \begin{essdef}[2]{Inner product, Hilbert space}{positive-definite:def:hilbert}
 A semi-inner product on a complex vector space $V$ is a map $\langle
-\cdot,\cdot\rangle\colon V\times V\to\C$ that is linear in the first
-variable, Hermitian ($\langle g,f\rangle=\overline{\langle f,g\rangle}$),
-and has $\langle f,f\rangle\ge0$; it is an inner
-product if moreover $\langle f,f\rangle=0$ only for $f=0$
-(\bk{positive-definite:def:inner}), and then $\norm f=\langle f,f\rangle^
-{1/2}$ is a norm by Cauchy--Schwarz
+\cdot,\cdot\rangle\colon V\times V\to\C$ that is linear in the first variable,
+Hermitian ($\langle g,f\rangle=\overline{\langle f,g\rangle}$), and has
+$\langle f,f\rangle\ge0$; it is an inner product if moreover $\langle
+f,f\rangle=0$ only for $f=0$ (\bk{positive-definite:def:inner}), and then
+$\norm f=\langle f,f\rangle^ {1/2}$ is a norm by Cauchy--Schwarz
 (\bk{positive-definite:prop:cauchy-schwarz}). A Hilbert space is an inner
-product space complete for the
-distance $\norm{f-g}$.
+product space complete for the distance $\norm{f-g}$.
 \end{essdef}
 
 \begin{essthm}[3]{Projection and Riesz representation}{positive-definite:thm:riesz}
 Let $H$ be a complex Hilbert space, with inner product $\langle\cdot,
-\cdot\rangle$ and norm $\norm\cdot$. For a closed subspace $M$ and $f\in
-H$ there
-is a unique $m=P_Mf\in M$ with $\norm{f-m}=\inf_{v\in M}\norm{f-v}$, and
+\cdot\rangle$ and norm $\norm\cdot$. For a closed subspace $M$ and $f\in H$
+there is a unique $m=P_Mf\in M$ with $\norm{f-m}=\inf_{v\in M}\norm{f-v}$, and
 $f-m\perp M$ (\bk{positive-definite:thm:projection}). If $\Lambda\colon H
 \to\C$ is linear with $\abs{\Lambda(f)}\le C\norm f$, there is exactly one
-$z\in H$ with $\Lambda(f)=\langle f,z\rangle$ for all $f$, and $\norm z\le
-C$.
+$z\in H$ with $\Lambda(f)=\langle f,z\rangle$ for all $f$, and $\norm z\le C$.
 \end{essthm}
 
 \esssection{Positive definite kernels and RKHS}
@@ -49,37 +45,32 @@ i,x_j)}$ and $\sum_{i,j}c_i\bar c_jk(x_i,x_j)\ge0$ for all $c\in\C^N$.
 \end{essdef}
 
 \begin{essthm}[3]{Feature maps}{positive-definite:thm:feature}
-Let $X$ be a set.
-If $F$ is an inner product space and $\Phi\colon X\to F$ any map, $k(x,y)
-=\langle\Phi(x),\Phi(y)\rangle_F$ is a positive definite kernel on $X$
-(\bk{positive-definite:def:kernel}). Conversely every positive definite
-kernel $k$ on $X$ is of this form, with $F$ the reproducing kernel
-Hilbert space of the conjugate kernel $\bar k$ and $\Phi(x)=\bar k(\cdot,
-x)$; for real-valued $k$, $F$ is the RKHS of $k$ and $\Phi(x)=k_x=
-k(\cdot,x)$ (\bk{positive-definite:thm:moore-aronszajn}).
+Let $X$ be a set. If $F$ is an inner product space and $\Phi\colon X\to F$ any
+map, $k(x,y) =\langle\Phi(x),\Phi(y)\rangle_F$ is a positive definite kernel
+on $X$ (\bk{positive-definite:def:kernel}). Conversely every positive definite
+kernel $k$ on $X$ is of this form, with $F$ the reproducing kernel Hilbert
+space of the conjugate kernel $\bar k$ and $\Phi(x)=\bar k(\cdot, x)$; for
+real-valued $k$, $F$ is the RKHS of $k$ and $\Phi(x)=k_x= k(\cdot,x)$
+(\bk{positive-definite:thm:moore-aronszajn}).
 \end{essthm}
 
 \begin{essthm}[3]{Building positive definite kernels}{positive-definite:prop:closure}
 Let $k_1$, $k_2$ be positive definite kernels on a set $X$
-(\bk{positive-definite:def:kernel}). Then $ak_1+bk_2$
-($a,b\ge0$) and pointwise limits of positive definite kernels are positive
-definite; so is $k_1k_2$ (Schur), and $f(x)k_1(x,y)\overline{f(y)}$ for any
-$f\colon X\to\C$; if $k_1$ is real and $\sum a_rt^r$ has $a_r\ge0$ and
-converges for all real $t$, $\sum_ra_rk_1(x,y)^r$ is positive definite, in
-particular
-$\e^{k_1}$.
+(\bk{positive-definite:def:kernel}). Then $ak_1+bk_2$ ($a,b\ge0$) and
+pointwise limits of positive definite kernels are positive definite; so is
+$k_1k_2$ (Schur), and $f(x)k_1(x,y)\overline{f(y)}$ for any $f\colon X\to\C$;
+if $k_1$ is real and $\sum a_rt^r$ has $a_r\ge0$ and converges for all real
+$t$, $\sum_ra_rk_1(x,y)^r$ is positive definite, in particular $\e^{k_1}$.
 \end{essthm}
 
 \begin{essex}[3]{Standard kernels on $\R^n$}{positive-definite:ex:kernels}
-Let $d\ge1$ be an integer and $\sigma>0$. The following are positive
-definite kernels $k(x,y)$, $x,y\in\R^n$ (\bk{positive-definite:def:kernel}).
-The linear kernel $x\cdot y$;
-the polynomial kernel $(1+x\cdot y)^d$; the
-Gaussian kernel $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
-\e^{x\cdot y/\sigma^2}\e^{-\abs y^2/(2\sigma^2)}$, by the closure rules
-(\bk{positive-definite:prop:closure});
-the Laplace kernel $\e^{-\abs{x-y}}$ on $\R$, by Bochner's theorem
-(\bk{positive-definite:ex:spectral}).
+Let $d\ge1$ be an integer and $\sigma>0$. The following are positive definite
+kernels $k(x,y)$, $x,y\in\R^n$ (\bk{positive-definite:def:kernel}). The linear
+kernel $x\cdot y$; the polynomial kernel $(1+x\cdot y)^d$; the Gaussian kernel
+$\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)} \e^{x\cdot
+y/\sigma^2}\e^{-\abs y^2/(2\sigma^2)}$, by the closure rules
+(\bk{positive-definite:prop:closure}); the Laplace kernel $\e^{-\abs{x-y}}$ on
+$\R$, by Bochner's theorem (\bk{positive-definite:ex:spectral}).
 \end{essex}
 
 \begin{essdef}[3]{RKHS}{positive-definite:def:rkhs}
@@ -107,18 +98,16 @@ k(\cdot,y)$, and their span is dense in it.
 \end{essthm}
 
 \begin{essthm}[2]{The kernel of $H^s$}{positive-definite:thm:sobolev-kernel}
-Let $s>\frac n2$. The Sobolev space $H^s(\R^n)$ of $u\in\Spr(\R^n)$
-with Fourier transform $\hat u\in\Lloc(\R^n)$ and $\int(1+\abs\xi^2)^s
-\abs{\hat u}^2\dd\xi<\infty$ (\bk{sobolev:def:hs}), with
-$\langle u,v\rangle_s=(2\pi)^{-n}\int
-(1+\abs\xi^2)^s\hat u\,\overline{\hat v}\dd\xi$, is a reproducing kernel
-Hilbert space on $\R^n$ with kernel $k(x,y)=
+Let $s>\frac n2$. The Sobolev space $H^s(\R^n)$ of $u\in\Spr(\R^n)$ with
+Fourier transform $\hat u\in\Lloc(\R^n)$ and $\int(1+\abs\xi^2)^s \abs{\hat
+u}^2\dd\xi<\infty$ (\bk{sobolev:def:hs}), with $\langle
+u,v\rangle_s=(2\pi)^{-n}\int (1+\abs\xi^2)^s\hat u\,\overline{\hat v}\dd\xi$,
+is a reproducing kernel Hilbert space on $\R^n$ with kernel $k(x,y)=
 G_s(x-y)$, where $G_s(x)=(2\pi)^{-n}\int\frac{\e^{\iu x\cdot\xi}}{(1+\abs
-\xi^2)^s}\dd\xi$ is bounded, continuous, real and even; $k_y=G_s(\cdot-
-y)$ solves
-$(1-\Delta)^sk_y=\delta_y$ in the sense $\widehat{k_y}=(1+\abs\xi^2)^{-s}
-\e^{-\iu y\cdot\xi}$. For $n=s=1$, $k(x,y)=\frac12\e^{-\abs{x-y}}$
-(\bk{positive-definite:ex:h1}).
+\xi^2)^s}\dd\xi$ is bounded, continuous, real and even; $k_y=G_s(\cdot- y)$
+solves $(1-\Delta)^sk_y=\delta_y$ in the sense
+$\widehat{k_y}=(1+\abs\xi^2)^{-s} \e^{-\iu y\cdot\xi}$. For $n=s=1$,
+$k(x,y)=\frac12\e^{-\abs{x-y}}$ (\bk{positive-definite:ex:h1}).
 \end{essthm}
 
 \esssection{Bochner's theorem}
@@ -156,30 +145,27 @@ tempered.
 a positive distribution (\bk{positive-definite:lem:positive}).
 
 \emph{Step 3.} A positive distribution on $\R^n$ is a Radon measure $\mu$
-(\bk{distributions:thm:positive}). Testing against $\e^{-t\abs\xi^2}$,
-whose transform is $(2\pi)^n\Gamma_t$ with the heat kernel $\Gamma_t(x)=
-(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$, gives $\int\e^{-t\abs\xi^2}\dd\mu=
-\int\varphi\,\Gamma_t\to\varphi(0)$ as $t\to0$, so $\mu(\R^n)=\varphi(0)$.
-So $\mu$ is finite, hence tempered, and $\Four^{-1}\mu=(2\pi)^{-n}\int\e^{
-\iu x\cdot\xi}\dd\mu$ by Fubini, so $\varphi=(2\pi)^n\Four^{-1}\mu$. The
-converse, for $\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$ with $\mu$
-finite and positive, is the computation $\sum c_i\bar c_j\varphi(x_i-x_j)=
-\int
-\abs{\sum c_i\e^{\iu x_i\cdot\xi}}^2\dd\mu$.
+(\bk{distributions:thm:positive}). Testing against $\e^{-t\abs\xi^2}$, whose
+transform is $(2\pi)^n\Gamma_t$ with the heat kernel $\Gamma_t(x)= (4\pi
+t)^{-n/2}\e^{-\abs x^2/(4t)}$, gives $\int\e^{-t\abs\xi^2}\dd\mu=
+\int\varphi\,\Gamma_t\to\varphi(0)$ as $t\to0$, so $\mu(\R^n)=\varphi(0)$. So
+$\mu$ is finite, hence tempered, and $\Four^{-1}\mu=(2\pi)^{-n}\int\e^{ \iu
+x\cdot\xi}\dd\mu$ by Fubini, so $\varphi=(2\pi)^n\Four^{-1}\mu$. The converse,
+for $\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$ with $\mu$ finite and
+positive, is the computation $\sum c_i\bar c_j\varphi(x_i-x_j)= \int \abs{\sum
+c_i\e^{\iu x_i\cdot\xi}}^2\dd\mu$.
 \end{essproof}
 
 \begin{essex}[2]{Spectral measures}{positive-definite:ex:spectral}
-The spectral measure of a continuous positive definite $\varphi$ on
-$\R^n$ is the finite positive measure $\mu$ with $\varphi(x)=\int\e^{\iu
-x\cdot\xi}\dd\mu(\xi)$ (\bk{positive-definite:thm:bochner}).
-The Gaussian $\e^{-\abs x^2/2}$ on $\R^n$ has spectral measure the
-standard Gaussian distribution $(2\pi)^{-n/2}\e^{-\abs\xi^2/2}\dd\xi$. On $\R$,
-$\e^{-\abs
-x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$: the Laplace kernel has
-the Cauchy distribution as spectral measure. For $s>\frac n2$, the
-kernel $G_s(x-y)$ of $H^s(\R^n)$
-(\bk{positive-definite:thm:sobolev-kernel}) has spectral density
-$(2\pi)^{-n}(1+\abs\xi^2)^{-s}$.
+The spectral measure of a continuous positive definite $\varphi$ on $\R^n$ is
+the finite positive measure $\mu$ with $\varphi(x)=\int\e^{\iu
+x\cdot\xi}\dd\mu(\xi)$ (\bk{positive-definite:thm:bochner}). The Gaussian
+$\e^{-\abs x^2/2}$ on $\R^n$ has spectral measure the standard Gaussian
+distribution $(2\pi)^{-n/2}\e^{-\abs\xi^2/2}\dd\xi$. On $\R$, $\e^{-\abs
+x}=\int\e^{\iu x\xi}\frac{\dd\xi}{\pi(1+\xi^2)}$: the Laplace kernel has the
+Cauchy distribution as spectral measure. For $s>\frac n2$, the kernel
+$G_s(x-y)$ of $H^s(\R^n)$ (\bk{positive-definite:thm:sobolev-kernel}) has
+spectral density $(2\pi)^{-n}(1+\abs\xi^2)^{-s}$.
 \end{essex}
 
 \esssection{Learning with kernels}
@@ -187,46 +173,42 @@ $(2\pi)^{-n}(1+\abs\xi^2)^{-s}$.
 \begin{essthm}[3]{Representer theorem}{positive-definite:thm:representer}
 Let $H$ be a reproducing kernel Hilbert space on a set $X$, with norm
 $\norm\cdot$ and kernel $k$, $k_x=k(\cdot,x)$
-(\bk{positive-definite:thm:rkhs-kernel}), $x_1,\dots,x_N\in X$, $\lambda>
-0$, $L\colon\C^N\to[0,\infty)$ any function, and $J(f)=L(f(x_1),\dots,
-f(x_N))+\lambda\norm f^2$ for $f\in H$. For every $f\in H$, its
-orthogonal projection $f_0$ onto
-$\operatorname{span}\{k_{x_1},\dots,k_{x_N}\}$ has $J(f_0)\le J(f)$, with
-strict inequality if $f\ne f_0$; so every minimiser lies in that span.
+(\bk{positive-definite:thm:rkhs-kernel}), $x_1,\dots,x_N\in X$, $\lambda> 0$,
+$L\colon\C^N\to[0,\infty)$ any function, and $J(f)=L(f(x_1),\dots,
+f(x_N))+\lambda\norm f^2$ for $f\in H$. For every $f\in H$, its orthogonal
+projection $f_0$ onto $\operatorname{span}\{k_{x_1},\dots,k_{x_N}\}$ has
+$J(f_0)\le J(f)$, with strict inequality if $f\ne f_0$; so every minimiser
+lies in that span.
 \end{essthm}
 
 \begin{essthm}[3]{Kernel ridge regression}{positive-definite:thm:krr}
 Let $H$ be a reproducing kernel Hilbert space on a set $X$, with norm
-$\norm\cdot$ and kernel $k$, $k_x=k(\cdot,x)$, and let $x_1,\dots,x_N\in
-X$, $y\in\C^N$, $\lambda>0$, and $K=[k(x_i,x_j)]$ the Gram matrix. The
-function $J(f)=
-\sum_i\abs{y_i-f(x_i)}^2+\lambda\norm f^2$ has a unique minimiser on $H$:
-$f^\star=\sum_j\alpha_jk_{x_j}$ with $\alpha\in\C^N$ the solution of
+$\norm\cdot$ and kernel $k$, $k_x=k(\cdot,x)$, and let $x_1,\dots,x_N\in X$,
+$y\in\C^N$, $\lambda>0$, and $K=[k(x_i,x_j)]$ the Gram matrix. The function
+$J(f)= \sum_i\abs{y_i-f(x_i)}^2+\lambda\norm f^2$ has a unique minimiser on
+$H$: $f^\star=\sum_j\alpha_jk_{x_j}$ with $\alpha\in\C^N$ the solution of
 $(K+\lambda I)\alpha=y$.
 \end{essthm}
 
 \begin{essex}[2]{A computation with numbers}{positive-definite:ex:krr}
-Kernel ridge regression (\bk{positive-definite:thm:krr}) with the
-Laplace kernel $k(x,y)=\e^{-\abs{x-y}}$ on $\R$, points $x=(0,1,2)$,
-values $y=(0,1,0)$ and $\lambda=0.1$:
+Kernel ridge regression (\bk{positive-definite:thm:krr}) with the Laplace
+kernel $k(x,y)=\e^{-\abs{x-y}}$ on $\R$, points $x=(0,1,2)$, values
+$y=(0,1,0)$ and $\lambda=0.1$:
 $\alpha=(K+0.1\,I)^{-1}y\approx(-0.33806,1.13521,-0.33806)$, and the minimiser
-$f^\star(t)=\sum_j
-\alpha_j\e^{-\abs{t-x_j}}$ has $f^\star(0)\approx
-0.0338$, $f^\star(0.5)\approx0.4081$, $f^\star(1)\approx0.8865$.
+$f^\star(t)=\sum_j \alpha_j\e^{-\abs{t-x_j}}$ has $f^\star(0)\approx 0.0338$,
+$f^\star(0.5)\approx0.4081$, $f^\star(1)\approx0.8865$.
 \end{essex}
 
 \begin{essthm}[2]{Random Fourier features}{positive-definite:thm:random-features}
 Let $\varphi\colon\R^n\to\C$ be continuous and positive definite with
-$\varphi(0)=1$, $\mu$ its spectral measure (the probability measure on
-$\R^n$ with $\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$,
-\bk{positive-definite:thm:bochner}), $\xi_1,\dots,\xi_D$ independent
-random vectors with law $\mu$, $z(x)=D^{-1/2}(\e^{\iu x\cdot\xi_1},\dots,
-\e^{\iu x\cdot\xi_D})\in\C^D$ and $k_D(x,y)=\langle z(x),z(y)
-\rangle_{\C^D}$. For fixed $x,y\in\R^n$ and every $\eps>0$,
-$\mathbb Ek_D(x,y)=
-\varphi(x-y)$, $\mathbb E\abs{k_D-\varphi(x-y)}^2=\frac{1-\abs{\varphi
-(x-y)}^2}D$, and $\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps
-^2}$.
+$\varphi(0)=1$, $\mu$ its spectral measure (the probability measure on $\R^n$
+with $\varphi(x)=\int\e^{\iu x\cdot\xi}\dd\mu(\xi)$,
+\bk{positive-definite:thm:bochner}), $\xi_1,\dots,\xi_D$ independent random
+vectors with law $\mu$, $z(x)=D^{-1/2}(\e^{\iu x\cdot\xi_1},\dots, \e^{\iu
+x\cdot\xi_D})\in\C^D$ and $k_D(x,y)=\langle z(x),z(y) \rangle_{\C^D}$. For
+fixed $x,y\in\R^n$ and every $\eps>0$, $\mathbb Ek_D(x,y)= \varphi(x-y)$,
+$\mathbb E\abs{k_D-\varphi(x-y)}^2=\frac{1-\abs{\varphi (x-y)}^2}D$, and
+$\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps ^2}$.
 \end{essthm}
 
 \begin{essmethod}[3]{show that a kernel is positive definite}

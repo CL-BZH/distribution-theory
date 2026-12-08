@@ -10,10 +10,6 @@ for test functions. Hence a non-zero function and its Fourier
 transform cannot both have compact support, and band-limited signals are
 restrictions of entire functions.}
 
-Throughout, $\zeta=\xi+\iu\eta\in\C^n$ and $\abs{\operatorname{Im}\zeta}=
-\abs\eta$. A function $F\colon\C^n\to\C$ is entire if it is continuous
-and holomorphic in each variable separately.
-
 \esssection{The Fourier--Laplace transform}
 
 \begin{essthm}[3]{The Fourier--Laplace transform is entire}{paley-wiener:prop:entire}
@@ -41,18 +37,17 @@ $\abs{\operatorname{Im}\zeta}=\abs\eta$.
 \end{essthm}
 
 \begin{essproof}[2]{A cut-off at scale $1/(1+\abs\zeta)$}{paley-wiener:thm:growth}
-Let $T\in\Epr(\R^n)$ have order at most $m$ and support in
-$\cl{B(0,R)}$, $\hat T(\zeta)=\pair{T_x}{\e^{-\iu x\cdot\zeta}}$,
-$\zeta=\xi+\iu\eta\in\C^n$, and $p_m(\varphi)=\sum_{\abs\alpha\le m}
-\sup\abs{\partial^\alpha\varphi}$.
-With $\eps=1/(1+\abs\zeta)$, take $\chi_\eps\in\Cc^\infty(\R^n)$ equal to
-$1$ near $\cl{B(0,R)}$, supported in $B(0,R+\eps)$, with
-$\abs{\partial^\alpha\chi_\eps}\le C_
-\alpha\eps^{-\abs\alpha}$ (\bk{paley-wiener:lem:cutoff}). Then $\hat T
-(\zeta)=\pair T{\chi_\eps\e^{-\iu x\cdot\zeta}}$ is bounded by $C_0p_m$ of
-that test function. By Leibniz, each derivative of order $\le m$ is a sum
-of $\partial^\alpha\chi_\eps\,(-\iu\zeta)^{\gamma-\alpha}\e^{-\iu x\cdot
-\zeta}$, bounded by $C(1+\abs\zeta)^m\e^{(R+\eps)\abs\eta}\le C\e(1+\abs
+Let $T\in\Epr(\R^n)$ have order at most $m$ and support in $\cl{B(0,R)}$,
+$\hat T(\zeta)=\pair{T_x}{\e^{-\iu x\cdot\zeta}}$, $\zeta=\xi+\iu\eta\in\C^n$,
+and $p_m(\varphi)=\sum_{\abs\alpha\le m} \sup\abs{\partial^\alpha\varphi}$.
+With $\eps=1/(1+\abs\zeta)$, take $\chi_\eps\in\Cc^\infty(\R^n)$ equal to $1$
+near $\cl{B(0,R)}$, supported in $B(0,R+\eps)$, with
+$\abs{\partial^\alpha\chi_\eps}\le C_ \alpha\eps^{-\abs\alpha}$
+(\bk{paley-wiener:lem:cutoff}). Then $\hat T (\zeta)=\pair T{\chi_\eps\e^{-\iu
+x\cdot\zeta}}$ is bounded by $C_0p_m$ of that test function. By Leibniz, each
+derivative of order $\le m$ is a sum of
+$\partial^\alpha\chi_\eps\,(-\iu\zeta)^{\gamma-\alpha}\e^{-\iu x\cdot \zeta}$,
+bounded by $C(1+\abs\zeta)^m\e^{(R+\eps)\abs\eta}\le C\e(1+\abs
 \zeta)^m\e^{R\abs\eta}$.
 \end{essproof}
 
@@ -60,11 +55,9 @@ of $\partial^\alpha\chi_\eps\,(-\iu\zeta)^{\gamma-\alpha}\e^{-\iu x\cdot
 Fourier--Laplace transforms $\hat T(\zeta)=\pair{T_x}{\e^{-\iu x\cdot
 \zeta}}$, $\zeta=\xi+\iu\eta\in\C^n$: for $a\in\R^n$,
 $\hat\delta_a(\zeta)=\e^{-\iu a\cdot\zeta}$, of modulus at most $\e^{\abs
-a\abs\eta}$ (order $m=0$, radius $R=\abs a$ in
-\bk{paley-wiener:thm:growth}). For $T=\ind_{[-1,1]}$ on $\R$, $\hat
-T(\zeta)=\frac{2\sin\zeta}\zeta$ ($2$ at $0$), with $\abs{\hat
-T(\zeta)}\le2\e^{\abs
-\eta}$.
+a\abs\eta}$ (order $m=0$, radius $R=\abs a$ in \bk{paley-wiener:thm:growth}).
+For $T=\ind_{[-1,1]}$ on $\R$, $\hat T(\zeta)=\frac{2\sin\zeta}\zeta$ ($2$ at
+$0$), with $\abs{\hat T(\zeta)}\le2\e^{\abs \eta}$.
 \end{essex}
 
 \esssection{The Paley--Wiener theorems}
@@ -72,16 +65,14 @@ T(\zeta)}\le2\e^{\abs
 \begin{essthm}[3]{Paley--Wiener for test functions}{paley-wiener:thm:test}
 Let $R\ge0$, and for $\varphi\in\Cc^\infty(\R^n)$ let $\hat\varphi(\zeta)
 =\int\varphi(x)\e^{-\iu x\cdot\zeta}\dd x$, $\zeta\in\C^n$, an entire
-function. If $\varphi\in\Cc^\infty(\R^n)$ has support in $\cl{B(0,R)}$,
-then for every integer $N\ge0$ there is $C_N$ with
-$\abs{\hat\varphi(\zeta)}\le C_N(1+\abs\zeta)^{-N}\e^
-{R\abs{\operatorname{Im}\zeta}}$ for all $\zeta\in\C^n$. Conversely, an
-entire function $F$ on $\C^n$ (continuous, holomorphic in each variable)
-with these estimates for every $N$ is $\hat\varphi$ for a test function
-$\varphi$
-supported in $\cl{B(0,R)}$. The converse is proved by shifting the
-contour of the inversion integral to $\R^n+\iu\eta$
-(\bk{paley-wiener:lem:shift}).
+function. If $\varphi\in\Cc^\infty(\R^n)$ has support in $\cl{B(0,R)}$, then
+for every integer $N\ge0$ there is $C_N$ with $\abs{\hat\varphi(\zeta)}\le
+C_N(1+\abs\zeta)^{-N}\e^ {R\abs{\operatorname{Im}\zeta}}$ for all
+$\zeta\in\C^n$. Conversely, an entire function $F$ on $\C^n$ (continuous,
+holomorphic in each variable) with these estimates for every $N$ is
+$\hat\varphi$ for a test function $\varphi$ supported in $\cl{B(0,R)}$. The
+converse is proved by shifting the contour of the inversion integral to
+$\R^n+\iu\eta$ (\bk{paley-wiener:lem:shift}).
 \end{essthm}
 
 \begin{essthm}[3]{Paley--Wiener--Schwartz}{paley-wiener:thm:pws}
@@ -121,16 +112,14 @@ $[-W,W]$.
 \end{essdef}
 
 \begin{essthm}[3]{Band-limited functions are entire}{paley-wiener:prop:band-limited}
-Let $W>0$ and $f\in L^2(\R)$ be band-limited with band $[-W,W]$: its
-Fourier transform $\hat f\in L^2(\R)$ vanishes a.e.\ outside $[-W,W]$.
-Then $f$ equals
+Let $W>0$ and $f\in L^2(\R)$ be band-limited with band $[-W,W]$: its Fourier
+transform $\hat f\in L^2(\R)$ vanishes a.e.\ outside $[-W,W]$. Then $f$ equals
 a.e.\ the restriction to $\R$ of the entire function $F(z)=\frac1{2\pi}
 \int_{-W}^W\hat f(\xi)\e^{\iu z\xi}\dd\xi$, and $\abs{F(x+\iu y)}\le\frac
-{\sqrt{2W}}{2\pi}\norm{\hat f}_2\e^{W\abs y}$. Conversely, if $F$ is entire
-on $\C$ with $\abs{F(z)}\le C(1+\abs z)^N\e^{W\abs{\operatorname{Im}z}}$
-for some $C$, $N$, and
-$F|_\R\in L^2(\R)$, then $F|_\R$ is band-limited with band $[-W,W]$
-(\bk{paley-wiener:prop:band-converse}).
+{\sqrt{2W}}{2\pi}\norm{\hat f}_2\e^{W\abs y}$. Conversely, if $F$ is entire on
+$\C$ with $\abs{F(z)}\le C(1+\abs z)^N\e^{W\abs{\operatorname{Im}z}}$ for some
+$C$, $N$, and $F|_\R\in L^2(\R)$, then $F|_\R$ is band-limited with band
+$[-W,W]$ (\bk{paley-wiener:prop:band-converse}).
 \end{essthm}
 
 \begin{essmethod}[2]{decide whether $F$ is the transform of a compactly supported distribution}
@@ -140,11 +129,10 @@ $F|_\R\in L^2(\R)$, then $F|_\R$ is band-limited with band $[-W,W]$
   \item Bound $\abs{F(\zeta)}$ by $C(1+\abs\zeta)^N\e^{R\abs{\operatorname
         {Im}\zeta}}$ for $\zeta=\xi+\iu\eta\in\C^n$; then $F=\hat T$ with
         $T\in\Epr(\R^n)$ and $\supp T\subset\cl{B(0,R)}$
-        (\bk{paley-wiener:thm:pws}). If
-        moreover $\abs{F(\zeta)}\le C_N(1+\abs\zeta)^{-N}\e^{R\abs
-        {\operatorname{Im}\zeta}}$ on $\C^n$ for every $N$, $F$ is the
-        transform of a test function supported in $\cl{B(0,R)}$
-        (\bk{paley-wiener:thm:test}).
+        (\bk{paley-wiener:thm:pws}). If moreover $\abs{F(\zeta)}\le
+        C_N(1+\abs\zeta)^{-N}\e^{R\abs {\operatorname{Im}\zeta}}$ on $\C^n$
+        for every $N$, $F$ is the transform of a test function supported in
+        $\cl{B(0,R)}$ (\bk{paley-wiener:thm:test}).
   \item Growth faster than $\e^{R\abs\eta}$ for every $R$, for instance
         $\e^{-\zeta^2}$ on $\C$ along $\iu\R$, rules out compact support
         (\exr{paley-wiener:exr:gaussian}).

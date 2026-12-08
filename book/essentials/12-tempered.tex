@@ -10,32 +10,26 @@ supported distribution is the smooth function $\pair{T_x}{\e^{-\iu x\cdot
 \xi}}$, and convolution becomes multiplication. A harmonic tempered
 distribution is a polynomial.}
 
-Throughout, $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs x)^k
-\abs{\partial^\alpha\varphi(x)}$.
-
 \esssection{Tempered distributions}
 
 \begin{essdef}[3]{Tempered distribution}{tempered:def:tempered}
 Let $\Ssp(\R^n)$ be the Schwartz space, with the seminorms
 $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs
-x)^k\abs{\partial^\alpha\varphi(x)}$.
-A tempered distribution on $\R^n$ is a linear map $T\colon\Ssp(\R^n)\to
-\C$ with $\abs{\pair T\varphi}\le C\,q_k(\varphi)$ for all $\varphi\in
-\Ssp(\R^n)$, for some $C\ge0$ and integer $k\ge0$; equivalently, $\pair
-T{\varphi_j}\to
-\pair T\varphi$ whenever $\varphi_j\to\varphi$ in $\Ssp$
-(\bk{tempered:prop:sequential}). They form $\Spr(\R^n)$, and $T_j\to T$ in
-$\Spr$ if $\pair{T_j}\varphi\to\pair T\varphi$ for every $\varphi\in
-\Ssp$.
+x)^k\abs{\partial^\alpha\varphi(x)}$. A tempered distribution on $\R^n$ is a
+linear map $T\colon\Ssp(\R^n)\to \C$ with $\abs{\pair T\varphi}\le
+C\,q_k(\varphi)$ for all $\varphi\in \Ssp(\R^n)$, for some $C\ge0$ and integer
+$k\ge0$; equivalently, $\pair T{\varphi_j}\to \pair T\varphi$ whenever
+$\varphi_j\to\varphi$ in $\Ssp$ (\bk{tempered:prop:sequential}). They form
+$\Spr(\R^n)$, and $T_j\to T$ in $\Spr$ if $\pair{T_j}\varphi\to\pair T\varphi$
+for every $\varphi\in \Ssp$.
 \end{essdef}
 
 \begin{essthm}[3]{$\Spr\subset\Dpr$}{tempered:prop:inclusion}
 The restriction of a tempered distribution $T\in\Spr(\R^n)$ to
 $\Cc^\infty(\R^n)$ is a distribution that determines $T$. A distribution
-$T\in\Dpr(\R^n)$ extends to a tempered distribution if and only if
-$\abs{\pair T\varphi}\le C\,q_k(\varphi)$ for all $\varphi\in
-\Cc^\infty(\R^n)$, for some $C$, $k$, where
-$q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs
+$T\in\Dpr(\R^n)$ extends to a tempered distribution if and only if $\abs{\pair
+T\varphi}\le C\,q_k(\varphi)$ for all $\varphi\in \Cc^\infty(\R^n)$, for some
+$C$, $k$, where $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs
 x)^k\abs{\partial^\alpha\varphi(x)}$.
 \end{essthm}
 
@@ -48,8 +42,7 @@ $\Spr(\R^n)$):
         $1\le p\le\infty$;
   \item Radon measures $\mu$ on $\R^n$ with $\int(1+\abs x)^{-N}\dd\mu<
         \infty$ for some integer $N\ge0$, in particular finite measures and
-        $\sum_{k\in\Z^n}
-        \delta_k$;
+        $\sum_{k\in\Z^n} \delta_k$;
   \item every $T\in\Epr(\R^n)$ (compact support), and $\pv\frac1x$ on
         $\R$;
   \item $\partial^\alpha T$, $x^\beta T$, and $aT$ for $T\in\Spr(\R^n)$
@@ -109,25 +102,23 @@ $(2\pi)^{-n}\int b(\xi)\e^{\iu x\cdot\xi}\dd\xi$
 
 \begin{essthm}[3]{Dirac, constants, polynomials, exponentials}{tempered:prop:basic}
 In $\Spr(\R^n)$, with $\pair{\hat T}\varphi=\pair T{\hat\varphi}$ and
-$\hat\varphi(\xi)=\int\varphi(x)\e^{-\iu x\cdot\xi}\dd x$, for a
-multi-index $\alpha$ and $\eta\in\R^n$:
-$\hat\delta=1$, $\hat1=(2\pi)^n\delta$, $\widehat{\partial^\alpha\delta}=
-(\iu\xi)^\alpha$, $\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$,
-$\widehat{\e^{\iu\eta\cdot x}}=(2\pi)^n\delta_\eta$; on $\R$, for
-$a\in\R$, $\widehat{
-\cos ax}=\pi(\delta_a+\delta_{-a})$ and $\widehat{\sin ax}=-\iu\pi(\delta_a
--\delta_{-a})$.
+$\hat\varphi(\xi)=\int\varphi(x)\e^{-\iu x\cdot\xi}\dd x$, for a multi-index
+$\alpha$ and $\eta\in\R^n$: $\hat\delta=1$, $\hat1=(2\pi)^n\delta$,
+$\widehat{\partial^\alpha\delta}= (\iu\xi)^\alpha$,
+$\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$,
+$\widehat{\e^{\iu\eta\cdot x}}=(2\pi)^n\delta_\eta$; on $\R$, for $a\in\R$,
+$\widehat{ \cos ax}=\pi(\delta_a+\delta_{-a})$ and $\widehat{\sin
+ax}=-\iu\pi(\delta_a -\delta_{-a})$.
 \end{essthm}
 
 \begin{essproof}[3]{$\hat\delta$ first, then inversion and the rules}{tempered:prop:basic}
 In $\Spr(\R^n)$, $\pair{\hat T}\varphi=\pair T{\hat\varphi}$ with
 $\hat\varphi(\xi)=\int\varphi(x)\e^{-\iu x\cdot\xi}\dd x$,
-$\varphi\in\Ssp(\R^n)$.
-$\pair{\hat\delta}\varphi=\hat\varphi(0)=\int\varphi$, so $\hat\delta=1$.
-Then $\hat1=\Four^2\delta=(2\pi)^n\check\delta=(2\pi)^n\delta$; the others
-follow from the rules for derivatives and modulations
-(\bk{tempered:thm:rules}), and Euler's
-formulas for $\cos$ and $\sin$.
+$\varphi\in\Ssp(\R^n)$. $\pair{\hat\delta}\varphi=\hat\varphi(0)=\int\varphi$,
+so $\hat\delta=1$. Then
+$\hat1=\Four^2\delta=(2\pi)^n\check\delta=(2\pi)^n\delta$; the others follow
+from the rules for derivatives and modulations (\bk{tempered:thm:rules}), and
+Euler's formulas for $\cos$ and $\sin$.
 \end{essproof}
 
 \begin{essthm}[2]{Heaviside, sign, principal value}{tempered:prop:heaviside}
@@ -139,14 +130,13 @@ $\hat\Heav=\pi\delta-\iu\pv\frac1\xi$, $\widehat{\sgn}=-2\iu\pv
 
 \begin{essthm}[2]{Homogeneity and powers}{tempered:prop:homogeneous}
 Let $\hat T$ be the Fourier transform of $T\in\Spr(\R^n)$, $\pair{\hat
-T}\varphi=\pair T{\hat\varphi}$ with $\hat\varphi(\xi)=\int\varphi(x)
-\e^{-\iu x\cdot\xi}\dd x$.
-If $T\in\Spr(\R^n)$ is homogeneous of degree $\lambda\in\C$ ($T(tx)=
-t^\lambda T$ for $t>0$, \bk{operations:def:homogeneous}), $\hat T$ is
-homogeneous of degree $-n-\lambda$; if $T$ is invariant under all
-rotations, so is $\hat T$. For real $-n<\lambda<0$, $\Four(\abs
-x^\lambda)=c_{n,\lambda}\abs\xi
-^{-n-\lambda}$ with $c_{n,\lambda}=2^{\lambda+n}\pi^{n/2}\Gamma(\frac{n+
+T}\varphi=\pair T{\hat\varphi}$ with $\hat\varphi(\xi)=\int\varphi(x) \e^{-\iu
+x\cdot\xi}\dd x$. If $T\in\Spr(\R^n)$ is homogeneous of degree $\lambda\in\C$
+($T(tx)= t^\lambda T$ for $t>0$, \bk{operations:def:homogeneous}), $\hat T$ is
+homogeneous of degree $-n-\lambda$; if $T$ is invariant under all rotations,
+so is $\hat T$. For real $-n<\lambda<0$, $\Four(\abs
+x^\lambda)=c_{n,\lambda}\abs\xi ^{-n-\lambda}$ with
+$c_{n,\lambda}=2^{\lambda+n}\pi^{n/2}\Gamma(\frac{n+
 \lambda}2)/\Gamma(-\frac\lambda2)$ (\bk{tempered:thm:power}); in $\R^3$,
 $\Four(\frac1{\abs x})=\frac{4\pi}{\abs\xi^2}$.
 \end{essthm}
@@ -175,12 +165,11 @@ If $u\in\Spr(\R^n)$ and $\Delta u=0$, then $u$ is a polynomial.
 \end{essthm}
 
 \begin{essproof}[3]{The transform is supported at $0$}{tempered:cor:liouville}
-Let $u\in\Spr(\R^n)$ with $\Delta u=0$, and $\hat u\in\Spr(\R^n)$ its
-Fourier transform.
-$\widehat{\Delta u}=-\abs\xi^2\hat u=0$. Off $0$, $\abs\xi^{-2}$ is
-smooth, so $\hat u=0$ there and $\supp\hat u\subset\{0\}$. Hence $\hat u=
-\sum c_\alpha\partial^\alpha\delta$, a finite sum
-(\bk{support:thm:point}), and $u$ is a polynomial, since
+Let $u\in\Spr(\R^n)$ with $\Delta u=0$, and $\hat u\in\Spr(\R^n)$ its Fourier
+transform. $\widehat{\Delta u}=-\abs\xi^2\hat u=0$. Off $0$, $\abs\xi^{-2}$ is
+smooth, so $\hat u=0$ there and $\supp\hat u\subset\{0\}$. Hence $\hat u= \sum
+c_\alpha\partial^\alpha\delta$, a finite sum (\bk{support:thm:point}), and $u$
+is a polynomial, since
 $\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$.
 \end{essproof}
 

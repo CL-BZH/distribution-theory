@@ -10,9 +10,6 @@ The Fourier series of the Dirac comb gives the Poisson summation formula,
 hence aliasing and the Shannon sampling theorem; the heat equation takes
 any periodic distribution as initial datum.}
 
-Throughout, $Q=[-\pi,\pi]^n$ and $e_k(x)=\e^{\iu k\cdot x}$ for $k\in
-\Z^n$.
-
 \esssection{Periodic distributions and their coefficients}
 
 \begin{essdef}[2]{Periodic distribution}{periodic:def:periodic}
@@ -39,14 +36,13 @@ and $0$ otherwise.
 \end{essthm}
 
 \begin{essdef}[3]{Periodic pairing, Fourier coefficients}{periodic:def:coefficients}
-Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for every $l\in
-\Z^n$) and $e_k(x)=\e^{\iu k\cdot x}$, $k\in\Z^n$.
-For a periodic $\Phi\in C^\infty(\R^n)$, $\pair T\Phi_
-{\mathrm{per}}=\pair T{\theta\Phi}$ with any periodic partition of unity
-$\theta\in\Cc^\infty(\R^n)$ ($\sum_{l\in\Z^n}\theta(x-2\pi l)=1$); this does not
-depend on $\theta$ (\bk{periodic:lem:pairing}).
-The Fourier coefficients of $T$ are $c_k(T)=(2\pi)^{-n}\pair T{e_{-k}}_
-{\mathrm{per}}$, $k\in\Z^n$.
+Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for every $l\in \Z^n$)
+and $e_k(x)=\e^{\iu k\cdot x}$, $k\in\Z^n$. For a periodic $\Phi\in
+C^\infty(\R^n)$, $\pair T\Phi_ {\mathrm{per}}=\pair T{\theta\Phi}$ with any
+periodic partition of unity $\theta\in\Cc^\infty(\R^n)$
+($\sum_{l\in\Z^n}\theta(x-2\pi l)=1$); this does not depend on $\theta$
+(\bk{periodic:lem:pairing}). The Fourier coefficients of $T$ are
+$c_k(T)=(2\pi)^{-n}\pair T{e_{-k}}_ {\mathrm{per}}$, $k\in\Z^n$.
 \end{essdef}
 
 \begin{essex}[2]{The Dirac comb}{periodic:ex:comb}
@@ -59,27 +55,25 @@ are $c_k(\Sha)=(2\pi)^{-n}$ for every $k\in\Z^n$.
 \begin{essthm}[3]{Periodic distributions are Fourier series}{periodic:thm:series}
 Let $e_k(x)=\e^{\iu k\cdot x}$, $k\in\Z^n$, and for a periodic
 $T\in\Dpr(\R^n)$ ($\tau_{2\pi l}T=T$ for $l\in\Z^n$) let $c_k(T)$ be its
-Fourier coefficients (\bk{periodic:def:coefficients}).
-If $T$ is periodic, $\abs{c_k(T)}\le C(1+\abs k)^N$ for all $k$, for some
-$C$, $N$. Conversely, if complex numbers $(a_k)_{k\in\Z^n}$ satisfy
-$\abs{a_k}\le C(1+\abs k)^N$, then $\sum_ka_ke_k$ converges in
-$\Dpr(\R^n)$ and in $\Spr(\R^n)$ to a periodic tempered $T$ with
-$c_k(T)=a_k$, and $\pair T\varphi=\sum_ka_k\hat\varphi(-k)$ for
-$\varphi\in\Ssp(\R^n)$, absolutely, where $\hat\varphi(\xi)=\int
-\varphi(x)\e^{-\iu x\cdot\xi}\dd x$.
-A periodic $T$ equals $\sum_kc_k(T)e_k$ in $\Dpr(\R^n)$; so it is tempered and
-determined by its coefficients. The proofs use $\sum_k(1+\abs k)^{-s}<
-\infty$ for $s>n$ (\bk{periodic:lem:lattice}).
+Fourier coefficients (\bk{periodic:def:coefficients}). If $T$ is periodic,
+$\abs{c_k(T)}\le C(1+\abs k)^N$ for all $k$, for some $C$, $N$. Conversely, if
+complex numbers $(a_k)_{k\in\Z^n}$ satisfy $\abs{a_k}\le C(1+\abs k)^N$, then
+$\sum_ka_ke_k$ converges in $\Dpr(\R^n)$ and in $\Spr(\R^n)$ to a periodic
+tempered $T$ with $c_k(T)=a_k$, and $\pair T\varphi=\sum_ka_k\hat\varphi(-k)$
+for $\varphi\in\Ssp(\R^n)$, absolutely, where $\hat\varphi(\xi)=\int
+\varphi(x)\e^{-\iu x\cdot\xi}\dd x$. A periodic $T$ equals $\sum_kc_k(T)e_k$
+in $\Dpr(\R^n)$; so it is tempered and determined by its coefficients. The
+proofs use $\sum_k(1+\abs k)^{-s}< \infty$ for $s>n$
+(\bk{periodic:lem:lattice}).
 \end{essthm}
 
 \begin{essthm}[3]{Derivatives, smoothness, Fourier transform}{periodic:cor:derivatives}
-Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for $l\in\Z^n$)
-with Fourier coefficients $c_k=c_k(T)$, $k\in\Z^n$
-(\bk{periodic:def:coefficients}). Then $c_k(\partial^\alpha T)
-=(\iu k)^\alpha c_k$ for every multi-index $\alpha$; $T$ is a smooth function if
-and only if $\abs{c_k}
-\le C_s(1+\abs k)^{-s}$ for every $s$, and a constant if and only if $c_k
-=0$ for $k\ne0$; and the Fourier transform of $T$ is $\hat T=(2\pi)^n
+Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for $l\in\Z^n$) with
+Fourier coefficients $c_k=c_k(T)$, $k\in\Z^n$
+(\bk{periodic:def:coefficients}). Then $c_k(\partial^\alpha T) =(\iu k)^\alpha
+c_k$ for every multi-index $\alpha$; $T$ is a smooth function if and only if
+$\abs{c_k} \le C_s(1+\abs k)^{-s}$ for every $s$, and a constant if and only
+if $c_k =0$ for $k\ne0$; and the Fourier transform of $T$ is $\hat T=(2\pi)^n
 \sum_kc_k\delta_k$, converging in $\Spr(\R^n)$.
 \end{essthm}
 
@@ -90,11 +84,10 @@ Let $g$ be continuous and periodic on $\R^n$ ($g(x+2\pi l)=g(x)$ for
 $l\in\Z^n$), $Q=[-\pi,\pi]^n$, $e_k(x)=\e^{\iu k\cdot x}$,
 $b_k=(2\pi)^{-n}\int_Qg\,e_{-k}$ for $k\in\Z^n$, and for $N\ge0$,
 $\sigma_Ng=\sum_{\max_j\abs{k_j}\le N}\prod_j(1-
-\frac{\abs{k_j}}{N+1})b_ke_k$. Then $\sigma_Ng\to g$ uniformly on $\R^n$;
-in particular, if all $b_k$ vanish, $g=0$. The proof uses the Fej\'er
-kernel $\Phi_N(t)=\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr)
-^2\ge0$, of mean $1$ and concentrating at $0$
-(\bk{periodic:lem:fejer-kernel}).
+\frac{\abs{k_j}}{N+1})b_ke_k$. Then $\sigma_Ng\to g$ uniformly on $\R^n$; in
+particular, if all $b_k$ vanish, $g=0$. The proof uses the Fej\'er kernel
+$\Phi_N(t)=\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr) ^2\ge0$, of
+mean $1$ and concentrating at $0$ (\bk{periodic:lem:fejer-kernel}).
 \end{essthm}
 
 \begin{essthm}[3]{Fourier series in $L^2$}{periodic:thm:l2}
@@ -117,13 +110,12 @@ converging absolutely; and for $a>0$, $\sum_m\varphi(am)=a^{-n}\sum_k
 \end{essthm}
 
 \begin{essproof}[3]{$\Sha$ has all coefficients $(2\pi)^{-n}$}{periodic:thm:poisson}
-Let $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$ and $e_k(x)=\e^{\iu k\cdot
-x}$. Since the Fourier coefficients of the periodic distribution $\Sha$
-are $c_k(\Sha)=(2\pi)^{-n}$ (\bk{periodic:ex:comb}), $\Sha=(2\pi)^{-n}
-\sum_ke_k$ in $\Dpr(\R^n)$ (\bk{periodic:thm:series}). Both
-sides are tempered ($\Sha$ is a measure with $\int(1+\abs x)^{-n-1}\dd
-\Sha<\infty$), so they agree on $\Ssp(\R^n)$; pair with $\varphi\in
-\Ssp(\R^n)$, using $\pair
+Let $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$ and $e_k(x)=\e^{\iu k\cdot x}$.
+Since the Fourier coefficients of the periodic distribution $\Sha$ are
+$c_k(\Sha)=(2\pi)^{-n}$ (\bk{periodic:ex:comb}), $\Sha=(2\pi)^{-n} \sum_ke_k$
+in $\Dpr(\R^n)$ (\bk{periodic:thm:series}). Both sides are tempered ($\Sha$ is
+a measure with $\int(1+\abs x)^{-n-1}\dd \Sha<\infty$), so they agree on
+$\Ssp(\R^n)$; pair with $\varphi\in \Ssp(\R^n)$, using $\pair
 {\sum_ke_k}\varphi=\sum_k\hat\varphi(-k)$. For $a>0$ apply this to
 $\varphi(ax/(2\pi))$.
 \end{essproof}
@@ -136,22 +128,21 @@ sampling with step $h$ periodises the transform with period $2\pi/h$.
 \end{essthm}
 
 \begin{essthm}[2]{Shannon--Whittaker--Kotel'nikov sampling theorem}{periodic:thm:sampling}
-Let $W>0$, $h=\pi/W$, and $f\in L^2(\R)$ band-limited with band $[-W,W]$,
-that is, its Fourier transform $\hat f\in L^2(\R)$ vanishes a.e.\ outside
-$[-W,W]$; such $f$ has a continuous
-representative (\bk{paley-wiener:prop:band-limited}), which is used. Then
-$f(x)=\sum_{m\in\Z}f(mh)\frac{\sin(W(x-mh))}{W(x-
-mh)}$ (the quotient being $1$ at $x=mh$), the symmetric partial sums
-converging uniformly on $\R$ and in $L^2(\R)$.
+Let $W>0$, $h=\pi/W$, and $f\in L^2(\R)$ band-limited with band $[-W,W]$, that
+is, its Fourier transform $\hat f\in L^2(\R)$ vanishes a.e.\ outside $[-W,W]$;
+such $f$ has a continuous representative
+(\bk{paley-wiener:prop:band-limited}), which is used. Then
+$f(x)=\sum_{m\in\Z}f(mh)\frac{\sin(W(x-mh))}{W(x- mh)}$ (the quotient being
+$1$ at $x=mh$), the symmetric partial sums converging uniformly on $\R$ and in
+$L^2(\R)$.
 \end{essthm}
 
 \begin{essthm}[2]{Heat equation with periodic distributional data}{periodic:thm:heat}
 Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for $l\in\Z^n$) with
-Fourier coefficients $c_k$, $k\in\Z^n$ (\bk{periodic:def:coefficients}),
-and $u(t,x)=\sum_{k\in\Z^n}c_k\e^{-t\abs k^2}\e^{\iu k\cdot x}$ for
-$t>0$, $x\in\R^n$. Then $u\in C^\infty((0,\infty)
-\times\R^n)$ is periodic in $x$, $\partial_tu=\Delta_xu$, and $u(t,\cdot)
-\to T$ in $\Dpr(\R^n)$ as $t\to0^+$.
+Fourier coefficients $c_k$, $k\in\Z^n$ (\bk{periodic:def:coefficients}), and
+$u(t,x)=\sum_{k\in\Z^n}c_k\e^{-t\abs k^2}\e^{\iu k\cdot x}$ for $t>0$,
+$x\in\R^n$. Then $u\in C^\infty((0,\infty) \times\R^n)$ is periodic in $x$,
+$\partial_tu=\Delta_xu$, and $u(t,\cdot) \to T$ in $\Dpr(\R^n)$ as $t\to0^+$.
 \end{essthm}
 
 \begin{essmethod}[3]{work with a periodic distribution}
@@ -177,13 +168,11 @@ $t>0$, $x\in\R^n$. Then $u\in C^\infty((0,\infty)
         (2\pi)^n\Sha$, with $\Sha=\sum_{m\in\Z^n}\delta_{2\pi m}$.
   \item A $2\pi$-periodic distribution on $\R$ has a primitive that is
         periodic only if its mean $c_0$ vanishes: $1$ is periodic, but its
-        primitives $x+c$
-        are not (\exr{periodic:exr:primitive}).
-  \item Sampling a function on $\R$ at step $h>0$ cannot distinguish frequencies
-  that differ
-        by multiples of $2\pi/h$: $\e^{\iu\omega x}$ and $\e^{\iu(\omega+2
-        \pi/h)x}$ take the same values at all points $mh$, $m\in\Z$, and
-        the periodisation sums their transforms (aliasing).
+        primitives $x+c$ are not (\exr{periodic:exr:primitive}).
+  \item Sampling a function on $\R$ at step $h>0$ cannot distinguish
+  frequencies that differ by multiples of $2\pi/h$: $\e^{\iu\omega x}$ and
+  $\e^{\iu(\omega+2 \pi/h)x}$ take the same values at all points $mh$,
+  $m\in\Z$, and the periodisation sums their transforms (aliasing).
 \end{tight}
 \end{esspitfall}
 

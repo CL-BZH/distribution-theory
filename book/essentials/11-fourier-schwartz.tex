@@ -23,9 +23,9 @@ Let $f,g\in L^1(\R^n)$, with $\hat f(\xi)=\int_{\R^n}f(x)\e^{-\iu x\cdot
 \begin{tight}
   \item $\hat f$ is bounded and continuous, with $\sup\abs{\hat f}\le
         \norm f_1$.
-  \item For $a,\eta\in\R^n$,
-        $\widehat{f(\cdot-a)}(\xi)=\e^{-\iu a\cdot\xi}\hat f(\xi)$ and
-        $\widehat{\e^{\iu\eta\cdot x}f}(\xi)=\hat f(\xi-\eta)$.
+  \item For $a,\eta\in\R^n$, $\widehat{f(\cdot-a)}(\xi)=\e^{-\iu
+        a\cdot\xi}\hat f(\xi)$ and $\widehat{\e^{\iu\eta\cdot x}f}(\xi)=\hat
+        f(\xi-\eta)$.
   \item For an invertible matrix $A$, $\widehat{f\circ A}(\xi)=\abs{\det
         A}^{-1}\hat f(A^{-\top}\xi)$, with $A^{-\top}$ the inverse of the
         transpose; so $\widehat{f(\lambda\cdot)}(\xi)=\abs\lambda^{-n}\hat
@@ -40,9 +40,8 @@ Moreover $\hat f(\xi)\to0$ as $\abs\xi\to\infty$ (Riemann--Lebesgue,
 \end{essthm}
 
 \begin{essex}[3]{Three transforms in dimension one}{fourier-schwartz:ex:three}
-On $\R$, with $\hat f(\xi)=\int_\R f(x)\e^{-\iu x\xi}\dd x$ for
-$f\in L^1(\R)$, and $a>0$: $\widehat{\ind_{[-a,a]}}(\xi)=\frac{2\sin(a\xi)}\xi$
-(and
+On $\R$, with $\hat f(\xi)=\int_\R f(x)\e^{-\iu x\xi}\dd x$ for $f\in
+L^1(\R)$, and $a>0$: $\widehat{\ind_{[-a,a]}}(\xi)=\frac{2\sin(a\xi)}\xi$ (and
 $2a$ at $0$), which is not integrable on $\R$; $\widehat{\e^{-a\abs
 x}}(\xi)=\frac{2a}{a^2+\xi^2}$; $\widehat{\Heav(x)\e^{-ax}}(\xi)=
 \frac1{a+\iu\xi}$.
@@ -59,9 +58,8 @@ In particular $\Four(\e^{-\abs x^2/2})=(2\pi)^{n/2}\e^{-\abs\xi^2/2}$.
 \begin{essdef}[3]{Schwartz space}{fourier-schwartz:def:schwartz}
 $\Ssp(\R^n)$ is the set of $\varphi\in C^\infty(\R^n)$ with $q_k(\varphi)
 =\sum_{\abs\alpha\le k}\sup_x(1+\abs x)^k\abs{\partial^\alpha\varphi(x)}<
-\infty$ for every integer $k\ge0$; $\varphi_j\to\varphi$ in $\Ssp(\R^n)$
-if $q_k
-(\varphi_j-\varphi)\to0$ for every $k$.
+\infty$ for every integer $k\ge0$; $\varphi_j\to\varphi$ in $\Ssp(\R^n)$ if
+$q_k (\varphi_j-\varphi)\to0$ for every $k$.
 \end{essdef}
 
 \begin{essex}[1]{Members of $\Ssp$}{fourier-schwartz:ex:schwartz}
@@ -87,14 +85,14 @@ $B(0,1)$; and $\varphi\psi\in\Ssp(\R^n)$ for $\psi\in\Ssp(\R^n)$.
 \begin{essthm}[3]{$\Four$ maps $\Ssp$ to $\Ssp$}{fourier-schwartz:thm:schwartz}
 Let $\hat\varphi(\xi)=\Four\varphi(\xi)=\int_{\R^n}\varphi(x)\e^{-\iu
 x\cdot\xi}\dd x$ and $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup_x(1+\abs
-x)^k\abs{\partial^\alpha\varphi(x)}$, the seminorms of the Schwartz space.
-For $\varphi\in\Ssp(\R^n)$, $\hat\varphi\in\Ssp(\R^n)$, and for all
-multi-indices $\alpha,\beta$,
-$\widehat{\partial^\alpha\varphi}(\xi)=(\iu\xi)^\alpha\hat\varphi(\xi)$
-and $\partial^\beta\hat\varphi=\widehat{(-\iu x)^\beta\varphi}$. For every
-$k$ there is $C$ with $q_k(\hat\varphi)\le C\,q_{2k+n+1}(\varphi)$, so
-$\Four$ is continuous on $\Ssp(\R^n)$: $\varphi_j\to\varphi$ in $\Ssp$
-implies $\hat\varphi_j\to\hat\varphi$ in $\Ssp$.
+x)^k\abs{\partial^\alpha\varphi(x)}$, the seminorms of the Schwartz space. For
+$\varphi\in\Ssp(\R^n)$, $\hat\varphi\in\Ssp(\R^n)$, and for all multi-indices
+$\alpha,\beta$,
+$\widehat{\partial^\alpha\varphi}(\xi)=(\iu\xi)^\alpha\hat\varphi(\xi)$ and
+$\partial^\beta\hat\varphi=\widehat{(-\iu x)^\beta\varphi}$. For every $k$
+there is $C$ with $q_k(\hat\varphi)\le C\,q_{2k+n+1}(\varphi)$, so $\Four$ is
+continuous on $\Ssp(\R^n)$: $\varphi_j\to\varphi$ in $\Ssp$ implies
+$\hat\varphi_j\to\hat\varphi$ in $\Ssp$.
 \end{essthm}
 
 \esssection{Inversion and Plancherel}
@@ -114,9 +112,8 @@ Let $f,\hat f\in L^1(\R^n)$, with $\hat f(\xi)=\int f(x)\e^{-\iu x\cdot
 \emph{Step 1.} With $g(\xi)=\e^{\iu x\cdot\xi}\e^{-\eps^2\abs\xi^2/2}$,
 $(2\pi)^{-n}\hat g(y)=\gamma_\eps(y-x)$, where $\gamma_\eps(y)=\eps^{-n}
 \gamma(y/\eps)$ and $\gamma(y)=(2\pi)^{-n/2}\e^{-\abs y^2/2}$, a Gaussian
-approximate identity;
-the multiplication formula gives $(2\pi)^{-n}\int\hat f(\xi)\e^{\iu x\cdot
-\xi}\e^{-\eps^2\abs\xi^2/2}\dd\xi=(f*\gamma_\eps)(x)$.
+approximate identity; the multiplication formula gives $(2\pi)^{-n}\int\hat
+f(\xi)\e^{\iu x\cdot \xi}\e^{-\eps^2\abs\xi^2/2}\dd\xi=(f*\gamma_\eps)(x)$.
 
 \emph{Step 2.} As $\eps\to0$ the left side tends to $(2\pi)^{-n}\int\hat
 f\e^{\iu x\cdot\xi}$ by dominated convergence.
@@ -135,29 +132,28 @@ $\Four\colon\Ssp(\R^n)\to\Ssp(\R^n)$ is a linear bijection with inverse
 $\Four^{-1}\varphi=(2\pi)^{-n}\check{\hat\varphi}$; so $\Four^2\varphi=
 (2\pi)^n\check\varphi$ and $\Four^4=(2\pi)^{2n}I$. For $\varphi,\psi\in
 \Ssp(\R^n)$, $\varphi*\psi\in\Ssp(\R^n)$,
-$\widehat{\varphi*\psi}=\hat\varphi\hat
-\psi$ and $\widehat{\varphi\psi}=(2\pi)^{-n}\hat\varphi*\hat\psi$.
+$\widehat{\varphi*\psi}=\hat\varphi\hat \psi$ and
+$\widehat{\varphi\psi}=(2\pi)^{-n}\hat\varphi*\hat\psi$.
 \end{essthm}
 
 \begin{essthm}[3]{Plancherel}{fourier-schwartz:thm:plancherel}
-Let $\hat\varphi(\xi)=\int_{\R^n}\varphi(x)\e^{-\iu x\cdot\xi}\dd x$.
-For $\varphi,\psi\in\Ssp(\R^n)$, $\int\hat\varphi\,\overline{\hat\psi}
+Let $\hat\varphi(\xi)=\int_{\R^n}\varphi(x)\e^{-\iu x\cdot\xi}\dd x$. For
+$\varphi,\psi\in\Ssp(\R^n)$, $\int\hat\varphi\,\overline{\hat\psi}
 \dd\xi=(2\pi)^n\int\varphi\bar\psi\dd x$, so
-$\norm{\hat\varphi}_2=(2\pi)^{n/2}\norm
-\varphi_2$. There is a unique bounded linear $\Four\colon L^2(\R^n)\to
-L^2(\R^n)$ agreeing with the Fourier transform on $\Ssp(\R^n)$; it is
-bijective, satisfies $\norm{\Four f}_2=(2\pi)^{n/2}\norm f_2$, and agrees
-with the $L^1$ definition on $L^1(\R^n)\cap L^2(\R^n)$. Example: Plancherel for
-$\ind_{[-1,1]}$ gives $\int_\R\frac{\sin^2\xi}{\xi^2}\dd\xi=\pi$
+$\norm{\hat\varphi}_2=(2\pi)^{n/2}\norm \varphi_2$. There is a unique bounded
+linear $\Four\colon L^2(\R^n)\to L^2(\R^n)$ agreeing with the Fourier
+transform on $\Ssp(\R^n)$; it is bijective, satisfies $\norm{\Four
+f}_2=(2\pi)^{n/2}\norm f_2$, and agrees with the $L^1$ definition on
+$L^1(\R^n)\cap L^2(\R^n)$. Example: Plancherel for $\ind_{[-1,1]}$ gives
+$\int_\R\frac{\sin^2\xi}{\xi^2}\dd\xi=\pi$
 (\bk{fourier-schwartz:ex:plancherel-box}).
 \end{essthm}
 
 \begin{essthm}[2]{Heisenberg's inequality}{fourier-schwartz:thm:heisenberg}
 For $f\in\Ssp(\R)$, with $\hat f(\xi)=\int_\R f(x)\e^{-\iu x\xi}\dd x$,
 $\bigl(\int_\R x^2\abs f^2\dd x\bigr)\bigl(\int_\R\xi^2\abs{\hat f}^2\dd
-\xi\bigr)\ge\frac\pi2\bigl(\int_\R\abs f^2\dd x\bigr)^2$, with equality
-for the Gaussians $\e^{-ax^2}$, $a>0$
-(\exr{fourier-schwartz:exr:equality}).
+\xi\bigr)\ge\frac\pi2\bigl(\int_\R\abs f^2\dd x\bigr)^2$, with equality for
+the Gaussians $\e^{-ax^2}$, $a>0$ (\exr{fourier-schwartz:exr:equality}).
 \end{essthm}
 
 \begin{essmethod}[3]{compute a Fourier transform}
@@ -169,12 +165,12 @@ for the Gaussians $\e^{-ax^2}$, $a>0$
         with translations, modulations and dilations
         (\bk{fourier-schwartz:prop:l1}).
   \item For $\varphi\in\Ssp(\R^n)$, use
-  $\widehat{\partial^\alpha\varphi}=(\iu\xi)^\alpha\hat\varphi$
-        and $\partial^\beta\hat\varphi=\widehat{(-\iu x)^\beta\varphi}$ to
-        handle derivatives and polynomial factors.
+  $\widehat{\partial^\alpha\varphi}=(\iu\xi)^\alpha\hat\varphi$ and
+  $\partial^\beta\hat\varphi=\widehat{(-\iu x)^\beta\varphi}$ to handle
+  derivatives and polynomial factors.
   \item Use the inversion theorem for $f,\hat f\in L^1(\R^n)$
-        (\bk{fourier-schwartz:thm:inversion}) to read a transform
-        backwards: on $\R$, from $\Four(\e^{-\abs x})=\frac2{1+\xi^2}$,
+        (\bk{fourier-schwartz:thm:inversion}) to read a transform backwards:
+        on $\R$, from $\Four(\e^{-\abs x})=\frac2{1+\xi^2}$,
         $\Four(\frac1{1+x^2})=\pi\e^{-\abs\xi}$
         (\exr{fourier-schwartz:exr:cauchy}).
 \end{steps}

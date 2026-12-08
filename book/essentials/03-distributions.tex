@@ -9,35 +9,29 @@ function; positive distributions are exactly the Radon measures.
 Divergent integrals such as $\int\varphi(x)/x\dd x$ or $\int x_+^\lambda
 \varphi$ are given a meaning by principal values and finite parts.}
 
-Throughout, $\Omega$ is an open subset of $\R^n$, and $p_m(\varphi)=
-\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
-
 \esssection{Definition and first examples}
 
 \begin{essdef}[3]{Distribution}{distributions:def:distribution}
 Let $\Omega\subset\R^n$ be open and, for an integer $m\ge0$,
-$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
-A distribution on $\Omega$ is a linear map $T\colon\Cc^\infty(\Omega)\to
-\C$ such that for every compact $K\subset\Omega$ there are $C\ge0$ and an
-integer
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$. A
+distribution on $\Omega$ is a linear map $T\colon\Cc^\infty(\Omega)\to \C$
+such that for every compact $K\subset\Omega$ there are $C\ge0$ and an integer
 $m\ge0$ with $\abs{T(\varphi)}\le C\,p_m(\varphi)$ for every $\varphi\in
-C^\infty_K(\Omega)$. One writes $\pair T\varphi=T(\varphi)$; the
-distributions on $\Omega$ form $\Dpr(\Omega)$.
+C^\infty_K(\Omega)$. One writes $\pair T\varphi=T(\varphi)$; the distributions
+on $\Omega$ form $\Dpr(\Omega)$.
 \end{essdef}
 
 \begin{essthm}[3]{Sequential continuity}{distributions:prop:sequential}
-Let $\Omega\subset\R^n$ be open.
-A linear $T\colon\Cc^\infty(\Omega)\to\C$ is a distribution if and only
-if $\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in
-$\Dsp(\Omega)$.
+Let $\Omega\subset\R^n$ be open. A linear $T\colon\Cc^\infty(\Omega)\to\C$ is
+a distribution if and only if $\pair T{\varphi_j}\to\pair T\varphi$ whenever
+$\varphi_j\to\varphi$ in $\Dsp(\Omega)$.
 \end{essthm}
 
 \begin{essproof}[3]{Normalise a sequence that violates the estimate}{distributions:prop:sequential}
-Let $\Omega\subset\R^n$ be open, $T\colon\Cc^\infty(\Omega)\to\C$ linear,
-and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
-The estimate of a distribution is: for every compact $K\subset\Omega$
-there are $C,m$ with $\abs{\pair T\varphi}\le C\,p_m(\varphi)$ on
-$C^\infty_K(\Omega)$.
+Let $\Omega\subset\R^n$ be open, $T\colon\Cc^\infty(\Omega)\to\C$ linear, and
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$. The
+estimate of a distribution is: for every compact $K\subset\Omega$ there are
+$C,m$ with $\abs{\pair T\varphi}\le C\,p_m(\varphi)$ on $C^\infty_K(\Omega)$.
 If the estimate holds, $\abs{\pair T{\varphi_j-\varphi}}\le C\,p_m
 (\varphi_j-\varphi)\to0$. Conversely, if it fails for some $K$, choose
 $\varphi_j\in C^\infty_K(\Omega)$ with $\abs{\pair T{\varphi_j}}>j\,p_j
@@ -47,14 +41,13 @@ $\abs{\pair T{\psi_j}}>1$.
 \end{essproof}
 
 \begin{essdef}[3]{Order}{distributions:def:order}
-Let $\Omega\subset\R^n$ be open and
-$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
-A distribution $T\in\Dpr(\Omega)$ has order at most $m$ if, for every
-compact $K\subset\Omega$, there is a constant $C_K$ with $\abs{\pair
-T\varphi}\le C_K\,p_m(\varphi)$ for every $\varphi\in C^\infty_K(\Omega)$
-(the estimate of \bk{distributions:def:distribution} with this $m$). Its order
-is the
-smallest such $m$, if one exists; otherwise $T$ has infinite order.
+Let $\Omega\subset\R^n$ be open and $p_m(\varphi)=\sum_{\abs\alpha\le
+m}\sup\abs{\partial^\alpha\varphi}$. A distribution $T\in\Dpr(\Omega)$ has
+order at most $m$ if, for every compact $K\subset\Omega$, there is a constant
+$C_K$ with $\abs{\pair T\varphi}\le C_K\,p_m(\varphi)$ for every $\varphi\in
+C^\infty_K(\Omega)$ (the estimate of \bk{distributions:def:distribution} with
+this $m$). Its order is the smallest such $m$, if one exists; otherwise $T$
+has infinite order.
 \end{essdef}
 
 \begin{essex}[1]{A distribution of infinite order}{distributions:ex:infinite-order}
@@ -157,14 +150,14 @@ $\Cc^\infty(\R)$
 \begin{essthm}[3]{The finite part}{distributions:prop:fp}
 Let $\lambda<-1$, $\lambda\notin\Z$, and $k\ge1$ the integer with $-k-1<
 \lambda<-k$. Then the finite part $\fp x_+^\lambda$
-(\bk{distributions:def:fp}) is a distribution on $\R$ of order at most
-$k$ that agrees on $\R\setminus\{0\}$ with the function $x_+^\lambda$
-(equal to $x^\lambda$ for $x>0$ and $0$ for $x<0$). For $\varphi\in
-\Cc^\infty(\R)$, $\pair{\fp x_+^\lambda}\varphi$ is what
-remains of $\int_\eps^\infty x^\lambda\varphi\dd x$ after the divergent
-terms $-\frac{\varphi^{(j)}(0)}{j!}\frac{\eps^{\lambda+j+1}}{\lambda+j+
-1}$, $j<k$, are removed and $\eps\to0$
-(\bk{distributions:prop:fp-expansion}). Example: $\pair{\fp x_+^{-3/2}}
+(\bk{distributions:def:fp}) is a distribution on $\R$ of order at most $k$
+that agrees on $\R\setminus\{0\}$ with the function $x_+^\lambda$ (equal to
+$x^\lambda$ for $x>0$ and $0$ for $x<0$). For $\varphi\in \Cc^\infty(\R)$,
+$\pair{\fp x_+^\lambda}\varphi$ is what remains of $\int_\eps^\infty
+x^\lambda\varphi\dd x$ after the divergent terms
+$-\frac{\varphi^{(j)}(0)}{j!}\frac{\eps^{\lambda+j+1}}{\lambda+j+ 1}$, $j<k$,
+are removed and $\eps\to0$ (\bk{distributions:prop:fp-expansion}). Example:
+$\pair{\fp x_+^{-3/2}}
 \varphi=\int_0^1\frac{\varphi(x)-\varphi(0)}{x^{3/2}}\dd x+\int_1^\infty
 \frac{\varphi(x)}{x^{3/2}}\dd x-2\varphi(0)$
 (\bk{distributions:ex:fp-three-halves}).
@@ -179,14 +172,12 @@ $\varphi\in\Cc^\infty(\Omega)$, a distribution on $\Omega$
 
 \begin{essmethod}[3]{show that a linear form is a distribution and find its order}
 \begin{steps}
-  \item Let $T$ be a linear form on $\Cc^\infty(\Omega)$,
-        $\Omega\subset\R^n$ open, and
-        $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
-        Fix a compact $K\subset\Omega$ and $\varphi\in
-        C^\infty_K(\Omega)$; bound
-        $\abs{\pair T\varphi}$ by a constant depending on $K$ times
-        $p_m(\varphi)$, with Taylor's formula or the mean value theorem
-        where an integral diverges.
+  \item Let $T$ be a linear form on $\Cc^\infty(\Omega)$, $\Omega\subset\R^n$
+        open, and $p_m(\varphi)=\sum_{\abs\alpha\le
+        m}\sup\abs{\partial^\alpha\varphi}$. Fix a compact $K\subset\Omega$
+        and $\varphi\in C^\infty_K(\Omega)$; bound $\abs{\pair T\varphi}$ by a
+        constant depending on $K$ times $p_m(\varphi)$, with Taylor's formula
+        or the mean value theorem where an integral diverges.
   \item The order is at most the $m$ that works for all $K$.
   \item To show the order is not smaller, test against functions whose
         derivatives up to order $m-1$ are small but whose value of $T$ is
@@ -199,17 +190,14 @@ $\varphi\in\Cc^\infty(\Omega)$, a distribution on $\Omega$
 \begin{tight}
   \item $\pv\frac1x$ is not ``the function $1/x$'': it is one choice of a
         distribution on $\R$ that agrees with $1/x$ on $\R\setminus\{0\}$;
-        $\pv\frac1x+
-        c\,\delta$ is another, for every constant $c$.
+        $\pv\frac1x+ c\,\delta$ is another, for every constant $c$.
   \item A formula need not define a distribution: on $\Cc^\infty(\R)$,
         $\varphi\mapsto\varphi(0)^2$ is not linear; and
-        $\varphi\mapsto\sum_{k\ge1}\varphi(1/k)$
-        is a distribution of order $0$ on $(0,\infty)$ but is not even
-        defined on $\R$, where the series diverges when $\varphi(0)\ne0$
-        (\exr{distributions:exr:which}).
+        $\varphi\mapsto\sum_{k\ge1}\varphi(1/k)$ is a distribution of order
+        $0$ on $(0,\infty)$ but is not even defined on $\R$, where the series
+        diverges when $\varphi(0)\ne0$ (\exr{distributions:exr:which}).
   \item $\varphi\mapsto\varphi'(0)$ is a distribution on $\R$ but not a
-        positive
-        one, and no Radon measure gives it
+        positive one, and no Radon measure gives it
         (\exr{distributions:exr:positive}).
 \end{tight}
 \end{esspitfall}

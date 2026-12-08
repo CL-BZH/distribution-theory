@@ -8,28 +8,24 @@ simple zeros. Linear ODEs with smooth coefficients have only the classical
 solutions, plus Dirac masses where a coefficient vanishes: $xT=0$ forces
 $T=c\delta$. There is no reasonable product of two distributions.}
 
-Throughout, $\Omega$ is an open subset of $\R^n$ and $I$ an open interval
-of $\R$.
-
 \esssection{Transposition and products by smooth functions}
 
 \begin{essthm}[2]{Transposition}{operations:lem:transpose}
 Let $\Omega,\Omega'$ be open sets, $L\colon\Cc^\infty(\Omega')\to
 \Cc^\infty(\Omega)$ linear, and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup
 \abs{\partial^\alpha\varphi}$. Suppose that for every compact $K'\subset
-\Omega'$ there is a compact $K\subset\Omega$
-with $L(C^\infty_{K'}(\Omega'))\subset C^\infty_K(\Omega)$ and,
-for every $m$, constants $C_m$, $m'$ with $p_m(L\varphi)\le C_m\,p_{m'}
-(\varphi)$ on $C^\infty_{K'}(\Omega')$. Then for every $T\in\Dpr(\Omega)$,
+\Omega'$ there is a compact $K\subset\Omega$ with
+$L(C^\infty_{K'}(\Omega'))\subset C^\infty_K(\Omega)$ and, for every $m$,
+constants $C_m$, $m'$ with $p_m(L\varphi)\le C_m\,p_{m'} (\varphi)$ on
+$C^\infty_{K'}(\Omega')$. Then for every $T\in\Dpr(\Omega)$,
 $\varphi\mapsto\pair T{L\varphi}$ is a distribution on $\Omega'$.
 \end{essthm}
 
 \begin{essdef}[3]{Product by a smooth function}{operations:def:multiplication}
-Let $\Omega\subset\R^n$ be open.
-For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $\pair{aT}\varphi=
-\pair T{a\varphi}$ for $\varphi\in\Cc^\infty(\Omega)$; this is a distribution of
-order at most that of $T$
-(\bk{operations:cor:multiplication}).
+Let $\Omega\subset\R^n$ be open. For $a\in C^\infty(\Omega)$ and
+$T\in\Dpr(\Omega)$, $\pair{aT}\varphi= \pair T{a\varphi}$ for
+$\varphi\in\Cc^\infty(\Omega)$; this is a distribution of order at most that
+of $T$ (\bk{operations:cor:multiplication}).
 \end{essdef}
 
 \begin{essex}[3]{Smooth functions times $\delta$ and its derivatives}{operations:ex:delta}
@@ -40,22 +36,20 @@ $x\delta'=-\delta$.
 \end{essex}
 
 \begin{essthm}[3]{Leibniz's rule}{operations:prop:leibniz}
-Let $\Omega\subset\R^n$ be open.
-For $a\in C^\infty(\Omega)$ and $T\in\Dpr(\Omega)$, $\partial_j(aT)=
-(\partial_ja)T+a\,\partial_jT$, and $\partial^\alpha(aT)=\sum_{\beta\le
-\alpha}\binom\alpha\beta\partial^\beta a\,\partial^{\alpha-\beta}T$ for
-every multi-index $\alpha$.
+Let $\Omega\subset\R^n$ be open. For $a\in C^\infty(\Omega)$ and
+$T\in\Dpr(\Omega)$, $\partial_j(aT)= (\partial_ja)T+a\,\partial_jT$, and
+$\partial^\alpha(aT)=\sum_{\beta\le \alpha}\binom\alpha\beta\partial^\beta
+a\,\partial^{\alpha-\beta}T$ for every multi-index $\alpha$.
 \end{essthm}
 
 \esssection{Differential equations and division}
 
 \begin{essthm}[3]{First-order linear equations}{operations:thm:first-order}
-Let $I\subset\R$ be an open interval,
-$a\in C^\infty(I)$, $A$ a primitive of $a$, and $S\in\Dpr(I)$. The
-solutions $T\in\Dpr(I)$ of $T'=aT$ are the functions $c\,\e^A$, $c\in\C$.
-The solutions $T\in\Dpr(I)$ of $T'=aT+S$ are $T=\e^AU$ with $U\in\Dpr(I)$
-any primitive of
-$\e^{-A}S$; if $S$ is a $C^k$ function, every solution is $C^{k+1}$.
+Let $I\subset\R$ be an open interval, $a\in C^\infty(I)$, $A$ a primitive of
+$a$, and $S\in\Dpr(I)$. The solutions $T\in\Dpr(I)$ of $T'=aT$ are the
+functions $c\,\e^A$, $c\in\C$. The solutions $T\in\Dpr(I)$ of $T'=aT+S$ are
+$T=\e^AU$ with $U\in\Dpr(I)$ any primitive of $\e^{-A}S$; if $S$ is a $C^k$
+function, every solution is $C^{k+1}$.
 \end{essthm}
 
 \begin{essthm}[2]{Constant coefficients}{operations:thm:constant-coefficients}
@@ -68,14 +62,13 @@ solutions of $T''+T=0$ in $\Dpr(I)$ are $a\cos x+b\sin x$, $a,b\in\C$.
 
 \begin{essthm}[2]{Dividing a test function by $x$}{operations:lem:division}
 Fix $\chi\in\Cc^\infty(\R)$ with $\chi=1$ near $0$. For $\varphi\in\Cc^
-\infty(\R)$ let $Q\varphi(x)=\frac{\varphi(x)-\varphi(0)\chi(x)}x$ for
-$x\ne0$ and $Q\varphi(0)=\varphi'(0)$. Then $Q\varphi\in\Cc^\infty(\R)$,
+\infty(\R)$ let $Q\varphi(x)=\frac{\varphi(x)-\varphi(0)\chi(x)}x$ for $x\ne0$
+and $Q\varphi(0)=\varphi'(0)$. Then $Q\varphi\in\Cc^\infty(\R)$,
 $\varphi=\varphi(0)\chi+x\,Q\varphi$, and $Q(x\psi)=\psi$ for $\psi\in
-\Cc^\infty(\R)$; if $\supp
-\varphi\cup\supp\chi\subset[-R,R]$, then $\supp Q\varphi\subset[-R,R]$
-and $p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$, where $p_m(\varphi)=
-\sum_{k\le m}\sup\abs{\varphi^{(k)}}$, with $C_m$ depending only on
-$m$, $R$, $\chi$.
+\Cc^\infty(\R)$; if $\supp \varphi\cup\supp\chi\subset[-R,R]$, then $\supp
+Q\varphi\subset[-R,R]$ and $p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$, where
+$p_m(\varphi)= \sum_{k\le m}\sup\abs{\varphi^{(k)}}$, with $C_m$ depending
+only on $m$, $R$, $\chi$.
 \end{essthm}
 
 \begin{essthm}[3]{The division problem}{operations:thm:division}
@@ -92,24 +85,22 @@ $\Dpr(\R)$ are $\pv\frac1x+c\delta$.
 \begin{essproof}[3]{Split $\varphi=\varphi(0)\chi+xQ\varphi$}{operations:thm:division}
 Fix $\chi\in\Cc^\infty(\R)$ with $\chi=1$ near $0$, and let $Q\varphi=
 (\varphi-\varphi(0)\chi)/x$ be the division operator of
-\bk{operations:lem:division}, so that $\varphi=\varphi(0)\chi+x\,Q
-\varphi$ for $\varphi\in\Cc^\infty(\R)$. If $T\in\Dpr(\R)$ and $xT=0$,
-$\pair T\varphi=\varphi(0)\pair T\chi+\pair{xT}{Q\varphi}=c\,
-\varphi(0)$ with $c=\pair T\chi$. For $S\in\Dpr(\R)$, $\pair{T_0}\varphi
-=\pair S{Q\varphi}$ is a distribution by transposition
-(\bk{operations:lem:transpose}) and solves $xT_0=S$, since
-$Q(x\varphi)=\varphi$; any other solution
-differs from it by a solution of $xT=0$. Finally $x\pv\frac1x=1$, since
+\bk{operations:lem:division}, so that $\varphi=\varphi(0)\chi+x\,Q \varphi$
+for $\varphi\in\Cc^\infty(\R)$. If $T\in\Dpr(\R)$ and $xT=0$, $\pair
+T\varphi=\varphi(0)\pair T\chi+\pair{xT}{Q\varphi}=c\, \varphi(0)$ with
+$c=\pair T\chi$. For $S\in\Dpr(\R)$, $\pair{T_0}\varphi =\pair S{Q\varphi}$ is
+a distribution by transposition (\bk{operations:lem:transpose}) and solves
+$xT_0=S$, since $Q(x\varphi)=\varphi$; any other solution differs from it by a
+solution of $xT=0$. Finally $x\pv\frac1x=1$, since
 $\pair{\pv\frac1x}{x\psi}=\int_\R\psi\dd x$ for $\psi\in\Cc^\infty(\R)$.
 \end{essproof}
 
 \begin{essmethod}[3]{solve an ODE in $\Dpr$}
 \begin{steps}
-  \item The unknown is $T\in\Dpr(I)$, $I\subset\R$ an open interval, and
-        the coefficients are $C^\infty$ on $I$. Away from the points where
-        the leading coefficient vanishes, or where the right side is
-        singular, the solutions are classical
-        (\bk{operations:thm:constant-coefficients}).
+  \item The unknown is $T\in\Dpr(I)$, $I\subset\R$ an open interval, and the
+        coefficients are $C^\infty$ on $I$. Away from the points where the
+        leading coefficient vanishes, or where the right side is singular, the
+        solutions are classical (\bk{operations:thm:constant-coefficients}).
   \item For $T'=aT+S$ with $a\in C^\infty(I)$, $S\in\Dpr(I)$ and $A$ a
         primitive of $a$: multiply by $\e^{-A}$, take a primitive,
         multiply back (\bk{operations:thm:first-order}).
@@ -129,9 +120,8 @@ For $T\in\Dpr(\R^n)$, $a\in\R^n$ and an invertible matrix $A$, with
 $\tau_{-a}\varphi(x)=\varphi(x+a)$ and $\check\varphi(x)=\varphi(-x)$:
 $\pair{\tau_aT}\varphi=\pair T{\tau_{-a}\varphi}$, $\pair{\check T}
 \varphi=\pair T{\check\varphi}$, and $\pair{T\circ A}\varphi=\abs{\det
-A}^{-1}\pair T{\varphi\circ A^{-1}}$ for $\varphi\in\Cc^\infty(\R^n)$.
-These are distributions on $\R^n$
-(\bk{operations:lem:linear}).
+A}^{-1}\pair T{\varphi\circ A^{-1}}$ for $\varphi\in\Cc^\infty(\R^n)$. These
+are distributions on $\R^n$ (\bk{operations:lem:linear}).
 \end{essdef}
 
 \begin{essex}[2]{Translating and dilating $\delta$}{operations:ex:dilation-delta}
@@ -153,10 +143,9 @@ $t>0$. For instance $\delta$ is homogeneous of degree $-n$
 \end{essdef}
 
 \begin{essthm}[2]{Translation-invariant distributions}{operations:thm:translation-invariant}
-Let $\pair{\tau_aT}\varphi=\pair T{\varphi(\cdot+a)}$ be the translate
-of $T\in\Dpr(\R^n)$ by $a\in\R^n$.
-If $T\in\Dpr(\R^n)$ and $\tau_aT=T$ for every $a\in\R^n$, then $T$ is a
-constant function.
+Let $\pair{\tau_aT}\varphi=\pair T{\varphi(\cdot+a)}$ be the translate of
+$T\in\Dpr(\R^n)$ by $a\in\R^n$. If $T\in\Dpr(\R^n)$ and $\tau_aT=T$ for every
+$a\in\R^n$, then $T$ is a constant function.
 \end{essthm}
 
 \begin{essthm}[2]{$\delta$ composed with a function with simple zeros}{operations:prop:delta-composition}
@@ -213,10 +202,9 @@ $\delta=\delta\star1=\delta\star(x\star\pv\frac1x)=(\delta\star x)\star
         (\stars{3}).
   \item \exr{operations:exr:x-delta}: the solutions of $xT=\delta$ in
         $\Dpr(\R)$ are $-\delta'+c\delta$, $c\in\C$ (\stars{2}).
-  \item \exr{operations:exr:first-order}: the solutions of $T'+T=\delta$
-        in $\Dpr(\R)$ are $(\Heav+c)\e^{-x}$, $c\in\C$; the one vanishing on
-        $(-\infty,0)$ is
-        $\Heav\e^{-x}$ (\stars{3}).
+  \item \exr{operations:exr:first-order}: the solutions of $T'+T=\delta$ in
+        $\Dpr(\R)$ are $(\Heav+c)\e^{-x}$, $c\in\C$; the one vanishing on
+        $(-\infty,0)$ is $\Heav\e^{-x}$ (\stars{3}).
   \item \exr{operations:exr:homogeneous}: in $\Dpr(\R^n)$,
         $\partial^\alpha\delta$ is homogeneous of degree $-n-\abs\alpha$;
         if $T$ is homogeneous of degree $\lambda$, $\partial_jT$ is

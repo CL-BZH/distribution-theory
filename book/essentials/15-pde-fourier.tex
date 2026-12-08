@@ -10,11 +10,6 @@ at speed at most $1$, with d'Alembert's and Kirchhoff's formulas and
 Huygens' principle in dimension three. The free Schr\"odinger equation
 preserves the $L^2$ norm and disperses like $\abs t^{-n/2}$.}
 
-Throughout, $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$
-has constant coefficients, and its symbol is $p(\xi)=P(\iu\xi)$, so that
-$\widehat{P(\partial)u}=p\,\hat u$. A smooth function is slowly
-increasing if each of its derivatives is polynomially bounded.
-
 \esssection{Tools}
 
 \begin{essthm}[2]{Parameters under a tempered bracket}{pde-fourier:lem:parameter}
@@ -30,23 +25,22 @@ bracket: $\partial^\beta F(y)=\pair S{\partial_y^\beta\Psi(y,\cdot)}$.
 \begin{essthm}[2]{Schwartz multipliers give functions}{pde-fourier:prop:schwartz-multiplier}
 For a tempered distribution $S\in\Spr(\R^n)$ and a Schwartz function
 $\psi\in\Ssp(\R^n)$, the inverse Fourier transform $\Four^{-1}(\psi S)\in
-\Spr(\R^n)$ is the
-$C^\infty$, polynomially bounded function $g(x)=(2\pi)^{-n}\pair{S_\xi}
-{\psi(\xi)\e^{\iu x\cdot\xi}}$.
+\Spr(\R^n)$ is the $C^\infty$, polynomially bounded function
+$g(x)=(2\pi)^{-n}\pair{S_\xi} {\psi(\xi)\e^{\iu x\cdot\xi}}$.
 \end{essthm}
 
 \begin{essthm}[2]{Spheres and radial functions in $\R^3$}{pde-fourier:prop:radial}
-Let $n=3$, $\xi\in\R^3\setminus\{0\}$, $\rho=\abs\xi$, $S^2$ the unit
-sphere of $\R^3$ with surface measure $\sigma$, and $\sigma_t$ the
-surface measure of the sphere of radius $t>0$,
-$\pair{\sigma_t}\varphi=t^2\int_{S^2}\varphi(t\omega)\dd\sigma(\omega)$
-for $\varphi\in\Cc^\infty(\R^3)$ (\bk{pde-fourier:def:sphere}). With the
-Fourier transform $\hat f(\xi)=\int f(x)\e^{-\iu x\cdot\xi}\dd x$:
-$\int_{S^2}\e^{-\iu\omega\cdot\xi}\dd\sigma(\omega)=4\pi\frac{\sin\rho}
-\rho$; $\sigma_t\in\Epr(\R^3)$ (compact support) with
-$\hat\sigma_t(\xi)=4\pi t\frac{\sin(t\rho)}\rho$; and for
-$f(x)=\phi(\abs x)$ integrable on $\R^3$, $\hat f(\xi)=\frac{4\pi}\rho\int_0^
-\infty\phi(r)\,r\sin(r\rho)\dd r$ for $\xi\ne0$.
+Let $n=3$, $\xi\in\R^3\setminus\{0\}$, $\rho=\abs\xi$, $S^2$ the unit sphere
+of $\R^3$ with surface measure $\sigma$, and $\sigma_t$ the surface measure of
+the sphere of radius $t>0$,
+$\pair{\sigma_t}\varphi=t^2\int_{S^2}\varphi(t\omega)\dd\sigma(\omega)$ for
+$\varphi\in\Cc^\infty(\R^3)$ (\bk{pde-fourier:def:sphere}). With the Fourier
+transform $\hat f(\xi)=\int f(x)\e^{-\iu x\cdot\xi}\dd x$:
+$\int_{S^2}\e^{-\iu\omega\cdot\xi}\dd\sigma(\omega)=4\pi\frac{\sin\rho} \rho$;
+$\sigma_t\in\Epr(\R^3)$ (compact support) with $\hat\sigma_t(\xi)=4\pi
+t\frac{\sin(t\rho)}\rho$; and for $f(x)=\phi(\abs x)$ integrable on $\R^3$,
+$\hat f(\xi)=\frac{4\pi}\rho\int_0^ \infty\phi(r)\,r\sin(r\rho)\dd r$ for
+$\xi\ne0$.
 \end{essthm}
 
 \esssection{Elliptic equations}
@@ -62,47 +56,44 @@ $\xi\in\R^n\setminus\{0\}$.
 \begin{essthm}[2]{Symbol estimates}{pde-fourier:lem:symbol}
 Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$,
 $a_\alpha\in\C$, be a differential operator with constant coefficients on
-$\R^n$, with symbol $p(\xi)=P(\iu\xi)$.
-Let $P(\partial)$ be elliptic of order $m$: $\sum_{\abs\alpha=m}a_\alpha
-\xi^\alpha\ne0$ for $\xi\in\R^n\setminus\{0\}$. There are $c>0$ and
-$R_0\ge1$ with $\abs{p(\xi)}\ge c\abs\xi^m$ for $\xi\in\R^n$, $\abs\xi\ge
-R_0$, so the real zeros of $p$ lie in $\cl{B(0,R_0)}$; and for every
-multi-index $\alpha$, $\abs{\partial^\alpha(1/p)(\xi)}\le
-C_\alpha\abs\xi^{-m-\abs\alpha}$ for $\abs\xi\ge R_0$.
+$\R^n$, with symbol $p(\xi)=P(\iu\xi)$. Let $P(\partial)$ be elliptic of order
+$m$: $\sum_{\abs\alpha=m}a_\alpha \xi^\alpha\ne0$ for
+$\xi\in\R^n\setminus\{0\}$. There are $c>0$ and $R_0\ge1$ with
+$\abs{p(\xi)}\ge c\abs\xi^m$ for $\xi\in\R^n$, $\abs\xi\ge R_0$, so the real
+zeros of $p$ lie in $\cl{B(0,R_0)}$; and for every multi-index $\alpha$,
+$\abs{\partial^\alpha(1/p)(\xi)}\le C_\alpha\abs\xi^{-m-\abs\alpha}$ for
+$\abs\xi\ge R_0$.
 \end{essthm}
 
 \begin{essthm}[3]{Unique tempered solutions}{pde-fourier:thm:unique}
 Let $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$,
 $a_\alpha\in\C$, be a differential operator with constant coefficients on
-$\R^n$, with symbol $p(\xi)=P(\iu\xi)$.
-Let $P(\partial)$ be elliptic (\bk{pde-fourier:def:elliptic}) and $p$
-have no zeros in $\R^n$. Then $1/p$ is slowly increasing (smooth, with
-each derivative polynomially bounded), and for every $f\in\Spr(\R^n)$ there is
-exactly one $u\in\Spr(\R^n)$ with $P(\partial)u=f$, namely $u=\Four^{-1}
-(\hat f/p)$. So $E=\Four^{-1}(1/p)$ is the only tempered fundamental
-solution of $P(\partial)$ ($P(\partial)E=\delta$), and $u=E*f$ for
-$f\in\Epr(\R^n)$ (compact support).
+$\R^n$, with symbol $p(\xi)=P(\iu\xi)$. Let $P(\partial)$ be elliptic
+(\bk{pde-fourier:def:elliptic}) and $p$ have no zeros in $\R^n$. Then $1/p$ is
+slowly increasing (smooth, with each derivative polynomially bounded), and for
+every $f\in\Spr(\R^n)$ there is exactly one $u\in\Spr(\R^n)$ with
+$P(\partial)u=f$, namely $u=\Four^{-1} (\hat f/p)$. So $E=\Four^{-1}(1/p)$ is
+the only tempered fundamental solution of $P(\partial)$
+($P(\partial)E=\delta$), and $u=E*f$ for $f\in\Epr(\R^n)$ (compact support).
 \end{essthm}
 
 \begin{essex}[3]{The screened Poisson equation and the Yukawa potential}{pde-fourier:ex:yukawa}
 Let $n=3$ and $\mu>0$. The symbol of $\mu^2-\Delta$ on $\R^3$ is $\mu^2+
 \abs\xi^2$, without real zeros. The integrable radial function
 $Y_\mu(x)=\frac{\e^{-\mu\abs x}}{4\pi\abs x}$ has Fourier transform $\hat
-Y_\mu(\xi)=\frac1{\mu^2+\abs\xi^2}$, so it is the unique fundamental
-solution of $\mu^2-\Delta$ in $\Spr(\R^3)$
-(\bk{pde-fourier:thm:unique}).
+Y_\mu(\xi)=\frac1{\mu^2+\abs\xi^2}$, so it is the unique fundamental solution
+of $\mu^2-\Delta$ in $\Spr(\R^3)$ (\bk{pde-fourier:thm:unique}).
 \end{essex}
 
 \begin{essthm}[2]{Elliptic operators are hypoelliptic}{pde-fourier:thm:elliptic-regularity}
 Let $\Omega\subset\R^n$ be open and $P(\partial)=\sum_{\abs\alpha\le m}
-a_\alpha\partial^\alpha$ a constant-coefficient operator on $\R^n$,
-elliptic of order $m$ (\bk{pde-fourier:def:elliptic}). There is a
-parametrix $\widetilde E\in\Spr(\R^n)$, smooth on $\R^n\setminus\{0\}$,
-with $P(\partial)\widetilde E
-=\delta-\kappa$ for some $\kappa\in\Ssp(\R^n)$. Hence $P(\partial)$ is
-hypoelliptic: if $u\in\Dpr(\Omega)$ and $P(\partial)u$ is smooth on an
-open $V\subset\Omega$, then $u$ is smooth on $V$. For instance every
-distribution solution of $\Delta u+cu=0$, $c\in\C$, or of $\Delta^2u=0$,
+a_\alpha\partial^\alpha$ a constant-coefficient operator on $\R^n$, elliptic
+of order $m$ (\bk{pde-fourier:def:elliptic}). There is a parametrix
+$\widetilde E\in\Spr(\R^n)$, smooth on $\R^n\setminus\{0\}$, with
+$P(\partial)\widetilde E =\delta-\kappa$ for some $\kappa\in\Ssp(\R^n)$. Hence
+$P(\partial)$ is hypoelliptic: if $u\in\Dpr(\Omega)$ and $P(\partial)u$ is
+smooth on an open $V\subset\Omega$, then $u$ is smooth on $V$. For instance
+every distribution solution of $\Delta u+cu=0$, $c\in\C$, or of $\Delta^2u=0$,
 on an open subset of $\R^n$ is smooth (\bk{pde-fourier:cor:helmholtz}).
 \end{essthm}
 
@@ -118,9 +109,8 @@ on an open subset of $\R^n$ is smooth (\bk{pde-fourier:cor:helmholtz}).
         (\bk{pde-fourier:thm:unique}).
   \item Invert with the table, or with the radial formula in $\R^3$
         (\bk{pde-fourier:prop:radial}).
-  \item If $p$ has real zeros, add tempered solutions of $P(\partial)u=0$
-        (for $\Delta$, the harmonic polynomials,
-        \bk{tempered:cor:liouville}).
+  \item If $p$ has real zeros, add tempered solutions of $P(\partial)u=0$ (for
+        $\Delta$, the harmonic polynomials, \bk{tempered:cor:liouville}).
 \end{steps}
 \end{essmethod}
 
@@ -128,12 +118,11 @@ on an open subset of $\R^n$ is smooth (\bk{pde-fourier:cor:helmholtz}).
 
 \begin{essthm}[3]{The heat equation with tempered initial data}{pde-fourier:thm:heat}
 Let $T\in\Spr(\R^n)$ be a tempered distribution, $G_t(x)=(4\pi t)^{-n/2}
-\e^{-\abs x^2/(4t)}$ the heat kernel, and $u(t,x)=\pair{T_y}{G_t(x-y)}$
-for $t>0$, $x\in\R^n$. Then $u\in
-C^\infty((0,\infty)\times\R^n)$,
-$\partial_tu=\Delta_xu$, for each $t>0$ $u(t,\cdot)$ is polynomially
-bounded with Fourier transform $\widehat{u(t,\cdot)}=\e^{-t\abs\xi^2}\hat
-T$ in $\Spr(\R^n)$, and $u(t,\cdot)\to T$ in $\Spr(\R^n)$ as $t\to0^+$.
+\e^{-\abs x^2/(4t)}$ the heat kernel, and $u(t,x)=\pair{T_y}{G_t(x-y)}$ for
+$t>0$, $x\in\R^n$. Then $u\in C^\infty((0,\infty)\times\R^n)$,
+$\partial_tu=\Delta_xu$, for each $t>0$ $u(t,\cdot)$ is polynomially bounded
+with Fourier transform $\widehat{u(t,\cdot)}=\e^{-t\abs\xi^2}\hat T$ in
+$\Spr(\R^n)$, and $u(t,\cdot)\to T$ in $\Spr(\R^n)$ as $t\to0^+$.
 \end{essthm}
 
 \begin{essthm}[3]{Solution of the wave equation}{pde-fourier:thm:wave}
@@ -149,10 +138,9 @@ u}^2+\abs{\nabla_xu}^2)\dd x$ is independent of $t$ and equals $\norm g_
 
 \begin{essthm}[3]{Finite speed of propagation}{pde-fourier:thm:finite-speed}
 Let $m_t(\xi)=\sin(t\abs\xi)/\abs\xi$ ($m_t(0)=t$), $g\in\Ssp(\R^n)$, and
-$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of $\partial_t^2u=\Delta
-u$, $u(0)=0$, $\partial_tu(0)=g$. For every $t\in\R$ there is $E_t\in\Epr(\R^n)$
-with
-$\supp E_t\subset\cl{B(0,\abs t)}$ and $\hat E_t=m_t$; then $u(t,\cdot)=
+$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of $\partial_t^2u=\Delta u$,
+$u(0)=0$, $\partial_tu(0)=g$. For every $t\in\R$ there is $E_t\in\Epr(\R^n)$
+with $\supp E_t\subset\cl{B(0,\abs t)}$ and $\hat E_t=m_t$; then $u(t,\cdot)=
 E_t*g$, so $\supp u(t,\cdot)\subset\supp g+\cl{B(0,\abs t)}$. The proof
 applies Paley--Wiener--Schwartz, with $\abs{\operatorname{Im}w}\le\abs
 {\operatorname{Im}\zeta}$ when $w^2=\zeta\cdot\zeta$
@@ -173,11 +161,12 @@ $g$ vanishes outside $\cl{B(0,R)}$, then $u(t,x)=0$ unless $t-R\le\abs x
 \end{essthm}
 
 \begin{essthm}[2]{The free Schr\"odinger equation}{pde-fourier:thm:schrodinger}
-Let $u_0\in\Ssp(\R^n)$, $\hat u_0(\xi)=\int u_0(x)\e^{-\iu x\cdot\xi}\dd
-x$, and $u(t,x)=(2\pi)^{-n}\int\e^{-\iu t\abs\xi^2}\hat u_0(\xi)\e^{\iu
-x\cdot\xi}\dd\xi$ for $t\in\R$, $x\in\R^n$. Then $u\in C^\infty(\R^{1+n})$, $\iu
-\partial_tu=-\Delta_xu$, $u(0,\cdot)=u_0$, $\norm{u(t,\cdot)}_2=\norm{u_0}_
-2$, and for $t\ne0$, $u(t,x)=\frac{\e^{-\iu\pi n\sgn(t)/4}}{(4\pi\abs t)^
+Let $u_0\in\Ssp(\R^n)$, $\hat u_0(\xi)=\int u_0(x)\e^{-\iu x\cdot\xi}\dd x$,
+and $u(t,x)=(2\pi)^{-n}\int\e^{-\iu t\abs\xi^2}\hat u_0(\xi)\e^{\iu
+x\cdot\xi}\dd\xi$ for $t\in\R$, $x\in\R^n$. Then $u\in C^\infty(\R^{1+n})$,
+$\iu \partial_tu=-\Delta_xu$, $u(0,\cdot)=u_0$,
+$\norm{u(t,\cdot)}_2=\norm{u_0}_ 2$, and for $t\ne0$,
+$u(t,x)=\frac{\e^{-\iu\pi n\sgn(t)/4}}{(4\pi\abs t)^
 {n/2}}\int\e^{\iu\abs{x-y}^2/(4t)}u_0(y)\dd y$, so $\abs{u(t,x)}\le\frac
 {\norm{u_0}_1}{(4\pi\abs t)^{n/2}}$. This rests on the transform of the
 complex Gaussian $\e^{-\iu t\abs x^2}$
@@ -192,10 +181,9 @@ complex Gaussian $\e^{-\iu t\abs x^2}$
         of $\Delta$ on $\R^n$ (\bk{fundamental-solutions:thm:laplace}) are
         tempered, and any harmonic polynomial can be added to them.
   \item Huygens' principle fails in dimension one: for $n=1$, $g\in
-        \Cc^\infty(\R)$ vanishing outside $[-R,R]$ and $u$ the solution
-        of $\partial_t^2u=\partial_x^2u$, $u(0,\cdot)=0$, $\partial_tu(0,
-        \cdot)=g$ (\bk{pde-fourier:thm:wave}), $u(t,x)=\frac12\int g$ for
-        all
+        \Cc^\infty(\R)$ vanishing outside $[-R,R]$ and $u$ the solution of
+        $\partial_t^2u=\partial_x^2u$, $u(0,\cdot)=0$, $\partial_tu(0,
+        \cdot)=g$ (\bk{pde-fourier:thm:wave}), $u(t,x)=\frac12\int g$ for all
         $t>\abs x+R$, which is not $0$ when $\int g\ne0$
         (\exr{pde-fourier:exr:no-huygens}).
   \item Hypoelliptic does not mean elliptic: the heat operator

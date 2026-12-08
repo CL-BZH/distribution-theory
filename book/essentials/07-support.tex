@@ -7,36 +7,31 @@ $T$ is smooth. Distributions with compact support, $\Epr(\Omega)$, have
 finite order and act on all smooth functions. A distribution supported at
 a point is a finite combination of derivatives of $\delta$.}
 
-Throughout, $\Omega$ is an open subset of $\R^n$.
-
 \esssection{Restriction, gluing and support}
 
 \begin{essdef}[2]{Restriction}{support:def:restriction}
-Let $\Omega\subset\R^n$ be open.
-For $T\in\Dpr(\Omega)$ and $U\subset\Omega$ open, $T|_U\in\Dpr(U)$ is
-$\pair{T|_U}\varphi=\pair T\varphi$ for $\varphi\in\Cc^\infty(U)$ (a
-distribution, \bk{support:lem:restriction}); $T$ vanishes on $U$ if
-$T|_U=0$.
+Let $\Omega\subset\R^n$ be open. For $T\in\Dpr(\Omega)$ and $U\subset\Omega$
+open, $T|_U\in\Dpr(U)$ is $\pair{T|_U}\varphi=\pair T\varphi$ for
+$\varphi\in\Cc^\infty(U)$ (a distribution, \bk{support:lem:restriction}); $T$
+vanishes on $U$ if $T|_U=0$.
 \end{essdef}
 
 \begin{essthm}[2]{Gluing}{support:thm:gluing}
-Let $\Omega\subset\R^n$ be open, $(U_i)_{i\in I}$ a family of
-open sets with union $\Omega$ and $T_i\in\Dpr(U_i)$ with
-$T_i=T_j$ on $U_i\cap U_j$ for all $i,j$. There is a unique $T\in\Dpr
-(\Omega)$ with $T|_{U_i}=T_i$ for every $i$. In particular, a
-distribution $T\in\Dpr(\Omega)$ that vanishes on each open set of a
-family ($T|_{U_i}=0$) vanishes on their union
-(\bk{support:cor:local}), so the union $\mathcal V$ of all open subsets
-of $\Omega$ on which $T$ vanishes is the largest such open set
+Let $\Omega\subset\R^n$ be open, $(U_i)_{i\in I}$ a family of open sets with
+union $\Omega$ and $T_i\in\Dpr(U_i)$ with $T_i=T_j$ on $U_i\cap U_j$ for all
+$i,j$. There is a unique $T\in\Dpr (\Omega)$ with $T|_{U_i}=T_i$ for every
+$i$. In particular, a distribution $T\in\Dpr(\Omega)$ that vanishes on each
+open set of a family ($T|_{U_i}=0$) vanishes on their union
+(\bk{support:cor:local}), so the union $\mathcal V$ of all open subsets of
+$\Omega$ on which $T$ vanishes is the largest such open set
 (\bk{support:lem:largest}).
 \end{essthm}
 
 \begin{essdef}[3]{Support}{support:def:support}
-Let $\Omega\subset\R^n$ be open.
-The support of $T\in\Dpr(\Omega)$ is $\supp T=\Omega\setminus\mathcal V$,
-where $\mathcal V$ is the largest open subset of $\Omega$ on which $T$
-vanishes, that is, with $\pair T\varphi=0$ for every $\varphi\in
-\Cc^\infty(\mathcal V)$ (\bk{support:lem:largest}).
+Let $\Omega\subset\R^n$ be open. The support of $T\in\Dpr(\Omega)$ is $\supp
+T=\Omega\setminus\mathcal V$, where $\mathcal V$ is the largest open subset of
+$\Omega$ on which $T$ vanishes, that is, with $\pair T\varphi=0$ for every
+$\varphi\in \Cc^\infty(\mathcal V)$ (\bk{support:lem:largest}).
 \end{essdef}
 
 \begin{essthm}[3]{Properties of the support}{support:prop:properties}
@@ -45,9 +40,9 @@ C^\infty(\Omega)$.
 \begin{tight}
   \item For $f\in C(\Omega)$, the support of the distribution $T_f\colon
         \varphi\mapsto\int_\Omega f\varphi\dd x$ is $\supp f$.
-  \item $\supp\partial^\alpha T\subset\supp T$ for every multi-index
-        $\alpha$; $\supp(aT)\subset\supp a
-        \cap\supp T$; $\supp(S+T)\subset\supp S\cup\supp T$.
+  \item $\supp\partial^\alpha T\subset\supp T$ for every multi-index $\alpha$;
+        $\supp(aT)\subset\supp a \cap\supp T$; $\supp(S+T)\subset\supp
+        S\cup\supp T$.
   \item $\supp\delta_b=\supp\partial^\alpha\delta_b=\{b\}$ for $b\in
         \Omega$.
   \item If $\varphi\in\Cc^\infty(\Omega)$ vanishes on a neighbourhood of
@@ -64,89 +59,82 @@ $f=\ind_\Q$ it is empty.
 \end{essex}
 
 \begin{essdef}[2]{Singular support}{support:def:singsupp}
-Let $\Omega\subset\R^n$ be open and $T\in\Dpr(\Omega)$. $T$ is smooth on
-an open set $U\subset\Omega$ if its restriction $T|_U$ is a $C^\infty$
-function. The
-union $\mathcal W$ of the open sets on which $T$ is smooth is the largest
+Let $\Omega\subset\R^n$ be open and $T\in\Dpr(\Omega)$. $T$ is smooth on an
+open set $U\subset\Omega$ if its restriction $T|_U$ is a $C^\infty$ function.
+The union $\mathcal W$ of the open sets on which $T$ is smooth is the largest
 such set (\bk{support:lem:smooth-gluing}), and $\singsupp T=\Omega
 \setminus\mathcal W$.
 \end{essdef}
 
 \begin{essthm}[1]{Products with disjoint singular supports}{support:prop:product}
-Let $\Omega\subset\R^n$ be open and
-$S,T\in\Dpr(\Omega)$ with $\singsupp S\cap\singsupp T=\emptyset$,
-$U=\Omega\setminus\singsupp S$, $V=\Omega\setminus\singsupp T$, $S|_U=f$
-and $T|_V=g$ with $f\in C^\infty(U)$, $g\in C^\infty(V)$. There is a
-unique $ST\in\Dpr(\Omega)$ with $(ST)|_U=f\,T|_U$ and $(ST)|_V=g\,S|_V$.
-Example: $\Heav\cdot\delta_1=\delta_1$ in $\Dpr(\R)$
-(\bk{support:ex:product}).
+Let $\Omega\subset\R^n$ be open and $S,T\in\Dpr(\Omega)$ with $\singsupp
+S\cap\singsupp T=\emptyset$, $U=\Omega\setminus\singsupp S$,
+$V=\Omega\setminus\singsupp T$, $S|_U=f$ and $T|_V=g$ with $f\in C^\infty(U)$,
+$g\in C^\infty(V)$. There is a unique $ST\in\Dpr(\Omega)$ with
+$(ST)|_U=f\,T|_U$ and $(ST)|_V=g\,S|_V$. Example:
+$\Heav\cdot\delta_1=\delta_1$ in $\Dpr(\R)$ (\bk{support:ex:product}).
 \end{essthm}
 
 \esssection{Compactly supported distributions}
 
 \begin{essdef}[3]{$\Epr(\Omega)$; convergence in $\Esp(\Omega)$}{support:def:compact}
-Let $\Omega\subset\R^n$ be open.
-$\Epr(\Omega)$ is the space of distributions on $\Omega$ with compact
-support. For $T\in\Epr(\Omega)$ and $\psi\in C^\infty(\Omega)$, $\pair T
-\psi=\pair T{\chi\psi}$ with $\chi\in\Cc^\infty(\Omega)$ equal to $1$ on a
-neighbourhood of $\supp T$; this does not depend on $\chi$
-(\bk{support:lem:extension}). $C^\infty(\Omega)$ is written $\Esp
-(\Omega)$, and $\psi_j\to\psi$ in $\Esp(\Omega)$ if every derivative
-$\partial^\alpha\psi_j$ converges to $\partial^\alpha\psi$ uniformly on
-every compact subset of $\Omega$.
+Let $\Omega\subset\R^n$ be open. $\Epr(\Omega)$ is the space of distributions
+on $\Omega$ with compact support. For $T\in\Epr(\Omega)$ and $\psi\in
+C^\infty(\Omega)$, $\pair T \psi=\pair T{\chi\psi}$ with
+$\chi\in\Cc^\infty(\Omega)$ equal to $1$ on a neighbourhood of $\supp T$; this
+does not depend on $\chi$ (\bk{support:lem:extension}). $C^\infty(\Omega)$ is
+written $\Esp (\Omega)$, and $\psi_j\to\psi$ in $\Esp(\Omega)$ if every
+derivative $\partial^\alpha\psi_j$ converges to $\partial^\alpha\psi$
+uniformly on every compact subset of $\Omega$.
 \end{essdef}
 
 \begin{essthm}[3]{Compactly supported distributions}{support:thm:compact}
 Let $\Omega\subset\R^n$ be open, $T\in\Dpr(\Omega)$ with compact support
 ($T\in\Epr(\Omega)$) and $L\subset\Omega$ a compact set containing a
-neighbourhood of $\supp T$. Then $T$ has finite order $m$, and there is $C$ with
-$\abs{\pair T
-\psi}\le C\sum_{\abs\alpha\le m}\sup_L\abs{\partial^\alpha\psi}$ for every
-$\psi\in C^\infty(\Omega)$; if $\psi_j\to\psi$ in $\Esp(\Omega)$ (all
-derivatives converge uniformly on compact subsets), then
-$\pair T{\psi_j}\to\pair T\psi$. Conversely, a linear $\Lambda$ on $C^
-\infty(\Omega)$ satisfying such an estimate for some compact $L$ restricts
-to a distribution supported in $L$, whose extension is $\Lambda$.
+neighbourhood of $\supp T$. Then $T$ has finite order $m$, and there is $C$
+with $\abs{\pair T \psi}\le C\sum_{\abs\alpha\le
+m}\sup_L\abs{\partial^\alpha\psi}$ for every $\psi\in C^\infty(\Omega)$; if
+$\psi_j\to\psi$ in $\Esp(\Omega)$ (all derivatives converge uniformly on
+compact subsets), then $\pair T{\psi_j}\to\pair T\psi$. Conversely, a linear
+$\Lambda$ on $C^ \infty(\Omega)$ satisfying such an estimate for some compact
+$L$ restricts to a distribution supported in $L$, whose extension is
+$\Lambda$.
 \end{essthm}
 
 \begin{essthm}[2]{Extension by zero}{support:lem:extension-zero}
 Let $\Omega\subset\R^n$ be open, $S\in\Epr(\Omega)$ (a distribution on
-$\Omega$ with compact support) and $\theta\in\Cc^\infty(\Omega)$ equal to
-$1$ near $\supp S$. Then $\pair{S^0}\varphi=\pair S{(\theta\varphi)|_\Omega}$,
+$\Omega$ with compact support) and $\theta\in\Cc^\infty(\Omega)$ equal to $1$
+near $\supp S$. Then $\pair{S^0}\varphi=\pair S{(\theta\varphi)|_\Omega}$,
 $\varphi\in\Cc^\infty(\R^n)$, defines $S^0\in\Epr(\R^n)$, independent of
 $\theta$, with $S^0|_\Omega=S$, $\supp S^0=\supp S$, $\partial^\alpha
-(S^0)=(\partial^\alpha S)^0$ for every multi-index $\alpha$ and $aS^0=(a|_\Omega
-S)^0$ for $a\in C^\infty
-(\R^n)$.
+(S^0)=(\partial^\alpha S)^0$ for every multi-index $\alpha$ and
+$aS^0=(a|_\Omega S)^0$ for $a\in C^\infty (\R^n)$.
 \end{essthm}
 
 \begin{essthm}[3]{Distributions supported at a point}{support:thm:point}
-Let $\Omega\subset\R^n$ be open,
-$a\in\Omega$ and $T\in\Dpr(\Omega)$ with $\supp T\subset\{a\}$. Then
-$T$ has finite order $m$, and there are unique constants $c_\alpha$,
-$\abs\alpha\le m$, with $T=\sum_{\abs\alpha\le m}c_\alpha\,\partial^\alpha
-\delta_a$.
+Let $\Omega\subset\R^n$ be open, $a\in\Omega$ and $T\in\Dpr(\Omega)$ with
+$\supp T\subset\{a\}$. Then $T$ has finite order $m$, and there are unique
+constants $c_\alpha$, $\abs\alpha\le m$, with $T=\sum_{\abs\alpha\le
+m}c_\alpha\,\partial^\alpha \delta_a$.
 \end{essthm}
 
 \begin{essproof}[3]{Kill functions vanishing to order $m$, then Taylor}{support:thm:point}
-Let $\Omega\subset\R^n$ be open, $a\in\Omega$, $T\in\Dpr(\Omega)$ with
-$\supp T\subset\{a\}$, and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup
-\abs{\partial^\alpha\varphi}$.
-$T$ has compact support, hence finite order $m$ (\bk{support:thm:compact}).
-Fix $r>0$ with $\cl{B(a,r)}\subset\Omega$, $\chi\in\Cc^\infty(B(0,r))$
-equal to $1$ on $B(0,r/2)$, and $\chi_\eps(x)=\chi((x-a)/\eps)$ for $0<
-\eps\le1$.
+Let $\Omega\subset\R^n$ be open, $a\in\Omega$, $T\in\Dpr(\Omega)$ with $\supp
+T\subset\{a\}$, and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup
+\abs{\partial^\alpha\varphi}$. $T$ has compact support, hence finite order $m$
+(\bk{support:thm:compact}). Fix $r>0$ with $\cl{B(a,r)}\subset\Omega$,
+$\chi\in\Cc^\infty(B(0,r))$ equal to $1$ on $B(0,r/2)$, and
+$\chi_\eps(x)=\chi((x-a)/\eps)$ for $0< \eps\le1$.
 
 \emph{Step 1.} If $\varphi\in\Cc^\infty(\Omega)$ and $\partial^\beta
-\varphi(a)=0$ for $\abs\beta\le m$, then
-$\pair T\varphi=\pair T{\chi_\eps\varphi}$, since $\chi_\eps=1$ near
-$a$; by Leibniz and the Taylor estimate, $p_m
-(\chi_\eps\varphi)=O(\eps)$, so $\pair T\varphi=0$.
+\varphi(a)=0$ for $\abs\beta\le m$, then $\pair T\varphi=\pair
+T{\chi_\eps\varphi}$, since $\chi_\eps=1$ near $a$; by Leibniz and the Taylor
+estimate, $p_m (\chi_\eps\varphi)=O(\eps)$, so $\pair T\varphi=0$.
 
 \emph{Step 2.} With $\theta\in\Cc^\infty(\Omega)$ equal to $1$ near $a$,
-$\varphi-\sum_{\abs
-\alpha\le m}\frac{\partial^\alpha\varphi(a)}{\alpha!}(x-a)^\alpha\theta$
-vanishes to order $m$ at $a$, so $\pair T\varphi=\sum c_\alpha\pair
+$\varphi-\sum_{\abs \alpha\le
+m}\frac{\partial^\alpha\varphi(a)}{\alpha!}(x-a)^\alpha\theta$ vanishes to
+order $m$ at $a$, so $\pair T\varphi=\sum c_\alpha\pair
 {\partial^\alpha\delta_a}\varphi$ with $c_\alpha=\frac{(-1)^{\abs\alpha}}
 {\alpha!}\pair T{(x-a)^\alpha\theta}$.
 
@@ -168,11 +156,10 @@ vanishes to order $m$ at $a$, so $\pair T\varphi=\sum c_\alpha\pair
 
 \begin{esspitfall}
 \begin{tight}
-  \item For $\pair T\varphi=0$, a test function must vanish on a
-        neighbourhood of $\supp T$, not only on it: in $\Dpr(\R)$,
-        $\varphi=x\chi(x)$, with $\chi\in\Cc^\infty(\R)$ and $\chi=1$ near
-        $0$,
-        vanishes on $\supp\delta'=\{0\}$, but $\pair{\delta'}\varphi=-1$.
+  \item For $\pair T\varphi=0$, a test function must vanish on a neighbourhood
+        of $\supp T$, not only on it: in $\Dpr(\R)$, $\varphi=x\chi(x)$, with
+        $\chi\in\Cc^\infty(\R)$ and $\chi=1$ near $0$, vanishes on
+        $\supp\delta'=\{0\}$, but $\pair{\delta'}\varphi=-1$.
   \item The support of a derivative can be strictly smaller: on $\R$,
         $\supp\Heav'=\{0\}$ while $\supp\Heav=[0,\infty)$
         (\exr{support:exr:strict}).
@@ -186,20 +173,18 @@ vanishes to order $m$ at $a$, so $\pair T\varphi=\sum c_\alpha\pair
 \begin{tight}
   \item \exr{support:exr:supports}: supports and singular supports in
         $\Dpr(\R)$: $x_+$: $[0,\infty)$, $\{0\}$; $\ln\abs x$: $\R$, $\{0\}$;
-        $\sum_{k\ge1}2^
-        {-k}\delta_{1/k}$: both $\{0\}\cup\{1/k:k\ge1\}$; $\ind_{[0,1]}$: $[0,
-        1]$, $\{0,1\}$; $\delta'$ and $x\delta'=-\delta$: both $\{0\}$
-        (\stars{3}).
+        $\sum_{k\ge1}2^ {-k}\delta_{1/k}$: both $\{0\}\cup\{1/k:k\ge1\}$;
+        $\ind_{[0,1]}$: $[0, 1]$, $\{0,1\}$; $\delta'$ and $x\delta'=-\delta$:
+        both $\{0\}$ (\stars{3}).
   \item \exr{support:exr:strict}: the inclusions $\supp(aT)\subset\supp
         a\cap\supp T$ and $\supp\partial_jT\subset\supp T$, for a
         distribution $T$ and a $C^\infty$ function $a$, can be strict
         (\stars{1}).
   \item \exr{support:exr:x-derivative}: the solutions of $xT'=0$ in
         $\Dpr(\R)$ are $c\Heav+d$, $c,d\in\C$ (\stars{2}).
-  \item \exr{support:exr:total-mass}: $\pair{T'}1=0$ for $T\in\Epr(\R)$;
-        the solutions of $S'=\delta$ in $\Dpr(\R)$ are $\Heav+c$, none compactly
-        supported
-        (\stars{2}).
+  \item \exr{support:exr:total-mass}: $\pair{T'}1=0$ for $T\in\Epr(\R)$; the
+        solutions of $S'=\delta$ in $\Dpr(\R)$ are $\Heav+c$, none compactly
+        supported (\stars{2}).
   \item \exr{support:exr:point-order}: $T\in\Dpr(\R^n)$ with $\supp
         T\subset\{0\}$ and order $0$ is $c\delta$; if instead it is
         homogeneous of degree $-n-2$, it is $\sum_{\abs\alpha=2}c_\alpha
