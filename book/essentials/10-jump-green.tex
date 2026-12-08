@@ -16,43 +16,56 @@ k$ extend continuously to $\cl U$.
 \esssection{Jumps across a hyperplane and a graph}
 
 \begin{essthm}[2]{Jump formula across a hyperplane}{jump-green:thm:hyperplane}
-Let $\R^n_\pm=\{\pm x_n>0\}$, $\Sigma_0=\{x_n=0\}$, and for continuous
+Write $x=(x',x_n)\in\R^{n-1}\times\R$,
+$\R^n_\pm=\{\pm x_n>0\}$, $\Sigma_0=\{x_n=0\}$, and for continuous
 $g$ on $\Sigma_0$, $\pair{g\sigma_0}\varphi=\int_{\R^{n-1}}g(x')\varphi(x',
-0)\dd x'$. Let $f$ on $\R^n\setminus\Sigma_0$ have restrictions $f_\pm\in
-C^1(\cl{\R^n_\pm})$, with jump $[f]=f_+-f_-$ on $\Sigma_0$. Then
+0)\dd x'$, $\varphi\in\Cc^\infty(\R^n)$. Let $f$ on $\R^n\setminus\Sigma_0$
+have restrictions $f_\pm\in C^1(\cl{\R^n_\pm})$ ($C^1$ functions that,
+with their first derivatives, extend continuously to the closure), with
+jump $[f]=f_+-f_-$ on $\Sigma_0$, and let $\{\partial_jf\}$ be the
+pointwise derivative on $\R^n\setminus\Sigma_0$. Then, for the
+distribution $T_f$ of $f$ in $\Dpr(\R^n)$,
 $\partial_jT_f=\{\partial_jf\}$ for $j<n$, and $\partial_nT_f=\{\partial_n
 f\}+[f]\,\sigma_0$.
 \end{essthm}
 
 \begin{essdef}[2]{Surface measure and normal of a graph}{jump-green:def:graph}
+Write $x=(x',x_n)\in\R^{n-1}\times\R$.
 Let $h\in C^1(\R^{n-1})$ be real, $\Sigma=\{(x',h(x'))\}$ its graph, and
-$\Omega_\pm=\{\pm(x_n-h(x'))>0\}$. For continuous $g$ on $\Sigma$
+$\Omega_\pm=\{x\in\R^n:\pm(x_n-h(x'))>0\}$. For continuous $g$ on $\Sigma$
 vanishing outside a bounded set, $\int_\Sigma g\dd\sigma=\int_{\R^{n-1}}g(x',
 h(x'))\sqrt{1+\abs{\nabla h}^2}\dd x'$. The unit normal pointing into
 $\Omega_+$ is $\nu=(-\nabla h,1)/\sqrt{1+\abs{\nabla h}^2}$. For
 continuous $g$, $\varphi\mapsto\int_\Sigma g\varphi\dd\sigma$ is a
-distribution $g\sigma$ of order $0$ supported in $\Sigma$
+distribution $g\sigma$ of order $0$ on $\R^n$, supported in $\Sigma$
 (\bk{jump-green:lem:density}).
 \end{essdef}
 
 \begin{essthm}[2]{Divergence theorem for a graph domain}{jump-green:thm:divergence-graph}
+Write $x=(x',x_n)\in\R^{n-1}\times\R$.
 Let $h\in C^1(\R^{n-1})$ be real, $\Sigma$ its graph, $\Omega_\pm=\{\pm
 (x_n-h(x'))>0\}$, $\sigma$ the surface measure of $\Sigma$ and $\nu$ the
-unit normal pointing into $\Omega_+$. For $u\in C^1(\cl{\Omega_+})$ vanishing
-outside a
-bounded set, $\int_{\Omega_+}\partial_ju\dd x=-\int_\Sigma u\,\nu_j\dd
-\sigma$; for $u\in C^1(\cl{\Omega_-})$, $\int_{\Omega_-}\partial_ju\dd x=
+unit normal pointing into $\Omega_+$ (\bk{jump-green:def:graph}). For
+$u\in C^1(\cl{\Omega_+})$ (a $C^1$ function on $\Omega_+$ that, with its
+first derivatives, extends continuously to $\cl{\Omega_+}$) vanishing
+outside a bounded set and $j=1,\dots,n$, $\int_{\Omega_+}\partial_ju\dd
+x=-\int_\Sigma u\,\nu_j\dd\sigma$; for $u\in C^1(\cl{\Omega_-})$ vanishing
+outside a bounded set, $\int_{\Omega_-}\partial_ju\dd x=
 \int_\Sigma u\,\nu_j\dd\sigma$. The proof flattens $\Sigma$ with
 $\Psi(x',x_n)=(x',x_n-h(x'))$, a $C^1$ diffeomorphism of Jacobian $1$
 (\bk{jump-green:lem:flatten}).
 \end{essthm}
 
 \begin{essthm}[3]{Jump formula across a graph}{jump-green:thm:graph}
+Write $x=(x',x_n)\in\R^{n-1}\times\R$.
 Let $h\in C^1(\R^{n-1})$ be real, $\Sigma$ its graph, $\Omega_\pm=\{\pm
 (x_n-h(x'))>0\}$, $\sigma$ the surface measure of $\Sigma$ and $\nu$ the
-unit normal pointing into $\Omega_+$. Let $f$ on $\R^n\setminus\Sigma$ have
-restrictions
-$f_\pm\in C^1(\cl{\Omega_\pm})$ and jump $[f]=f_+-f_-$ on $\Sigma$. Then
+unit normal pointing into $\Omega_+$ (\bk{jump-green:def:graph}). Let $f$
+on $\R^n\setminus\Sigma$ have restrictions $f_\pm\in C^1(\cl{\Omega_\pm})$
+($C^1$, with first derivatives extending continuously to the closure),
+jump $[f]=f_+-f_-$ on $\Sigma$ and pointwise derivatives
+$\{\partial_jf\}$ on $\R^n\setminus\Sigma$. Then, for the distribution
+$T_f$ of $f$ in $\Dpr(\R^n)$,
 $\partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\,\sigma$ for $j=1,\dots,n$.
 \end{essthm}
 
@@ -62,24 +75,32 @@ $\partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\,\sigma$ for $j=1,\dots,n$.
 A bounded open set $\Omega\subset\R^n$ has $C^1$ boundary if every point
 of $\partial\Omega$ has a neighbourhood $W$ in which, after a rotation of
 coordinates, $\Omega\cap W=\{x\in W:x_n>h(x')\}$ for some $h\in C^1
-(\R^{n-1})$.
+(\R^{n-1})$, where $x=(x',x_n)\in\R^{n-1}\times\R$.
 \end{essdef}
 
 \begin{essthm}[3]{Divergence theorem and jump formula}{jump-green:thm:divergence}
 Let $U\subset\R^n$ be a bounded open set with $C^1$ boundary (or the
 complement of the closure of one), $\nu$ its outward unit normal and
 $\sigma$ the surface measure of $\partial U$. For $u\in C^1(\cl U)$
+($C^1$ on $U$, with first derivatives extending continuously to $\cl U$)
 vanishing outside a bounded set, $\int_U\partial_ju\dd x=\int_{\partial U}
-u\,\nu_j\dd\sigma$ (quoted). Consequently, for a bounded open $\Omega$
-with $C^1$ boundary and $f$ that is $C^1$ up to $\partial\Omega$ on each
-side, $\partial_jT_f=\{\partial_jf\}+[f]\nu_j\sigma$ with $[f]=f_{\mathrm
-{out}}-f_{\mathrm{in}}$ (\bk{jump-green:cor:jump}).
+u\,\nu_j\dd\sigma$ (quoted). Consequently, for a bounded open $\Omega
+\subset\R^n$ with $C^1$ boundary, outward normal $\nu$ and surface
+measure $\sigma$ on $\partial\Omega$, and $f$ on $\R^n\setminus\partial
+\Omega$ with $f|_\Omega=f_{\mathrm{in}}\in C^1(\cl\Omega)$ and
+$f|_{\R^n\setminus\cl\Omega}=f_{\mathrm{out}}\in C^1(\cl{\R^n\setminus
+\cl\Omega})$, $\partial_jT_f=\{\partial_jf\}+[f]\nu_j\sigma$ in
+$\Dpr(\R^n)$, with $\{\partial_jf\}$ the pointwise derivative and $[f]=
+f_{\mathrm{out}}-f_{\mathrm{in}}$ on $\partial\Omega$
+(\bk{jump-green:cor:jump}).
 \end{essthm}
 
 \begin{essex}[3]{The gradient of an indicator}{jump-green:ex:indicator}
-Let $\Omega$ be a bounded open set with $C^1$ boundary, outward unit
-normal $\nu$ and surface measure $\sigma$ on $\partial\Omega$. For $f=
-\ind_\Omega$, $[f]=-1$, so $\nabla\ind_\Omega=-\nu\,\sigma$: the
+Let $\Omega\subset\R^n$ be a bounded open set with $C^1$ boundary,
+outward unit normal $\nu$ and surface measure $\sigma$ on
+$\partial\Omega$. For $f=\ind_\Omega$, the jump across $\partial\Omega$
+in the direction of $\nu$ is $[f]=-1$, so by \bk{jump-green:cor:jump}
+$\nabla\ind_\Omega=-\nu\,\sigma$ in $\Dpr(\R^n)$: the
 gradient of the indicator of a region is minus the outward normal times
 the surface measure of its boundary.
 \end{essex}
@@ -90,9 +111,11 @@ the surface measure of its boundary.
 Let $\Sigma$ be the graph of a real $h\in C^1(\R^{n-1})$ or the
 boundary of a bounded open set with $C^1$ boundary, $\nu$ its unit normal
 (pointing into $\Omega_+=\{x_n>h(x')\}$, respectively outward), and
-$\sigma$ its surface measure. For $g$ continuous on $\Sigma$, the single layer
-with density $g$ is $g\sigma$, and the double layer is $D_g=\sum_j\partial_j
-(g\nu_j\sigma)$, that is $\pair{D_g}\varphi=-\int_\Sigma g\,\partial_\nu
+$\sigma$ its surface measure. For $g$ continuous on $\Sigma$, the single
+layer with density $g$ is the distribution $g\sigma$ on $\R^n$,
+$\pair{g\sigma}\varphi=\int_\Sigma g\varphi\dd\sigma$, and the double
+layer is $D_g=\sum_j\partial_j(g\nu_j\sigma)$, that is
+$\pair{D_g}\varphi=-\int_\Sigma g\,\partial_\nu
 \varphi\dd\sigma$ with $\partial_\nu\varphi=\nu\cdot\nabla\varphi$.
 \end{essdef}
 
@@ -102,23 +125,34 @@ boundary of a bounded open set with $C^1$ boundary, $\nu$ its unit normal
 (pointing into $\{x_n>h(x')\}$, respectively outward), $\sigma$ its
 surface measure and $D_g$ the double layer, and let $f$ be a function on
 $\R^n\setminus\Sigma$ whose restrictions to the two sides are $C^2$ up to
-$\Sigma$, and $[f]$, $[\partial_\nu f]$ the
-jumps of $f$ and of $\partial_\nu f$ across $\Sigma$ in the direction of
-$\nu$. Then $\Delta T_f=\{\Delta f\}+[\partial_\nu f]\,\sigma+D_{[f]}$.
+$\Sigma$, $\{\Delta f\}$ its pointwise Laplacian off $\Sigma$, and $[f]$,
+$[\partial_\nu f]$ the jumps of $f$ and of $\partial_\nu f=\nu\cdot\nabla
+f$ across $\Sigma$ in the direction of $\nu$. Then, in $\Dpr(\R^n)$,
+$\Delta T_f=\{\Delta f\}+[\partial_\nu f]\,\sigma+D_{[f]}$, where
+$\pair{D_g}\varphi=-\int_\Sigma g\,\partial_\nu\varphi\dd\sigma$.
 \end{essthm}
 
 \begin{essthm}[3]{Green's representation formula}{jump-green:thm:representation}
-Let $n\ge2$, $\Omega$ a bounded open set with $C^1$ boundary and outward
-normal $\nu$, $E$ the fundamental solution of the Laplacian, and $u\in C^2
-(\cl\Omega)$. For every $x\in\Omega$,
+Let $n\ge2$, $\Omega\subset\R^n$ a bounded open set with $C^1$ boundary,
+outward normal $\nu$ and surface measure $\sigma$ on $\partial\Omega$,
+$E=E_n$ the fundamental solution of the Laplacian of
+\bk{fundamental-solutions:thm:laplace} ($\frac1{2\pi}\ln\abs x$ for
+$n=2$, $-\frac{\abs x^{2-n}}{(n-2)\omega_{n-1}}$ for $n\ge3$), and $u\in
+C^2(\cl\Omega)$ ($C^2$ on $\Omega$, with derivatives of order $\le2$
+extending continuously to $\cl\Omega$). For every $x\in\Omega$,
 \[
 u(x)=\int_\Omega E(x-y)\Delta u(y)\dd y+\int_{\partial\Omega}\bigl(u(y)
-\partial_{\nu_y}[E(x-y)]-E(x-y)\partial_\nu u(y)\bigr)\dd\sigma(y).
+\partial_{\nu_y}[E(x-y)]-E(x-y)\partial_\nu u(y)\bigr)\dd\sigma(y),
 \]
+where $\partial_{\nu_y}[E(x-y)]$ is the derivative in $y$ along $\nu(y)$.
 \end{essthm}
 
 \begin{essproof}[2]{Green's formula for $u\ind_\Omega$, convolved with $E$}{jump-green:thm:representation}
-Apply Green's formula to $f=u$ in $\Omega$ and $0$ outside: $\Delta(u
+Let $\Omega\subset\R^n$, $n\ge2$, be a bounded open set with $C^1$
+boundary and outward normal $\nu$, $u\in C^2(\cl\Omega)$, and $E$ the
+fundamental solution of $\Delta$ (\bk{fundamental-solutions:thm:laplace}).
+Apply Green's formula (\bk{jump-green:thm:green}) to $f=u$ in $\Omega$ and
+$0$ outside: $\Delta(u
 \ind_\Omega)=\ind_\Omega\Delta u$ plus a single and a double layer on
 $\partial\Omega$ with densities given by the jumps $-\partial_\nu u$ and
 $-u$. Since $u\ind_\Omega$ has compact support, $u\ind_\Omega=E*\Delta
@@ -131,53 +165,75 @@ continuous functions on $\Omega$.
 \esssection{Shocks}
 
 \begin{essthm}[2]{Rankine--Hugoniot}{jump-green:thm:rankine-hugoniot}
-A locally bounded measurable $u$ is a weak solution of
-$\partial_tu+\partial_x(F(u))
-=0$ if $\iint(u\,\partial_t\varphi+F(u)\,\partial_x\varphi)=0$ for all
-test functions on $\R^2$. Let $F,s\in C^1(\R)$ and $u$ real, with
-restrictions $u_\pm$ to $\{\pm(x-s(t))>0\}$ that are $C^1$ up to the
-curve $x=s(t)$. Then $u$ is a weak solution if and only if $u_\pm$ are
-classical solutions and $s'(t)(u_+-u_-)=F(u_+)-F(u_-)$ along the curve.
+Let $F\in C^1(\R)$. A locally bounded measurable $u$ on $\R^2$, with
+variables $(t,x)$, is a weak solution of $\partial_tu+\partial_x(F(u))=0$
+if $\iint_{\R^2}(u\,\partial_t\varphi+F(u)\,\partial_x\varphi)\dd x\dd t=
+0$ for all $\varphi\in\Cc^\infty(\R^2)$. Let $s\in C^1(\R)$ and $u$ be
+real-valued on $\R^2$ minus the curve $x=s(t)$, with restrictions $u_\pm$
+to $\{\pm(x-s(t))>0\}$ that are $C^1$ up to the curve. Then $u$ is a weak
+solution if and only if $u_\pm$ are
+classical solutions on their sides and $s'(t)(u_+-u_-)=F(u_+)-F(u_-)$ along the
+curve.
 \end{essthm}
 
 \begin{essex}[2]{A Burgers shock}{jump-green:ex:burgers}
-For $F(u)=u^2/2$ the shock speed is $s'=\frac12(u_-+u_+)$. The function
-equal to $1$ for $x<t/2$ and $0$ for $x>t/2$ is a weak solution; the same
-jump moving with speed $1$ is not.
+For Burgers' equation $\partial_tu+\partial_x(u^2/2)=0$ on $\R^2$, the
+Rankine--Hugoniot condition (\bk{jump-green:thm:rankine-hugoniot}) for a
+shock $x=s(t)$ between the states $u_-$ (on $x<s(t)$) and $u_+$ (on
+$x>s(t)$) is $s'=\frac12(u_-+u_+)$. The function equal to $1$ for $x<t/2$
+and $0$ for $x>t/2$ is a weak solution; the same jump moving with speed
+$1$ is not.
 \end{essex}
 
 \begin{essmethod}[3]{differentiate a function with a jump across a surface}
 \begin{steps}
-  \item Compute the pointwise derivatives on each side.
-  \item Compute the jump $[f]$ in the direction of the chosen normal $\nu$.
-  \item Add the single layer $[f]\nu_j\sigma$ to $\partial_j$; for the
-        Laplacian, add $[\partial_\nu f]\sigma$ and the double layer
-        $D_{[f]}$.
+  \item Let $\Sigma\subset\R^n$ be a $C^1$ graph or the boundary of a
+        bounded open set with $C^1$ boundary, with unit normal $\nu$ and
+        surface measure $\sigma$, and $f$ a function that is $C^1$ (or
+        $C^2$) up to $\Sigma$ on each side. Compute the pointwise
+        derivatives $\{\partial_jf\}$ on each side.
+  \item Compute the jump $[f]$ across $\Sigma$ in the direction of the
+        chosen normal $\nu$.
+  \item In $\Dpr(\R^n)$, $\partial_jf=\{\partial_jf\}+[f]\nu_j\sigma$
+        (\bk{jump-green:thm:graph}, \bk{jump-green:cor:jump}); for the
+        Laplacian, $\Delta f=\{\Delta f\}+[\partial_\nu f]\sigma+D_{[f]}$
+        with the double layer $D_{[f]}$ (\bk{jump-green:thm:green}).
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
-  \item The sign of the jump depends on the normal: with the outward
-        normal of $\Omega$, $[f]=f_{\mathrm{out}}-f_{\mathrm{in}}$, so
+  \item The sign of the jump depends on the normal: for a bounded open
+        $\Omega\subset\R^n$ with $C^1$ boundary, outward normal $\nu$ and
+        surface measure $\sigma$ on $\partial\Omega$,
+        $[f]=f_{\mathrm{out}}-f_{\mathrm{in}}$, so
         $\nabla\ind_\Omega=-\nu\sigma$, not $+\nu\sigma$.
   \item Weak solutions with jumps are constrained: a jump of Burgers'
-        equation from $1$ to $0$ must move with speed $\frac12$; with
+        equation $\partial_tu+\partial_x(u^2/2)=0$ from $1$ (on the left)
+        to $0$ (on the right) must move with speed $\frac12$; with
         speed $1$ it is not a weak solution.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{jump-green:exr:abs-xn}: $\Delta\abs{x_n}=2\sigma_0$
-        (\stars{3}).
-  \item \exr{jump-green:exr:one-dimension}: the one-dimensional case of
-        the layers and of Green's formula (\stars{1}).
+  \item \exr{jump-green:exr:abs-xn}: $\Delta\abs{x_n}=2\sigma_0$ in
+        $\Dpr(\R^n)$, with $\sigma_0$ the surface measure of the
+        hyperplane $\{x_n=0\}$ (\stars{3}).
+  \item \exr{jump-green:exr:one-dimension}: for $n=1$, $\Sigma=\{0\}$
+        and a constant $g$, the layers are $g\sigma=g\delta$ and
+        $D_g=g\delta'$, and Green's formula is the jump formula for
+        second derivatives (\stars{1}).
   \item \exr{jump-green:exr:disc}: $\nabla\ind_\Omega$ for the region
-        above a parabola, as an integral over $x_1$ (\stars{2}).
-  \item \exr{jump-green:exr:burgers}: the Burgers shock is a weak
-        solution, the faster jump is not (\stars{2}).
-  \item \exr{jump-green:exr:mean-value}: the mean value property on a ball
-        of $\R^3$ from Green's representation (\stars{2}).
+        $\Omega=\{x\in\R^2:x_2>x_1^2\}$ above a parabola, as an integral
+        over $x_1\in\R$ (\stars{2}).
+  \item \exr{jump-green:exr:burgers}: for Burgers' equation
+        $\partial_tu+\partial_x(u^2/2)=0$, the shock equal to $1$ for
+        $x<t/2$ and $0$ for $x>t/2$ is a weak solution; the same jump
+        moving with speed $1$ is not (\stars{2}).
+  \item \exr{jump-green:exr:mean-value}: for $u$ harmonic near a closed
+        ball $\cl{B(x_0,R)}\subset\R^3$, the mean value property $u(x_0)=
+        \frac1{4\pi R^2}\int_{\partial B(x_0,R)}u\dd\sigma$, from Green's
+        representation (\stars{2}).
 \end{tight}
 \end{essexercises}

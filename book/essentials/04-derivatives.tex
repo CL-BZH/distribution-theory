@@ -15,16 +15,20 @@ of $\R$.
 \esssection{Definition and consistency}
 
 \begin{essdef}[3]{Derivative of a distribution}{derivatives:def:derivative}
+Let $\Omega\subset\R^n$ be open.
 For $T\in\Dpr(\Omega)$ and a multi-index $\alpha$, $\partial^\alpha T$ is
-the distribution $\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair
-T{\partial^\alpha\varphi}$; it is a distribution, of order at most
+defined by $\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair
+T{\partial^\alpha\varphi}$ for $\varphi\in\Cc^\infty(\Omega)$; it is a
+distribution on $\Omega$, of order at most
 $m+\abs\alpha$ if $T$ has order at most $m$
 (\bk{derivatives:lem:transpose}). For $n=1$ one writes $T'$, $T''$,
 $T^{(k)}$.
 \end{essdef}
 
 \begin{essthm}[3]{Consistency with classical derivatives}{derivatives:prop:consistency}
-Let $f\in C^k(\Omega)$ and $\abs\alpha\le k$. Then $\partial^\alpha T_f=
+Let $\Omega\subset\R^n$ be open, $f\in C^k(\Omega)$ and $\abs\alpha\le
+k$; write $T_g$ for the distribution $\varphi\mapsto\int_\Omega g\varphi
+\dd x$ of $g\in\Lloc(\Omega)$. Then $\partial^\alpha T_f=
 T_{\partial^\alpha f}$. The proof is integration by parts, $\int_\Omega
 \partial_jf\,\varphi\dd x=-\int_\Omega f\,\partial_j\varphi\dd x$ for
 $f\in C^1(\Omega)$ and $\varphi\in\Cc^1(\Omega)$
@@ -32,14 +36,18 @@ $f\in C^1(\Omega)$ and $\varphi\in\Cc^1(\Omega)$
 \end{essthm}
 
 \begin{essdef}[3]{Weak derivative}{derivatives:def:weak}
-Let $f\in\Lloc(\Omega)$. If $\partial^\alpha T_f=T_g$ for some $g\in
-\Lloc(\Omega)$, then $g$ is the weak derivative $\partial^\alpha f$.
+Let $\Omega\subset\R^n$ be open, $f\in\Lloc(\Omega)$ and $\alpha$ a
+multi-index. If the distribution derivative $\partial^\alpha T_f$ of
+$T_f\colon\varphi\mapsto\int_\Omega f\varphi\dd x$ is $T_g$ for some
+$g\in\Lloc(\Omega)$, then $g$ is the weak derivative $\partial^\alpha f$.
 \end{essdef}
 
 \begin{essthm}[3]{Basic derivatives}{derivatives:prop:basic}
-On $\R$: $\Heav'=\delta$; $\abs x'=\sgn$, a weak derivative; $\sgn'=
+In $\Dpr(\R)$, with $\Heav=\ind_{[0,\infty)}$ the Heaviside function:
+$\Heav'=\delta$; $\abs x'=\sgn$, a weak derivative; $\sgn'=
 2\delta$; $\abs x''=2\delta$; $\pair{\delta^{(k)}}\varphi=(-1)^k\varphi^
-{(k)}(0)$. In $\R^n$, $\pair{\partial^\alpha\delta_a}\varphi=(-1)^
+{(k)}(0)$ for $\varphi\in\Cc^\infty(\R)$. In $\Dpr(\R^n)$, for $a\in\R^n$
+and a multi-index $\alpha$, $\pair{\partial^\alpha\delta_a}\varphi=(-1)^
 {\abs\alpha}\partial^\alpha\varphi(a)$. Moreover $(\ln\abs x)'=\pv\frac1x$
 on $\R$ (\bk{derivatives:prop:log}).
 \end{essthm}
@@ -57,7 +65,10 @@ $\{f'\}$ for the pointwise derivative off the $a_i$.
 \end{essdef}
 
 \begin{essthm}[3]{Jump formula}{derivatives:thm:jump}
-If $f$ is piecewise $C^1$ on $I$ with jumps at $a_1,\dots,a_N$, then in
+Let $I\subset\R$ be an open interval and $f$ piecewise $C^1$ on $I$ with
+jumps at $a_1<\dots<a_N$ (\bk{derivatives:def:piecewise}), with jumps
+$[f]_{a_i}=f(a_i^+)-f(a_i^-)$ and pointwise derivative $\{f'\}$ off the
+$a_i$. Then in
 $\Dpr(I)$, $f'=\{f'\}+\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}$. If moreover
 $\{f'\}$ is piecewise $C^1$ with jumps at the same points, $f''=\{f''\}+
 \sum_i[f']_{a_i}\delta_{a_i}+\sum_i[f]_{a_i}\delta'_{a_i}$, where $[f']_
@@ -65,8 +76,13 @@ $\{f'\}$ is piecewise $C^1$ with jumps at the same points, $f''=\{f''\}+
 \end{essthm}
 
 \begin{essproof}[3]{Integrate by parts on each piece}{derivatives:thm:jump}
-\emph{Step 1.} For a test function $\varphi$ vanishing outside $[c,d]$,
-with $c<a_1$ and $a_N<d$, $f$ is a $C^1$ function on each closed piece
+Let $f$ be piecewise $C^1$ on an open interval $I$ with jumps at $a_1<
+\dots<a_N$, $[f]_{a_i}=f(a_i^+)-f(a_i^-)$, and $\{f'\}$ its pointwise
+derivative.
+
+\emph{Step 1.} For a test function $\varphi\in\Cc^\infty(I)$ vanishing
+outside $[c,d]\subset I$, with $c<a_1$ and $a_N<d$, $f$ is a $C^1$ function on
+each closed piece
 between consecutive points of $c,a_1,\dots,a_N,d$.
 
 \emph{Step 2.} Integration by parts on each piece gives $\int f\varphi'=
@@ -79,49 +95,62 @@ between consecutive points of $c,a_1,\dots,a_N,d$.
 \end{essproof}
 
 \begin{essex}[2]{$\Heav(x)\cos x$}{derivatives:ex:hcos}
-$f=\Heav(x)\cos x$ jumps by $1$ at $0$ and $\{f'\}=-\Heav(x)\sin x$, so
-$f'=-\Heav(x)\sin x+\delta$.
+On $\R$, $f(x)=\Heav(x)\cos x$ is piecewise $C^1$ with one jump, $[f]_0=
+1$, at $0$, and pointwise derivative $\{f'\}=-\Heav(x)\sin x$, so by the
+jump formula (\bk{derivatives:thm:jump}) $f'=-\Heav(x)\sin x+\delta$ in
+$\Dpr(\R)$.
 \end{essex}
 
 \begin{essmethod}[3]{differentiate a piecewise smooth function}
 \begin{steps}
-  \item Locate the jumps $a_i$ and compute $[f]_{a_i}=f(a_i^+)-f(a_i^-)$.
+  \item For $f$ piecewise $C^1$ on an open interval $I\subset\R$
+        (\bk{derivatives:def:piecewise}), locate the jumps $a_i$ and
+        compute $[f]_{a_i}=f(a_i^+)-f(a_i^-)$.
   \item Differentiate classically on each piece to get $\{f'\}$.
-  \item Write $f'=\{f'\}+\sum[f]_{a_i}\delta_{a_i}$; repeat for $f''$,
-        which adds $[f']_{a_i}\delta_{a_i}+[f]_{a_i}\delta'_{a_i}$.
+  \item Write $f'=\{f'\}+\sum[f]_{a_i}\delta_{a_i}$ in $\Dpr(I)$; if
+        $\{f'\}$ is again piecewise $C^1$, repeat: $f''=\{f''\}+
+        \sum[f']_{a_i}\delta_{a_i}+\sum[f]_{a_i}\delta'_{a_i}$
+        (\bk{derivatives:thm:jump}, \bk{derivatives:cor:jump-second}).
 \end{steps}
 \end{essmethod}
 
 \esssection{Primitives}
 
 \begin{essthm}[2]{Test functions that are derivatives}{derivatives:lem:zero-integral}
-For $\varphi\in\Cc^\infty(I)$: $\varphi=\psi'$ with $\psi\in\Cc^\infty
-(I)$ if and only if $\int_I\varphi=0$. Then $\psi$ is unique, and if
+Let $I\subset\R$ be an open interval and $\varphi\in\Cc^\infty(I)$. Then
+$\varphi=\psi'$ with $\psi\in\Cc^\infty(I)$ if and only if $\int_I\varphi=0$.
+Then $\psi$ is unique, and if
 $\varphi$ vanishes outside $[c,d]\subset I$, so does $\psi(x)=\int_c^x
 \varphi$.
 \end{essthm}
 
 \begin{essthm}[3]{Distributions with zero derivative}{derivatives:thm:constant}
-If $T\in\Dpr(I)$ and $T'=0$, then $T$ is a constant $c$: $\pair T\varphi=
-c\int_I\varphi$ for every $\varphi$. Consequently, if $T^{(k)}=0$ for some
+Let $I\subset\R$ be an open interval.
+If $T\in\Dpr(I)$ and $T'=0$, then $T$ is a constant $c\in\C$: $\pair
+T\varphi=c\int_I\varphi$ for every $\varphi\in\Cc^\infty(I)$.
+Consequently, if $T\in\Dpr(I)$ and $T^{(k)}=0$ for some
 $k\ge1$, $T$ is a polynomial of degree less than $k$
 (\bk{derivatives:cor:polynomial}).
 \end{essthm}
 
 \begin{essproof}[3]{Subtract a multiple of a fixed bump}{derivatives:thm:constant}
-Fix $\theta\in\Cc^\infty(I)$ with $\int\theta=1$. For a test function
-$\varphi$, $\varphi-(\int\varphi)\theta$ has integral $0$, so it is
-$\psi'$ with $\psi$ a test function, and $\pair T{\psi'}=-\pair{T'}\psi=
+Let $I\subset\R$ be an open interval and $T\in\Dpr(I)$ with $T'=0$.
+Fix $\theta\in\Cc^\infty(I)$ with $\int\theta=1$. For $\varphi\in
+\Cc^\infty(I)$, $\varphi-(\int\varphi)\theta$ has integral $0$, so it is
+$\psi'$ with $\psi\in\Cc^\infty(I)$
+(\bk{derivatives:lem:zero-integral}), and $\pair T{\psi'}=-\pair{T'}\psi=
 0$. Hence $\pair T\varphi=c\int\varphi$ with $c=\pair T\theta$.
 \end{essproof}
 
 \begin{essthm}[2]{Existence of primitives}{derivatives:thm:primitive}
+Let $I\subset\R$ be an open interval.
 For every $S\in\Dpr(I)$ there is $T\in\Dpr(I)$ with $T'=S$; two such
 primitives differ by a constant.
 \end{essthm}
 
 \begin{essthm}[2]{Primitives of functions}{derivatives:prop:primitive-function}
-Let $g\in\Lloc(I)$, $x_0\in I$ and $G(x)=\int_{x_0}^xg$. Then $G$ is
+Let $I\subset\R$ be an open interval,
+$g\in\Lloc(I)$, $x_0\in I$ and $G(x)=\int_{x_0}^xg$. Then $G$ is
 continuous and $G'=g$ in $\Dpr(I)$. If $T\in\Dpr(I)$ and $T'=g$, then
 $T=G+c$ for a constant $c$; if moreover $g$ is continuous, $T$ is a $C^1$
 function with classical derivative $g$.
@@ -129,20 +158,24 @@ function with classical derivative $g$.
 
 \begin{essthm}[1]{The derivative of a non-decreasing function}{derivatives:prop:monotone}
 Let $F\colon\R\to\R$ be non-decreasing and right-continuous, and $\mu_F$
-the Borel measure with $\mu_F((a,b])=F(b)-F(a)$ for $a\le b$. Then
-$F'=\mu_F$ in $\Dpr(\R)$.
+its Lebesgue--Stieltjes measure, the unique Borel measure with
+$\mu_F((a,b])=F(b)-F(a)$ for $a\le b$. Then $F'=\mu_F$ in $\Dpr(\R)$:
+$-\int F\varphi'\dd x=\int\varphi\dd\mu_F$ for every $\varphi\in
+\Cc^\infty(\R)$.
 \end{essthm}
 
 \begin{essex}[2]{The Cantor function}{derivatives:ex:cantor}
-The Cantor function $F$ (extended by $0$ on $(-\infty,0)$ and $1$ on
-$(1,\infty)$) is continuous, non-decreasing and constant on each interval
-removed from the Cantor set $\mathcal C$. Its derivative $\mu_F$ has
+The Cantor function $F$ on $[0,1]$ (extended by $0$ on $(-\infty,0)$ and
+$1$ on $(1,\infty)$) is continuous, non-decreasing and constant on each
+interval removed from the Cantor set $\mathcal C$. Its derivative in
+$\Dpr(\R)$ is its Lebesgue--Stieltjes measure $\mu_F$, with
+$\mu_F((a,b])=F(b)-F(a)$ (\bk{derivatives:prop:monotone}); it has
 $\mu_F(\mathcal C)=1$ although $\mathcal C$ has Lebesgue measure $0$, and
-$F$ has no weak derivative.
+$F$ has no weak derivative: $F'=T_g$ for no $g\in\Lloc(\R)$.
 \end{essex}
 
 \begin{essthm}[2]{Vanishing gradient}{derivatives:thm:gradient}
-Let $\Omega$ be open and connected and $T\in\Dpr(\Omega)$ with
+Let $\Omega\subset\R^n$ be open and connected and $T\in\Dpr(\Omega)$ with
 $\partial_jT=0$ for $j=1,\dots,n$. Then $T$ is a constant function. The
 proof uses that on a box $Q=I_1\times\dots\times I_n$ (bounded open
 intervals), a test function $\varphi\in\Cc^\infty(Q)$ with $\int_Q\varphi
@@ -153,31 +186,37 @@ functions on $Q$ (\bk{derivatives:lem:box}).
 \begin{esspitfall}
 \begin{tight}
   \item The derivative almost everywhere is not the distributional
-        derivative: the Cantor function has derivative $0$ almost
-        everywhere, but its distributional derivative is the non-zero
-        measure $\mu_F$.
+        derivative: the Cantor function $F$ has derivative $0$ almost
+        everywhere, but its derivative in $\Dpr(\R)$ is the non-zero
+        Lebesgue--Stieltjes measure $\mu_F$
+        (\bk{derivatives:ex:cantor}).
   \item Connectedness matters: on $(-1,0)\cup(0,1)$ the function equal to
-        $0$, then $1$, has derivative $0$ but is not constant; on $(-1,1)$
-        it is $\Heav$, with derivative $\delta$.
+        $0$ on $(-1,0)$ and $1$ on $(0,1)$ has derivative $0$ but is not
+        constant; on $(-1,1)$ it is $\Heav$, with derivative $\delta$.
   \item A function that is not differentiable at a point may still have a
-        weak derivative: $\sqrt{\abs x}$ has the weak derivative
-        $\frac{\sgn x}{2\sqrt{\abs x}}\in\Lloc$ (\exr{derivatives:exr:sqrt}).
+        weak derivative: on $\R$, $\sqrt{\abs x}$ has the weak derivative
+        $\frac{\sgn x}{2\sqrt{\abs x}}\in\Lloc(\R)$
+        (\exr{derivatives:exr:sqrt}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{derivatives:exr:sqrt}: the weak derivative of $\sqrt{\abs x}$
+  \item \exr{derivatives:exr:sqrt}: on $\R$, $\sqrt{\abs x}$ has the weak
+        derivative $\frac{\sgn x}{2\sqrt{\abs x}}\in\Lloc(\R)$
         (\stars{2}).
-  \item \exr{derivatives:exr:pv-derivative}: $-(\pv\frac1x)'$ is the
-        finite part of $1/x^2$, $\lim_{\eps\to0}(\int_{\abs x\ge\eps}
-        \frac{\varphi}{x^2}-\frac{2\varphi(0)}\eps)$ (\stars{2}).
+  \item \exr{derivatives:exr:pv-derivative}: in $\Dpr(\R)$, $-(\pv\frac1x)'$
+        is the finite part of $1/x^2$, $\varphi\mapsto\lim_{\eps\to0^+}
+        (\int_{\abs x\ge\eps}\frac{\varphi(x)}{x^2}\dd x-\frac{2\varphi(0)}
+        \eps)$ for $\varphi\in\Cc^\infty(\R)$ (\stars{2}).
   \item \exr{derivatives:exr:hsin}: $\Heav(x)\sin x$ solves $u''+u=
-        \delta$, and is the only solution vanishing on $(-\infty,0)$
-        (\stars{3}).
+        \delta$ in $\Dpr(\R)$, and is the only solution in $\Dpr(\R)$
+        vanishing on $(-\infty,0)$ (\stars{3}).
   \item \exr{derivatives:exr:quadrant}: $\partial_1\partial_2(\Heav(x_1)
-        \Heav(x_2))=\delta_0$ (\stars{2}).
-  \item \exr{derivatives:exr:sqrt-plus}: $(x_+^{1/2})'=\frac12x_+^{-1/2}$
-        and $(x_+^{1/2})''=-\frac14\fp x_+^{-3/2}$ (\stars{1}).
+        \Heav(x_2))=\delta_0$ in $\Dpr(\R^2)$ (\stars{2}).
+  \item \exr{derivatives:exr:sqrt-plus}: in $\Dpr(\R)$, with
+        $x_+^{1/2}=\sqrt x$ for $x>0$ and $0$ for $x\le0$,
+        $(x_+^{1/2})'=\frac12x_+^{-1/2}$ (a weak derivative) and
+        $(x_+^{1/2})''=-\frac14\fp x_+^{-3/2}$ (\stars{1}).
 \end{tight}
 \end{essexercises}

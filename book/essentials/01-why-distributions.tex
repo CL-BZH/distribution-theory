@@ -43,6 +43,8 @@ $k\to\infty$.
 \end{essthm}
 
 \begin{essproof}[3]{Change variables, then dominated convergence}{why-distributions:prop:approx-identity}
+Let $g\in L^1(\R)$ with $\int g=1$, $g_k(x)=k\,g(kx)$, and $\varphi
+\colon\R\to\C$ be measurable, bounded and continuous at $0$.
 With $y=kx$, $\int g_k\varphi\dd x=\int g(y)\varphi(y/k)\dd y$. The
 integrand tends to $g(y)\varphi(0)$ for each $y$, since $\varphi$ is
 continuous at $0$, and is bounded by $\sup\abs\varphi\,\abs g$, which is
@@ -68,19 +70,24 @@ every $\varphi\in\Cc(\R)$.
 \end{essthm}
 
 \begin{essproof}[3]{Test against shrinking tents}{why-distributions:prop:no-dirac}
-For $0<\eps\le1$ let $\tau_\eps(x)=\max(1-\abs x/\eps,0)$, continuous, between
-$0$ and
-$1$, vanishing outside $[-\eps,\eps]$, with $\tau_\eps(0)=1$. Then
+Suppose that $f\in\Lloc(\R)$ had $\int_\R f\varphi\dd x=\varphi(0)$ for
+every $\varphi\in\Cc(\R)$.
+For $0<\eps\le1$ let $\tau_\eps(x)=\max(1-\abs x/\eps,0)$, continuous,
+between $0$ and $1$, vanishing outside $[-\eps,\eps]$, with
+$\tau_\eps(0)=1$. Then
 $1=\abs{\int f\tau_\eps}\le\int_{-\eps}^\eps\abs f$. As $\eps\to0$, the
 right side tends to $0$ by dominated convergence (bound
 $\abs f\ind_{[-1,1]}$), a contradiction.
 \end{essproof}
 
 \begin{essthm}[2]{The key idea}{}
-Replace a function $f$ by the linear map $\varphi\mapsto\int f\varphi$ on
-test functions. Nothing is lost, since $f$ is determined by these
-integrals; something is gained, since some linear maps, such as
-$\delta\colon\varphi\mapsto\varphi(0)$, come from no function.
+Replace a continuous function $f\colon\R\to\C$ by the linear map
+$\varphi\mapsto\int_\R f\varphi\dd x$ on test functions $\varphi\in
+\Cc(\R)$. Nothing is lost, since $f$ is determined by these integrals
+(\bk{why-distributions:cor:determined}); something is gained, since some
+linear maps, such as
+$\delta\colon\varphi\mapsto\varphi(0)$, come from no locally integrable
+function (\bk{why-distributions:prop:no-dirac}).
 \end{essthm}
 
 \esssection{Green's function and weak solutions}
@@ -119,38 +126,51 @@ plane against $\varphi\in\Cc^1(\R^2)$
 
 \begin{esspitfall}
 \begin{tight}
-  \item The notation $\delta(x)$, as in $\int\delta(x)\varphi(x)\dd x=
-        \varphi(0)$, is a shorthand: taken literally it is false, since no
-        locally integrable function does this. Manipulations that use
+  \item The notation $\delta(x)$, as in $\int_\R\delta(x)\varphi(x)\dd x
+        =\varphi(0)$ for $\varphi\in\Cc(\R)$, is a shorthand: taken
+        literally it is false, since no
+        $f\in\Lloc(\R)$ does this. Manipulations that use
         ``values'' of $\delta$, such as $\delta(x)^2$, have no meaning.
   \item Pointwise limits say nothing here: the dipoles $d_j$ ($j^2$ on
-        $(0,1/j)$, $-j^2$ on $(-1/j,0)$) tend to $0$ at every point, but
+        $(0,1/j)$, $-j^2$ on $(-1/j,0)$, $0$ elsewhere on $\R$) tend to
+        $0$ at every point, but
         $\int d_j\varphi\to\varphi'(0)$ for every $\varphi\in\Cc^2(\R)$
         (\exr{why-distributions:exr:dipole}).
-  \item $1/x$ is not locally integrable, so $\int\varphi(x)/x\dd x$ makes
-        no sense; only the symmetric limit $\lim_{\eps\to0^+}\int_{\abs
-        x\ge\eps}\varphi(x)/x\dd x$ exists
+  \item $1/x$ is not locally integrable on $\R$, so $\int_\R\varphi(x)/x
+        \dd x$ makes no sense for a general $\varphi\in\Cc^1(\R)$; only the
+        symmetric limit $\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi(x)/x
+        \dd x$ exists
         (\exr{why-distributions:exr:pv}).
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{why-distributions:exr:abs-second}: $\int\abs x\,\varphi''\dd
-        x=2\varphi(0)$, so $\abs x''=2\delta$ (\stars{2}).
-  \item \exr{why-distributions:exr:relu}: $\int\mathrm{ReLU}\,\varphi''
-        \dd x=\varphi(0)$, so $\mathrm{ReLU}''=\delta$ (\stars{2}).
-  \item \exr{why-distributions:exr:dipole}: dipoles tend to $0$ pointwise
-        and $\int d_j\varphi\to\varphi'(0)$ for every $\varphi\in\Cc^2(\R)$
-        (\stars{2}).
-  \item \exr{why-distributions:exr:no-dipole}: no locally integrable $f$
-        gives $\int f\varphi=\varphi'(0)$ (\stars{1}).
-  \item \exr{why-distributions:exr:pv}: the principal value of $1/x$
-        exists, with $\abs{\cdot}\le2R\sup\abs{\varphi'}$ (\stars{2}).
-  \item \exr{why-distributions:exr:wave}: $F_1(x-t)+F_2(x+t)$ solves the
-        wave equation in the integrated sense (\stars{1}).
-  \item \exr{why-distributions:exr:helmholtz}: $\frac12\e^{-\abs x}$
-        solves $-E''+E=\delta$, and gives the solution of $-u''+u=f$
-        (\stars{2}).
+  \item \exr{why-distributions:exr:abs-second}: $\int_\R\abs x\,
+        \varphi''\dd x=2\varphi(0)$ for every $\varphi\in\Cc^2(\R)$, so
+        $\abs x''=2\delta$ in the integrated sense (\stars{2}).
+  \item \exr{why-distributions:exr:relu}: $\int_\R\mathrm{ReLU}\,
+        \varphi''\dd x=\varphi(0)$ for every $\varphi\in\Cc^2(\R)$, so
+        $\mathrm{ReLU}''=\delta$ in the integrated sense (\stars{2}).
+  \item \exr{why-distributions:exr:dipole}: the dipoles $d_j$ ($j^2$ on
+        $(0,1/j)$, $-j^2$ on $(-1/j,0)$, $0$ elsewhere) tend to $0$
+        pointwise and $\int_\R d_j\varphi\dd x\to\varphi'(0)$ for every
+        $\varphi\in\Cc^2(\R)$ (\stars{2}).
+  \item \exr{why-distributions:exr:no-dipole}: no $f\in\Lloc(\R)$
+        gives $\int_\R f\varphi\dd x=\varphi'(0)$ for every $\varphi\in
+        \Cc^1(\R)$ (\stars{1}).
+  \item \exr{why-distributions:exr:pv}: for $\varphi\in\Cc^1(\R)$ vanishing
+        outside $[-R,R]$, the principal value $\lim_{\eps\to0^+}\int_{\abs
+        x\ge\eps}\varphi(x)/x\dd x$ exists, with absolute value at most
+        $2R\sup\abs{\varphi'}$ (\stars{2}).
+  \item \exr{why-distributions:exr:wave}: for $F_1,F_2\in\Lloc(\R)$,
+        $u(t,x)=F_1(x-t)+F_2(x+t)$ solves the wave equation $\partial_t^2u
+        -\partial_x^2u=0$ in the integrated sense, that is, against every
+        $\varphi\in\Cc^2(\R^2)$ (\stars{1}).
+  \item \exr{why-distributions:exr:helmholtz}: $E(x)=\frac12\e^{-\abs
+        x}$ solves $-E''+E=\delta$ on $\R$ in the integrated sense
+        (against every $\varphi\in\Cc^2(\R)$), and for $f\in\Cc(\R)$ the
+        function $u(x)=\int_\R E(x-y)f(y)\dd y$ is $C^2$ and solves
+        $-u''+u=f$ (\stars{2}).
 \end{tight}
 \end{essexercises}

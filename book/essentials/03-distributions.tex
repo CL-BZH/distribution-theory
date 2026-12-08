@@ -15,20 +15,29 @@ Throughout, $\Omega$ is an open subset of $\R^n$, and $p_m(\varphi)=
 \esssection{Definition and first examples}
 
 \begin{essdef}[3]{Distribution}{distributions:def:distribution}
+Let $\Omega\subset\R^n$ be open and, for an integer $m\ge0$,
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
 A distribution on $\Omega$ is a linear map $T\colon\Cc^\infty(\Omega)\to
-\C$ such that for every $K\cc\Omega$ there are $C\ge0$ and an integer
+\C$ such that for every compact $K\subset\Omega$ there are $C\ge0$ and an
+integer
 $m\ge0$ with $\abs{T(\varphi)}\le C\,p_m(\varphi)$ for every $\varphi\in
 C^\infty_K(\Omega)$. One writes $\pair T\varphi=T(\varphi)$; the
 distributions on $\Omega$ form $\Dpr(\Omega)$.
 \end{essdef}
 
 \begin{essthm}[3]{Sequential continuity}{distributions:prop:sequential}
+Let $\Omega\subset\R^n$ be open.
 A linear $T\colon\Cc^\infty(\Omega)\to\C$ is a distribution if and only
 if $\pair T{\varphi_j}\to\pair T\varphi$ whenever $\varphi_j\to\varphi$ in
 $\Dsp(\Omega)$.
 \end{essthm}
 
 \begin{essproof}[3]{Normalise a sequence that violates the estimate}{distributions:prop:sequential}
+Let $\Omega\subset\R^n$ be open, $T\colon\Cc^\infty(\Omega)\to\C$ linear,
+and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
+The estimate of a distribution is: for every compact $K\subset\Omega$
+there are $C,m$ with $\abs{\pair T\varphi}\le C\,p_m(\varphi)$ on
+$C^\infty_K(\Omega)$.
 If the estimate holds, $\abs{\pair T{\varphi_j-\varphi}}\le C\,p_m
 (\varphi_j-\varphi)\to0$. Conversely, if it fails for some $K$, choose
 $\varphi_j\in C^\infty_K(\Omega)$ with $\abs{\pair T{\varphi_j}}>j\,p_j
@@ -38,61 +47,75 @@ $\abs{\pair T{\psi_j}}>1$.
 \end{essproof}
 
 \begin{essdef}[3]{Order}{distributions:def:order}
-$T\in\Dpr(\Omega)$ has order at most $m$ if the estimate holds with this
-$m$ (and a constant $C_K$) for every $K\cc\Omega$. Its order is the
+Let $\Omega\subset\R^n$ be open and
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
+A distribution $T\in\Dpr(\Omega)$ has order at most $m$ if, for every
+compact $K\subset\Omega$, there is a constant $C_K$ with $\abs{\pair
+T\varphi}\le C_K\,p_m(\varphi)$ for every $\varphi\in C^\infty_K(\Omega)$
+(the estimate of \bk{distributions:def:distribution} with this $m$). Its order
+is the
 smallest such $m$, if one exists; otherwise $T$ has infinite order.
 \end{essdef}
 
 \begin{essex}[1]{A distribution of infinite order}{distributions:ex:infinite-order}
-$\pair T\varphi=\sum_{k\ge0}\varphi^{(k)}(k)$ on $\R$ is a finite sum for
-each test function, and $\abs{\pair T\varphi}\le p_m(\varphi)$ with
-$m=\lfloor R\rfloor$ when $\supp\varphi\subset[-R,R]$; but no single $m$
-works for all compact sets.
+The linear form $\pair T\varphi=\sum_{k\ge0}\varphi^{(k)}(k)$ on
+$\Cc^\infty(\R)$ is a finite sum for each test function, and $\abs{\pair
+T\varphi}\le p_m(\varphi)=\sum_{k\le m}\sup\abs{\varphi^{(k)}}$ with
+$m=\lfloor R\rfloor$ when $\supp\varphi\subset[-R,R]$, so $T\in\Dpr(\R)$;
+but no single $m$ works for all compact sets.
 \end{essex}
 
 \begin{essthm}[3]{Locally integrable functions}{distributions:prop:lloc}
-For $f\in\Lloc(\Omega)$, $\pair{T_f}\varphi=\int_\Omega f\varphi\dd x$
-defines a distribution of order $0$. The map $f\mapsto T_f$ is linear and
+Let $\Omega\subset\R^n$ be open. For $f\in\Lloc(\Omega)$,
+$\pair{T_f}\varphi=\int_\Omega f\varphi\dd x$, $\varphi\in
+\Cc^\infty(\Omega)$, defines a distribution of order $0$ on $\Omega$. The
+map $f\mapsto T_f$ from $\Lloc(\Omega)$ to $\Dpr(\Omega)$ is linear and
 injective: $T_f=T_g$ if and only if $f=g$ almost everywhere. One writes
 $f$ for $T_f$. For instance $\ln\abs x\in\Lloc(\R^n)$ for every $n\ge1$
 (\bk{distributions:lem:log}).
 \end{essthm}
 
 \begin{essdef}[3]{Dirac distribution}{distributions:def:dirac}
-For $a\in\Omega$, $\pair{\delta_a}\varphi=\varphi(a)$, a distribution of
-order $0$ (\bk{distributions:lem:evaluation}); $\delta=\delta_0$ when $0
-\in\Omega$.
+Let $\Omega\subset\R^n$ be open. For $a\in\Omega$, the Dirac distribution
+at $a$ is $\pair{\delta_a}\varphi=\varphi(a)$, $\varphi\in
+\Cc^\infty(\Omega)$, a distribution of order $0$ on $\Omega$
+(\bk{distributions:lem:evaluation}); $\delta=\delta_0$ when $0\in\Omega$.
 \end{essdef}
 
 \begin{essthm}[2]{$\delta_a$ is not a function; derivatives at a point}{distributions:prop:dirac-not-function}
-For $a\in\Omega$ there is no $f\in\Lloc(\Omega)$ with $T_f=\delta_a$. For
-a multi-index $\alpha$, $\varphi\mapsto\partial^\alpha\varphi(a)$ is a
-distribution of order at most $\abs\alpha$
+Let $\Omega\subset\R^n$ be open and $a\in\Omega$. There is no
+$f\in\Lloc(\Omega)$ whose distribution $T_f\colon\varphi\mapsto
+\int_\Omega f\varphi\dd x$ is $\delta_a\colon\varphi\mapsto\varphi(a)$.
+For a multi-index $\alpha$, $\varphi\mapsto\partial^\alpha\varphi(a)$ is a
+distribution on $\Omega$ of order at most $\abs\alpha$
 (\bk{distributions:prop:point-derivatives}), and exactly $\abs\alpha$
-(\exr{distributions:exr:order-exact}).
+when $\Omega=\R^n$ (\exr{distributions:exr:order-exact}).
 \end{essthm}
 
 \esssection{Measures and positive distributions}
 
 \begin{essthm}[3]{Radon measures}{distributions:prop:radon}
-Let $\mu$ be a Radon measure on $\Omega$. Then $\pair{T_\mu}\varphi=
-\int_\Omega\varphi\dd\mu$ is a distribution of order $0$, and $T_\mu=
-T_\nu$ implies $\mu=\nu$.
+Let $\Omega\subset\R^n$ be open and $\mu$ a Radon measure on $\Omega$.
+Then $\pair{T_\mu}\varphi=\int_\Omega\varphi\dd\mu$, $\varphi\in
+\Cc^\infty(\Omega)$, is a distribution of order $0$ on $\Omega$, and for
+Radon measures $\mu,\nu$ on $\Omega$, $T_\mu=T_\nu$ implies $\mu=\nu$.
 \end{essthm}
 
 \begin{essdef}[2]{Positive distribution}{distributions:def:positive}
-$T\in\Dpr(\Omega)$ is positive, $T\ge0$, if $\pair T\varphi\ge0$ (in
-particular real) for every test function $\varphi\ge0$.
+Let $\Omega\subset\R^n$ be open. A distribution $T\in\Dpr(\Omega)$ is
+positive, $T\ge0$, if $\pair T\varphi\ge0$ (in particular real) for every
+$\varphi\in\Cc^\infty(\Omega)$ with $\varphi\ge0$.
 \end{essdef}
 
 \begin{essthm}[2]{Positive distributions are Radon measures}{distributions:thm:positive}
-Let $T\in\Dpr(\Omega)$ be positive. Then $T$ has order $0$: for $K\cc
-\Omega$ and $\chi\in\Cc^\infty(\Omega)$ with $0\le\chi\le1$ and $\chi=1$
-on $K$, $\abs{\pair T\varphi}\le2\pair T\chi\,p_0
-(\varphi)$ on $C^\infty_K(\Omega)$ (\bk{distributions:lem:positive-order}).
-There is a unique Radon measure
-$\mu$ on $\Omega$ with $\pair T\varphi=\int\varphi\dd\mu$ for every test
-function $\varphi$.
+Let $\Omega\subset\R^n$ be open and $T\in\Dpr(\Omega)$ positive
+($\pair T\varphi\ge0$ for every $\varphi\in\Cc^\infty(\Omega)$ with
+$\varphi\ge0$). Then $T$ has order $0$: for a compact $K\subset\Omega$
+and $\chi\in\Cc^\infty(\Omega)$ with $0\le\chi\le1$ and $\chi=1$ on $K$,
+$\abs{\pair T\varphi}\le2\pair T\chi\,\sup\abs\varphi$ for every
+$\varphi\in C^\infty_K(\Omega)$ (\bk{distributions:lem:positive-order}).
+There is a unique Radon measure $\mu$ on $\Omega$ with $\pair T\varphi=
+\int\varphi\dd\mu$ for every $\varphi\in\Cc^\infty(\Omega)$.
 \end{essthm}
 
 \esssection{Principal values and finite parts}
@@ -105,14 +128,19 @@ equals the absolutely convergent integral $\int_0^\infty\frac{\varphi(x)-
 \end{essthm}
 
 \begin{essdef}[3]{Principal value of $1/x$}{distributions:def:pv}
-$\pair{\pv\frac1x}\varphi=\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac
-{\varphi(x)}x\dd x$ for $\varphi\in\Cc^\infty(\R)$.
+The principal value of $1/x$ is the linear map on $\Cc^\infty(\R)$
+given by $\pair{\pv\frac1x}\varphi=\lim_{\eps\to0^+}\int_{\abs
+x\ge\eps}\frac{\varphi(x)}x\dd x$; the limit exists by
+\bk{distributions:lem:pv}.
 \end{essdef}
 
 \begin{essthm}[2]{$\pv\frac1x$ is a distribution of order $1$}{distributions:prop:pv}
+Let $\pair{\pv\frac1x}\varphi=\lim_{\eps\to0^+}\int_{\abs x\ge\eps}
+\frac{\varphi(x)}x\dd x$ for $\varphi\in\Cc^\infty(\R)$. Then
 $\pv\frac1x\in\Dpr(\R)$, its order is exactly $1$, and it agrees with
-$1/x$ on $\R\setminus\{0\}$: if $\supp\varphi\subset\R\setminus\{0\}$,
-then $\pair{\pv\frac1x}\varphi=\int\varphi(x)/x\dd x$.
+$1/x$ on $\R\setminus\{0\}$: if $\varphi\in\Cc^\infty(\R)$ and $\supp
+\varphi\subset\R\setminus\{0\}$, then $\pair{\pv\frac1x}\varphi=\int_\R
+\varphi(x)/x\dd x$.
 \end{essthm}
 
 \begin{essdef}[3]{Finite part of $x_+^\lambda$}{distributions:def:fp}
@@ -128,8 +156,11 @@ $\Cc^\infty(\R)$
 
 \begin{essthm}[3]{The finite part}{distributions:prop:fp}
 Let $\lambda<-1$, $\lambda\notin\Z$, and $k\ge1$ the integer with $-k-1<
-\lambda<-k$. Then $\fp x_+^\lambda$ is a distribution of order at most
-$k$ that agrees with $x_+^\lambda$ on $\R\setminus\{0\}$. It is what
+\lambda<-k$. Then the finite part $\fp x_+^\lambda$
+(\bk{distributions:def:fp}) is a distribution on $\R$ of order at most
+$k$ that agrees on $\R\setminus\{0\}$ with the function $x_+^\lambda$
+(equal to $x^\lambda$ for $x>0$ and $0$ for $x<0$). For $\varphi\in
+\Cc^\infty(\R)$, $\pair{\fp x_+^\lambda}\varphi$ is what
 remains of $\int_\eps^\infty x^\lambda\varphi\dd x$ after the divergent
 terms $-\frac{\varphi^{(j)}(0)}{j!}\frac{\eps^{\lambda+j+1}}{\lambda+j+
 1}$, $j<k$, are removed and $\eps\to0$
@@ -140,35 +171,44 @@ terms $-\frac{\varphi^{(j)}(0)}{j!}\frac{\eps^{\lambda+j+1}}{\lambda+j+
 \end{essthm}
 
 \begin{essdef}[1]{Conjugate and real distributions}{distributions:def:conjugate}
-For $T\in\Dpr(\Omega)$, $\pair{\bar T}\varphi=\overline{\pair T{\bar
-\varphi}}$, a distribution (\bk{distributions:lem:conjugate}); $T$ is
-real if $\bar T=T$.
+Let $\Omega\subset\R^n$ be open. For $T\in\Dpr(\Omega)$, the conjugate
+$\bar T$ is $\pair{\bar T}\varphi=\overline{\pair T{\bar\varphi}}$,
+$\varphi\in\Cc^\infty(\Omega)$, a distribution on $\Omega$
+(\bk{distributions:lem:conjugate}); $T$ is real if $\bar T=T$.
 \end{essdef}
 
 \begin{essmethod}[3]{show that a linear form is a distribution and find its order}
 \begin{steps}
-  \item Fix $K\cc\Omega$ and $\varphi\in C^\infty_K(\Omega)$; bound
+  \item Let $T$ be a linear form on $\Cc^\infty(\Omega)$,
+        $\Omega\subset\R^n$ open, and
+        $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$.
+        Fix a compact $K\subset\Omega$ and $\varphi\in
+        C^\infty_K(\Omega)$; bound
         $\abs{\pair T\varphi}$ by a constant depending on $K$ times
         $p_m(\varphi)$, with Taylor's formula or the mean value theorem
         where an integral diverges.
   \item The order is at most the $m$ that works for all $K$.
   \item To show the order is not smaller, test against functions whose
         derivatives up to order $m-1$ are small but whose value of $T$ is
-        not, such as $\eps^m\psi(x/\eps)$.
+        not, such as $\eps^m\psi(x/\eps)$ with $\psi\in\Cc^\infty$ and
+        $\eps\to0$.
 \end{steps}
 \end{essmethod}
 
 \begin{esspitfall}
 \begin{tight}
   \item $\pv\frac1x$ is not ``the function $1/x$'': it is one choice of a
-        distribution that agrees with $1/x$ away from $0$; $\pv\frac1x+
+        distribution on $\R$ that agrees with $1/x$ on $\R\setminus\{0\}$;
+        $\pv\frac1x+
         c\,\delta$ is another, for every constant $c$.
-  \item A formula need not define a distribution: $\varphi\mapsto\varphi
-        (0)^2$ is not linear; and $\varphi\mapsto\sum_{k\ge1}\varphi(1/k)$
+  \item A formula need not define a distribution: on $\Cc^\infty(\R)$,
+        $\varphi\mapsto\varphi(0)^2$ is not linear; and
+        $\varphi\mapsto\sum_{k\ge1}\varphi(1/k)$
         is a distribution of order $0$ on $(0,\infty)$ but is not even
         defined on $\R$, where the series diverges when $\varphi(0)\ne0$
         (\exr{distributions:exr:which}).
-  \item $\varphi\mapsto\varphi'(0)$ is a distribution but not a positive
+  \item $\varphi\mapsto\varphi'(0)$ is a distribution on $\R$ but not a
+        positive
         one, and no Radon measure gives it
         (\exr{distributions:exr:positive}).
 \end{tight}
@@ -176,20 +216,29 @@ real if $\bar T=T$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{distributions:exr:order-exact}: $\varphi\mapsto\partial^
-        \alpha\varphi(a)$ has order exactly $\abs\alpha$ (\stars{2}).
-  \item \exr{distributions:exr:which}: $\varphi(0)^2$ is not a
-        distribution; $\sum\varphi(1/k)$ is one of order $0$ on $(0,
-        \infty)$ but not on $\R$; $\int_0^1\varphi(t,t)\dd t$ has order $0$;
-        $\sum\varphi'(1/k)/k^3$ has order $1$ (\stars{3}).
-  \item \exr{distributions:exr:x-pv}: $\pair{\pv\frac1x}{x\psi}=\int\psi$,
-        that is, $x\cdot\pv\frac1x=1$ (\stars{2}).
+  \item \exr{distributions:exr:order-exact}: for $a\in\R^n$ and a
+        multi-index $\alpha\ne0$, the distribution $\varphi\mapsto
+        \partial^\alpha\varphi(a)$ on $\R^n$ has order exactly
+        $\abs\alpha$ (\stars{2}).
+  \item \exr{distributions:exr:which}: $\varphi\mapsto\varphi(0)^2$ is
+        not a distribution on $\R$; $\sum_{k\ge1}\varphi(1/k)$ is one of
+        order $0$ on $(0,\infty)$ but not on $\R$; $\int_0^1\varphi(t,t)
+        \dd t$ has order $0$ on $\R^2$; $\sum_{k\ge1}\varphi'(1/k)/k^3$
+        has order $1$ on $\R$ (\stars{3}).
+  \item \exr{distributions:exr:x-pv}: $\pair{\pv\frac1x}{x\psi}=\int_\R
+        \psi\dd x$ for every $\psi\in\Cc^\infty(\R)$, that is,
+        $x\cdot\pv\frac1x=1$ in $\Dpr(\R)$ (\stars{2}).
   \item \exr{distributions:exr:fp}: for $-2<\lambda<-1$, $\pair{\fp
         x_+^\lambda}\varphi=\int_0^\infty x^\lambda(\varphi(x)-\varphi(0))
-        \dd x$ (\stars{1}).
-  \item \exr{distributions:exr:positive}: $\varphi\mapsto\varphi'(0)$ is
-        not positive; $\delta_a$ is the point mass at $a$ (\stars{1}).
-  \item \exr{distributions:exr:real}: real and imaginary parts of a
-        distribution.
+        \dd x$ for every $\varphi\in\Cc^\infty(\R)$, an absolutely
+        convergent integral (\stars{1}).
+  \item \exr{distributions:exr:positive}: on $\R$, $\varphi\mapsto
+        \varphi'(0)$ is not positive and is given by no Radon measure;
+        $\delta_a$ is positive, with measure the point mass at $a$
+        (\stars{1}).
+  \item \exr{distributions:exr:real}: for $T\in\Dpr(\Omega)$, $\Omega
+        \subset\R^n$ open, $T$ is real if and only if $\pair T\varphi\in
+        \R$ for real test functions $\varphi$; real and imaginary parts
+        $\frac12(T+\bar T)$ and $\frac1{2\iu}(T-\bar T)$.
 \end{tight}
 \end{essexercises}

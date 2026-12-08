@@ -19,7 +19,7 @@ Let $\Omega\subset\R^n$ and $U\subset\R^p$ be open and $\varphi\in C^
 compact $K\cc\Omega$ with $\varphi(\cdot,y)$ vanishing outside $K$ for
 all $y\in M$. For $T\in\Dpr(\Omega)$, $F(y)=\pair T{\varphi(\cdot,y)}$ is
 in $C^\infty(U)$ and $\partial_y^\beta F(y)=\pair T{\partial_y^\beta
-\varphi(\cdot,y)}$.
+\varphi(\cdot,y)}$ for every multi-index $\beta$.
 \end{essthm}
 
 \begin{essthm}[2]{Integrating under the bracket}{convolution:thm:int-bracket}
@@ -39,9 +39,10 @@ Let $\Omega_1\subset\R^n$, $\Omega_2\subset\R^p$ be open, $S\in\Dpr
 (x)\varphi_2(y)$; and for every test function $\varphi$ on $\Omega_1\times
 \Omega_2$ (Fubini) $\pair{S\otimes T}\varphi=\pair{S_x}{\pair{T_y}
 {\varphi(x,y)}}=\pair{T_y}{\pair{S_x}{\varphi(x,y)}}$. Moreover, for
-$f\in\Lloc(\Omega_1)$, $g\in\Lloc
-(\Omega_2)$, $a\in\Omega_1$ and $b\in\Omega_2$, $T_f\otimes T_g=T_{f\otimes
-g}$, $\delta_a\otimes\delta_b=\delta_{(a,b)}$,
+$f\in\Lloc(\Omega_1)$, $g\in\Lloc(\Omega_2)$, $a\in\Omega_1$,
+$b\in\Omega_2$ and multi-indices $\alpha$, $\beta$: $T_f\otimes T_g=
+T_{f\otimes g}$ (with $T_f$ the distribution of $f$),
+$\delta_a\otimes\delta_b=\delta_{(a,b)}$,
 $\partial_x^\alpha\partial_y^\beta(S\otimes T)=\partial^\alpha S\otimes
 \partial^\beta T$ and $\supp(S\otimes T)=\supp S\times\supp T$
 (\bk{convolution:prop:tensor-properties}).
@@ -55,7 +56,9 @@ For $T\in\Dpr(\R^n)$ and $\varphi\in\Cc^\infty(\R^n)$, $(T*\varphi)(x)=
 \end{essdef}
 
 \begin{essthm}[3]{Properties of $T*\varphi$}{convolution:thm:test}
-Let $T\in\Dpr(\R^n)$ and $\varphi,\psi\in\Cc^\infty(\R^n)$. Then $T*
+Let $T\in\Dpr(\R^n)$, $\varphi,\psi\in\Cc^\infty(\R^n)$ and $a\in\R^n$;
+write $(T*\varphi)(x)=\pair{T_y}{\varphi(x-y)}$, $\check\varphi(x)=
+\varphi(-x)$ and $\tau_a\varphi(x)=\varphi(x-a)$. Then $T*
 \varphi\in C^\infty(\R^n)$ with $\partial^\alpha(T*\varphi)=T*\partial^
 \alpha\varphi=(\partial^\alpha T)*\varphi$; $\supp(T*\varphi)\subset
 \supp T+\supp\varphi$, so $T*\varphi$ is a test function if $T$ has
@@ -65,12 +68,16 @@ $(T*\varphi)*\psi=T*(\varphi*\psi)$; and $\delta_a*\varphi=\tau_a
 \end{essthm}
 
 \begin{essthm}[3]{Regularisation}{convolution:thm:regularisation}
-Let $(\rho_\eps)$ be the standard mollifier. For $T\in\Dpr(\R^n)$, $T*
-\rho_\eps\to T$ in $\Dpr(\R^n)$ as $\eps\to0$. So every distribution on
-$\R^n$ is a limit in $\Dpr$ of a sequence of test functions.
+Let $(\rho_\eps)_{\eps>0}$ be the standard mollifier on $\R^n$
+(\bk{test-functions:def:mollifier}). For $T\in\Dpr(\R^n)$, the smooth
+functions $(T*\rho_\eps)(x)=\pair{T_y}{\rho_\eps(x-y)}$ satisfy
+$T*\rho_\eps\to T$ in $\Dpr(\R^n)$ as $\eps\to0$. So every distribution on
+$\R^n$ is a limit in $\Dpr(\R^n)$ of a sequence of test functions.
 \end{essthm}
 
 \begin{essproof}[2]{Move the mollifier onto the test function, then cut off}{convolution:thm:regularisation}
+Let $T\in\Dpr(\R^n)$, $(\rho_\eps)$ the standard mollifier on $\R^n$ and
+$\psi\in\Cc^\infty(\R^n)$.
 Since $\check\rho_\eps=\rho_\eps$, $\pair{T*\rho_\eps}\psi=\pair T{\rho_
 \eps*\psi}$, and $\rho_\eps*\psi\to\psi$ in $\Dsp(\R^n)$
 (\bk{test-functions:thm:mollify}, for every $k$; for $\eps\le1$ the
@@ -83,26 +90,33 @@ and the test functions $u_j=\chi_j\,(T*\rho_{1/j})$: once $\supp\psi
 \esssection{Convolution of two distributions}
 
 \begin{essdef}[3]{Convolution $\Dpr*\Epr$}{convolution:def:two}
-For $S\in\Dpr(\R^n)$, $T\in\Epr(\R^n)$ and $\varphi\in\Cc^\infty(\R^n)$,
-$\pair{S*T}\varphi=\pair{T*S}
-\varphi=\pair S{\check T*\varphi}=\pair{S_x}{\pair{T_y}{\varphi(x+y)}}$;
-this is a distribution (\bk{convolution:cor:two}).
+For $S\in\Dpr(\R^n)$, $T\in\Epr(\R^n)$ (a distribution on $\R^n$ with
+compact support) and $\varphi\in\Cc^\infty(\R^n)$, $\pair{S*T}\varphi=
+\pair{T*S}\varphi=\pair S{\check T*\varphi}=\pair{S_x}{\pair{T_y}
+{\varphi(x+y)}}$, where $\check T$ is the reflection of $T$,
+$\pair{\check T}\varphi=\pair T{\varphi(-\,\cdot)}$;
+this is a distribution on $\R^n$ (\bk{convolution:cor:two}).
 \end{essdef}
 
 \begin{essthm}[3]{Rules of convolution}{convolution:thm:rules}
-Let $S\in\Dpr(\R^n)$, $T,R\in\Epr(\R^n)$ and $a\in\R^n$.
+Let $S\in\Dpr(\R^n)$, $T,R\in\Epr(\R^n)$ (distributions with compact
+support) and $a\in\R^n$, with $S*T$ the convolution of
+\bk{convolution:def:two}.
 \begin{tight}
   \item (Tensor form) $\pair{S*T}\varphi=\pair{S\otimes T}{\varphi(x+y)
         \theta(y)}$ for $\varphi\in\Cc^\infty(\R^n)$ and any $\theta\in
         \Cc^\infty(\R^n)$ equal to $1$ near $\supp T$.
   \item (Commutativity) If $S$ also has compact support, the two
         definitions of $S*T$ agree.
-  \item $S*\delta=S$ and $S*\delta_a=\tau_aS$.
-  \item $\partial^\alpha(S*T)=(\partial^\alpha S)*T=S*\partial^\alpha T$;
+  \item $S*\delta=S$ and $S*\delta_a=\tau_aS$, the translate of $S$ by
+        $a$.
+  \item For every multi-index $\alpha$,
+        $\partial^\alpha(S*T)=(\partial^\alpha S)*T=S*\partial^\alpha T$;
         in particular $S*\partial^\alpha\delta=\partial^\alpha S$.
   \item $\supp(S*T)\subset\supp S+\supp T$.
   \item (Associativity) $(S*T)*R=S*(T*R)$.
-  \item (Continuity) If $S_j\to S$ in $\Dpr(\R^n)$, then $S_j*T\to S*T$.
+  \item (Continuity) If $S_j\to S$ in $\Dpr(\R^n)$, then $S_j*T\to S*T$
+        in $\Dpr(\R^n)$.
 \end{tight}
 Moreover, for $h\in C^\infty(\R^n)$ and $R\in\Epr(\R^n)$, $h*R$ is the
 smooth function $x\mapsto\pair{R_y}{h(x-y)}$
@@ -110,38 +124,50 @@ smooth function $x\mapsto\pair{R_y}{h(x-y)}$
 \end{essthm}
 
 \begin{essthm}[3]{Convolution of functions}{convolution:prop:functions}
+Write $T_f$ for the distribution of $f\in\Lloc(\R^n)$.
 If $f\in\Lloc(\R^n)$ and $g\in\Lloc(\R^n)$ vanishes a.e.\ outside a
-compact set, then $T_f*T_g=T_{f*g}$, where $(f*g)(x)=\int f(x-y)g(y)\dd y$
+compact set, then $T_f*T_g=T_{f*g}$ (convolution $\Dpr*\Epr$ of
+\bk{convolution:def:two}), where $(f*g)(x)=\int f(x-y)g(y)\dd y$
 is defined for a.e.\ $x$ and locally integrable.
 \end{essthm}
 
 \begin{essthm}[3]{The algebra $\Dpr_+$}{convolution:prop:half-line}
 Let $\Dpr_+$ be the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,
 \infty)$. For $S,T\in\Dpr_+$, $R>0$ and a test function $\varphi$
-supported in $(-\infty,R]$, $\pair{S*T}\varphi=\pair{S*(\chi T)}\varphi$, with
-$\chi
-\in\Cc^\infty(\R)$ equal to $1$ near $[0,R]$, does not depend on $\chi$
+supported in $(-\infty,R]$, $\pair{S*T}\varphi=\pair{S*(\chi T)}\varphi$,
+with $\chi\in\Cc^\infty(\R)$ equal to $1$ near $[0,R]$ and $S*(\chi T)$
+the convolution with a compactly supported distribution
+(\bk{convolution:def:two}), does not depend on $\chi$
 or $R$ and defines $S*T\in\Dpr_+$. This convolution is commutative and
-associative, $\delta$ is a unit, $(S*T)'=S'*T=S*T'$, and it agrees with
-the previous one when $T$ has compact support. For $f,g\in\Lloc(\R)$
+associative on $\Dpr_+$, $\delta$ is a unit, $(S*T)'=S'*T=S*T'$, and it
+agrees with \bk{convolution:def:two} when $T$ has compact support. For
+$f,g\in\Lloc(\R)$
 vanishing on $(-\infty,0)$, $f*g(x)=\int_0^xf(x-y)g(y)\dd y$ for $x>0$
 and $0$ for $x<0$ (\bk{convolution:prop:half-line-functions}).
 \end{essthm}
 
 \begin{essex}[2]{$\Heav*\Heav=x_+$}{convolution:ex:heaviside}
-$(\Heav*\Heav)(x)=\int_0^x\dd y=x$ for $x\ge0$ and $0$ for $x<0$. And
-$\delta'*\Heav=\Heav'=\delta$.
+In $\Dpr_+$, the distributions on $\R$ supported in $[0,\infty)$, with
+the convolution of \bk{convolution:prop:half-line}: $(\Heav*\Heav)(x)=
+\int_0^x\dd y=x$ for $x\ge0$ and $0$ for $x<0$, that is,
+$\Heav*\Heav=x_+$. And $\delta'*\Heav=\Heav'=\delta$.
 \end{essex}
 
 \begin{essmethod}[3]{compute a convolution of distributions}
 \begin{steps}
-  \item Check that it is defined: one factor in $\Epr$, or both in
-        $\Dpr_+$.
-  \item For functions, compute the integral $\int f(x-y)g(y)\dd y$.
-  \item Use the rules: $S*\partial^\alpha\delta=\partial^\alpha S$,
+  \item Check that $S*T$ is defined for $S,T\in\Dpr(\R^n)$: one factor
+        in $\Epr(\R^n)$ (compact support, \bk{convolution:def:two}), or,
+        for $n=1$, both in $\Dpr_+$ (supports in $[0,\infty)$,
+        \bk{convolution:prop:half-line}).
+  \item For locally integrable functions $f,g$ satisfying these support
+        conditions, compute the integral $\int f(x-y)g(y)\dd y$.
+  \item Use the rules (\bk{convolution:thm:rules}):
+        $S*\partial^\alpha\delta=\partial^\alpha S$,
         $S*\delta_a=\tau_aS$, and derivatives move freely between the
         factors.
-  \item In general, compute $\pair{S_x}{\pair{T_y}{\varphi(x+y)}}$.
+  \item In general, for $T\in\Epr(\R^n)$ and $\varphi\in
+        \Cc^\infty(\R^n)$, compute $\pair{S*T}\varphi=
+        \pair{S_x}{\pair{T_y}{\varphi(x+y)}}$.
 \end{steps}
 \end{essmethod}
 
@@ -149,9 +175,12 @@ $\delta'*\Heav=\Heav'=\delta$.
 
 \begin{essthm}[2]{Translation-invariant operators are convolutions}{convolution:thm:invariant}
 Let $A\colon\Cc^\infty(\R^n)\to C^\infty(\R^n)$ be linear, commuting with
-translations, and such that $(A\varphi_j)(0)\to(A\varphi)(0)$ whenever
+translations ($A(\tau_a\varphi)=\tau_a(A\varphi)$ for all $a\in\R^n$,
+where $\tau_a\varphi(x)=\varphi(x-a)$), and such that
+$(A\varphi_j)(0)\to(A\varphi)(0)$ whenever
 $\varphi_j\to\varphi$ in $\Dsp(\R^n)$. There is a unique $T\in\Dpr
-(\R^n)$ with $A\varphi=T*\varphi$ for every test function $\varphi$.
+(\R^n)$ with $A\varphi=T*\varphi$, that is, $(A\varphi)(x)=
+\pair{T_y}{\varphi(x-y)}$, for every $\varphi\in\Cc^\infty(\R^n)$.
 \end{essthm}
 
 \begin{essthm}[2]{Local structure}{convolution:thm:structure}
@@ -163,32 +192,39 @@ f|_U$.
 
 \begin{esspitfall}
 \begin{tight}
-  \item Associativity needs support conditions: $(1*\delta')*\Heav=0*
+  \item Associativity needs support conditions: in $\Dpr(\R)$,
+        $(1*\delta')*\Heav=0*
         \Heav=0$, while $1*(\delta'*\Heav)=1*\delta=1$; both $1$ and
         $\Heav$ have non-compact supports.
-  \item Convolution moves supports: $\delta_a*\varphi=\tau_a\varphi$ is
-        supported in $a+\supp\varphi$, not in $\supp\delta_a=\{a\}$; only
-        $\supp(T*\varphi)\subset\supp T+\supp\varphi$ holds.
+  \item Convolution moves supports: for $a\in\R^n$ and $\varphi\in
+        \Cc^\infty(\R^n)$, $\delta_a*\varphi=\tau_a\varphi=\varphi(\cdot-a)$
+        is supported in $a+\supp\varphi$, not in $\supp\delta_a=\{a\}$; only
+        $\supp(T*\varphi)\subset\supp T+\supp\varphi$ holds for
+        $T\in\Dpr(\R^n)$.
 \end{tight}
 \end{esspitfall}
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{convolution:exr:deltas}: $\delta_a*\delta_b=\delta_{a+b}$,
-        $\delta'*T=T'$, $\partial^\alpha\delta*T=\partial^\alpha T$
+  \item \exr{convolution:exr:deltas}: $\delta_a*\delta_b=\delta_{a+b}$
+        for $a,b\in\R^n$, $\delta'*T=T'$ for $T\in\Dpr(\R)$, and
+        $\partial^\alpha\delta*T=\partial^\alpha T$ for $T\in\Dpr(\R^n)$
         (\stars{3}).
-  \item \exr{convolution:exr:associativity}: $(1*\delta')*\Heav=0$ but
-        $1*(\delta'*\Heav)=1$; neither $1$ nor $\Heav$ has compact support,
+  \item \exr{convolution:exr:associativity}: in $\Dpr(\R)$,
+        $(1*\delta')*\Heav=0$ but $1*(\delta'*\Heav)=1$; neither $1$ nor $\Heav$
+        has compact support,
         so the associativity rule does not apply (\stars{2}).
   \item \exr{convolution:exr:quadrant}: $\partial_1\partial_2(\Heav
-        \otimes\Heav)=\delta_0$ through tensor products (\stars{1}).
-  \item \exr{convolution:exr:beta}: $Y_a*Y_b=Y_{a+b}$ for $Y_a=x_+^{a-1}/
-        \Gamma(a)$, through the Beta function (\stars{2}).
-  \item \exr{convolution:exr:regularise}: $\delta'*\rho_\eps=\rho_\eps'$
-        and $(\pv\frac1x*\rho_\eps)(0)=0$ for the even mollifier
+        \otimes\Heav)=\delta_0$ in $\Dpr(\R^2)$, through tensor products
         (\stars{1}).
-  \item \exr{convolution:exr:invariant}: $\varphi\mapsto\varphi'(x-1)+3
-        \varphi(x+2)$ is convolution with $T=\delta_1'+3\delta_{-2}$
-        (\stars{1}).
+  \item \exr{convolution:exr:beta}: $Y_a*Y_b=Y_{a+b}$ in $\Dpr_+$ for
+        $a,b>0$ and $Y_a(x)=x_+^{a-1}/\Gamma(a)$, through the Beta
+        function (\stars{2}).
+  \item \exr{convolution:exr:regularise}: on $\R$, with $(\rho_\eps)$
+        the standard (even) mollifier, $\delta'*\rho_\eps=\rho_\eps'$ and
+        $(\pv\frac1x*\rho_\eps)(0)=0$ (\stars{1}).
+  \item \exr{convolution:exr:invariant}: on $\Cc^\infty(\R)$, $\varphi
+        \mapsto\varphi'(x-1)+3\varphi(x+2)$ is convolution with
+        $T=\delta_1'+3\delta_{-2}$ (\stars{1}).
 \end{tight}
 \end{essexercises}
