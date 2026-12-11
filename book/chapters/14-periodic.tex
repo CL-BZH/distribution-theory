@@ -404,10 +404,13 @@ coefficients of $\partial^\alpha\Phi$ are $(\iu k)^\alpha b_k$, so
 $\abs{k^\alpha b_k}\le\sup\abs{\partial^\alpha\Phi}$. Hence
 $\abs{b_k}\le C_s(1+\abs k)^{-s}$ for every $s$ (as in the proof of part~1 of
 \cref{paley-wiener:thm:test}). By \cref{integration:cor:smooth} (with the
-counting measure on $\Z^n$ and the dominating function
-$\abs{k^\alpha b_k}$, summable by \cref{periodic:lem:lattice}),
-$\Psi=\sum_kb_ke_k$ is a smooth periodic function, and the partial sums
-$\Psi_R$ converge to $\Psi$ uniformly with all their derivatives. Termwise
+counting measure on $\Z^n$ and, for derivatives of order at most $m$, the
+dominating function $\sum_{\abs\alpha\le m}\abs{k^\alpha b_k}$, summable by
+\cref{periodic:lem:lattice}), $\Psi=\sum_kb_ke_k$ is a smooth periodic
+function with $\partial^\alpha\Psi=\sum_k(\iu k)^\alpha b_ke_k$, and the
+partial sums $\Psi_R$ converge to $\Psi$ uniformly with all their
+derivatives: $\sup\abs{\partial^\alpha\Psi-\partial^\alpha\Psi_R}\le
+\sum_{\abs k>R}\abs{k^\alpha b_k}\to0$. Termwise
 integration gives $c_k(T_\Psi)=b_k$, so $g=\Phi-\Psi$ is continuous,
 periodic, with all coefficients $0$; by \cref{periodic:thm:fejer}, $g=0$.
 So $\Psi_R=\sum_{\abs k\le R}b_ke_k\to\Phi$ uniformly with all derivatives.
@@ -649,7 +652,9 @@ $\partial_tu=\Delta_xu$, and $u(t,\cdot)\to T$ in $\Dpr(\R^n)$ as $t\to0^+$.
 \end{theorem}
 
 \begin{proof}
-Fix $t_0>0$. For $t>t_0$, the $(t,x)$-derivative $\partial_t^j\partial_x^
+By part~1 of \cref{periodic:thm:series}, $\abs{c_k}\le C(1+\abs k)^N$
+for some $C$, $N$. Fix $t_0>0$. For $t>t_0$, the $(t,x)$-derivative
+$\partial_t^j\partial_x^
 \alpha$ of the $k$-th term has modulus $\abs{c_k}\abs k^{2j}\abs{k^\alpha}
 \e^{-t\abs k^2}\le C(1+\abs k)^{N+2j+\abs\alpha}\e^{-t_0\abs k^2}$, and this is
 summable over $k$ ($\e^{-t_0r^2}\le C_s(1+r)^{-s}$ for every $s$, and

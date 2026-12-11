@@ -86,8 +86,10 @@ $b_k=(2\pi)^{-n}\int_Qg\,e_{-k}$ for $k\in\Z^n$, and for $N\ge0$,
 $\sigma_Ng=\sum_{\max_j\abs{k_j}\le N}\prod_j(1-
 \frac{\abs{k_j}}{N+1})b_ke_k$. Then $\sigma_Ng\to g$ uniformly on $\R^n$; in
 particular, if all $b_k$ vanish, $g=0$. The proof uses the Fej\'er kernel
-$\Phi_N(t)=\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr) ^2\ge0$, of
-mean $1$ and concentrating at $0$ (\bk{periodic:lem:fejer-kernel}).
+$\Phi_N(t)=\sum_{\abs m\le N}(1-\frac{\abs m}{N+1})\e^{\iu mt}$, equal to
+$\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr)^2\ge0$ for $t\notin
+2\pi\Z$, with $\frac1{2\pi}\int_{-\pi}^\pi\Phi_N=1$, concentrating at $0$
+(\bk{periodic:lem:fejer-kernel}).
 \end{essthm}
 
 \begin{essthm}[3]{Fourier series in $L^2$}{periodic:thm:l2}

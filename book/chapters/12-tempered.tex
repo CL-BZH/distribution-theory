@@ -32,7 +32,7 @@ You will learn:
   \item that harmonic tempered distributions are polynomials.
 \end{itemize}
 \prerequisites{\cref{ch:fourier-schwartz}; \cref{ch:distributions,%
-ch:derivatives,ch:convergence,ch:support,ch:convolution}.}
+ch:derivatives,ch:convergence,ch:operations,ch:support,ch:convolution}.}
 \end{chapterintro}
 
 Recall the norms $q_k(\varphi)=\sum_{\abs\alpha\le k}\sup(1+\abs x)^k
@@ -139,11 +139,16 @@ given by the same formula as on test functions: for instance, for $T\in
 q_{N+n+1}(\varphi)$, and $(1+\abs x)^{-n-1}$ is integrable
 (\cref{integration:cor:powers}).
 
-2. With $q$ the conjugate exponent, $\abs{\int f\varphi}\le\norm f_p\norm
-\varphi_q$, and
+2. A function $f\in L^p$ is locally integrable, so $T_f$ is defined. With
+$q$ the conjugate exponent, Hölder's inequality (\cref{integration:thm:lp})
+gives $\abs{\int f\varphi}\le\norm f_p\norm\varphi_q$. For $q<\infty$,
+$\abs\varphi^q\le\norm\varphi_\infty^{q-1}\abs\varphi$, so
+$\norm\varphi_q^q\le\norm\varphi_\infty^{q-1}\norm\varphi_1$, that is
 $\norm\varphi_q\le\norm\varphi_1^{1/q}\norm\varphi_\infty^{1-1/q}
-\le C\,q_{n+1}(\varphi)$ (for $q=\infty$ directly; part~2 of
-\cref{fourier-schwartz:prop:schwartz-operations} for $\norm\varphi_1$).
+\le C\,q_{n+1}(\varphi)$, as $\norm\varphi_\infty\le q_0(\varphi)\le
+q_{n+1}(\varphi)$ and $\norm\varphi_1\le C_nq_{n+1}(\varphi)$ (part~2 of
+\cref{fourier-schwartz:prop:schwartz-operations}); for $q=\infty$,
+$\norm\varphi_\infty\le q_{n+1}(\varphi)$ directly.
 
 3. $\abs{\int\varphi\dd\mu}\le\int(1+\abs x)^{-N}\dd\mu\;q_N(\varphi)$. For
 the comb we need $\sum_{k\in\Z^n}(1+\abs k)^{-n-1}<\infty$. The cubes
@@ -245,7 +250,8 @@ ones.
 
 \begin{theorem}[Inversion and rules on $\Spr$]
 \label{tempered:thm:rules}
-Let $T\in\Spr(\R^n)$.
+Let $T\in\Spr(\R^n)$, $a,\eta\in\R^n$, $A$ an invertible real $n\times n$
+matrix and $\alpha,\beta$ multi-indices.
 \begin{enumerate}
   \item $\Four$ is a bijection of $\Spr$, with
         $\Four^{-1}T=(2\pi)^{-n}\check{\hat T}$; $\Four^2T=(2\pi)^n\check T$.
@@ -544,7 +550,10 @@ $\widehat{S*T}=\hat T\,\hat S$, where $\hat T$ is the smooth function of
 \end{theorem}
 
 \begin{proof}
-\emph{$S*T$ is tempered.} For $\psi\in\Ssp$ we define $(\check T*\psi)(x)=
+\emph{$S*T$ is tempered.} Let $L$ be a compact set containing a
+neighbourhood of $\supp T$, $L\subset\cl{B(0,R)}$, and $C$, $m$ the
+constants of \eqref{support:eq:compact-estimate} for $T$ on $L$
+(\cref{support:thm:compact}). For $\psi\in\Ssp$ we define $(\check T*\psi)(x)=
 \pair{T_y}{\psi(x+y)}$, with the bracket of \cref{support:def:compact}; for a
 test function $\psi$ this is the convolution of \cref{convolution:thm:test}.
 It is smooth (\cref{convolution:thm:diff-bracket} with a cut-off), and its
@@ -554,8 +563,12 @@ derivatives are
   \quad\text{bounded by}\quad
   C\sum_{\abs\beta\le m}\sup_{y\in L}\abs{\partial^{\alpha+\beta}\psi(x+y)}.
 \]
-Since $1+\abs x\le(1+\abs{x+y})(1+\abs y)$ and $L$ is bounded,
-$q_k(\check T*\psi)\le C'q_{k+m}(\psi)$. So $\psi\mapsto\pair S{\check T*\psi}$
+Since $1+\abs x\le(1+\abs{x+y})(1+\abs y)$, for $\abs\alpha\le k$ and $y\in
+L$, $(1+\abs x)^k\abs{\partial^{\alpha+\beta}\psi(x+y)}\le(1+R)^k(1+\abs
+{x+y})^{k+m}\abs{\partial^{\alpha+\beta}\psi(x+y)}\le(1+R)^kq_{k+m}(\psi)$,
+as $\abs{\alpha+\beta}\le k+m$. Summing over $\abs\alpha\le k$ and
+$\abs\beta\le m$, $q_k(\check T*\psi)\le C'q_{k+m}(\psi)$. So
+$\psi\mapsto\pair S{\check T*\psi}$
 is a tempered distribution, which on test functions is $S*T$
 (\cref{convolution:def:two}).
 

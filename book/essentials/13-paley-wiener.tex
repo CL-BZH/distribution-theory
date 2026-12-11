@@ -44,11 +44,13 @@ With $\eps=1/(1+\abs\zeta)$, take $\chi_\eps\in\Cc^\infty(\R^n)$ equal to $1$
 near $\cl{B(0,R)}$, supported in $B(0,R+\eps)$, with
 $\abs{\partial^\alpha\chi_\eps}\le C_ \alpha\eps^{-\abs\alpha}$
 (\bk{paley-wiener:lem:cutoff}). Then $\hat T (\zeta)=\pair T{\chi_\eps\e^{-\iu
-x\cdot\zeta}}$ is bounded by $C_0p_m$ of that test function. By Leibniz, each
+x\cdot\zeta}}$; since this test function is supported in $K=\cl{B(0,R+1)}$,
+$\abs{\hat T(\zeta)}\le C_0\,p_m(\chi_\eps\e^{-\iu x\cdot\zeta})$, with
+$C_0$ the constant of the order-$m$ estimate of $T$ on $K$. By Leibniz, each
 derivative of order $\le m$ is a sum of
 $\partial^\alpha\chi_\eps\,(-\iu\zeta)^{\gamma-\alpha}\e^{-\iu x\cdot \zeta}$,
 bounded by $C(1+\abs\zeta)^m\e^{(R+\eps)\abs\eta}\le C\e(1+\abs
-\zeta)^m\e^{R\abs\eta}$.
+\zeta)^m\e^{R\abs\eta}$, as $\eps\abs\eta\le1$.
 \end{essproof}
 
 \begin{essex}[2]{Two transforms}{paley-wiener:ex:examples}
@@ -104,7 +106,7 @@ ball.
 
 \esssection{Band-limited functions}
 
-\begin{essdef}[2]{Band-limited function}{paley-wiener:def:band-limited}
+\begin{essdef}[3]{Band-limited function}{paley-wiener:def:band-limited}
 Let $W>0$. A function $f\in L^2(\R)$ is band-limited with band $[-W,W]$
 if its Fourier transform $\hat f\in L^2(\R)$ (Plancherel,
 \bk{fourier-schwartz:thm:plancherel}) vanishes almost everywhere outside
