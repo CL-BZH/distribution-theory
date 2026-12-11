@@ -104,8 +104,10 @@ support) and $a\in\R^n$, with $S*T$ the convolution of
   \item (Tensor form) $\pair{S*T}\varphi=\pair{S\otimes T}{\varphi(x+y)
         \theta(y)}$ for $\varphi\in\Cc^\infty(\R^n)$ and any $\theta\in
         \Cc^\infty(\R^n)$ equal to $1$ near $\supp T$.
-  \item (Commutativity) If $S$ also has compact support, the two
-        definitions of $S*T$ agree.
+  \item (Commutativity) If $S$ also has compact support, then
+        $\pair S{\check T*\varphi}=\pair T{\check S*\varphi}$ for every
+        test function $\varphi$: either factor may play the compactly
+        supported role in \bk{convolution:def:two}.
   \item $S*\delta=S$ and $S*\delta_a=\tau_aS$, the translate of $S$ by
         $a$.
   \item For every multi-index $\alpha$, $\partial^\alpha(S*T)=(\partial^\alpha
@@ -138,8 +140,9 @@ convolution with a compactly supported distribution
 $S*T\in\Dpr_+$. This convolution is commutative and associative on $\Dpr_+$,
 $\delta$ is a unit, $(S*T)'=S'*T=S*T'$, and it agrees with
 \bk{convolution:def:two} when $T$ has compact support. For $f,g\in\Lloc(\R)$
-vanishing on $(-\infty,0)$, $f*g(x)=\int_0^xf(x-y)g(y)\dd y$ for $x>0$ and $0$
-for $x<0$ (\bk{convolution:prop:half-line-functions}).
+vanishing on $(-\infty,0)$, the convolution $T_f*T_g$ in $\Dpr_+$ is the
+locally integrable function equal to $\int_0^xf(x-y)g(y)\dd y$ for a.e.\
+$x>0$ and to $0$ for $x<0$ (\bk{convolution:prop:half-line-functions}).
 \end{essthm}
 
 \begin{essex}[2]{$\Heav*\Heav=x_+$}{convolution:ex:heaviside}

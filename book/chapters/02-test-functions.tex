@@ -343,12 +343,15 @@ Everything starts from one function of one variable.
 
 \begin{lemma}[Exponentials beat powers]
 \label{test-functions:lem:exp-powers}
-For every integer $m\ge0$, $s^m\e^{-s}\to0$ as $s\to+\infty$.
+For every integer $m\ge0$, $s^m\e^{-s}\to0$ as $s\to+\infty$. More
+generally, $s^p\e^{-cs}\to0$ for every real $p\ge0$ and $c>0$.
 \end{lemma}
 
 \begin{proof}
 For $s>0$ the exponential series has positive terms, so
-$\e^s\ge s^{m+1}/(m+1)!$, and $0<s^m\e^{-s}\le(m+1)!/s\to0$.
+$\e^s\ge s^{m+1}/(m+1)!$, and $0<s^m\e^{-s}\le(m+1)!/s\to0$. For the
+general case, let $m$ be an integer $\ge p$; for $s\ge1$, $s^p\le s^m$,
+and $s^m\e^{-cs}=c^{-m}(cs)^m\e^{-cs}\to0$ by the first case.
 \end{proof}
 
 \begin{proposition}[The function $\e^{-1/t}$]

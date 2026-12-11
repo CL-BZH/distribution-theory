@@ -75,7 +75,8 @@ Let $\varphi\in C^\infty_K(\Omega)$. Then
 \]
 which gives~1. Conditions~2 and~3 imply~1: by Hölder's inequality
 (\cref{integration:thm:lp}),
-$\int_K\abs{f_j-f}\le\norm{f_j-f}_p\abs K^{1/q}$, and
+$\int_K\abs{f_j-f}\le\norm{f_j-f}_p\abs K^{1/q}$ with $\frac1p+\frac1q=1$
+($\abs K^{1/q}=1$ if $p=1$), and
 $\int_K\abs{f_j-f}\le\abs K\sup_K\abs{f_j-f}$. For~4, the functions
 $f_j\varphi$ tend to $f\varphi$ a.e.\ and are dominated by
 $g\sup\abs\varphi\,\ind_K$, which is integrable; apply dominated
@@ -85,7 +86,9 @@ convergence.
 \begin{pitfall}[Convergence of distributions is weaker]
 The converse fails badly. $f_j(x)=\sin(jx)$ converges to $0$ in $\Dpr(\R)$
 (\cref{convergence:prop:oscillation}), although $f_j(x)$ does not tend to $0$
-(it does only for $x\in\pi\Z$) and $\int_0^{2\pi}\abs{\sin jx}\dd x=
+(it does only for $x\in\pi\Z$: if $\sin(jx)\to0$, then $\cos(jx)\sin x=
+\sin((j+1)x)-\sin(jx)\cos x\to0$, while $\cos^2(jx)=1-\sin^2(jx)\to1$, so
+$\sin x=0$) and $\int_0^{2\pi}\abs{\sin jx}\dd x=
 2j\int_0^{\pi/j}\sin(jx)\dd x=4$ for every $j\ge1$. And
 $f_j=j\ind_{(0,1/j)}$ tends to $0$ at every point, yet converges to
 $\delta\ne0$ in $\Dpr(\R)$ (\cref{convergence:thm:approx-identity}). The
@@ -107,8 +110,11 @@ function.
 
 \begin{intuition}
 For functions, a uniform limit of differentiable functions need not be
-differentiable, and when it is, its derivative need not be the limit of
-the derivatives. For distributions both problems disappear: the limit is
+differentiable ($\sqrt{x^2+1/j}\to\abs x$ uniformly, since $0\le
+\sqrt{x^2+1/j}-\abs x\le1/\sqrt j$), and when it is, its derivative need
+not be the limit of the derivatives ($\sin(jx)/j\to0$ uniformly, while
+its derivative $\cos(jx)$ does not tend to $0$). For distributions both
+problems disappear: the limit is
 differentiable (everything is) and its derivative is the limit of the
 derivatives. The proof is one line, because the derivative is defined by
 moving it onto the test function, which does not change with $j$.
@@ -135,6 +141,9 @@ $\abs{g(y)\varphi(\eps y)}\le\sup\abs\varphi\,\abs{g(y)}$; by dominated
 convergence (\cref{integration:cor:dct-continuous}) the integral tends to
 $\varphi(0)\int g=\varphi(0)$.
 \end{proof}
+
+The proof does not use $\int g=1$ until its last equality: for every $g\in
+L^1(\R^n)$, $g_\eps\to\bigl(\int g\bigr)\,\delta$ in $\Dpr(\R^n)$.
 
 The standard mollifier $\rho_\eps$ (\cref{test-functions:def:mollifier})
 is an example: $\rho_\eps\to\delta$. Two other examples are central in the
@@ -385,7 +394,8 @@ the right frame.)}
 
 The limits are written $\frac1{x\pm\iu0}$. They differ from each other by
 $2\pi\iu\delta$: the two ways of going around the pole of $1/z$ at $0$
-differ by a full turn, which is the residue theorem in disguise.
+differ by a full turn (a form of the residue theorem, mentioned only as an
+aside).
 
 \begin{mlthread}[Causal responses]
 In signal processing and physics, the response of a causal system (one

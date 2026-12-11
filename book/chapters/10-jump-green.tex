@@ -138,8 +138,11 @@ small piece of $\Sigma$ and the area of its projection on $\R^{n-1}$ (for
 $n=2$, it is the arc-length element $\sqrt{1+h'(x)^2}\dd x$). The vector
 $\nu$ has length $1$, is orthogonal to the tangent vectors
 $(e_j,\partial_jh)$ of $\Sigma$ ($j<n$; their inner product with
-$(-\nabla h,1)$ is $-\partial_jh+\partial_jh=0$), and has positive last
-component, so it points upwards, into $\Omega_+$. For $h=0$ we recover
+$(-\nabla h,1)$ is $-\partial_jh+\partial_jh=0$), and points into
+$\Omega_+$: for $p=(x',h(x'))$ and $\nu=(\nu',\nu_n)$, as $t\to0^+$,
+$(p+t\nu)_n-h(x'+t\nu')=t\bigl(\nu_n-\nabla h(x')\cdot\nu'\bigr)+o(t)=
+t\sqrt{1+\abs{\nabla h(x')}^2}+o(t)>0$ for small $t>0$, so $p+t\nu\in
+\Omega_+$. For $h=0$ we recover
 $\sigma_0$ and $\nu=e_n$.
 
 \begin{lemma}[Change to a half-space]
@@ -181,7 +184,7 @@ $\int_{\Omega_-}\partial_ju\dd x=\int_\Sigma u\,\nu_j\dd\sigma$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1: the normal derivative $\partial_n$.}
+\emph{Step 1: the derivative $\partial_n$.}
 We treat $\Omega_+$; the proof for $\Omega_-$ is the same with the signs
 changed. With $\tilde u$ as in \cref{jump-green:lem:flatten}, $\tilde u$
 vanishes outside a bounded set ($\Psi$ maps bounded sets to bounded sets,
@@ -257,7 +260,7 @@ $\int_\Sigma f_+\varphi\nu_j\dd\sigma-\int_\Sigma f_-\varphi\nu_j\dd\sigma=
 \begin{definition}[$C^1$ boundary]
 \label{jump-green:def:c1-boundary}
 A bounded open set $\Omega\subset\R^n$ has \emph{$C^1$ boundary} if every
-point $a\in\partial\Omega$ has a neighbourhood $W$ in which, after a
+point $a\in\partial\Omega$ has an open neighbourhood $W$ in which, after a
 rotation of the coordinates, $\Omega\cap W=\{x\in W:x_n>h(x')\}$ for some
 $h\in C^1(\R^{n-1})$.
 \end{definition}
@@ -291,9 +294,14 @@ Hence
   \partial\Omega'\cap W=\partial\Omega\cap W=\{x\in W:x_n=h(x')\}.
 \]
 After the further rotation that changes the signs of $x_1$ and $x_n$, this is
-the local condition above, so $\Omega'$ satisfies it at every point of its
-boundary $\partial\Omega'=\partial\Omega$ (we use it in this sense, $\Omega'$
-being unbounded); its surface measure is that of $\partial\Omega$, and its
+the local condition above. Moreover $\partial\Omega'=\partial\Omega$: the
+display gives $\partial\Omega\subset\partial\Omega'$, as the $W$ cover
+$\partial\Omega$; conversely a point of $\partial\Omega'$ is not in the open
+set $\Omega'$, so it is in $\cl\Omega$, and it is not in $\Omega$, an open
+set disjoint from $\Omega'$, so it is in $\partial\Omega$. So $\Omega'$
+satisfies the local condition at every point of its boundary (we use it in
+this sense, $\Omega'$ being unbounded); its surface measure is that of
+$\partial\Omega$, and its
 outward unit normal is $-\nu$.
 
 \emph{The boundary is a null set.} $\partial\Omega$ is compact (closed and
@@ -302,6 +310,22 @@ bounded), so it is covered by finitely many such $W$. In each, $\partial\Omega
 $\{x_n=h(x')\}$, which has measure zero (proof of
 \cref{jump-green:thm:graph}); rotations preserve measure. Hence
 $\partial\Omega$ has measure zero.
+
+\emph{Surface densities.} For a continuous $g$ on $\partial\Omega$,
+$\varphi\mapsto\int_{\partial\Omega}g\varphi\dd\sigma$ is a distribution of
+order $0$ supported in $\partial\Omega$: $\abs{\int_{\partial\Omega}g\varphi
+\dd\sigma}\le\sup\abs\varphi\sum_i\int\chi_i\abs g\dd\sigma$, a finite sum
+of integrals of continuous functions vanishing outside bounded sets in the
+charts, and the integral vanishes if $\varphi=0$ on $\partial\Omega$. We
+write it $g\sigma$, as for graphs.
+
+\emph{Balls.} A ball $B(c,\rho)$ has $C^1$ boundary: after a rotation
+taking a boundary point $a$ to $c-\rho e_n$, near $a$ the ball is $\{x_n>
+c_n-\sqrt{\rho^2-\abs{x'-c'}^2}\}$ for $\abs{x'-c'}<\rho/2$, and this
+function of $x'$, multiplied by a cut-off equal to $1$ on $\abs{x'-c'}\le
+\rho/4$ and vanishing for $\abs{x'-c'}\ge\rho/2$
+(\cref{test-functions:prop:cutoff}), is in $C^1(\R^{n-1})$; take $W=\{x:
+\abs{x'-c'}<\rho/4,\ \abs{x_n-c_n+\rho}<\rho/2\}$.
 
 \begin{theorem}[Divergence theorem, quoted]
 \label{jump-green:thm:divergence}
@@ -314,8 +338,11 @@ $\int_U\partial_ju\dd x=\int_{\partial U}u\,\nu_j\dd\sigma$.
 
 The exterior case follows from the bounded one: if $U=\R^n\setminus
 \cl\Omega$ and $u$ vanishes outside $B(0,R)\supset\cl\Omega$, apply the
-bounded case to $B(0,2R)\setminus\cl\Omega$, whose boundary is
-$\partial\Omega$ together with the sphere of radius $2R$, on which $u=0$.
+bounded case to $B(0,2R)\setminus\cl\Omega$. It has $C^1$ boundary, made
+of $\partial\Omega$, where it agrees near each point with $\Omega'$ (so its
+outward normal there is $-\nu$, by the paragraph on the exterior), and the
+sphere of radius $2R$, where it agrees with $B(0,2R)$ (see the paragraph on
+balls); $u=0$ on the sphere.
 
 The proof of \cref{jump-green:thm:graph}, with this theorem in place of
 \cref{jump-green:thm:divergence-graph}, gives the following.
@@ -369,8 +396,10 @@ with density $g$ is $D_g=\sum_{j=1}^n\partial_j(g\nu_j\sigma)$, that is
 \]
 \end{definition}
 
-Both are distributions supported in $\Sigma$ (\cref{jump-green:lem:density},
-and part~2 of \cref{support:prop:properties} for the derivatives), of
+Both are distributions supported in $\Sigma$ (\cref{jump-green:lem:density}
+for graphs, and the paragraph on surface densities in
+\cref{jump-green:sec:bounded} for boundaries; part~2 of
+\cref{support:prop:properties} for the derivatives), of
 order at most $0$ and $1$. In dimension one, where one defines
 $\pair{g\sigma}\varphi=g\varphi(0)$ and $\pair{D_g}\varphi=-g\varphi'(0)$ for
 $\Sigma=\{0\}$ and $\nu=1$, these are $g\delta$ and $g\delta'$

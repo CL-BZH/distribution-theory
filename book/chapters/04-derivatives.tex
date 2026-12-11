@@ -341,7 +341,8 @@ $a_1,\dots,a_N$, then
   f''=\{f''\}+\sum_{i=1}^N[f']_{a_i}\,\delta_{a_i}
   +\sum_{i=1}^N[f]_{a_i}\,\delta_{a_i}',
 \]
-where $[f']_{a_i}$ is the jump of $\{f'\}$ at $a_i$.
+where $\{f''\}$ is the pointwise derivative of $\{f'\}$ off the $a_i$ and
+$[f']_{a_i}$ is the jump of $\{f'\}$ at $a_i$.
 \end{corollary}
 
 \begin{proof}
@@ -609,8 +610,8 @@ $t=a_1+s(x_1-a_1)$ gives $\psi_1(x)=(x_1-a_1)\int_0^1F(a_1+s(x_1-a_1),x')
 derivative of $F$, hence bounded on $\R^n\times[0,1]$, so $\psi_1$ is
 $C^\infty$ by \cref{integration:cor:smooth} (constants dominate on
 $[0,1]$). By the fundamental theorem of calculus,
-$\partial_1\psi_1=\varphi-\theta_1\varphi_1$. It vanishes
-if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
+$\partial_1\psi_1=\varphi-\theta_1\varphi_1$. The function $\psi_1$
+vanishes if $x'\notin L'$ (then $\varphi(\cdot,x')=0$ and
 $\varphi_1(x')=0$), if $x_1\le a_1$ (the integrand vanishes between $x_1$
 and $a_1$), and if $x_1\ge b_1$ (then the integral covers all of
 $[a_1,b_1]$, and equals $\varphi_1(x')-\varphi_1(x')\int\theta_1=0$); so

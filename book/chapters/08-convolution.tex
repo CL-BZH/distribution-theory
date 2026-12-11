@@ -470,7 +470,8 @@ By \cref{support:thm:compact}, $T$ satisfies
 \eqref{support:eq:compact-estimate} with some constants $C,m$ on some
 compact $L$. The map $\varphi\mapsto\check T*\varphi$ is linear and, by
 \cref{convolution:lem:estimate}, satisfies the hypotheses of
-\cref{operations:lem:transpose} (with $K-L$ for $K'$ and $m'=k+m$).
+\cref{operations:lem:transpose} (with $K$ for $K'$, $K-L$ for $K$, $k$ for
+$m$ and $m'=k+m$).
 \end{proof}
 
 \begin{definition}[Convolution $\Dpr*\Epr$]
@@ -578,11 +579,15 @@ and the chain rule), $(\partial^\alpha T)\check{}*\varphi=(-1)^{\abs\alpha}
 \varphi$.
 
 5. Let $\varphi$ be a test function whose support does not meet the closed
-set $\supp S+\supp T$. By \cref{convolution:lem:estimate},
-$\check T*\varphi$ vanishes outside $\supp\varphi-L$ for every compact
-neighbourhood $L$ of $\supp T$; choosing $L$ small enough (possible since
-$\supp\varphi$ and $\supp S+\supp T$ are at positive distance), $\supp
-\varphi-L$ does not meet $\supp S$, and $\pair S{\check T*\varphi}=0$.
+set $\supp S+\supp T$, and let $d>0$ be the distance from the compact
+$\supp\varphi$ to it. Let $L=\{y:\operatorname{dist}(y,\supp T)\le d/2\}$,
+a compact set containing a neighbourhood of $\supp T$; $T$ satisfies
+\eqref{support:eq:compact-estimate} on $L$ (\cref{support:thm:compact}),
+so by \cref{convolution:lem:estimate}, $\check T*\varphi$ vanishes outside
+$\supp\varphi-L$. This set does not meet $\supp S$: if $s=p-l$ with $s\in
+\supp S$, $p\in\supp\varphi$, $l\in L$, pick $t\in\supp T$ with
+$\abs{l-t}\le d/2$; then $\abs{p-(s+t)}=\abs{l-t}\le d/2<d$, a
+contradiction. So $\pair S{\check T*\varphi}=0$.
 
 6. Both sides are defined ($S*T$ is a distribution, $R$ and $T*R$ have
 compact support, by part~5). By definition,
@@ -597,6 +602,17 @@ $\pair{T_y}{(\check R*\varphi)(x+y)}=\pair{T_y}{\pair{R_z}{\varphi(x+y+z)}}$.
 \varphi}$.
 \end{proof}
 
+\begin{remark}[Associativity when any two factors have compact support]
+\label{convolution:rem:associativity}
+Part~6 extends to the other two cases, using commutativity (part~2) and
+part~6 itself. If $S,R\in\Epr$:
+$(S*T)*R=(T*S)*R=T*(S*R)=T*(R*S)=(T*R)*S=S*(T*R)$. If $S,T\in\Epr$:
+$(S*T)*R=R*(S*T)$ and $S*(T*R)=(T*R)*S=(R*T)*S=R*(T*S)=R*(S*T)$. (Each
+step uses commutativity with a compactly supported factor, or part~6
+with the last two factors compactly supported; $S*T$, $S*R$ and $T*S$
+have compact support by part~5.)
+\end{remark}
+
 \begin{pitfall}[Associativity needs supports]
 Without support conditions convolution is not associative, even when every
 product is defined. With $1$ the constant function,
@@ -604,6 +620,13 @@ $(1*\delta')*\Heav=(1')*\Heav=0*\Heav=0$, while
 $1*(\delta'*\Heav)=1*\Heav'=1*\delta=1$
 (\cref{convolution:exr:associativity}). The trouble is that $1$ and $\Heav$
 both have non-compact supports.
+\end{pitfall}
+
+\begin{pitfall}[Convolution moves supports]
+The support of $T*\varphi$ is not contained in that of $T$: by
+\cref{convolution:thm:test}, $\delta_a*\varphi=\tau_a\varphi$ is supported
+in $a+\supp\varphi$, not in $\supp\delta_a=\{a\}$. Supports add rather
+than intersect.
 \end{pitfall}
 
 \begin{proposition}[Convolution of functions]
@@ -648,8 +671,12 @@ again give
 On $\R$, two distributions supported in $[0,\infty)$ can be convolved even
 without compact support: for a test function $\varphi$ supported in
 $(-\infty,R]$, only the part of $S\otimes T$ in the triangle
-$\{x\ge0,\ y\ge0,\ x+y\le R\}$ matters, and this triangle is compact. Let
-$\Dpr_+$ denote the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
+$\{x\ge0,\ y\ge0,\ x+y\le R\}$ matters, and this triangle is compact.
+
+\begin{definition}[The space $\Dpr_+$]
+\label{convolution:def:dplus}
+$\Dpr_+$ is the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
+\end{definition}
 
 \begin{figure}[ht]
 \centering
@@ -1010,8 +1037,10 @@ Every sequentially continuous linear map $A$ from $\Cc^\infty(\R^p)$ to
 $\Dpr(\R^n)$ (continuous in the sense that $\varphi_j\to\varphi$ in $\Dsp$
 implies $A\varphi_j\to A\varphi$ in $\Dpr$) is given by a unique
 distribution $K\in\Dpr(\R^n\times\R^p)$, its \emph{kernel}:
-$\pair{A\varphi}\psi=\pair K{\psi\otimes\varphi}$. Convolution with $T$ has
-the kernel $K(x,y)=T(x-y)$; the identity has the kernel $\delta(x-y)$. We
+$\pair{A\varphi}\psi=\pair K{\psi\otimes\varphi}$. Formally, convolution
+with $T$ has the kernel ``$K(x,y)=T(x-y)$'' and the identity the kernel
+``$\delta(x-y)$''; we do not define composition with the non-invertible map
+$(x,y)\mapsto x-y$ in this book. We
 quote this theorem without proof (see Duistermaat \& Kolk, Chapter~15); it
 is not used in this book.
 \end{remark}
@@ -1038,8 +1067,8 @@ Other sources & Golse \S\S4.2--4.4; Hulin \S\S7.A--7.D; Warnick \S2.4
   \item $S*T$ for $T\in\Epr$: $\pair{S*T}\varphi=\pair{S_x}{\pair{T_y}
         {\varphi(x+y)}}$; $\delta$ is a unit, derivatives fall on either
         factor, supports add; associative when the last two of three
-        factors have compact support (hence, by commutativity, when any
-        two have); also defined on $\Dpr_+$.
+        factors have compact support, hence when any two have
+        (\cref{convolution:rem:associativity}); also defined on $\Dpr_+$.
   \item Translation-invariant continuous operators are convolutions.
   \item Locally, $T=\partial^\kappa f$ with $f$ continuous.
 \end{itemize}

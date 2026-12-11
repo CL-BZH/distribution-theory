@@ -71,8 +71,11 @@ $P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f$.
 compactly supported factor).
 \end{proof}
 
-A fundamental solution is not unique: $E+h$ is another one for every $h$ with
-$P(\partial)h=0$. Every non-zero operator with constant coefficients has a
+The uniqueness in part~2 holds only among compactly supported solutions:
+$\Delta u=0$ has the non-zero solutions $u=$ constant, which are not
+compactly supported. Likewise a fundamental solution is not unique: $E+h$
+is another one for every $h$ with $P(\partial)h=0$. Every non-zero operator
+with constant coefficients has a
 fundamental solution (the Malgrange--Ehrenpreis theorem; see
 Duistermaat \& Kolk, Chapter~17, for a proof based on the Fourier
 transform). We do not need this general result: we compute the fundamental
@@ -132,12 +135,12 @@ $y^{(m-1)}(0)=\lambda_m\cdot0+z^{(m-2)}(0)=1$.
 
 \begin{example}
 \label{fundamental-solutions:ex:oscillator}
-For $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$: the
-function $y$ with $y''+\omega^2y=0$, $y(0)=0$, $y'(0)=1$ is
-$y=\sin(\omega x)/\omega$, so $E=\Heav(x)\sin(\omega x)/\omega$. (Directly,
-by the jump formula \cref{derivatives:thm:jump}: $E$ is continuous, so
+For $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$: the function
+$y=\sin(\omega x)/\omega$ satisfies $y''+\omega^2y=0$, $y(0)=0$, $y'(0)=1$,
+and $E=\Heav(x)\sin(\omega x)/\omega$ is a fundamental solution, by the
+jump formula \cref{derivatives:thm:jump}: $E$ is continuous, so
 $E'=\Heav\cos(\omega x)$, which jumps by $1$ at $0$, so $E''=-\omega
-\Heav\sin(\omega x)+\delta$ and $E''+\omega^2E=\delta$.) This is
+\Heav\sin(\omega x)+\delta$ and $E''+\omega^2E=\delta$. This is
 the motion of an oscillator at rest that receives a unit impulse at time
 $0$; for $\omega=1$ it is \cref{derivatives:exr:hsin}.
 \end{example}
@@ -243,7 +246,8 @@ by \cref{convergence:thm:approx-identity}. On the other hand,
 $0<u_\eps(x)\le\abs x^{2-n}$ and $u_\eps(x)\to\abs x^{2-n}$ for $x\ne0$, and
 $\abs x^{2-n}$ is locally integrable ($2-n>-n$,
 \cref{integration:cor:powers}); by \cref{convergence:prop:functions}
-(part~4), $u_\eps\to\abs x^{2-n}$ in $\Dpr$, and by
+(part~4, applied along any sequence $\eps_k\to0$), $u_\eps\to\abs x^{2-n}$
+in $\Dpr$, and by
 \cref{convergence:prop:derivatives} $\Delta u_\eps\to\Delta\abs x^{2-n}$.
 (The classical $\Delta u_\eps$ is the distributional one, by
 \cref{derivatives:prop:consistency}.) Comparing the two limits gives the
@@ -438,8 +442,9 @@ with $g_\eps(z)=\eps^{-2}g(z/\eps)$; $\int g=1$ by
 \frac1{\pi\abs z}$, which is locally integrable on $\R^2$
 (\cref{integration:cor:powers}, $-1>-2$), and $E_\eps\to\frac{\bar z}
 {\pi\abs z^2}=\frac1{\pi z}$ for $z\ne0$. By
-\cref{convergence:prop:functions,convergence:prop:derivatives},
-$\partial_{\bar z}\frac1{\pi z}=\lim\partial_{\bar z}E_\eps=\delta$.
+\cref{convergence:prop:functions,convergence:prop:derivatives} (along any
+sequence $\eps_k\to0$), $\partial_{\bar z}\frac1{\pi z}=\lim\partial_{\bar
+z}E_\eps=\delta$.
 \end{proof}
 
 For $f$ a test function, $u=\frac1{\pi z}*f$ solves $\partial_{\bar z}u=f$;

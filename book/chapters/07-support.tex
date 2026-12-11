@@ -162,7 +162,10 @@ $\supp\varphi\cap\supp T=\emptyset$, since then $\varphi\in
 \label{support:prop:properties}
 Let $T,S\in\Dpr(\Omega)$, $a\in C^\infty(\Omega)$.
 \begin{enumerate}
-  \item If $f\in C(\Omega)$, then $\supp T_f=\supp f$.
+  \item If $f\in C(\Omega)$, then $\supp T_f=\supp f$. If $f\in
+        \Lloc(\Omega)$, there is a largest open set on which $f=0$ a.e.,
+        and $\supp T_f$ is its complement, the \emph{essential support}
+        of $f$.
   \item $\supp\partial^\alpha T\subset\supp T$;
         $\supp(aT)\subset\supp a\cap\supp T$;
         $\supp(S+T)\subset\supp S\cup\supp T$.
@@ -177,13 +180,20 @@ Let $T,S\in\Dpr(\Omega)$, $a\in C^\infty(\Omega)$.
 vanishes on $U$, then $f|_U=0$ a.e.\ (\cref{test-functions:lem:dubois}),
 and $f|_U=0$ everywhere since $\{x\in U:f(x)\ne0\}$ is open and of measure
 zero, hence empty. So the open sets where $T_f$ vanishes are those where
-$f$ vanishes, and the supports agree.
+$f$ vanishes, and the supports agree. For $f\in\Lloc(\Omega)$, the same
+argument without the last step shows that $T_f$ vanishes on an open $U$ if
+and only if $f=0$ a.e.\ on $U$; so the union $\mathcal V$ of the open sets
+on which $f=0$ a.e.\ is the largest open set on which $T_f$ vanishes
+(\cref{support:lem:largest}), hence the largest open set on which $f=0$
+a.e., and $\supp T_f=\Omega\setminus\mathcal V$.
 
 2. If $T$ vanishes on $U$ and $\varphi\in\Cc^\infty(U)$, then
 $\partial^\alpha\varphi$ and $a\varphi$ are in $\Cc^\infty(U)$, so
 $\pair{\partial^\alpha T}\varphi=\pm\pair T{\partial^\alpha\varphi}=0$ and
 $\pair{aT}\varphi=\pair T{a\varphi}=0$. Also, on the open set where $a$
-vanishes, $a\varphi=0$. The statement for sums is clear.
+vanishes, $a\varphi=0$. If $\varphi\in\Cc^\infty(\Omega\setminus(\supp S
+\cup\supp T))$, then $\pair S\varphi=\pair T\varphi=0$, so $S+T$ vanishes
+on that open set.
 
 3. For $\varphi$ supported in $\Omega\setminus\{a\}$, $\partial^\alpha\varphi
 (a)=0$, so $\partial^\alpha\delta_a$ vanishes there and its support is in
@@ -206,17 +216,19 @@ $\pair{\delta'}\varphi=-\varphi'(0)=-1$.
 
 \begin{example}[Supports]
 \label{support:ex:supports}
-$\supp\Heav=[0,\infty)$ (its essential support, see below);
+$\supp\Heav=[0,\infty)$, its essential support (part~1 of
+\cref{support:prop:properties}): $\Heav=0$ on $(-\infty,0)$, while an open
+set containing a point $x\ge0$ contains $(x,x+\eps)$ for some $\eps>0$,
+where $\Heav=1$ on a set of positive measure;
 $\supp\pv\frac1x=\R$ (it is $1/x$ on
 $\R\setminus\{0\}$, which vanishes on no open interval, so the support
-contains $\R\setminus\{0\}$, and it is closed); the support of the Dirac
-comb $\sum_k\delta_{ka}$ is $a\Z$ (it vanishes on the open set $\R\setminus
+contains $\R\setminus\{0\}$, and it is closed); for $a>0$, the support of the
+Dirac comb $\sum_{k\in\Z}\delta_{ka}$ is $a\Z$ (it vanishes on the open set
+$\R\setminus
 a\Z$, where every test function supported there is zero at each $ka$; and
 on $(ka-a,ka+a)$ it equals $\delta_{ka}$, whose support is $\{ka\}$ by
 part~3 of \cref{support:prop:properties}).
-For $f\in\Lloc$ the support of $T_f$ is
-the \emph{essential support} of $f$, the complement of the largest open set
-on which $f=0$ a.e.; for $f=\ind_\Q$ it is empty.
+For $f=\ind_\Q$, which is $0$ a.e., the essential support is empty.
 \end{example}
 
 % =====================================================================
@@ -224,13 +236,17 @@ on which $f=0$ a.e.; for $f=\ind_\Q$ it is empty.
 \label{support:sec:singsupp}
 % =====================================================================
 
-We say that $T\in\Dpr(\Omega)$ \emph{is smooth on} an open $U\subset\Omega$
-if $T|_U=T_f$ for some $f\in C^\infty(U)$.
+\begin{definition}[Smooth on an open set]
+\label{support:def:smooth-on}
+A distribution $T\in\Dpr(\Omega)$ \emph{is smooth on} an open $U\subset
+\Omega$ if $T|_U=T_f$ for some $f\in C^\infty(U)$.
+\end{definition}
 
 \begin{lemma}[The largest open set where $T$ is smooth]
 \label{support:lem:smooth-gluing}
-Let $\mathcal W$ be the union of all open subsets of $\Omega$ on which $T$
-is smooth. Then $T$ is smooth on $\mathcal W$.
+For $T\in\Dpr(\Omega)$, let $\mathcal W$ be the union of all open subsets
+of $\Omega$ on which $T$ is smooth. Then $\mathcal W$ is open and $T$ is
+smooth on $\mathcal W$.
 \end{lemma}
 
 \begin{proof}
@@ -245,7 +261,8 @@ uniqueness in \cref{support:thm:gluing}.
 
 \begin{definition}[Singular support]
 \label{support:def:singsupp}
-The \emph{singular support} of $T$ is $\singsupp T=\Omega\setminus\mathcal W$,
+The \emph{singular support} of $T\in\Dpr(\Omega)$ is $\singsupp T=\Omega
+\setminus\mathcal W$,
 with $\mathcal W$ as in \cref{support:lem:smooth-gluing}.
 \end{definition}
 
@@ -271,7 +288,10 @@ $(ST)|_V=g\,S|_V$.
 
 \begin{proof}
 $U\cup V=\Omega$ because the singular supports are disjoint. On $U\cap V$,
-both $S$ and $T$ are smooth, and $f\,T|_{U\cap V}=fg=g\,S|_{U\cap V}$. So
+both $S$ and $T$ are smooth: for $\varphi\in\Cc^\infty(U\cap V)$,
+$\pair{fT|_U}\varphi=\pair T{f\varphi}=\int gf\varphi$, since $f\varphi\in
+\Cc^\infty(U\cap V)$ and $T=T_g$ there, and likewise $\pair{gS|_V}\varphi=
+\pair S{g\varphi}=\int fg\varphi$. So
 the two distributions $fT|_U$ and $gS|_V$ agree on the overlap, and
 \cref{support:thm:gluing} gives a unique $ST$.
 \end{proof}
@@ -324,10 +344,13 @@ $\delta$.}
 \label{support:sec:compact}
 % =====================================================================
 
+\begin{definition}[Convergence in $\Esp(\Omega)$]
+\label{support:def:esp}
 $C^\infty(\Omega)$ will also be written $\Esp(\Omega)$. A sequence
 $\psi_j\to\psi$ \emph{in $\Esp(\Omega)$} if $\partial^\alpha\psi_j\to
 \partial^\alpha\psi$ uniformly on each compact subset of $\Omega$, for every
 $\alpha$.
+\end{definition}
 
 \begin{lemma}[Extension to smooth functions]
 \label{support:lem:extension}

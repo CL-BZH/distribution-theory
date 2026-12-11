@@ -302,12 +302,18 @@ $\abs{1-\chi_j}$, $j^{-\abs\mu}\abs{\partial^\mu\chi(x/j)}$ are bounded
 independently of $j$. So $q_k(\varphi-\chi_j\varphi)\le C_k\,q_{k+1}
 (\varphi)/j\to0$.
 
-4. By Leibniz's formula, for $\abs\gamma\le k$,
-$(1+\abs x)^k\abs{\partial^\gamma(\varphi\psi)}\le\sum_{\mu\le\gamma}
-\binom\gamma\mu(1+\abs x)^k\abs{\partial^\mu\varphi}\,\abs{\partial^{\gamma-
-\mu}\psi}\le\sum_{\mu\le\gamma}\binom\gamma\mu q_k(\varphi)\,q_k(\psi)$, as
-$\abs{\partial^{\gamma-\mu}\psi}\le q_k(\psi)$; and $\sum_{\mu\le\gamma}
-\binom\gamma\mu=2^{\abs\gamma}\le2^k$.
+4. Put $a_\mu=\sup(1+\abs x)^k\abs{\partial^\mu\varphi}$ and $b_\nu=
+\sup\abs{\partial^\nu\psi}\le\sup(1+\abs x)^k\abs{\partial^\nu\psi}$, so
+that $\sum_{\abs\mu\le k}a_\mu=q_k(\varphi)$ and $\sum_{\abs\nu\le k}b_\nu
+\le q_k(\psi)$. By Leibniz's formula, for $\abs\gamma\le k$,
+\[
+  \sup(1+\abs x)^k\abs{\partial^\gamma(\varphi\psi)}\le\sum_{\mu+\nu=
+  \gamma}\binom\gamma\mu a_\mu b_\nu\le2^k\sum_{\mu+\nu=\gamma}a_\mu b_\nu ,
+\]
+as each $\binom\gamma\mu\le\sum_{\mu'\le\gamma}\binom\gamma{\mu'}=
+2^{\abs\gamma}\le2^k$. Summing over $\abs\gamma\le k$, each pair $(\mu,
+\nu)$ occurs at most once, so $q_k(\varphi\psi)\le2^k\sum_{\abs\mu\le k}
+a_\mu\sum_{\abs\nu\le k}b_\nu\le2^kq_k(\varphi)\,q_k(\psi)$.
 \end{proof}
 
 \begin{theorem}[$\Four$ maps $\Ssp$ to $\Ssp$]

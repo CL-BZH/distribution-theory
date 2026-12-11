@@ -405,7 +405,10 @@ odd and homogeneous of degree $-1$: substituting $x=ty$,
   =\Bigl\langle\pv\frac1x,\varphi\Bigr\rangle ,
 \]
 so $\pv\frac1{tx}=t^{-1}\pv\frac1x$; and $\check\varphi$ in place of
-$\varphi$ changes the sign of the integral.
+$\varphi$ changes the sign of the integral. Since $\delta$ is even
+($\check\varphi(0)=\varphi(0)$), $\pv\frac1x+c\delta$ is odd only for
+$c=0$: among the solutions of $xT=1$ (\cref{operations:thm:division}),
+$\pv\frac1x$ is the only odd one.
 
 \begin{theorem}[Translation-invariant distributions]
 \label{operations:thm:translation-invariant}
@@ -507,26 +510,28 @@ For $g(x)=2x-1$: $\delta(2x-1)=\frac12\delta_{1/2}$, as in
 
 \begin{figure}[ht]
 \centering
+\input{figures/ch6-bump-constant}
 \begin{tikzpicture}
-% c = 1/int_{-1}^{1} exp(-1/(1-t^2)) dt = 2.25228 (printed by
-% tools/chapter2_figures.py)
+% \bumpconst = 1/int_{-1}^{1} exp(-1/(1-t^2)) dt, computed by
+% tools/chapter2_figures.py
 \begin{axis}[width=11cm, height=5.4cm, axis lines=middle, xmin=-2,
   xmax=2, ymin=-1.2, ymax=4.6, xtick={-1,1}, ytick={1,2,3,4},
   samples=401, domain=-1.99:1.99]
   \addplot[thin, gray, dashed] {x^2-1};
   \addplot[thick, bookaccent!45]
-    {2.25228/0.5*exp(-1/max(1-((x^2-1)/0.5)^2,0.001))
+    {\bumpconst/0.5*exp(-1/max(1-((x^2-1)/0.5)^2,0.001))
      *(abs((x^2-1)/0.5)<1)};
   \addplot[thick, bookaccent]
-    {2.25228/0.2*exp(-1/max(1-((x^2-1)/0.2)^2,0.001))
+    {\bumpconst/0.2*exp(-1/max(1-((x^2-1)/0.2)^2,0.001))
      *(abs((x^2-1)/0.2)<1)};
   \node[gray, anchor=west] at (axis cs:1.55,2.3) {$g$};
 \end{axis}
 \end{tikzpicture}
 \caption{$\rho_\eps(g(x))$ for $g(x)=x^2-1$ (dashed), with $\eps=\frac12$
 (light) and $\eps=\frac15$ (dark). The bumps sit at the zeros $\pm1$ of
-$g$; each has width about $2\eps/\abs{g'(\pm1)}=\eps$ and height
-$\rho_\eps(0)$, hence area tending to $1/\abs{g'(\pm1)}=\frac12$, as in
+$g$; each is the bump $\rho_\eps$ compressed horizontally by the factor
+$\abs{g'(\pm1)}=2$ (width about $\eps$ instead of $2\eps$, same height
+$\rho_\eps(0)$), so its area tends to $1/\abs{g'(\pm1)}=\frac12$, as in
 \cref{operations:ex:delta-square}.}
 \label{operations:fig:delta-composition}
 \end{figure}

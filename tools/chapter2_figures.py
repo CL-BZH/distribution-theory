@@ -45,7 +45,11 @@ def main() -> None:
     path = Path(__file__).resolve().parent.parent / "book" / "figures"
     path.mkdir(exist_ok=True)
     (path / "ch2-mollified-step.tex").write_text("\n".join(out) + "\n")
-    print("wrote ch2-mollified-step.tex; integral of bump =", total)
+    # normalisation constant of the standard mollifier, used in Figure 6.1
+    (path / "ch6-bump-constant.tex").write_text(
+        "\\def\\bumpconst{%.6f}\n" % (1.0 / total))
+    print("wrote ch2-mollified-step.tex; integral of bump =", total,
+          "; c = 1/integral =", 1.0 / total)
 
 
 if __name__ == "__main__":

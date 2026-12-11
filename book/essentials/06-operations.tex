@@ -4,9 +4,12 @@ on distributions is defined by transposing the corresponding operation on
 test functions. A distribution can be multiplied by a $C^\infty$ function
 (with Leibniz's rule), translated, reflected and composed with an
 invertible linear map; $\delta$ can be composed with a function with
-simple zeros. Linear ODEs with smooth coefficients have only the classical
-solutions, plus Dirac masses where a coefficient vanishes: $xT=0$ forces
-$T=c\delta$. There is no reasonable product of two distributions.}
+simple zeros. First-order linear ODEs $T'=aT+S$ with smooth $a$, and
+constant-coefficient equations of any order with smooth right side, have
+only the classical solutions. Where a leading coefficient vanishes new
+solutions appear ($xT'=0$ has the solution $\Heav$), through the division
+problem: $xT=0$ forces $T=c\delta$. There is no reasonable product of two
+distributions.}
 
 \esssection{Transposition and products by smooth functions}
 
@@ -15,7 +18,8 @@ Let $\Omega,\Omega'$ be open sets, $L\colon\Cc^\infty(\Omega')\to
 \Cc^\infty(\Omega)$ linear, and $p_m(\varphi)=\sum_{\abs\alpha\le m}\sup
 \abs{\partial^\alpha\varphi}$. Suppose that for every compact $K'\subset
 \Omega'$ there is a compact $K\subset\Omega$ with
-$L(C^\infty_{K'}(\Omega'))\subset C^\infty_K(\Omega)$ and, for every $m$,
+$L(C^\infty_{K'}(\Omega'))\subset C^\infty_K(\Omega)$ ($C^\infty_K$: test
+functions supported in $K$) and, for every $m$,
 constants $C_m$, $m'$ with $p_m(L\varphi)\le C_m\,p_{m'} (\varphi)$ on
 $C^\infty_{K'}(\Omega')$. Then for every $T\in\Dpr(\Omega)$,
 $\varphi\mapsto\pair T{L\varphi}$ is a distribution on $\Omega'$.
@@ -98,15 +102,17 @@ $\pair{\pv\frac1x}{x\psi}=\int_\R\psi\dd x$ for $\psi\in\Cc^\infty(\R)$.
 
 \begin{essmethod}[3]{solve an ODE in $\Dpr$}
 \begin{steps}
-  \item The unknown is $T\in\Dpr(I)$, $I\subset\R$ an open interval, and the
-        coefficients are $C^\infty$ on $I$. Away from the points where the
-        leading coefficient vanishes, or where the right side is singular, the
-        solutions are classical (\bk{operations:thm:constant-coefficients}).
+  \item The unknown is $T\in\Dpr(I)$, $I\subset\R$ an open interval. For
+        $T'=aT+S$ ($a\in C^\infty(I)$) or $P(D)T=g$ with constant
+        coefficients, on an interval where the right side is smooth the
+        solutions are classical (\bk{operations:thm:first-order},
+        \bk{operations:thm:constant-coefficients}).
   \item For $T'=aT+S$ with $a\in C^\infty(I)$, $S\in\Dpr(I)$ and $A$ a
         primitive of $a$: multiply by $\e^{-A}$, take a primitive,
         multiply back (\bk{operations:thm:first-order}).
   \item For $x^kT=S$ in $\Dpr(\R)$: find one solution with the division
-        operator $Q$ of \bk{operations:lem:division} (or by inspection),
+        operator $Q$ of \bk{operations:lem:division} applied $k$ times (or
+        by inspection),
         then add $\sum_{j<k}c_j\delta^{(j)}$, $c_j\in\C$
         (\exr{operations:exr:xk}).
   \item For a right side $\delta$: glue classical solutions on each side
