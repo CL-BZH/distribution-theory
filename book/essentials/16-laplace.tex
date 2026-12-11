@@ -197,8 +197,10 @@ being $0$ for $x<0$ and the derivative taken in $\Dpr(\R)$.
   \item The Laplace transform $\Lap T(s)$ is only defined to the right
         of the abscissa, $\operatorname{Re}s>a_T$: the
         comb $\sum_{k\ge0}\delta_k$ has abscissa $0$ and transform
-        $1/(1-\e^{-s})$ for $\operatorname{Re}s>0$
-        (\exr{laplace:exr:comb}).
+        $1/(1-\e^{-s})$ for $\operatorname{Re}s>0$; for $a<0$,
+        $\e^{-ax}T=\sum_k\e^{\abs ak}\delta_k$ is not tempered, so the
+        formula $1/(1-\e^{-s})$ for $\operatorname{Re}s<0$ is not a Laplace
+        transform of the comb (\exr{laplace:exr:comb}).
   \item Growth limits the possible transforms: no Laplace-transformable $T$
         has $\Lap T(s)=\e^{s^2}$ on a half-plane, since transforms are
         polynomially bounded there (\exr{laplace:exr:growth}).
@@ -207,9 +209,10 @@ being $0$ for $x<0$ and the derivative taken in $\Dpr(\R)$.
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{laplace:exr:trig}: the Laplace transforms $\Lap(\Heav\cos
-        \omega x)$ and $\Lap(\Heav\sin\omega x)$ for $\omega\in\R$, and the
-        oscillator checked two ways (\stars{3}).
+  \item \exr{laplace:exr:trig}: for $\omega\in\R$ and $\operatorname{Re}
+        s>0$, $\Lap(\Heav\cos\omega x)=\frac s{s^2+\omega^2}$ and
+        $\Lap(\Heav\sin\omega x)=\frac\omega{s^2+\omega^2}$; the oscillator
+        checked two ways (\stars{3}).
   \item \exr{laplace:exr:comb}: the comb $\sum_{k\ge0}\delta_k$ on
         $\R$ is Laplace-transformable with abscissa $0$ and transform
         $1/(1-\e^{-s})$ for $\operatorname{Re}s>0$ (\stars{2}).
@@ -219,7 +222,8 @@ being $0$ for $x<0$ and the derivative taken in $\Dpr(\R)$.
   \item \exr{laplace:exr:gamma-convolution}: for $\operatorname{Re}
         \alpha,\operatorname{Re}\beta>0$ and $Y_\alpha=\Heav(x)x^{\alpha
         -1}/\Gamma(\alpha)$, $Y_\alpha*Y_\beta=Y_{\alpha+\beta}$ by
-        Laplace transform, and the Beta integral (\stars{2}).
+        Laplace transform, and $\int_0^1t^{\alpha-1}(1-t)^{\beta-1}\dd t=
+        \Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)$ (\stars{2}).
   \item \exr{laplace:exr:growth}: no Laplace-transformable distribution
         $T$ has $\Lap T(s)=\e^{s^2}$ on a half-plane (\stars{1}).
 \end{tight}

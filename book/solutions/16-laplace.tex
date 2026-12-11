@@ -8,7 +8,8 @@ Results quoted by number are those of the book.
 By Example~\ref*{book-laplace:ex:basic}, $\Lap(\Heav\e^{\pm\iu\omega x})(s)=
 1/(s\mp\iu\omega)$ for $\operatorname{Re}s>0$. Since $\cos\omega x=\frac12
 (\e^{\iu\omega x}+\e^{-\iu\omega x})$ and $\sin\omega x=\frac1{2\iu}
-(\e^{\iu\omega x}-\e^{-\iu\omega x})$, linearity gives, for
+(\e^{\iu\omega x}-\e^{-\iu\omega x})$, linearity
+(Lemma~\ref*{book-laplace:lem:linear}) gives, for
 $\operatorname{Re}s>0$,
 \[
   \Lap(\Heav\cos\omega x)(s)=\frac12\Bigl(\frac1{s-\iu\omega}+\frac1{s+\iu
@@ -100,8 +101,11 @@ $Y_\alpha*Y_\beta$ is the function which, for $x>0$, equals
 everywhere; at $x=1$,
 \[
   \int_0^1t^{\alpha-1}(1-t)^{\beta-1}\dd t=\frac{\Gamma(\alpha)\Gamma(\beta)}
-  {\Gamma(\alpha+\beta)} .
+  {\Gamma(\alpha+\beta)}
 \]
+(the substitution $t=1-u$ exchanges the two exponents; $\Gamma(\alpha)$,
+$\Gamma(\beta)$, $\Gamma(\alpha+\beta)$ do not vanish, part~3 of
+Example~\ref*{book-laplace:ex:basic}).
 
 % ---------------------------------------------------------------------
 \solution{laplace:exr:growth}

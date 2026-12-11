@@ -107,8 +107,9 @@ on an open subset of $\R^n$ is smooth (\bk{pde-fourier:cor:helmholtz}).
   \item If $p$ has no real zeros and $P(\partial)$ is elliptic, $\hat
         u=\hat f/p$ and the tempered solution is unique
         (\bk{pde-fourier:thm:unique}).
-  \item Invert with the table, or with the radial formula in $\R^3$
-        (\bk{pde-fourier:prop:radial}).
+  \item Invert with known transforms (\bk{fourier-schwartz:ex:three},
+        \bk{fourier-schwartz:prop:gaussian}, \bk{pde-fourier:ex:yukawa}),
+        or with the radial formula in $\R^3$ (\bk{pde-fourier:prop:radial}).
   \item If $p$ has real zeros, add tempered solutions of $P(\partial)u=0$ (for
         $\Delta$, the harmonic polynomials, \bk{tempered:cor:liouville}).
 \end{steps}
@@ -138,8 +139,9 @@ u}^2+\abs{\nabla_xu}^2)\dd x$ is independent of $t$ and equals $\norm g_
 
 \begin{essthm}[3]{Finite speed of propagation}{pde-fourier:thm:finite-speed}
 Let $m_t(\xi)=\sin(t\abs\xi)/\abs\xi$ ($m_t(0)=t$), $g\in\Ssp(\R^n)$, and
-$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of $\partial_t^2u=\Delta u$,
-$u(0)=0$, $\partial_tu(0)=g$. For every $t\in\R$ there is $E_t\in\Epr(\R^n)$
+$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of \bk{pde-fourier:thm:wave}
+($\partial_t^2u=\Delta u$, $u(0)=0$, $\partial_tu(0)=g$). For every $t\in\R$
+there is $E_t\in\Epr(\R^n)$
 with $\supp E_t\subset\cl{B(0,\abs t)}$ and $\hat E_t=m_t$; then $u(t,\cdot)=
 E_t*g$, so $\supp u(t,\cdot)\subset\supp g+\cl{B(0,\abs t)}$. The proof
 applies Paley--Wiener--Schwartz, with $\abs{\operatorname{Im}w}\le\abs
@@ -149,8 +151,8 @@ applies Paley--Wiener--Schwartz, with $\abs{\operatorname{Im}w}\le\abs
 
 \begin{essthm}[2]{d'Alembert and Kirchhoff; Huygens}{pde-fourier:prop:kirchhoff}
 Let $m_t(\xi)=\sin(t\abs\xi)/\abs\xi$ ($m_t(0)=t$), $g\in\Ssp(\R^n)$, and
-$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of $\partial_t^2u=\Delta
-u$, $u(0)=0$, $\partial_tu(0)=g$. Let $E_t\in\Epr(\R^n)$
+$u(t,\cdot)=\Four^{-1}(m_t\hat g)$ the solution of \bk{pde-fourier:thm:wave}
+($\partial_t^2u=\Delta u$, $u(0)=0$, $\partial_tu(0)=g$). Let $E_t\in\Epr(\R^n)$
 with $\hat E_t=m_t$, $t>0$, and for $n=3$ let $\sigma_t$ be the surface
 measure of the sphere $\abs x=t$ (\bk{pde-fourier:def:sphere}). For $n=1$,
 $E_t=\frac12\ind_{[-t,t]}$ and $u(t,x)=\frac12\int_
@@ -200,8 +202,9 @@ complex Gaussian $\e^{-\iu t\abs x^2}$
   \item \exr{pde-fourier:exr:position}: for $n=3$, $f\in\Ssp(\R^3)$ and
         $E_t\in\Epr(\R^3)$ with $\hat E_t(\xi)=\sin(t\abs\xi)/\abs\xi$,
         $v(t,\cdot)=\partial_t(E_t*f)$ solves $\partial_t^2v=\Delta v$,
-        $v(0,\cdot)=f$, $\partial_tv(0,\cdot)=0$, with an explicit
-        formula over spheres (\stars{2}).
+        $v(0,\cdot)=f$, $\partial_tv(0,\cdot)=0$, and $v(t,x)=\frac1{4\pi}
+        \int_{S^2}(f(x+t\omega)+t\,\omega\cdot\nabla f(x+t\omega))
+        \dd\sigma(\omega)$ (\stars{2}).
   \item \exr{pde-fourier:exr:no-huygens}: for $n=1$ and $g\in
         \Cc^\infty(\R)$ vanishing outside $[-R,R]$, the solution $u$ of
         \bk{pde-fourier:thm:wave} is $\frac12\int g$ when $t>\abs x+R$:

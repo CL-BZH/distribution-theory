@@ -296,8 +296,8 @@ $P_m(\xi)\ne0$ for every $\xi\in\R^n\setminus\{0\}$.
 \end{definition}
 
 The Laplacian, $\Delta-\mu^2$, $\Delta^2$ and the Cauchy--Riemann operator
-are elliptic (their principal symbols $-\abs\xi^2$, $-\abs\xi^2$,
-$\abs\xi^4$ and $\frac\iu2(\xi_1+\iu\xi_2)$ vanish for no real
+are elliptic (their polynomials $P_m(\xi)$ are $\abs\xi^2$, $\abs\xi^2$,
+$\abs\xi^4$ and $\frac12(\xi_1+\iu\xi_2)$, which vanish for no real
 $\xi\ne0$); the heat and wave operators are not ($P_2(\tau,\xi)=-\abs
 \xi^2$, resp.\ $\tau^2-\abs\xi^2$, vanishes at $(1,0)$, resp.\ $(1,1,0,\dots)$).
 
@@ -459,7 +459,7 @@ is smooth.
 
 \begin{proof}
 $\Delta+c$ and $\Delta^2$ are elliptic (principal parts $\Delta$ and
-$\Delta^2$, with symbols $-\abs\xi^2$ and $\abs\xi^4$).
+$\Delta^2$, with $P_m(\xi)=\abs\xi^2$ and $\abs\xi^4$).
 \end{proof}
 
 % =====================================================================
@@ -731,7 +731,8 @@ does not return to rest (\cref{pde-fourier:exr:no-huygens},
   \addplot[thick, bookaccent] coordinates {\huygensthree};
 \end{axis}
 \end{tikzpicture}
-\caption{The solution at time $t=3$ of $\partial_t^2u=\Delta u$, $u(0)=0$,
+\caption{The solution of \cref{pde-fourier:thm:wave} at time $t=3$, for
+$\partial_t^2u=\Delta u$, $u(0)=0$,
 $\partial_tu(0)=g$, for the radial bump $g(y)=\exp(-1/(1-\abs y^2))$ on the
 unit ball, computed from d'Alembert's and Kirchhoff's formulas
 (\texttt{tools/chapter15\_figures.py}). In dimension one (left) the
