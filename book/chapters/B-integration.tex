@@ -185,7 +185,9 @@ Suppose that for almost every $y$ the function $x\mapsto F(x,y)$ is in
 $C^k(U)$, that $y\mapsto\partial_x^\alpha F(x,y)$ is measurable for every
 $x$ and every multi-index $\abs{\alpha}\le k$, and that there is an
 integrable $g$ with $\abs{\partial_x^\alpha F(x,y)}\le g(y)$ for all
-$x\in U$, all $\abs\alpha\le k$ and almost every $y$. Then
+$x\in U$, all $\abs\alpha\le k$ and almost every $y$, with one exceptional
+null set $N$ for all $x$ and $\alpha$ (outside $N$, $F(\cdot,y)\in C^k(U)$
+and the bounds hold). Then
 $\Phi\in C^k(U)$ and $\partial^\alpha\Phi(x)=\int_Y\partial_x^\alpha
 F(x,y)\dd\mu(y)$ for $\abs\alpha\le k$.
 \end{corollary}
@@ -198,8 +200,9 @@ If the formula holds for $\alpha$ with $\abs\alpha<k$, apply
 $\partial_x^\alpha F$ and the index $j$: its hypotheses hold because
 $\partial_x^\alpha F(x,\cdot)$ is integrable (dominated by $g$), its
 partial derivative $\partial_{x_j}\partial_x^\alpha F$ exists and is
-continuous in $x$ for a.e.\ $y$ (as $F(\cdot,y)\in C^k$), and is dominated
-by $g$. This gives the formula for $\alpha+e_j$ and the continuity of
+continuous in $x$ for $y\notin N$ (as $F(\cdot,y)\in C^k$), and is
+dominated by $g$ for all $x\in U$ and $y\notin N$. This gives the formula for
+$\alpha+e_j$ and the continuity of
 $\partial^{\alpha+e_j}\Phi$. (Multi-indices are defined in
 \cref{ch:test-functions}; here $\alpha+e_j$ is $\alpha$ with its $j$-th
 entry increased by $1$.)
@@ -581,3 +584,23 @@ Other sources & Warnick, Appendix~A.2; \\
  & Rudin, \emph{Real and Complex Analysis}, Ch.~2--3
 \end{tabular}
 \end{sources}
+
+\begin{chaptersummary}
+\begin{itemize}
+  \item Monotone and dominated convergence, also for a continuous
+        parameter.
+  \item Integrals depending on a parameter are continuous, differentiable
+        or $C^k$ under a domination by one integrable function, with one
+        exceptional null set for all parameters.
+  \item Fubini--Tonelli, the change of variables formula and polar
+        coordinates: $\abs x^\lambda$ is integrable near $0$ iff
+        $\lambda>-n$ and near infinity iff $\lambda<-n$.
+  \item The Gaussian integral, and the area $\omega_{n-1}=2\pi^{n/2}/
+        \Gamma(n/2)$ of the unit sphere.
+  \item $L^p$ spaces: H\"older, Minkowski, completeness; continuous
+        functions with compact support are dense for $p<\infty$, and
+        translation is continuous in $L^p$.
+  \item Riesz--Markov: positive linear functionals on $\Cc(\Omega)$ are
+        integrals against Radon measures.
+\end{itemize}
+\end{chaptersummary}

@@ -298,10 +298,15 @@ RKHS.
 
 \begin{proof}
 Let $f_\eps(x)=(1-\abs x/\eps)_+$. Then $f_\eps(0)=1$ and $\norm{f_\eps}_2^2=
-2\int_0^\eps(1-x/\eps)^2\dd x=\frac{2\eps}3\to0$. (Were evaluation bounded,
-\cref{positive-definite:thm:riesz} on the closure of $\Cc$, which is $L^2$,
-would give $g\in L^2$ with $\int f\bar g=f(0)$ for all $f\in\Cc(\R)$,
-contradicting \cref{why-distributions:prop:no-dirac}.)
+2\int_0^\eps(1-x/\eps)^2\dd x=\frac{2\eps}3\to0$, so no $C$ works. (Another
+view: were evaluation bounded on $\Cc(\R)$, it would extend by continuity
+to a bounded linear functional on the closure of $\Cc(\R)$ in $L^2$, which
+is $L^2(\R)$ (\cref{test-functions:cor:density}), and
+\cref{positive-definite:thm:riesz} would give $g\in L^2$ with $\int f\bar g=
+f(0)$ for all $f\in\Cc(\R)$, contradicting
+\cref{why-distributions:prop:no-dirac}.) A Hilbert space $H$ of functions on
+$\R$ containing $\Cc(\R)$, with the $L^2$ norm, has unbounded evaluation at
+$0$, since its restriction to $\Cc(\R)$ is unbounded.
 \end{proof}
 
 % =====================================================================
@@ -450,8 +455,11 @@ $H^s$ of $(1-\Delta)^sk_y=\delta_y$, in the sense that $\widehat{k_y}=
 \begin{proof}
 Evaluation is bounded, as recalled above, so $H^s$ is an RKHS. The function
 $(1+\abs\xi^2)^{-s}$ is integrable ($2s>n$), so $G_s$ is bounded and
-continuous (\cref{tempered:lem:inverse-l1}); it is real
-and even because $(1+\abs\xi^2)^{-s}$ is real and even.
+continuous (\cref{tempered:lem:inverse-l1}). It is even: the substitution
+$\xi\mapsto-\xi$, which leaves $(1+\abs\xi^2)^{-s}$ unchanged, turns the
+integral for $G_s(-x)$ into the one for $G_s(x)$. It is real: as the weight
+is real, $\overline{G_s(x)}=(2\pi)^{-n}\int\e^{-\iu x\cdot\xi}(1+\abs\xi^2
+)^{-s}\dd\xi=G_s(-x)=G_s(x)$.
 Since the inverse transform of an integrable function is given by the
 integral (\cref{tempered:lem:inverse-l1}),
 $G_s=\Four^{-1}\bigl((1+\abs\xi^2)^{-s}\bigr)$ in $\Spr$, so
@@ -484,8 +492,10 @@ and $\Four$ is injective, $G_1(x)=\frac12\e^{-\abs x}$. So
   u(y)=\int_\R\bigl(u'(x)\,\partial_xk(x,y)+u(x)\,k(x,y)\bigr)\dd x
   \quad(u\in H^1(\R)) .
 \]
-The function $k_y$ is the fundamental solution of $-E''+E=\delta_y$
-(\cref{why-distributions:exr:helmholtz}), translated to $y$. Formally,
+The function $k_y$ solves $-E''+E=\delta_y$: with $E(x)=\frac12\e^{-\abs x}$,
+$E$ is continuous, $\{E'\}=-\frac12\operatorname{sgn}(x)\e^{-\abs x}$ jumps
+by $-1$ at $0$ and $\{E''\}=E$ off $0$, so $E''=E-\delta$ by
+\cref{derivatives:cor:jump-second}; translate to $y$. Formally,
 integrating by parts,
 $\langle u,k_y\rangle=\int u\,\overline{(-k_y''+k_y)}=\int u\,\delta_y=u(y)$.
 This is why reproducing kernels of Sobolev spaces are Green's functions.
@@ -663,7 +673,10 @@ convergence $\mu(\R^n)=\lim\int\gamma_t\dd\mu=\varphi(0)<\infty$.
 they agree on $\Ssp$ (\cref{tempered:prop:inclusion}).
 By Fubini, for $\psi\in\Ssp$ (justified since $\iint\abs{\psi(x)}\dd x\dd
 \mu(\xi)=\norm\psi_1\mu(\R^n)<\infty$, and $\mu$ is finite, hence
-$\sigma$-finite),
+$\sigma$-finite), and since $\pair{\Four^{-1}\mu}\psi=(2\pi)^{-n}\pair{\hat
+\mu}{\check\psi}=(2\pi)^{-n}\pair\mu{\widehat{\check\psi}}=\pair\mu{\Four^{-1}
+\psi}$ (part~1 of \cref{tempered:thm:rules}, \cref{tempered:def:fourier},
+and $\widehat{\check\psi}=\check{\hat\psi}$),
 \[
   \pair{\Four^{-1}\mu}\psi=\int\Four^{-1}\psi\dd\mu=\int\psi(x)\Bigl((2\pi)^{-n}
   \int\e^{\iu x\cdot\xi}\dd\mu(\xi)\Bigr)\dd x .
@@ -708,6 +721,9 @@ positive measure $\nu$, the same Fubini computation gives $\Four\varphi=
 \label{positive-definite:sec:representer}
 % =====================================================================
 
+% numbers of Example "A computation with numbers" and its figure
+\input{figures/ch18-krr}
+
 \begin{theorem}[Representer theorem]
 \label{positive-definite:thm:representer}
 Let $H$ be an RKHS on $X$ with kernel $k$, $x_1,\dots,x_N\in X$, $\lambda>0$,
@@ -724,15 +740,17 @@ $f=\sum_j\alpha_jk_{x_j}$.
 \begin{proof}
 Let $e_1,\dots,e_r$ be an orthonormal basis of $V$ (Gram--Schmidt) and
 $f_0=\sum_i\langle f,e_i\rangle e_i\in V$; then $\langle f-f_0,e_i\rangle=0$
-for each $i$, so $f=f_0+f_\perp$ with $f_\perp=f-f_0$ orthogonal to $V$. Then
-$f(x_i)=\langle f,k_{x_i}\rangle=\langle f_0,k_{x_i}\rangle=f_0(x_i)$, so the
-first term of $J$ is the same for $f$ and $f_0$, while
-$\norm f^2=\norm{f_0}^2+\norm{f_\perp}^2$.
+for each $i$, so $f=f_0+f_\perp$ with $f_\perp=f-f_0$ orthogonal to $V$. Since
+$k_{x_i}\in V$, $f(x_i)=\langle f,k_{x_i}\rangle=\langle f_0,k_{x_i}\rangle=
+f_0(x_i)$, so the first term of $J$ is the same for $f$ and $f_0$, while
+$\norm f^2=\norm{f_0}^2+\norm{f_\perp}^2$ (Pythagoras). Hence $J(f)=J(f_0)+
+\lambda\norm{f_\perp}^2$, and $\lambda>0$.
 \end{proof}
 
 \begin{theorem}[Kernel ridge regression]
 \label{positive-definite:thm:krr}
-Let $y\in\C^N$, $\lambda>0$, and $K=[k(x_i,x_j)]$ the Gram matrix. The
+Let $H$ be an RKHS on $X$ with kernel $k$, $x_1,\dots,x_N\in X$, $y\in\C^N$,
+$\lambda>0$, and $K=[k(x_i,x_j)]_{i,j}$ the Gram matrix. The
 function $J(f)=\sum_i\abs{y_i-f(x_i)}^2+\lambda\norm f^2$ has a unique
 minimiser on $H$:
 \[
@@ -763,26 +781,29 @@ $\norm{\sum_j\eta_jk_{x_j}}=0$: the minimising function is unique.
 \label{positive-definite:ex:krr}
 Take the Laplace kernel $k(x,y)=\e^{-\abs{x-y}}$ on $\R$, the points
 $x=(0,1,2)$, the values $y=(0,1,0)$ and $\lambda=0.1$. With $a=\e^{-1}\approx
-0.36788$ and $a^2\approx0.13534$,
+\krra$ and $a^2\approx\krrasq$,
 \[
   K=\begin{pmatrix}1&a&a^2\\a&1&a\\a^2&a&1\end{pmatrix},\qquad
-  \alpha=(K+0.1\,I)^{-1}y\approx(-0.33806,\ 1.13521,\ -0.33806).
+  \alpha=(K+0.1\,I)^{-1}y\approx(\krralphaoneshow,\ \krralphatwoshow,\
+  \krralphathreeshow).
 \]
 The predictor $f^\star(t)=\sum_j\alpha_j\e^{-\abs{t-x_j}}$ takes the values
-$f^\star(0)\approx0.0338$, $f^\star(0.5)\approx0.4081$, $f^\star(1)\approx
-0.8865$: it follows the data, shrunk towards $0$ by the penalty, and it is a
+$f^\star(0)\approx\krrfzero$, $f^\star(0.5)\approx\krrfhalf$,
+$f^\star(1)\approx\krrfone$: it follows the data, shrunk towards $0$ by the
+penalty, and it is a
 combination of three ``tents'' $\e^{-\abs{t-x_j}}$, with corners at the data
-points. (The numbers were computed by solving the $3\times3$ system; the
-reader can check them in a few lines of code.)
+points. (The numbers are computed by \texttt{tools/chapter18\_figures.py},
+which solves the $3\times3$ system; the reader can check them in a few
+lines of code.)
 \end{example}
 
 \begin{figure}[ht]
 \centering
-\input{figures/ch18-krr}
 \begin{tikzpicture}
-\begin{axis}[width=10cm, height=5.4cm, axis lines=middle, xmin=-1.5,
-  xmax=3.5, ymin=-0.45, ymax=1.25, xtick={0,1,2}, ytick={0.5,1},
-  samples=201, domain=-1.5:3.5]
+\begin{axis}[width=10cm, height=5.4cm, axis lines=left, xmin=-1.5,
+  xmax=3.5, ymin=-0.45, ymax=1.25, xtick={0,1,2}, ytick={0,0.5,1},
+  xlabel={$t$}, samples=201, domain=-1.5:3.5]
+  \addplot[thin, gray, domain=-1.5:3.5, samples=2] {0};
   \addplot[thin, dashed, bookexample] {\krralphaone*exp(-abs(x))};
   \addplot[thin, dashed, bookexample] {\krralphatwo*exp(-abs(x-1))};
   \addplot[thin, dashed, bookexample] {\krralphathree*exp(-abs(x-2))};
@@ -841,7 +862,9 @@ independent, $\abs{X_j}=1$, and $\mathbb EX_j=\int\e^{\iu(x-y)\cdot\xi}\dd\mu=
 since for $j\ne l$ independence gives $\mathbb E[(X_j-c)\overline{(X_l-c)}]=
 \mathbb E[X_j-c]\,\overline{\mathbb E[X_l-c]}=0$, and $\mathbb E\abs{X_j-c}^2=
 \mathbb E\abs{X_j}^2-\abs c^2$. The probability bound is Chebyshev's
-inequality: $\mathbb P(\abs{k_D-c}\ge\eps)\le\eps^{-2}\mathbb E\abs{k_D-c}^2$.
+inequality: with $Y=\abs{k_D-c}^2\ge0$, $\eps^2\ind_{\{Y\ge\eps^2\}}\le Y$,
+so taking expectations, $\mathbb P(\abs{k_D-c}\ge\eps)=\mathbb P(Y\ge\eps^2)
+\le\eps^{-2}\mathbb EY=\frac{1-\abs c^2}{D\eps^2}\le\frac1{D\eps^2}$.
 \end{proof}
 
 For the Gaussian kernel $\e^{-\abs{x-y}^2/2}$ the $\xi_j$ are standard
@@ -960,5 +983,5 @@ in this orthonormal family. (Compare Paulsen and Raghupathi, \S1.3.2.)
 \label{positive-definite:exr:krr-value}
 In \cref{positive-definite:thm:krr}, show that the minimum value is
 $J(f^\star)=\lambda\,y^*\alpha$, and check it on
-\cref{positive-definite:ex:krr} ($J\approx0.11352$).
+\cref{positive-definite:ex:krr} ($J\approx\krrJ$).
 \end{exercise}

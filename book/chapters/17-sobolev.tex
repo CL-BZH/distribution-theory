@@ -54,7 +54,9 @@ with the norm
 \]
 We write $H^k(\Omega)=W^{k,2}(\Omega)$, with the inner product
 $\langle u,v\rangle_{H^k}=\sum_{\abs\alpha\le k}\int_\Omega\partial^\alpha u
-\,\overline{\partial^\alpha v}$.
+\,\overline{\partial^\alpha v}$; each integral converges absolutely, since
+$\abs{\partial^\alpha u\,\overline{\partial^\alpha v}}\le\frac12(\abs
+{\partial^\alpha u}^2+\abs{\partial^\alpha v}^2)$.
 \end{definition}
 
 \begin{proposition}[Completeness]
@@ -165,7 +167,7 @@ $u-\varphi_j$, $\sup_{[a,b]}\abs{u-\varphi_j}\to0$; since $\varphi_j(a)=
 
 \emph{If.} Fix $\omega\in\Cc^\infty(I)$ with $\int\omega=1$. By
 \cref{test-functions:cor:density} there are $h_j\in\Cc^\infty(I)$ with
-$h_j\to u'$ in $L^2(I)$. Put $g_j=h_j-(\int h_j)\omega$. Since
+$h_j\to u'$ in $L^2(I)$. Put $g_j=h_j-(\int h_j)\omega$ and $L=b-a$. Since
 $\int_I\abs{h_j-u'}\le L^{1/2}\norm{h_j-u'}_2\to0$, $\int h_j\to\int u'=
 u(b)-u(a)=0$, so $g_j\to u'$ in $L^2$, and $\int g_j=0$. Let
 $\varphi_j(x)=\int_a^xg_j$. It is smooth, vanishes to the left of $\supp g_j$
@@ -181,8 +183,11 @@ For $u\in H^1_0(a,b)$, $\norm u_2\le\frac{b-a}{\sqrt2}\norm{u'}_2$.
 \end{proposition}
 
 \begin{proof}
-$u(x)=\int_a^xu'$, so $\abs{u(x)}^2\le(x-a)\norm{u'}_2^2$, and integrating,
-$\norm u_2^2\le\frac{(b-a)^2}2\norm{u'}_2^2$.
+By \cref{sobolev:thm:h10}, $u(a)=0$, so $u(x)=\int_a^xu'$ for $x\in[a,b]$
+(\cref{sobolev:thm:h1-continuous}). By Cauchy--Schwarz on $(a,x)$,
+$\abs{u(x)}^2\le(x-a)\int_a^x\abs{u'}^2\le(x-a)\norm{u'}_2^2$, and
+integrating over $(a,b)$, $\norm u_2^2\le\norm{u'}_2^2\int_a^b(x-a)\dd x=
+\frac{(b-a)^2}2\norm{u'}_2^2$.
 \end{proof}
 
 % =====================================================================
@@ -253,8 +258,10 @@ transform is a function, $\hat u\in\Lloc(\R^n)$, with
   \norm u_s^2=(2\pi)^{-n}\int_{\R^n}(1+\abs\xi^2)^s\abs{\hat u(\xi)}^2\dd\xi
   <\infty ,
 \]
-and the corresponding inner product $\langle u,v\rangle_s=(2\pi)^{-n}\int
-(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$.
+and, for $u,v\in H^s(\R^n)$, the inner product $\langle u,v\rangle_s=
+(2\pi)^{-n}\int(1+\abs\xi^2)^s\hat u\,\overline{\hat v}$, an absolutely
+convergent integral since $\abs{\hat u\,\overline{\hat v}}\le\frac12(\abs
+{\hat u}^2+\abs{\hat v}^2)$.
 \end{definition}
 
 \begin{proposition}[Basic properties]
@@ -268,8 +275,10 @@ and the corresponding inner product $\langle u,v\rangle_s=(2\pi)^{-n}\int
   \item $\partial^\alpha$ maps $H^s$ into $H^{s-\abs\alpha}$, with
         $\norm{\partial^\alpha u}_{s-\abs\alpha}\le\norm u_s$.
   \item $\Ssp$ is dense in $H^s$.
-  \item For an integer $k\ge0$, $H^k(\R^n)=W^{k,2}(\R^n)$, with
-        $\norm u_{W^{k,2}}\le\norm u_k\le C_k\norm u_{W^{k,2}}$.
+  \item For an integer $k\ge0$, the space $H^k(\R^n)$ of this definition
+        (with $s=k$) equals the space $H^k(\R^n)=W^{k,2}(\R^n)$ of
+        \cref{sobolev:def:wkp}, so the two meanings of $H^k(\R^n)$ agree,
+        and $\norm u_{W^{k,2}}\le\norm u_k\le C_k\norm u_{W^{k,2}}$.
 \end{enumerate}
 \end{proposition}
 
@@ -378,13 +387,15 @@ with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
 \end{tikzpicture}
 \caption{The values of $s$ for which a few functions and distributions on
 $\R$ lie in $H^s(\R)$: all $s$ below the open end of each bar. The
-threshold comes from the size of $\abs{\hat u}^2$ at infinity: $1$ for
-$\delta$ (\cref{sobolev:ex:delta}), $\xi^2$ for $\delta'$ and
-$4\sin^2\xi/\xi^2$ for $\ind_{[-1,1]}$
-(\cref{sobolev:exr:delta-prime,sobolev:exr:indicator}), $4/(1+\xi^2)^2$ for
-$\e^{-\abs x}$ ($(1+\xi^2)^{s-2}$ is integrable exactly when $s<\frac32$,
-\cref{integration:cor:powers}), and a Gaussian for $\e^{-x^2}$, which
-lies in every $H^s$. Each jump or corner costs regularity; only the
+threshold comes from the size of $\abs{\hat u}^2$ at infinity, compared with
+powers of $1+\xi^2$ (\cref{integration:cor:powers}: $(1+\xi^2)^t$ is
+integrable on $\R$ exactly when $t<-\frac12$): $1$ for $\delta$, so
+$s<-\frac12$ (\cref{sobolev:ex:delta}); $\xi^2$ for $\delta'$, so
+$s<-\frac32$ (\cref{sobolev:exr:delta-prime}); $4/(1+\xi^2)^2$ for
+$\e^{-\abs x}$, so $s<\frac32$; a Gaussian for $\e^{-x^2}$, which lies in
+every $H^s$. For $\ind_{[-1,1]}$, $\abs{\hat u}^2=4\sin^2\xi/\xi^2\le4/\xi^2$
+gives $s<\frac12$; that $s\ge\frac12$ fails, although $\sin^2$ oscillates,
+is \cref{sobolev:exr:indicator}. Each jump or corner costs regularity; only the
 functions with a bar entering the shaded region are continuous by
 \cref{sobolev:thm:embedding}.}
 \label{sobolev:fig:scale}
@@ -392,11 +403,69 @@ functions with a bar entering the shaded region are continuous by
 
 \begin{pitfall}
 The condition is $s>k+\frac n2$, not $s\ge k$: in dimension $2$, a
-function of $H^1(\R^2)$ need not be bounded (\cref{sobolev:exr:loglog}):
+function of $H^1(\R^2)$ need not be bounded (\cref{sobolev:ex:loglog}):
 $s=1=\frac n2$ is not enough.
 In dimension one, $H^1(\R)\subset C(\R)$, in agreement with
 \cref{sobolev:thm:h1-continuous}.
 \end{pitfall}
+
+\begin{example}[An unbounded function in $H^1(\R^2)$]
+\label{sobolev:ex:loglog}
+Let $\psi\in\Cc^\infty(B(0,1))$ on $\R^2$ be equal to $1$ on
+$B(0,\frac12)$, and $u(x)=\psi(x)\ln(1-\ln\abs x)$ for $0<\abs x<1$, $u=0$
+elsewhere. Then $u\in H^1(\R^2)$, and $u$ is not equal almost everywhere to
+a bounded function.
+
+Write $r=\abs x$ and $v(x)=\ln(1-\ln r)$ for $0<r<1$; there $1-\ln r>1$, so
+$v>0$, and $v$ is smooth.
+
+\emph{$u\in L^2$.} Since $\ln(1+t)\le t$ for $t\ge0$, $0<v\le-\ln r$. By
+\cref{integration:thm:polar} (with $\sigma(S^1)=2\pi$),
+$\int_{B(0,1)}(\ln r)^2\dd x=2\pi\int_0^1r(\ln r)^2\dd r=\frac\pi2$
+(integrate by parts twice). As $\abs u\le\sup\abs\psi\cdot v$ on $B(0,1)$
+and $u=0$ outside, $u\in L^2$.
+
+\emph{The classical gradient.} On $0<r<1$, $\nabla v(x)=-x/(r^2(1-\ln r))$,
+so $\abs{\nabla v}=1/(r(1-\ln r))$ and, by \cref{integration:thm:polar} and
+the substitution $t=1-\ln r$, $\dd t=-\dd r/r$,
+\[
+  \int_{0<\abs x<1}\abs{\nabla v}^2\dd x=2\pi\int_0^1\frac{\dd r}{r(1-\ln
+  r)^2}=2\pi\int_1^\infty\frac{\dd t}{t^2}=2\pi .
+\]
+On $\R^2\setminus\{0\}$, $u$ is smooth with $g_j=\partial_ju=\psi\,
+\partial_jv+v\,\partial_j\psi$ on $B(0,1)\setminus\{0\}$ and $g_j=0$ outside
+$B(0,1)$, so $\abs{g_j}\le\sup\abs\psi\,\abs{\nabla v}+\sup\abs{\nabla\psi}
+\,v$ on $B(0,1)$, and $g_j\in L^2$.
+
+\emph{The weak derivatives.} Let $\sigma_0$ be the smooth step $\sigma$ of
+\cref{test-functions:prop:bumps} (renamed, $\sigma$ being the surface
+measure here) and, for $0<\eps<\frac14$,
+$\eta_\eps(x)=\sigma_0(\abs x/\eps-1)$: it vanishes for $\abs x\le\eps$ (so
+it is smooth, $\abs x$ being smooth away from $0$), equals $1$ for $\abs x
+\ge2\eps$, and $\abs{\nabla\eta_\eps}\le\sup\abs{\sigma_0'}/\eps$. For a test
+function $\varphi$, $u\eta_\eps\varphi$ is smooth with compact support, so
+$\int\partial_j(u\eta_\eps\varphi)=0$ (Fubini and the fundamental theorem of
+calculus in $x_j$). Expanding $\partial_j(u\eta_\eps\varphi)$,
+\[
+  \int u\eta_\eps\,\partial_j\varphi=-\int\eta_\eps g_j\varphi-\int u\,
+  \partial_j\eta_\eps\,\varphi .
+\]
+The last integral is over $\{\eps<\abs x<2\eps\}$, of area $3\pi\eps^2$,
+where $u=v\le-\ln\eps$; so its absolute value is at most
+$\sup\abs\varphi\cdot\sup\abs{\sigma_0'}\eps^{-1}\cdot3\pi\eps^2\cdot
+(-\ln\eps)$, which tends to $0$ as $\eps\to0$. In the other two integrals,
+$\eta_\eps\to1$ on $\R^2\setminus\{0\}$, with the integrable bounds
+$\abs{u\,\partial_j\varphi}$ and $\abs{g_j\varphi}$; by dominated
+convergence (\cref{integration:thm:dct}), $\int u\,\partial_j\varphi=
+-\int g_j\varphi$. So the weak derivatives are $\partial_ju=g_j\in L^2$, and
+$u\in W^{1,2}(\R^2)=H^1(\R^2)$ (\cref{sobolev:prop:hs}, part~6).
+
+\emph{Unbounded.} For $0<\rho<\frac12$, on $B(0,\rho)\setminus\{0\}$,
+$u=v\ge\ln(1-\ln\rho)$, which tends to $\infty$ as $\rho\to0$. If $\abs u
+\le M$ almost everywhere, choose $\rho$ with $\ln(1-\ln\rho)>M$: then
+$\abs u>M$ on $B(0,\rho)\setminus\{0\}$, a set of positive measure, a
+contradiction.
+\end{example}
 
 \begin{theorem}[$H^s$ is an algebra for $s>n/2$]
 \label{sobolev:thm:algebra}
@@ -431,16 +500,29 @@ $\widehat{uv}=(2\pi)^{-n}\hat u*\hat v$. With $U=\langle\cdot\rangle^s\abs{
 By Young's inequality (\cref{test-functions:prop:young}),
 $\norm{U*\abs{\hat v}}_2\le\norm U_2\norm{\hat v}_1$, and by Cauchy--Schwarz,
 $\norm{\hat v}_1\le\norm{\langle\cdot\rangle^{-s}}_2\norm V_2$, finite because
-$2s>n$. Together, $\nu(uv)\le C\nu(u)\nu(v)$.
+$2s>n$ (\cref{integration:cor:powers}). In the same way $\norm{\abs{\hat u}*V}_2
+\le\norm{\hat u}_1\norm V_2\le\norm{\langle\cdot\rangle^{-s}}_2\norm U_2\norm
+V_2$. Since $\norm U_2=(2\pi)^{n/2}\nu(u)$ and $\norm V_2=(2\pi)^{n/2}\nu(v)$,
+taking $L^2$ norms in the display gives
+\[
+  \nu(uv)=(2\pi)^{-n/2}\norm{\langle\cdot\rangle^s\widehat{uv}}_2
+  \le2^{s+1}\norm{\langle\cdot\rangle^{-s}}_2\,\nu(u)\nu(v),
+\]
+and therefore $\norm{uv}_s\le\nu(uv)\le2^{s+1}\norm{\langle\cdot\rangle^{-s}}_2
+\,2^s\norm u_s\norm v_s=C_s\norm u_s\norm v_s$.
 
 \emph{In general.} Let $u_j,v_j\in\Ssp$ with $u_j\to u$, $v_j\to v$ in $H^s$
 (\cref{sobolev:prop:hs}, part~5). By the estimate, $(u_jv_j)$ is Cauchy in
 $H^s$: $u_jv_j-u_kv_k=(u_j-u_k)v_j+u_k(v_j-v_k)$. So $u_jv_j\to w$ in $H^s$,
-hence in $\Spr$ (for $\varphi\in\Ssp$, $\abs{\pair{z}\varphi}=(2\pi)^{-n}
+hence in $\Spr$. Indeed, for $z\in H^s$ and $\varphi\in\Ssp$, part~1 of
+\cref{tempered:thm:rules} and \cref{tempered:def:fourier} give
+$\pair z\varphi=(2\pi)^{-n}\pair{\hat{\hat z}}{\check\varphi}=(2\pi)^{-n}
+\pair{\hat z}{\widehat{\check\varphi}}$, and $\widehat{\check\varphi}=
+\check{\hat\varphi}$; so $\abs{\pair{z}\varphi}=(2\pi)^{-n}
 \abs{\int\hat z\,\check{\hat\varphi}}\le C\norm z_s\,q_k(\hat\varphi)\le C'
 \norm z_s\,q_{2k+n+1}(\varphi)$ for large $k$, by the computation in part~2
-of \cref{sobolev:prop:hs} and the estimate in the proof of
-\cref{fourier-schwartz:thm:schwartz}). By
+of \cref{sobolev:prop:hs} and the estimate in the statement of
+\cref{fourier-schwartz:thm:schwartz}. By
 \cref{sobolev:thm:embedding} with $k=0$, $u_j\to u$ and $v_j\to v$
 uniformly, and the sequences are uniformly bounded, so $u_jv_j\to uv$
 uniformly, hence in $\Spr$ (for bounded functions, $\abs{\int(f_j-f)\varphi}
@@ -497,7 +579,11 @@ $u\in H^s$ for every $s$; apply \cref{sobolev:thm:embedding} for every $k$.
 \begin{example}
 \label{sobolev:ex:laplace}
 If $u\in L^2(\R^n)$ and $\Delta u\in L^2(\R^n)$, then $u\in H^2(\R^n)$: all
-second derivatives $\partial_j\partial_ku$ are in $L^2$. In dimension
+second derivatives $\partial_j\partial_ku$ are in $L^2$. Indeed $\Delta$ is
+elliptic of order $2$, with $P_2(\xi)=\abs\xi^2$
+(\cref{pde-fourier:def:elliptic}); $H^0=L^2$ (\cref{sobolev:prop:hs},
+part~1), so \cref{sobolev:thm:elliptic} with $s=t=0$ gives $u\in H^2(\R^n)
+=W^{2,2}(\R^n)$ (\cref{sobolev:prop:hs}, part~6). In dimension
 $n\le3$, $u$ is then continuous and bounded (\cref{sobolev:thm:embedding}
 with $k=0$, $2>\frac n2$).
 \end{example}
@@ -557,13 +643,12 @@ $u(x)=\e^{-\abs x}$.
 \end{exercise}
 
 \begin{exercise}
-\label{sobolev:exr:loglog}
-Let $\psi\in\Cc^\infty(B(0,1))$ on $\R^2$ be equal to $1$ on $B(0,\frac12)$,
-and $u(x)=\psi(x)\ln(1-\ln\abs x)$ for $0<\abs x<1$, $u=0$ elsewhere. Show
-that $u\in H^1(\R^2)$, and that $u$ is not equal almost everywhere to a
-bounded function. (Hint: compute $\int\abs{\nabla u}^2$ in polar
-coordinates away from $0$, and use a cut-off vanishing near $0$ to identify
-the weak derivatives.)
+\label{sobolev:exr:powers}
+Let $n\ge3$, $\psi\in\Cc^\infty(B(0,1))$ on $\R^n$ equal to $1$ on
+$B(0,\frac12)$, $a>0$, and $u(x)=\psi(x)\abs x^{-a}$ for $x\ne0$. Show that
+$u\in H^1(\R^n)$ if and only if $a<\frac n2-1$. (Hint: follow
+\cref{sobolev:ex:loglog}.) So $H^1(\R^n)$ contains unbounded functions for
+every $n\ge2$.
 \end{exercise}
 
 \begin{exercise}

@@ -107,7 +107,9 @@ weighted space $\{g:\int(1+\abs\xi^2)^s\abs g^2<\infty\}$; $H^t \subset H^s$
 for $s\le t$, with $\norm u_s\le\norm u_t$; $\partial^\alpha$ maps $H^s$ into
 $H^{s-\abs\alpha}$, with $\norm{\partial^\alpha u}_{s-\abs\alpha}\le\norm
 u_s$; $\Ssp(\R^n)$ is dense in $H^s$; and for an integer $k\ge0$,
-$H^k(\R^n)=W^{k,2}(\R^n)$ with equivalent norms.
+the space $H^k(\R^n)$ just defined (with $s=k$) equals $W^{k,2}(\R^n)$ of
+\bk{sobolev:def:wkp}, with $\norm u_{W^{k,2}}\le\norm u_k\le C_k\norm
+u_{W^{k,2}}$; so the two meanings of $H^k(\R^n)$ agree.
 \end{essthm}
 
 \begin{essex}[3]{$\delta$ and compactly supported distributions}{sobolev:ex:delta}
@@ -172,7 +174,7 @@ H^2(\R^n)$, continuous and bounded if $n\le3$ (\bk{sobolev:ex:laplace}).
         $\psi\in\Cc^\infty(B(0,1))$ equal to $1$ on $B(0,\frac12)$,
         $u=\psi(x)\ln(1-\ln\abs x)$ for $0<\abs x<1$ and $u=0$ elsewhere is in
         $H^1(\R^2)$ but not equal a.e.\ to a bounded function
-        (\exr{sobolev:exr:loglog}). In dimension one, functions in $H^1(I)$,
+        (\bk{sobolev:ex:loglog}). In dimension one, functions in $H^1(I)$,
         $I$ an open interval, are continuous (\bk{sobolev:thm:h1-continuous}).
   \item $H^s(\R^n)$ for negative $s$ contains distributions that are not
         functions: $\delta\in H^s(\R^n)$ for $s<-\frac n2$.
@@ -193,7 +195,8 @@ H^2(\R^n)$, continuous and bounded if $n\le3$ (\bk{sobolev:ex:laplace}).
         u\le\frac1{\sqrt2}\norm u_{H^1}$, where $\norm u_{H^1}^2=\int
         (\abs{u'}^2+\abs u^2)$, with equality for $\e^{-\abs x}$
         (\stars{1}).
-  \item \exr{sobolev:exr:loglog}: an unbounded function in $H^1(\R^2)$
+  \item \exr{sobolev:exr:powers}: for $n\ge3$, $a>0$ and $\psi$ as above,
+        $\psi(x)\abs x^{-a}\in H^1(\R^n)$ if and only if $a<\frac n2-1$
         (\stars{2}).
   \item \exr{sobolev:exr:second-derivatives}: $\norm{\partial_j\partial_k
         u}_2\le\norm{\Delta u}_2$ for $u\in H^2(\R^n)$ and all $j,k$

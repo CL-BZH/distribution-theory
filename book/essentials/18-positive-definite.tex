@@ -1,4 +1,6 @@
 % Essentials of Chapter 18: Kernels, RKHS and Bochner's Theorem
+% rounded numbers of the example "A computation with numbers"
+\input{figures/ch18-krr}
 \esschapter{ch:positive-definite}{Kernels, Reproducing Kernel Hilbert
 Spaces and Bochner's Theorem}{A positive definite kernel is one whose
 Gram matrices are positive semidefinite; inner products of feature maps
@@ -194,9 +196,10 @@ $(K+\lambda I)\alpha=y$.
 Kernel ridge regression (\bk{positive-definite:thm:krr}) with the Laplace
 kernel $k(x,y)=\e^{-\abs{x-y}}$ on $\R$, points $x=(0,1,2)$, values
 $y=(0,1,0)$ and $\lambda=0.1$:
-$\alpha=(K+0.1\,I)^{-1}y\approx(-0.33806,1.13521,-0.33806)$, and the minimiser
-$f^\star(t)=\sum_j \alpha_j\e^{-\abs{t-x_j}}$ has $f^\star(0)\approx 0.0338$,
-$f^\star(0.5)\approx0.4081$, $f^\star(1)\approx0.8865$.
+$\alpha=(K+0.1\,I)^{-1}y\approx(\krralphaoneshow,\krralphatwoshow,
+\krralphathreeshow)$, and the minimiser $f^\star(t)=\sum_j \alpha_j\e^{-\abs
+{t-x_j}}$ has $f^\star(0)\approx\krrfzero$, $f^\star(0.5)\approx\krrfhalf$,
+$f^\star(1)\approx\krrfone$ (numbers from \texttt{tools/chapter18\_figures.py}).
 \end{essex}
 
 \begin{essthm}[2]{Random Fourier features}{positive-definite:thm:random-features}
@@ -236,7 +239,7 @@ $\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps ^2}$.
   \item The proof that $H^s(\R^n)$ is an RKHS needs $s>\frac n2$
         (continuity and bounded evaluations): $H^1(\R^2)$ contains the
         unbounded $\psi(x)\ln(1-\ln\abs x)$, with $\psi\in\Cc^\infty(B(0,
-        1))$ equal to $1$ on $B(0,\frac12)$ (\exr{sobolev:exr:loglog}).
+        1))$ equal to $1$ on $B(0,\frac12)$ (\bk{sobolev:ex:loglog}).
   \item The closure rules do not obviously give the Laplace kernel $\e^{-
         \abs{x-y}}$ on $\R$; its positive definiteness comes from Bochner's
         theorem, with spectral measure $\frac{\dd\xi}{\pi(1+\xi^2)}$.
@@ -270,6 +273,7 @@ $\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps ^2}$.
         $\frac{\sin(W(x-y))}{\pi(x-y)}$ (\stars{1}).
   \item \exr{positive-definite:exr:krr-value}: the minimum value $J(f^\star)=
         \lambda y^*\alpha$ of kernel ridge regression
-        (\bk{positive-definite:thm:krr}) (\stars{1}).
+        (\bk{positive-definite:thm:krr}); $J\approx\krrJ$ in
+        \bk{positive-definite:ex:krr} (\stars{1}).
 \end{tight}
 \end{essexercises}

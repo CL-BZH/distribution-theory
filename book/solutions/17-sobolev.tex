@@ -68,61 +68,58 @@ $\abs{\hat u}$ proportional to $(1+\xi^2)^{-1}$, and indeed $\hat u=
 reappears as the reproducing kernel of $H^1(\R)$.
 
 % ---------------------------------------------------------------------
-\solution{sobolev:exr:loglog}
-Write $r=\abs x$ and $v(x)=\ln(1-\ln r)$ for $0<r<1$; there $1-\ln r>1$, so
-$v>0$, and $v$ is smooth.
-
-\emph{$u\in L^2$.} Since $\ln(1+t)\le t$ for $t\ge0$, $0<v\le-\ln r$. By
-Theorem~\ref*{book-integration:thm:polar} (with $\omega_1=2\pi$),
-$\int_{B(0,1)}(\ln r)^2\dd x=2\pi\int_0^1r(\ln r)^2\dd r=\frac\pi2<\infty$
-(integrate by parts twice). As
-$\abs u\le\sup\abs\psi\cdot v$ on $B(0,1)$ and $u=0$
-outside, $u\in L^2$.
-
-\emph{The classical gradient.} On $0<r<1$, $\nabla v(x)=-\dfrac{x}{r^2(1-\ln
-r)}$, so $\abs{\nabla v}=\dfrac1{r(1-\ln r)}$ and
+\solution{sobolev:exr:powers}
+Write $r=\abs x$ and $\omega_{n-1}=\sigma(S^{n-1})$
+(Proposition~\ref*{book-integration:prop:sphere}). On $\R^n\setminus\{0\}$,
+$u$ is
+smooth, with $g_j=\partial_ju=\psi\,\partial_j(r^{-a})+r^{-a}\partial_j\psi$
+and $\abs{\nabla(r^{-a})}=ar^{-a-1}$. By
+Theorem~\ref*{book-integration:thm:polar}, for $b\in\R$,
 \[
-  \int_{0<\abs x<1}\abs{\nabla v}^2\dd x=2\pi\int_0^1\frac{\dd r}{r(1-\ln
-  r)^2}=2\pi\int_1^\infty\frac{\dd t}{t^2}=2\pi
+  \int_{0<\abs x<\rho}r^{-b}\dd x=\omega_{n-1}\int_0^\rho r^{n-1-b}\dd r ,
 \]
-(substitution $t=1-\ln r$, $\dd t=-\dd r/r$). On $\R^2\setminus\{0\}$, $u$ is
-smooth with $g_j=\partial_ju=\psi\,\partial_jv+v\,\partial_j\psi$ (and $g_j=0$
-outside $B(0,1)$), so
-$\abs{g_j}\le\sup\abs\psi\,\abs{\nabla v}+\sup\abs{\nabla\psi}\,v$
-on $B(0,1)$, and $g_j\in L^2$.
+which is finite exactly when $b<n$.
 
-\emph{The weak derivatives.} Let $\sigma$ be the smooth step of
-Proposition~\ref*{book-test-functions:prop:bumps} and, for $0<\eps<\frac14$,
-$\eta_\eps(x)=\sigma(\abs x/\eps-1)$: it vanishes for $\abs x\le\eps$ (so it
-is smooth, $\abs x$ being smooth away from $0$), equals $1$ for $\abs x\ge2
-\eps$, and $\abs{\nabla\eta_\eps}\le\sup\abs{\sigma'}/\eps$. For a test
-function $\varphi$, the function $u\eta_\eps\varphi$ is smooth with compact
-support, so $\int\partial_j(u\eta_\eps)\varphi=-\int u\eta_\eps\partial_j
-\varphi$ (Fubini and the fundamental theorem of calculus in $x_j$). Hence
+\emph{Only if.} Suppose $u\in H^1(\R^n)$, with weak derivatives $\partial_j
+u\in L^2$. For a test function $\varphi$ supported in $B(0,\frac12)\setminus
+\{0\}$, integration by parts (Fubini and the fundamental theorem of
+calculus in $x_j$, $u\varphi$ being smooth with compact support) gives
+$\int u\,\partial_j\varphi=-\int g_j\varphi$, while $\int u\,\partial_j
+\varphi=-\int\partial_ju\,\varphi$ by definition of the weak derivative;
+so $\partial_ju=g_j$ almost
+everywhere on $B(0,\frac12)\setminus\{0\}$
+(Lemma~\ref*{book-test-functions:lem:dubois} on the open set
+$B(0,\frac12)\setminus\{0\}$), where $u=r^{-a}$ and
+$\abs{\nabla u}=ar^{-a-1}$. Then $\int_{0<\abs x<1/2}a^2r^{-2a-2}\dd x<
+\infty$, so $2a+2<n$: $a<\frac n2-1$.
+
+\emph{If.} Let $a<\frac n2-1$. Then $2a<n$, so $u\in L^2$ ($\abs u\le\sup
+\abs\psi\,r^{-a}$ on $B(0,1)$, $u=0$ outside); and $2a+2<n$, so $g_j\in
+L^2$ ($\abs{g_j}\le\sup\abs\psi\,ar^{-a-1}+\sup\abs{\nabla\psi}\,r^{-a}$ on
+$B(0,1)$, $g_j=0$ outside). With $\eta_\eps$ as in
+Example~\ref*{book-sobolev:ex:loglog}, for a test function $\varphi$,
 \[
   \int u\eta_\eps\,\partial_j\varphi=-\int\eta_\eps g_j\varphi-\int u\,
   \partial_j\eta_\eps\,\varphi .
 \]
-The last integral is over $\{\eps<\abs x<2\eps\}$, where $u=v\le-\ln\eps$;
-so it is at most
-\[
-  \sup\abs\varphi\cdot\frac{\sup\abs{\sigma'}}\eps\cdot4\pi\eps^2\cdot
-  (-\ln\eps),
-\]
-which tends to $0$ as $\eps\to0$. In the other two integrals,
-$\eta_\eps\to1$ on $\R^2\setminus\{0\}$, with the integrable bounds
-$\abs{u\,\partial_j\varphi}$ and $\abs{g_j\varphi}$; by dominated
-convergence (Theorem~\ref*{book-integration:thm:dct}), $\int u\,\partial_j
-\varphi=-\int g_j\varphi$. So $\partial_ju=g_j\in L^2$ in the sense of
-distributions, and $u\in H^1(\R^2)=W^{1,2}(\R^2)$.
+The last integral is over $\{\eps<\abs x<2\eps\}$, of volume at most
+$\abs{B(0,2\eps)}=\omega_{n-1}(2\eps)^n/n$, where $\abs
+u\le\sup\abs\psi\,\eps^{-a}$; so it is at
+most $\sup\abs\varphi\cdot\sup\abs{\sigma_0'}\eps^{-1}\cdot\omega_{n-1}2^n\eps^n
+/n\cdot\sup\abs\psi\,\eps^{-a}$, a constant times $\eps^{n-1-a}$, which tends
+to $0$ since $a<\frac n2-1<n-1$. By dominated convergence
+(Theorem~\ref*{book-integration:thm:dct}; bounds $\abs{u\,\partial_j
+\varphi}$ and $\abs{g_j\varphi}$, integrable as $u,g_j\in L^2$ and $\varphi
+\in\Cc^\infty$), $\int u\,\partial_j\varphi=-\int g_j\varphi$. So
+$\partial_ju=g_j\in L^2$ and $u\in W^{1,2}(\R^n)=H^1(\R^n)$
+(Proposition~\ref*{book-sobolev:prop:hs}, part~6).
 
-\emph{Unbounded.} For $0<\delta<\frac12$, on $B(0,\delta)\setminus\{0\}$ we
-have $u=v\ge\ln(1-\ln\delta)$, which tends to $\infty$ as $\delta\to0$. If
-$\abs u\le M$ almost everywhere, choose $\delta$ with $\ln(1-\ln\delta)>M$:
-then $\abs u>M$ on $B(0,\delta)\setminus\{0\}$, a set of positive measure, a
-contradiction. So $u\in H^1(\R^2)$ is not essentially bounded, and
-$H^1(\R^2)\not\subset L^\infty(\R^2)$: the condition $s>\frac n2$ of
-Theorem~\ref*{book-sobolev:thm:embedding} cannot be relaxed to $s=\frac n2$.
+\emph{Unbounded.} On $B(0,\frac12)\setminus\{0\}$, $u=r^{-a}$, which exceeds
+any $M$ on the ball $\{0<r<M^{-1/a}\}$, a set of positive measure. So for
+$n\ge3$ and $0<a<\frac n2-1$ (such $a$ exist since $\frac n2-1>0$), $u\in
+H^1(\R^n)$ is not essentially bounded; with
+Example~\ref*{book-sobolev:ex:loglog} for $n=2$, $H^1(\R^n)\not\subset
+L^\infty(\R^n)$ for every $n\ge2$.
 
 % ---------------------------------------------------------------------
 \solution{sobolev:exr:second-derivatives}
