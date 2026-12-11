@@ -5,30 +5,31 @@ Results quoted by number are those of the book.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:order-exact}
-Write $T\varphi=\partial^\alpha\varphi(a)$ and $k=\abs\alpha\ge1$. By
-Proposition~\ref*{book-distributions:prop:point-derivatives}, $T$ has order
-at most $k$. Suppose it had order at most $k-1$; then for
-$K=\cl{B(a,1)}$ there would be $C$ with $\abs{\partial^\alpha\varphi(a)}\le
-C\,p_{k-1}(\varphi)$ for every $\varphi\in C^\infty_K(\R^n)$.
+Write $T\varphi=\sum_{\abs\beta\le k}c_\beta\partial^\beta\varphi(a)$.
+Each term has order at most $\abs\beta\le k$
+(Proposition~\ref*{book-distributions:prop:point-derivatives}), so $T$ has
+order at most $k$. Suppose it had order at most $k-1$; then for
+$K=\cl{B(a,1)}$ there would be $C$ with $\abs{T\varphi}\le C\,p_{k-1}
+(\varphi)$ for every $\varphi\in C^\infty_K(\R^n)$.
 
 Let $\chi\in\Cc^\infty(\R^n)$ be equal to $1$ near $0$ with support in
 $\cl{B(0,1)}$ (Proposition~\ref*{book-test-functions:prop:cutoff}), put
 $\psi(x)=\frac{x^\alpha}{\alpha!}\chi(x)$, and for $0<\eps\le1$,
-$\varphi_\eps(x)=\eps^k\psi\bigl((x-a)/\eps\bigr)$. Then
-$\supp\varphi_\eps\subset\cl{B(a,\eps)}\subset K$. By the chain rule,
-$\partial^\beta\varphi_\eps(x)=\eps^{k-\abs\beta}(\partial^\beta\psi)\bigl(
-(x-a)/\eps\bigr)$. Near $0$, $\psi(x)=x^\alpha/\alpha!$, and $\partial^\alpha
-(x^\alpha)=\alpha!$, so $\partial^\alpha\psi(0)=1$ and
+$\varphi_\eps(x)=\eps^k\psi\bigl((x-a)/\eps\bigr)$, supported in
+$\cl{B(a,\eps)}\subset K$. By the chain rule,
+$\partial^\beta\varphi_\eps(a)=\eps^{k-\abs\beta}\partial^\beta\psi(0)$.
+Near $0$, $\psi(x)=x^\alpha/\alpha!$, and $\partial^\beta(x^\alpha/
+\alpha!)$ at $0$ is $1$ if $\beta=\alpha$ and $0$ otherwise (a monomial
+$x^{\alpha-\beta}$ with $\alpha-\beta\neq0$, or zero, vanishes at $0$). So
 \[
-  T\varphi_\eps=\partial^\alpha\varphi_\eps(a)=\eps^0\partial^\alpha\psi(0)
-  =1 .
+  T\varphi_\eps=\sum_{\abs\beta\le k}c_\beta\,\eps^{k-\abs\beta}
+  \partial^\beta\psi(0)=c_\alpha .
 \]
-For $\abs\beta\le k-1$, $\sup\abs{\partial^\beta\varphi_\eps}=
-\eps^{k-\abs\beta}\sup\abs{\partial^\beta\psi}\le\eps\sup\abs{\partial^\beta
-\psi}$, so $p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$. The estimate would
-give $1\le C\eps\,p_{k-1}(\psi)$ for all $\eps\in(0,1]$, which fails for
-$\eps<1/(C\,p_{k-1}(\psi))$ (and for every $\eps$ if $C=0$). So the order is
-exactly $k=\abs\alpha$.
+For $\abs\gamma\le k-1$, $\sup\abs{\partial^\gamma\varphi_\eps}=
+\eps^{k-\abs\gamma}\sup\abs{\partial^\gamma\psi}\le\eps\sup\abs{\partial^
+\gamma\psi}$, so $p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$. The
+estimate would give $0<\abs{c_\alpha}\le C\eps\,p_{k-1}(\psi)$ for all
+$\eps\in(0,1]$, which fails for small $\eps$. So the order is exactly $k$.
 
 % ---------------------------------------------------------------------
 \solution{distributions:exr:which}

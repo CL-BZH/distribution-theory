@@ -24,8 +24,8 @@ You will learn:
   \item that locally integrable functions and Radon measures are
         distributions of order $0$, without loss of information;
   \item that positive distributions are exactly the Radon measures;
-  \item the principal value $\pv\frac1x$ and the finite parts
-        $\fp x_+^\lambda$, distributions not of order $0$ that extend
+  \item the principal value $\pv\frac1x$ (of order $1$) and the finite
+        parts $\fp x_+^\lambda$ (of order at most $k$), which extend
         non-integrable functions;
   \item how complex conjugation and real distributions work with the
         bilinear pairing $\pair T\varphi$.
@@ -214,15 +214,21 @@ for all test functions, and $f=g$ a.e.\ by the du~Bois-Reymond lemma
 the same integrals.
 \end{proof}
 
+\begin{definition}[Distributions that are functions]
+\label{distributions:def:is-function}
+A distribution $T\in\Dpr(\Omega)$ \emph{is a function} (or \emph{is in}
+$\Lloc$, $C^k$, \dots) if $T=T_f$ for some $f\in\Lloc(\Omega)$
+(respectively a $C^k$ function $f$). We then usually write $f$ for $T_f$.
+\end{definition}
+
+By \cref{distributions:prop:lloc}, such an $f$ is unique up to a set of
+measure zero, and unique if it is continuous (two continuous functions
+equal a.e.\ are equal, since $\{f\ne g\}$ is open and an open set of
+measure zero is empty).
+
 \begin{keyidea}
 Because $f\mapsto T_f$ is injective, nothing is lost by regarding a
-locally integrable function as the distribution $T_f$. We usually write
-$f$ for $T_f$, and say that a distribution $T$ \emph{is a function} (or
-\emph{is in} $\Lloc$, $C^k$, \dots) if $T=T_f$ for some $f\in\Lloc$
-(respectively a $C^k$ function $f$). By injectivity, such an $f$ is unique
-up to a set of measure zero, and unique if it is continuous (two continuous
-functions equal a.e.\ are equal, since $\{f\ne g\}$ is open and an open
-set of measure zero is empty).
+locally integrable function as the distribution $T_f$.
 \end{keyidea}
 
 Examples: every continuous function on $\Omega$; every $f\in L^p(\Omega)$,
@@ -310,18 +316,31 @@ contradiction.
 \begin{proposition}[Point evaluations of derivatives]
 \label{distributions:prop:point-derivatives}
 For $a\in\Omega$ and a multi-index $\alpha$, the map
-$\varphi\mapsto\partial^\alpha\varphi(a)$ is a distribution of order at
-most $\abs\alpha$.
+$\varphi\mapsto\partial^\alpha\varphi(a)$ is a distribution of order
+exactly $\abs\alpha$.
 \end{proposition}
 
 \begin{proof}
 It is linear, and $\abs{\partial^\alpha\varphi(a)}\le\sup\abs{\partial^\alpha
-\varphi}\le p_{\abs\alpha}(\varphi)$.
+\varphi}\le p_{\abs\alpha}(\varphi)$: its order is at most $k=\abs\alpha$.
+For $k=0$ this is exact. Let $k\ge1$, and suppose that the order is at
+most $k-1$. Take $r_0\in(0,1]$ with $K=\cl{B(a,r_0)}\subset\Omega$; there
+would be $C$ with $\abs{\partial^\alpha\varphi(a)}\le C\,p_{k-1}(\varphi)$
+for $\varphi\in C^\infty_K(\Omega)$. Let $\chi$ be a test function equal to
+$1$ near $0$ with support in $\cl{B(0,1)}$
+(\cref{test-functions:prop:cutoff}), $\psi(x)=\frac{x^\alpha}{\alpha!}
+\chi(x)$, and for $0<\eps\le r_0$, $\varphi_\eps(x)=\eps^k\psi((x-a)/\eps)$,
+supported in $\cl{B(a,\eps)}\subset K$. By the chain rule
+$\partial^\beta\varphi_\eps(x)=\eps^{k-\abs\beta}(\partial^\beta\psi)((x-a)/
+\eps)$; as $\psi=x^\alpha/\alpha!$ near $0$, $\partial^\alpha\varphi_\eps(a)
+=\partial^\alpha\psi(0)=1$, while for $\abs\beta\le k-1$, $\sup\abs{
+\partial^\beta\varphi_\eps}\le\eps\sup\abs{\partial^\beta\psi}$, so
+$p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$. Then $1\le C\eps\,p_{k-1}
+(\psi)$ for all small $\eps$, which is impossible.
 \end{proof}
 
-Its order is exactly $\abs\alpha$ (\cref{distributions:exr:order-exact},
-for $\Omega=\R^n$; the same proof works in any $\Omega$ after shrinking the
-scale so that the supports stay in a ball around $a$ inside $\Omega$).
+\Cref{distributions:exr:order-exact} extends this to combinations of such
+maps.
 In \cref{ch:derivatives} we shall see that this distribution is
 $(-1)^{\abs\alpha}\partial^\alpha\delta_a$, the derivative of $\delta_a$.
 
@@ -431,7 +450,8 @@ sequence; its limit does not depend on the sequence (two sequences can be
 interleaved into one). Put $\Lambda g=\lim_{\eps\to0}\pair T{g_\eps}$.
 
 \emph{Step 2: properties of $\Lambda$.} $\Lambda$ is linear, because
-$(\lambda g+\mu h)*\rho_\eps=\lambda g_\eps+\mu h_\eps$ and $T$ is linear.
+$(\lambda g+\lambda'k)*\rho_\eps=\lambda g_\eps+\lambda'k_\eps$ and $T$ is
+linear.
 For a test function $\varphi$, $\varphi_\eps\to\varphi$ uniformly with
 supports in a fixed compact set, so $\pair T{\varphi_\eps}\to\pair
 T\varphi$ by the estimate of \cref{distributions:lem:positive-order}:
@@ -480,13 +500,13 @@ absolute value is at most $2R\sup\abs{\varphi'}$.
 \begin{proof}
 This is \cref{why-distributions:exr:pv}; we recall the argument. Substituting
 $x\mapsto-x$ in the integral over $(-\infty,-\eps]$ gives
-$\int_{\abs x\ge\eps}\varphi(x)/x\dd x=\int_\eps^\infty h(x)\dd x$ with
-$h(x)=(\varphi(x)-\varphi(-x))/x$. Since
-$\varphi(x)-\varphi(-x)=\int_{-x}^x\varphi'(s)\dd s$, $\abs{h(x)}\le2
-\sup\abs{\varphi'}$ for $x>0$, and $h(x)=0$ for $x>R$. So $h$ is integrable
+$\int_{\abs x\ge\eps}\varphi(x)/x\dd x=\int_\eps^\infty k(x)\dd x$ with
+$k(x)=(\varphi(x)-\varphi(-x))/x$. Since
+$\varphi(x)-\varphi(-x)=\int_{-x}^x\varphi'(s)\dd s$, $\abs{k(x)}\le2
+\sup\abs{\varphi'}$ for $x>0$, and $k(x)=0$ for $x>R$. So $k$ is integrable
 on $(0,\infty)$ and dominated convergence gives
-$\int_\eps^\infty h\to\int_0^\infty h$, with
-$\abs{\int_0^\infty h}=\abs{\int_0^Rh}\le2R\sup\abs{\varphi'}$.
+$\int_\eps^\infty k\to\int_0^\infty k$, with
+$\abs{\int_0^\infty k}=\abs{\int_0^Rk}\le2R\sup\abs{\varphi'}$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -511,7 +531,7 @@ $\abs{\int_0^\infty h}=\abs{\int_0^Rh}\le2R\sup\abs{\varphi'}$.
 \begin{axis}[name=R, at={(L.east)}, anchor=west, xshift=0.8cm,
   width=6.6cm, height=5cm, axis lines=middle, xmin=-0.1, xmax=2.2,
   ymin=-0.03, ymax=0.45, xtick={1,2}, ytick={0.2},
-  title={$h(x)=(\varphi(x)-\varphi(-x))/x$}]
+  title={$k(x)=(\varphi(x)-\varphi(-x))/x$}]
   \addplot[thick, bookaccent, domain=0:1.99, samples=120]
     {exp(-1/(1-x^2/4))};
 \end{axis}
@@ -522,14 +542,15 @@ extended by $0$.
 Left: $\varphi(x)/x$ outside $(-\eps,\eps)$, $\eps=\frac14$; the shaded
 areas on the two sides grow without bound as $\eps\to0$ (dashed), with
 opposite signs. Right: after the substitution $x\mapsto-x$ the two sides
-combine into $h$, which is bounded (here $h(x)=\exp(-1/(1-x^2/4))$), so
+combine into $k$, which is bounded (here $k(x)=\exp(-1/(1-x^2/4))$), so
 its integral over $(0,\infty)$ converges.}
 \label{distributions:fig:pv}
 \end{figure}
 
 \begin{definition}[Principal value]
 \label{distributions:def:pv}
-The \emph{principal value of $1/x$} is the linear map
+By \cref{distributions:lem:pv} the limit below exists for every
+$\varphi\in\Cc^\infty(\R)$; the \emph{principal value of $1/x$} is the map
 \[
   \Bigl\langle\pv\frac1x,\varphi\Bigr\rangle
   =\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\frac{\varphi(x)}{x}\dd x
@@ -585,8 +606,12 @@ The Hilbert transform of a signal $f$ is, up to a factor $1/\pi$, the
 convolution of $f$ with $\pv\frac1x$:
 $\mathcal Hf(t)=\frac1\pi\lim_{\eps\to0}\int_{\abs s\ge\eps}\frac{f(t-s)}{s}
 \dd s$. It turns $\cos$ into $\sin$ (expand $\cos(t-s)$; the term in
-$\cos s/s$ is odd, and $\int_{\R}\frac{\sin s}s\dd s=\pi$, the Dirichlet
-integral, quoted here), and is used in signal processing to build the
+$\cos s/s$ is odd, and the improper integral $\lim_{R\to\infty}\int_{-R}^R
+\frac{\sin s}s\dd s$, Dirichlet's integral, equals $\pi$: integrating by
+parts, $\int_\eps^R\frac{\sin^2x}{x^2}\dd x=\bigl[-\frac{\sin^2x}x\bigr]_
+\eps^R+\int_{2\eps}^{2R}\frac{\sin u}u\dd u$, and $\int_\R\frac{\sin^2x}
+{x^2}\dd x=\pi$ by \cref{fourier-schwartz:ex:plancherel-box}), and is used in
+signal processing to build the
 analytic signal (instantaneous amplitude and phase). Convolution with a
 distribution is defined in \cref{ch:convolution}.
 \end{mlthread}
@@ -663,8 +688,9 @@ divergent part. $F_\lambda(\varphi)$ is what remains.
 \begin{definition}[Finite part of $x_+^\lambda$]
 \label{distributions:def:fp}
 For $\lambda<-1$, $\lambda\notin\Z$, the \emph{finite part}
-$\fp x_+^\lambda$ is the linear map $\varphi\mapsto F_\lambda(\varphi)$ of
-\eqref{distributions:eq:fp} on $\Cc^\infty(\R)$.
+$\fp x_+^\lambda$ is the map $\varphi\mapsto F_\lambda(\varphi)$ of
+\eqref{distributions:eq:fp} on $\Cc^\infty(\R)$, whose integrals converge
+by \cref{distributions:prop:fp-expansion}.
 \end{definition}
 
 \begin{proposition}
@@ -717,8 +743,10 @@ For $T\in\Dpr(\Omega)$, the form $\Lambda_T(\varphi)=\overline{\pair
 T{\bar\varphi}}$ is a distribution, with the same constants as $T$ in
 \eqref{distributions:eq:estimate}. Moreover
 $\Lambda_{S+cT}=\Lambda_S+\bar c\,\Lambda_T$ for $S,T\in\Dpr(\Omega)$ and
-$c\in\C$, and if $T_j\to T$ in $\Dpr(\Omega)$ then $\Lambda_{T_j}\to
-\Lambda_T$.
+$c\in\C$, and if $\pair{T_j}\varphi\to\pair T\varphi$ for every test
+function $\varphi$ (convergence in $\Dpr(\Omega)$, defined in
+\cref{convergence:def:convergence}), then $\Lambda_{T_j}(\varphi)\to
+\Lambda_T(\varphi)$ for every $\varphi$.
 \end{lemma}
 
 \begin{proof}
@@ -741,7 +769,8 @@ $\bar T=T$.
 \end{definition}
 
 By \cref{distributions:lem:conjugate}, $\overline{S+cT}=\bar S+\bar c\,\bar
-T$, and $\bar T_j\to\bar T$ when $T_j\to T$. For a function,
+T$, and $\pair{\bar T_j}\varphi\to\pair{\bar T}\varphi$ when $\pair{T_j}
+\varphi\to\pair T\varphi$ for every $\varphi$. For a function,
 $\bar{T_f}=T_{\bar f}$: $\overline{\int f\bar\varphi}=\int\bar f\varphi$.
 So $T_f$ is real exactly when $f$ is real a.e.\ (by
 \cref{test-functions:cor:same-averages}). The distributions $\delta_a$,
@@ -751,8 +780,10 @@ $\pv\frac1x$ and the finite parts are real: $\overline{\bar\varphi(a)}=
 formula \eqref{distributions:eq:fp} has real coefficients.
 Every distribution is $T=\operatorname{Re}T+
 \iu\operatorname{Im}T$ with $\operatorname{Re}T=\frac12(T+\bar T)$ and
-$\operatorname{Im}T=\frac1{2\iu}(T-\bar T)$ real
-(\cref{distributions:exr:real}).
+$\operatorname{Im}T=\frac1{2\iu}(T-\bar T)$ real: using $\bar{\bar T}=T$
+and $\overline{cT}=\bar c\bar T$, $\overline{\frac12(T+\bar T)}=\frac12
+(\bar T+T)$ and $\overline{\frac1{2\iu}(T-\bar T)}=\frac1{-2\iu}(\bar T-T)=
+\frac1{2\iu}(T-\bar T)$ (see also \cref{distributions:exr:real}).
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
@@ -774,9 +805,8 @@ Other sources & Golse \S3.2; Hulin Chapter~2; Warnick \S2.1
   \item $f\mapsto T_f$ embeds $\Lloc(\Omega)$ into $\Dpr(\Omega)$; Radon
         measures embed too; both give order $0$.
   \item $\delta_a$ has order $0$ and is not a function;
-        $\varphi\mapsto\partial^\alpha\varphi(a)$ has order at most
-        $\abs\alpha$ (exactly $\abs\alpha$ on $\R^n$:
-        \cref{distributions:exr:order-exact}).
+        $\varphi\mapsto\partial^\alpha\varphi(a)$ has order exactly
+        $\abs\alpha$.
   \item Positive distributions have order $0$ and are Radon measures.
   \item $\pv\frac1x$ (order $1$) and $\fp x_+^\lambda$ (order $\le k$ for
         $-k-1<\lambda<-k$) extend non-integrable functions across $0$.
@@ -790,10 +820,12 @@ Other sources & Golse \S3.2; Hulin Chapter~2; Warnick \S2.1
 
 \begin{exercise}
 \label{distributions:exr:order-exact}
-Let $a\in\R^n$ and $\alpha\ne0$ a multi-index. Show that the distribution
-$\varphi\mapsto\partial^\alpha\varphi(a)$ on $\R^n$ has order exactly
-$\abs\alpha$.
-\hint{adapt the second half of \cref{distributions:ex:infinite-order}.}
+Let $a\in\R^n$, $k\ge1$, and $c_\beta\in\C$ for $\abs\beta\le k$, with
+$c_\alpha\ne0$ for some $\abs\alpha=k$. Show that the distribution
+$\varphi\mapsto\sum_{\abs\beta\le k}c_\beta\,\partial^\beta\varphi(a)$ on
+$\R^n$ has order exactly $k$.
+\hint{use the functions $\varphi_\eps$ of the proof of
+\cref{distributions:prop:point-derivatives}.}
 \end{exercise}
 
 \begin{exercise}

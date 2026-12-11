@@ -293,18 +293,18 @@ $\{p_m<\eps\}$, and $\varphi_j-\varphi$ lies in it for large $j$. So
 $\varphi_j\in\varphi+W$ eventually.
 
 \emph{Only if.} Replacing $\varphi_j$ by $\varphi_j-\varphi$, we may assume
-$\varphi=0$. Let $K_1\subset K_2\subset\cdots$ be the exhaustion of
-\cref{test-functions:lem:exhaustion}. Suppose that no $K_m$ contains all the
+$\varphi=0$. Let $E_1\subset E_2\subset\cdots$ be the exhaustion of
+\cref{test-functions:lem:exhaustion}. Suppose that no $E_m$ contains all the
 supports. Then for every $m$ infinitely many $\varphi_j$ have a support not
-contained in $K_m$ (otherwise all supports lie in $K_m$ together with finitely
-many compact supports, hence in some $K_{m'}$). Choose $j_1<j_2<\cdots$ and
-points $x_m\in\Omega\setminus K_m$ with $\varphi_{j_m}(x_m)\ne0$ (a function
-vanishing outside the closed set $K_m$ has its support in $K_m$). Let
+contained in $E_m$ (otherwise all supports lie in $E_m$ together with finitely
+many compact supports, hence in some $E_{m'}$). Choose $j_1<j_2<\cdots$ and
+points $x_m\in\Omega\setminus E_m$ with $\varphi_{j_m}(x_m)\ne0$ (a function
+vanishing outside the closed set $E_m$ has its support in $E_m$). Let
 \[
   W=\bigl\{\psi\in\Cc^\infty(\Omega):\ \abs{\psi(x_m)}<\tfrac1m\abs{
   \varphi_{j_m}(x_m)}\text{ for every }m\bigr\}.
 \]
-$W$ is convex and balanced. A compact $K$ lies in some $K_M$, and then
+$W$ is convex and balanced. A compact $K$ lies in some $E_M$, and then
 $x_m\notin K$ for $m\ge M$; so for $\psi\in C^\infty_K$ only the finitely many
 conditions with $m<M$ matter, and $W\cap C^\infty_K$ contains
 $\{p_0<\min_{m<M}\frac1m\abs{\varphi_{j_m}(x_m)}\}$ (all of $C^\infty_K$ if
@@ -312,7 +312,7 @@ $M=1$): $W$ is admissible. By \cref{tvs:lem:d-topology}, $W$ is a
 neighbourhood of $0$. Since $\varphi_j\to0$, $\varphi_{j_m}\in W$ for large
 $m$; but
 $\abs{\varphi_{j_m}(x_m)}\ge\frac1m\abs{\varphi_{j_m}(x_m)}$, a contradiction.
-So all supports lie in one $K=K_M$. Finally, for each $m$ and $\eps$, the set
+So all supports lie in one $K=E_M$. Finally, for each $m$ and $\eps$, the set
 $\{\psi:p_m(\psi)<\eps\}$ is admissible, hence a neighbourhood of $0$
 (\cref{tvs:lem:d-topology}), so $p_m(\varphi_j)<\eps$ for large $j$.
 \end{proof}
@@ -324,10 +324,12 @@ topology.
 \end{corollary}
 
 \begin{proof}
-Suppose $d$ is such a metric. With the exhaustion $(K_j)$, choose for each
-$j$ a non-zero test function $\psi_j$ supported in $\Omega\setminus K_j$ (a
-bump around a point of $\Omega\setminus K_{j+1}$, inside the open set
-$\Omega\setminus K_j$). For fixed $j$, $\psi_j/k\to0$ in $\Dsp$ as
+Suppose $d$ is such a metric. With the exhaustion $(E_j)$ of
+\cref{test-functions:lem:exhaustion}, choose for each $j$ a non-zero test
+function $\psi_j$ supported in $\Omega\setminus E_j$: a bump
+(\cref{test-functions:prop:bumps}) around a point of the open set
+$\Omega\setminus E_j$, which is non-empty because the non-empty open set
+$\Omega$ is not compact. For fixed $j$, $\psi_j/k\to0$ in $\Dsp$ as
 $k\to\infty$ (supports in one compact, $p_m(\psi_j/k)\to0$), hence for $d$;
 choose $k_j$ with $d(\psi_j/k_j,0)<1/j$. Then $\psi_j/k_j\to0$ for $d$, hence
 in $\Dsp$, but no compact contains all their supports, contradicting

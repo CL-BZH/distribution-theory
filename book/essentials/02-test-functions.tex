@@ -60,10 +60,10 @@ Let $\Omega\subset\R^n$ be open and $K\subset\Omega$ compact ($K\cc\Omega$).
 Then $d=\inf_{x\in K}\operatorname{dist}(x,\R^n \setminus\Omega)>0$
 ($d=+\infty$ if $\Omega=\R^n$), and for $0<r<d$ the set
 $K_r=\{x\in\R^n:\operatorname{dist}(x,K)\le r\}$ is a compact subset of
-$\Omega$. Moreover the compact sets $K_j=\{x\in\Omega:\abs x\le
+$\Omega$. Moreover the compact sets $E_j=\{x\in\Omega:\abs x\le
 j,\ \operatorname{dist}(x,\R^n\setminus\Omega)\ge1/j\}$, $j\ge1$, exhaust
-$\Omega$: $K_j$ lies in the interior of $K_{j+1}$, and every compact subset of
-$\Omega$ lies in some $K_j$ (\bk{test-functions:lem:exhaustion}).
+$\Omega$: $E_j$ lies in the interior of $E_{j+1}$, and every compact subset of
+$\Omega$ lies in some $E_j$ (\bk{test-functions:lem:exhaustion}).
 \end{essthm}
 
 \begin{essthm}[3]{Smooth functions with compact support exist}{test-functions:prop:bumps}
@@ -203,7 +203,7 @@ supported in $U$, so $(g*\rho_\eps)(x)=0$.
 \emph{Step 2.} Then $\int_K\abs f=\int_K\abs{g*\rho_\eps-g}\le\norm{g*
 \rho_\eps-g}_1\to0$ by mollification, so $f=0$ a.e.\ on $K$.
 
-\emph{Step 3.} Apply this to the compact sets $K_j$ that exhaust
+\emph{Step 3.} Apply this to the compact sets $E_j$ that exhaust
 $\Omega$ (\bk{test-functions:lem:exhaustion}).
 \end{essproof}
 

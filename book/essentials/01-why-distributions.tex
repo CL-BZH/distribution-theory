@@ -131,9 +131,11 @@ $\varphi\in\Cc^1(\R^2)$ (\bk{why-distributions:lem:ibp-plane}).
         every point, but $\int d_j\varphi\to\varphi'(0)$ for every
         $\varphi\in\Cc^2(\R)$ (\exr{why-distributions:exr:dipole}).
   \item $1/x$ is not locally integrable on $\R$, so $\int_\R\varphi(x)/x \dd
-        x$ makes no sense for a general $\varphi\in\Cc^1(\R)$; only the
-        symmetric limit $\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi(x)/x \dd
-        x$ exists (\exr{why-distributions:exr:pv}).
+        x$ makes no sense for a general $\varphi\in\Cc^1(\R)$ (the
+        one-sided integrals $\int_\eps^\infty\varphi(x)/x\dd x$ diverge as
+        $\eps\to0$ when $\varphi(0)\ne0$); the symmetric limit
+        $\lim_{\eps\to0^+}\int_{\abs x\ge\eps}\varphi(x)/x\dd x$ exists
+        (\exr{why-distributions:exr:pv}).
 \end{tight}
 \end{esspitfall}
 

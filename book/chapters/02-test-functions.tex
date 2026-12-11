@@ -315,23 +315,23 @@ $\operatorname{dist}(x,\Omega^c)\ge\operatorname{dist}(y,\Omega^c)
 \begin{lemma}[Exhaustion by compact sets]
 \label{test-functions:lem:exhaustion}
 For $j\ge1$ put
-$K_j=\{x\in\Omega:\abs x\le j,\ \operatorname{dist}(x,\Omega^c)\ge1/j\}$.
-Then each $K_j$ is a compact subset of $\Omega$, $K_j$ is contained in the
-interior of $K_{j+1}$, $\bigcup_jK_j=\Omega$, and every compact
-$K\subset\Omega$ is contained in some $K_j$.
+$E_j=\{x\in\Omega:\abs x\le j,\ \operatorname{dist}(x,\Omega^c)\ge1/j\}$.
+Then each $E_j$ is a compact subset of $\Omega$, $E_j$ is contained in the
+interior of $E_{j+1}$, $\bigcup_jE_j=\Omega$, and every compact
+$K\subset\Omega$ is contained in some $E_j$.
 \end{lemma}
 
 \begin{proof}
-$K_j$ is the set of $x\in\R^n$ with $\abs x\le j$ and
+$E_j$ is the set of $x\in\R^n$ with $\abs x\le j$ and
 $\operatorname{dist}(x,\Omega^c)\ge1/j$ (such $x$ are automatically in
 $\Omega$); it is closed and bounded, hence compact. The set
 $V_{j+1}=\{x:\abs x<j+1,\ \operatorname{dist}(x,\Omega^c)>1/(j+1)\}$ is
-open, contains $K_j$ and is contained in $K_{j+1}$, so $K_j$ lies in the
-interior of $K_{j+1}$. Every $x\in\Omega$ has $\operatorname{dist}(x,
-\Omega^c)>0$ (as in \cref{test-functions:lem:distance}), so $x\in K_j$
+open, contains $E_j$ and is contained in $E_{j+1}$, so $E_j$ lies in the
+interior of $E_{j+1}$. Every $x\in\Omega$ has $\operatorname{dist}(x,
+\Omega^c)>0$ (as in \cref{test-functions:lem:distance}), so $x\in E_j$
 for $j$ large. Finally, the open sets $V_{j+1}$ increase and cover
 $\Omega$, so a compact $K\subset\Omega$ is covered by finitely many of
-them, hence by one, $V_{j+1}\subset K_{j+1}$.
+them, hence by one, $V_{j+1}\subset E_{j+1}$.
 \end{proof}
 
 % =====================================================================
@@ -471,7 +471,8 @@ $0<\int_{\R^n}\rho_0(x)\dd x<\infty$.
 The function $\rho_0$ is continuous, $0\le\rho_0\le1$ (as $\e^{-1/t}<1$
 for $t>0$), and $\rho_0$ vanishes outside $\cl{B(0,1)}\subset[-1,1]^n$; so
 $\int\rho_0\le2^n$. For $\abs x\le\frac12$, $1-\abs x^2\ge\frac34$, and
-$h$ is increasing on $(0,\infty)$, so $\rho_0(x)\ge h(\frac34)=\e^{-4/3}$.
+$h$ is increasing on $(0,\infty)$ (as $h'(t)=t^{-2}\e^{-1/t}>0$ there), so
+$\rho_0(x)\ge h(\frac34)=\e^{-4/3}$.
 The ball $B(0,\frac12)$ contains the cube $(-\frac1{2\sqrt n},
 \frac1{2\sqrt n})^n$, so $\int\rho_0\ge\e^{-4/3}n^{-n/2}>0$.
 \end{proof}
@@ -739,8 +740,11 @@ total mass $1$ (for $p>1$; for $p=1$ the inequality below is immediate):
 \[
   \abs{f_\eps(x)-f(x)}^p\le\int\abs{f(x-y)-f(x)}^p\rho_\eps(y)\dd y .
 \]
-(Indeed $\int\abs{F}\rho_\eps\le(\int\abs F^p\rho_\eps)^{1/p}
-(\int\rho_\eps)^{1/q}$ with $F(y)=f(x-y)-f(x)$.) Integrate in $x$ and use
+(Indeed, with $F(y)=f(x-y)-f(x)$, write $\abs F\rho_\eps=(\abs F
+\rho_\eps^{1/p})\,\rho_\eps^{1/q}$ and apply \cref{integration:thm:lp}:
+$\int\abs{F}\rho_\eps\le(\int\abs F^p\rho_\eps)^{1/p}(\int\rho_\eps)^{1/q}$;
+if $\int\abs F^p\rho_\eps=\infty$ there is nothing to prove.) Integrate in $x$
+and use
 Tonelli:
 \[
   \norm{f_\eps-f}_p^p\le\int\rho_\eps(y)\Bigl(\int\abs{f(x-y)-f(x)}^p\dd x
@@ -810,12 +814,16 @@ $\chi(x)=\int\rho_\delta(y)\dd y=1$.
   \draw[thick, bookaccent, domain=-1.745:-1.255, samples=60]
     plot (\x, {exp(-1/((\x+1.75)/0.5))/(exp(-1/((\x+1.75)/0.5))
       +exp(-1/(1-(\x+1.75)/0.5)))});
-  \draw[thick, bookaccent] (-2.2,0) -- (-1.75,0);
+  \draw[thick, bookaccent] (-2,0) -- (-1.75,0);
   \draw[thick, bookaccent] (-1.25,1) -- (1.25,1);
   \draw[thick, bookaccent, domain=1.255:1.745, samples=60]
     plot (\x, {exp(-1/((1.75-\x)/0.5))/(exp(-1/((1.75-\x)/0.5))
       +exp(-1/(1-(1.75-\x)/0.5)))});
-  \draw[thick, bookaccent] (1.75,0) -- (2.2,0);
+  \draw[thick, bookaccent] (1.75,0) -- (2,0);
+  \foreach \e in {-2,2} {
+    \draw[bookpitfall, fill=white] (\e,0) circle (1.6pt);
+    \node[bookpitfall, font=\small, above] at (\e,0.04) {$\e$};
+  }
   \node[bookaccent, font=\small, above] at (0,1) {$\chi=1$};
   \draw[dotted] (-1.25,0) -- (-1.25,1);
   \draw[dotted] (1.25,0) -- (1.25,1);
@@ -1027,7 +1035,7 @@ so $\int_K\abs f=0$ and $f=0$ a.e.\ on $K$.
 
 \emph{Step 3: $f=0$ almost everywhere on $\Omega$.}
 Apply this to the compact sets
-$K_j$ of \cref{test-functions:lem:exhaustion}, whose union is $\Omega$: $f$
+$E_j$ of \cref{test-functions:lem:exhaustion}, whose union is $\Omega$: $f$
 vanishes outside a countable union of sets of measure zero, which has
 measure zero.
 \end{proof}
@@ -1067,7 +1075,7 @@ Take $\eps_k\to0$ with $0<\eps_k<d/2$. By \cref{test-functions:thm:mollify}
 $x\in K$, $g(x)$ is then a limit of numbers $\ge0$, so $f(x)=g(x)\ge0$.
 
 \emph{Step 3: all of $\Omega$.}
-Apply this to the compact sets $K_j$ of
+Apply this to the compact sets $E_j$ of
 \cref{test-functions:lem:exhaustion}, whose union is $\Omega$.
 \end{proof}
 

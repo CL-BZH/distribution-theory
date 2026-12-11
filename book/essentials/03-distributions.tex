@@ -80,16 +80,16 @@ Let $\Omega\subset\R^n$ be open and $a\in\Omega$. There is no
 $f\in\Lloc(\Omega)$ whose distribution $T_f\colon\varphi\mapsto
 \int_\Omega f\varphi\dd x$ is $\delta_a\colon\varphi\mapsto\varphi(a)$.
 For a multi-index $\alpha$, $\varphi\mapsto\partial^\alpha\varphi(a)$ is a
-distribution on $\Omega$ of order at most $\abs\alpha$
-(\bk{distributions:prop:point-derivatives}), and exactly $\abs\alpha$
-when $\Omega=\R^n$ (\exr{distributions:exr:order-exact}).
+distribution on $\Omega$ of order exactly $\abs\alpha$
+(\bk{distributions:prop:point-derivatives}).
 \end{essthm}
 
 \esssection{Measures and positive distributions}
 
 \begin{essthm}[3]{Radon measures}{distributions:prop:radon}
-Let $\Omega\subset\R^n$ be open and $\mu$ a Radon measure on $\Omega$.
-Then $\pair{T_\mu}\varphi=\int_\Omega\varphi\dd\mu$, $\varphi\in
+Let $\Omega\subset\R^n$ be open and $\mu$ a Radon measure on $\Omega$ (a
+measure on the Borel sets of $\Omega$, finite on compact sets). Then
+$\pair{T_\mu}\varphi=\int_\Omega\varphi\dd\mu$, $\varphi\in
 \Cc^\infty(\Omega)$, is a distribution of order $0$ on $\Omega$, and for
 Radon measures $\mu,\nu$ on $\Omega$, $T_\mu=T_\nu$ implies $\mu=\nu$.
 \end{essthm}
@@ -204,10 +204,10 @@ $\varphi\in\Cc^\infty(\Omega)$, a distribution on $\Omega$
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{distributions:exr:order-exact}: for $a\in\R^n$ and a
-        multi-index $\alpha\ne0$, the distribution $\varphi\mapsto
-        \partial^\alpha\varphi(a)$ on $\R^n$ has order exactly
-        $\abs\alpha$ (\stars{2}).
+  \item \exr{distributions:exr:order-exact}: for $a\in\R^n$, $k\ge1$ and
+        $c_\alpha\ne0$ for some $\abs\alpha=k$, $\varphi\mapsto\sum_{\abs
+        \beta\le k}c_\beta\partial^\beta\varphi(a)$ has order exactly $k$
+        (\stars{2}).
   \item \exr{distributions:exr:which}: $\varphi\mapsto\varphi(0)^2$ is
         not a distribution on $\R$; $\sum_{k\ge1}\varphi(1/k)$ is one of
         order $0$ on $(0,\infty)$ but not on $\R$; $\int_0^1\varphi(t,t)
