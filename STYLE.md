@@ -78,6 +78,7 @@ one `esspitfall` box and one `essexercises` box per chapter. Rules:
 | `theorem`, `proposition`, `lemma`, `corollary` | results that are proved | blue left bar |
 | `definition` | definitions | green left bar |
 | `example` | worked examples with numbers | orange left bar |
+| `example*` | unnumbered worked example with a title (added without renumbering); cited by title and page | orange left bar |
 | `remark` | side comments | unboxed |
 | `intuition` | what a definition or result says, in words | blue box "In words" |
 | `keyidea` | the one thing to remember from a section | purple box |
