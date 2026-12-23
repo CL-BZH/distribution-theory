@@ -7,11 +7,15 @@ Results quoted by number are those of the book.
 \solution{fundamental-solutions:exr:double-root}
 Here $\lambda_1=\lambda_2=1$. By
 Theorem~\ref*{book-fundamental-solutions:thm:ode},
-$E=\Heav\e^x*\Heav\e^x$, and for $x\ge0$
+$E=\Heav\e^x*\Heav\e^x$, and by
+Proposition~\ref*{book-convolution:prop:half-line-functions} this
+convolution is the function that vanishes for $x<0$ and equals, for
+$x\ge0$,
 \[
   E(x)=\int_0^x\e^{s}\e^{x-s}\dd s=x\,\e^x ,
 \]
-so $E=\Heav(x)\,x\e^x$. (Indeed $y=x\e^x$ satisfies $y''-2y'+y=0$, $y(0)=0$,
+that is, $E=\Heav(x)\,x\e^x$. (Indeed $y=x\e^x$ satisfies $y''-2y'+y=0$,
+$y(0)=0$,
 $y'(0)=1$.)
 
 \emph{Check.} $E$ is continuous at $0$ (no jump), with pointwise derivative

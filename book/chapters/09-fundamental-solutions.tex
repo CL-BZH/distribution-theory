@@ -135,28 +135,42 @@ $y(0)=\dots=y^{(m-2)}(0)=0$ and $y^{(m-1)}(0)=1$.
 \end{theorem}
 
 \begin{proof}
-\emph{First order.} By the jump formula, $E_\lambda'=\lambda\Heav\e^{\lambda
-x}+\delta$, so $(D-\lambda)E_\lambda=\delta$.
+\emph{First order.} The function $E_\lambda$ is $0$ for $x<0$ and
+$\e^{\lambda x}$ for $x>0$: it is piecewise $C^1$ with pointwise derivative
+$\lambda\Heav\e^{\lambda x}=\lambda E_\lambda$ and one jump, of size
+$\e^0-0=1$, at $x=0$. By the jump formula (\cref{derivatives:thm:jump}),
+$E_\lambda'=\lambda E_\lambda+\delta$, so $(D-\lambda)E_\lambda=\delta$.
 
-\emph{Product.} In $\Dpr_+$, $(D-\lambda)(S*T)=((D-\lambda)S)*T=
-S*((D-\lambda)T)$, by the derivative rule of
-\cref{convolution:prop:half-line} and bilinearity. For $m=2$ this gives,
-since $\delta$ is the unit of $\Dpr_+$,
-\begin{align*}
-  (D-\lambda_1)(D-\lambda_2)(E_{\lambda_1}*E_{\lambda_2})
-  &=(D-\lambda_1)\bigl(E_{\lambda_1}*(D-\lambda_2)E_{\lambda_2}\bigr)
-  =(D-\lambda_1)(E_{\lambda_1}*\delta)\\
-  &=(D-\lambda_1)E_{\lambda_1}=\delta .
-\end{align*}
-In general, applying the factors $D-\lambda_m,\dots,D-\lambda_1$ one after
-the other, each to ``its'' factor $E_{\lambda_j}$ of the convolution,
+\emph{A rule in $\Dpr_+$.} For $S,T\in\Dpr_+$ and $\lambda\in\C$, the
+derivative rule of \cref{convolution:prop:half-line} and the bilinearity
+of the convolution give
+\begin{equation}
+  \label{fundamental-solutions:eq:factor-rule}
+  (D-\lambda)(S*T)=(S*T)'-\lambda\,S*T=S*T'-S*(\lambda T)
+  =S*\bigl((D-\lambda)T\bigr).
+\end{equation}
+
+\emph{Product.} For $j=1,\dots,m$ put $A_j=E_{\lambda_1}*\cdots*
+E_{\lambda_j}\in\Dpr_+$ and $P_j(D)=(D-\lambda_1)\cdots(D-\lambda_j)$, so
+that $E=A_m$ and $P=P_m$. We show by induction on $j$ that
+$P_j(D)A_j=\delta$. For $j=1$ this is the first step. Let $j\ge2$ and
+assume $P_{j-1}(D)A_{j-1}=\delta$. By associativity in $\Dpr_+$,
+$A_j=A_{j-1}*E_{\lambda_j}$. By
+\eqref{fundamental-solutions:eq:factor-rule}, the first step and the fact
+that $\delta$ is the unit of $\Dpr_+$,
 \[
-  P(D)E=\bigl((D-\lambda_1)E_{\lambda_1}\bigr)*\cdots*\bigl((D-\lambda_m)
-  E_{\lambda_m}\bigr)=\delta*\cdots*\delta=\delta,
+  (D-\lambda_j)A_j=A_{j-1}*\bigl((D-\lambda_j)E_{\lambda_j}\bigr)
+  =A_{j-1}*\delta=A_{j-1} .
 \]
-using commutativity and associativity in $\Dpr_+$ to bring each factor
-$D-\lambda_j$ next to $E_{\lambda_j}$. The support of $E$ is in
-$[0,\infty)$ because $E\in\Dpr_+$.
+The factors of $P_j(D)$ commute (they are polynomials in $D$), so
+$P_j(D)=P_{j-1}(D)(D-\lambda_j)$ and
+\[
+  P_j(D)A_j=P_{j-1}(D)\bigl((D-\lambda_j)A_j\bigr)
+  =P_{j-1}(D)A_{j-1}=\delta .
+\]
+With $j=m$: $P(D)E=\delta$. In words, each factor $D-\lambda_j$ removes
+``its'' factor $E_{\lambda_j}$ from the convolution. The support of $E$ is
+in $[0,\infty)$ because $E\in\Dpr_+$.
 
 \emph{Form of $E$.} We show by induction on $m$ that $E=\Heav y$ with
 $y\in C^\infty(\R)$, $P(D)y=0$ on $\R$, $y^{(k)}(0)=0$ for $k\le m-2$ and
@@ -171,12 +185,23 @@ $x<0$ and, for $x\ge0$,
   E(x)=\int_0^xz(s)\e^{\lambda_m(x-s)}\dd s=y(x),\qquad
   y(x)=\e^{\lambda_mx}\int_0^xz(s)\e^{-\lambda_ms}\dd s\quad(x\in\R).
 \]
-The function $y$ is smooth on $\R$, $y(0)=0$, and by the fundamental theorem
-of calculus $y'=\lambda_my+z$, that is $(D-\lambda_m)y=z$ on $\R$. Hence
-$P(D)y=Q(D)(D-\lambda_m)y=Q(D)z=0$ (the factors commute). Differentiating
-$y'=\lambda_my+z$ gives $y^{(k)}=\lambda_my^{(k-1)}+z^{(k-1)}$ for $k\ge1$,
-so, by induction on $k$, $y^{(k)}(0)=0$ for $k\le m-2$ and
-$y^{(m-1)}(0)=\lambda_m\cdot0+z^{(m-2)}(0)=1$.
+So $E=\Heav y$. The function $y$ is smooth on $\R$ (a product of smooth
+functions, the integral of a smooth function being smooth), and $y(0)=0$.
+By the product rule and the fundamental theorem of calculus,
+\[
+  y'(x)=\lambda_m\e^{\lambda_mx}\int_0^xz(s)\e^{-\lambda_ms}\dd s
+  +\e^{\lambda_mx}\,z(x)\e^{-\lambda_mx}=\lambda_my(x)+z(x),
+\]
+that is, $(D-\lambda_m)y=z$ on $\R$. Hence $P(D)y=Q(D)(D-\lambda_m)y=
+Q(D)z=0$ (the factors commute). Differentiating $y'=\lambda_my+z$ $k-1$
+times gives
+\[
+  y^{(k)}=\lambda_my^{(k-1)}+z^{(k-1)}\qquad(k\ge1).
+\]
+We know $y(0)=0$. If $1\le k\le m-2$ and $y^{(k-1)}(0)=0$, then
+$y^{(k)}(0)=\lambda_m\cdot0+z^{(k-1)}(0)=0$, because $k-1\le m-3$. So
+$y^{(k)}(0)=0$ for all $k\le m-2$, and then
+$y^{(m-1)}(0)=\lambda_my^{(m-2)}(0)+z^{(m-2)}(0)=\lambda_m\cdot0+1=1$.
 \end{proof}
 
 \begin{example}
@@ -211,7 +236,8 @@ vanishes for $x<0$, which is why it is called \emph{causal}: nothing
 happens before the impulse.
 \end{example}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\textwidth}
 \centering
 \begin{tikzpicture}
 \begin{axis}[name=E, width=7cm, height=4.6cm, axis lines=left,
@@ -236,12 +262,14 @@ happens before the impulse.
     coordinates {(0,0)};
 \end{axis}
 \end{tikzpicture}
-\caption{The causal fundamental solution of $D^2+\omega^2$ for $\omega=2$
+\captionof{figure}{The causal fundamental solution of $D^2+\omega^2$ for
+$\omega=2$
 (\cref{fundamental-solutions:ex:oscillator}). $E$ is continuous with a
 corner at $0$; its derivative jumps by $1$ there, so the jump formula
 gives $E''=-\omega^2E+\delta$.}
 \label{fundamental-solutions:fig:oscillator}
-\end{figure}
+\end{minipage}
+\end{center}
 
 % =====================================================================
 \section{The Laplacian}
@@ -269,8 +297,11 @@ $F(r)=r^n(1+r^2)^{-n/2}$ has derivative
   F'(r)=nr^{n-1}(1+r^2)^{-n/2}-nr^{n+1}(1+r^2)^{-n/2-1}
   =nr^{n-1}(1+r^2)^{-(n+2)/2}\bigl((1+r^2)-r^2\bigr),
 \]
-so the integral in $r$ is $\frac1n\bigl(\lim_{r\to\infty}F(r)-F(0)\bigr)=
-\frac1n(1-0)$.
+that is, $F'(r)=n\,r^{n-1}(1+r^2)^{-(n+2)/2}$. Moreover $F(0)=0$ and
+$F(r)=\bigl(r^2/(1+r^2)\bigr)^{n/2}\to1$ as $r\to\infty$. So the integral
+in $r$ is $\frac1n\bigl(\lim_{r\to\infty}F(r)-F(0)\bigr)=\frac1n(1-0)$,
+and the integral over $\R^n$ is $\omega_{n-1}/n$. For $n=2$ this is
+$2\pi/2=\pi$, and for $n=3$ it is $4\pi/3$.
 \end{proof}
 
 \begin{theorem}[Fundamental solution of the Laplacian]
@@ -335,7 +366,8 @@ For $n=3$, $\omega_2=4\pi$ (\cref{integration:prop:sphere}) and
 $(n-2)\omega_{n-1}=4\pi$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\textwidth}
 \noindent
 \begin{tikzpicture}
 \begin{axis}[scale only axis, width=6.5cm, height=3.6cm, axis lines=middle,
@@ -361,7 +393,8 @@ $(n-2)\omega_{n-1}=4\pi$.
   \addplot[thick, bookexample] {3*0.25*(x^2+0.25)^(-2.5)};
 \end{axis}
 \end{tikzpicture}
-\caption{The proof of \cref{fundamental-solutions:thm:laplace} for $n=3$,
+\captionof{figure}{The proof of \cref{fundamental-solutions:thm:laplace} for
+$n=3$,
 along a line through the origin. Left: the smooth functions $u_\eps$ for
 $\eps=1,\frac12,\frac14$ (from the lightest curve to the darkest) increase
 to $1/\abs x$ (dashed). Right: $-\Delta u_\eps$ for $\eps=1,0.7,0.5$ (from
@@ -369,7 +402,8 @@ the lightest to the darkest), with heights $3/\eps^3\approx3,\ 8.7,\ 24$
 at the origin. These bumps concentrate at $0$ and each has the same
 integral $\omega_2=4\pi$ over $\R^3$: they converge to $4\pi\delta$.}
 \label{fundamental-solutions:fig:laplace}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \begin{pitfall}[The pointwise Laplacian misses everything]
 For $x\ne0$ the classical computation gives $\Delta\abs x^{2-n}=0$ (put
@@ -404,9 +438,14 @@ solves $\Delta u=f$ in $\Dpr(\R^n)$.
 \end{corollary}
 
 \begin{proof}
-By \cref{convolution:prop:functions} $E_n*T_f$ is the locally integrable
-function $E_n*f$, and by \cref{fundamental-solutions:prop:solve} it solves
-$\Delta u=f$.
+The function $E_n$ is locally integrable
+(\cref{fundamental-solutions:thm:laplace}) and $f$ is integrable and
+vanishes outside a compact set. Therefore, by
+\cref{convolution:prop:functions}, the convolution of distributions
+$E_n*T_f$ is the locally integrable function $(E_n*f)(x)=\int E_n(x-y)
+f(y)\dd y$, defined for almost every $x$. The distribution $T_f$ has
+compact support, so part~1 of \cref{fundamental-solutions:prop:solve}
+applies: $\Delta(E_n*T_f)=T_f$, that is, $\Delta u=f$ in $\Dpr(\R^n)$.
 \end{proof}
 
 % =====================================================================
@@ -425,40 +464,97 @@ integrable on $\R^{1+n}$ and $(\partial_t-\Delta_x)E=\delta$.
 \end{theorem}
 
 \begin{proof}
-\emph{Local integrability.} $E\ge0$ is measurable, and by Tonelli,
-for $T>0$, $\int_0^T\int G_t(x)\dd x\dd t=T$ (each $G_t$ has integral $1$).
+\emph{Local integrability.} $E\ge0$ is measurable, and by Tonelli's
+theorem, for every $t_0>0$,
+\[
+  \int_{-t_0}^{t_0}\!\!\int_{\R^n}E(t,x)\dd x\dd t=\int_0^{t_0}\Bigl(
+  \int_{\R^n}G_t(x)\dd x\Bigr)\dd t=\int_0^{t_0}1\dd t=t_0 ,
+\]
+each $G_t$ having integral $1$ (\cref{convergence:ex:heat}). Every compact
+subset of $\R^{1+n}$ lies in a slab $[-t_0,t_0]\times\R^n$, so $E$ is
+locally integrable.
 
-\emph{$G$ solves the heat equation for $t>0$.} Write $G=G_t(x)$. Then
-$\partial_tG=G\bigl(-\frac n{2t}+\frac{\abs x^2}{4t^2}\bigr)$,
-$\partial_{x_j}G=-\frac{x_j}{2t}G$, $\partial_{x_j}^2G=\bigl(\frac{x_j^2}
-{4t^2}-\frac1{2t}\bigr)G$, so $\Delta_xG=\bigl(\frac{\abs x^2}{4t^2}-
+\emph{$G$ solves the heat equation for $t>0$.} Write $G=G_t(x)=(4\pi)^{
+-n/2}\,t^{-n/2}\e^{-\abs x^2/(4t)}$. Differentiating the two factors that
+depend on $t$,
+\[
+  \partial_tG=\Bigl(-\frac n{2t}+\frac{\abs x^2}{4t^2}\Bigr)G ,
+\]
+and in $x_j$,
+\[
+  \partial_{x_j}G=-\frac{x_j}{2t}\,G,\qquad
+  \partial_{x_j}^2G=-\frac1{2t}\,G-\frac{x_j}{2t}\,\partial_{x_j}G
+  =\Bigl(\frac{x_j^2}{4t^2}-\frac1{2t}\Bigr)G .
+\]
+Summing over $j=1,\dots,n$: $\Delta_xG=\bigl(\frac{\abs x^2}{4t^2}-
 \frac n{2t}\bigr)G=\partial_tG$.
 
-\emph{The computation.} Let $\varphi$ be a test function on $\R^{1+n}$.
-By definition and dominated convergence (in $t$),
+\emph{The computation: reduction to $t\ge\eps$.} Let $\varphi$ be a test
+function on $\R^{1+n}$, vanishing for $\abs t\ge t_0$, and put
+$\psi=-\partial_t\varphi-\Delta_x\varphi$, a test function too. By the
+definition of the derivatives of the distribution $T_E$,
 \[
-  \pair{(\partial_t-\Delta_x)E}\varphi=\int_0^\infty\!\!\int G\,(-\partial_t
-  \varphi-\Delta_x\varphi)\dd x\dd t=\lim_{\eps\to0^+}\int_\eps^\infty\!\!
-  \int G\,(-\partial_t\varphi-\Delta_x\varphi)\dd x\dd t .
+  \pair{(\partial_t-\Delta_x)E}\varphi=\pair E{-\partial_t\varphi-\Delta_x
+  \varphi}=\int_0^\infty\!\!\int_{\R^n}G_t(x)\,\psi(t,x)\dd x\dd t .
 \]
-For fixed $t\ge\eps$, $G_t$ is smooth and $\varphi(t,\cdot)$ has compact
-support, so integrating by parts twice in $x$
-(\cref{derivatives:lem:ibp}) gives $\int G\Delta_x\varphi\dd x=\int
-\Delta_xG\,\varphi\dd x$. For fixed $x$, integrating by parts in $t$ on
-$[\eps,\infty)$ ($\varphi$ vanishes for large $t$) gives
-$-\int_\eps^\infty G\partial_t\varphi\dd t=G_\eps(x)\varphi(\eps,x)+
-\int_\eps^\infty\partial_tG\,\varphi\dd t$. All integrands are continuous
-and bounded with compact support in $t\ge\eps$, so Fubini applies, and
+The integrand is dominated by $\sup\abs\psi\;G_t(x)\ind_{(0,t_0)}(t)$,
+which is integrable on $(0,\infty)\times\R^n$ (its integral is
+$t_0\sup\abs\psi$, by the first step). As $\eps\to0^+$, the functions
+$\ind_{\{t\ge\eps\}}G\psi$ tend to $G\psi$ at every point with $t>0$, so
+by dominated convergence
 \[
-  \int_\eps^\infty\!\!\int G\,(-\partial_t\varphi-\Delta_x\varphi)
-  =\int G_\eps(x)\varphi(\eps,x)\dd x+\int_\eps^\infty\!\!\int(\partial_tG
-  -\Delta_xG)\varphi=\int G_\eps(x)\varphi(\eps,x)\dd x .
+  \pair{(\partial_t-\Delta_x)E}\varphi=\lim_{\eps\to0^+}I_\eps,\qquad
+  I_\eps=\int_\eps^\infty\!\!\int_{\R^n}G\,(-\partial_t\varphi-\Delta_x
+  \varphi)\dd x\dd t .
 \]
-Finally, $\abs{\int G_\eps(x)(\varphi(\eps,x)-\varphi(0,x))\dd x}\le
-\sup_x\abs{\varphi(\eps,x)-\varphi(0,x)}\le\eps\sup\abs{\partial_t\varphi}
-\to0$ (as $\int G_\eps=1$, and by the mean value theorem in $t$), and
-$\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ by
-\cref{convergence:ex:heat}. So the limit is $\varphi(0,0)$.
+On $\{t\ge\eps\}$ the function $G$ is smooth, and we can integrate by
+parts.
+
+\emph{The term with $\Delta_x$.} Fix $t\ge\eps$. The function $G_t$ is
+smooth on $\R^n$ and $\varphi(t,\cdot)$ is a test function on $\R^n$, so
+integrating by parts twice in each variable $x_j$
+(\cref{derivatives:lem:ibp}) gives
+\[
+  \int_{\R^n}G_t\,\Delta_x\varphi(t,x)\dd x=\int_{\R^n}\Delta_xG_t(x)\,
+  \varphi(t,x)\dd x .
+\]
+\emph{The term with $\partial_t$.} Fix $x\in\R^n$. The functions
+$t\mapsto G_t(x)$ and $t\mapsto\varphi(t,x)$ are $C^1$ on $[\eps,\infty)$
+and $\varphi(t,x)=0$ for $t\ge t_0$, so integrating by parts on
+$[\eps,t_0]$,
+\begin{align*}
+  -\int_\eps^\infty G_t(x)\,\partial_t\varphi(t,x)\dd t
+  &=-\Bigl[G_t(x)\varphi(t,x)\Bigr]_{t=\eps}^{t=t_0}
+  +\int_\eps^\infty\partial_tG_t(x)\,\varphi(t,x)\dd t\\
+  &=G_\eps(x)\varphi(\eps,x)+\int_\eps^\infty\partial_tG_t(x)\,
+  \varphi(t,x)\dd t .
+\end{align*}
+\emph{Putting the two together.} On $[\eps,t_0]\times\R^n$ the functions
+$G\,\partial_t\varphi$, $G\,\Delta_x\varphi$, $\partial_tG\,\varphi$ and
+$\Delta_xG\,\varphi$ are continuous and vanish outside the compact set
+$\supp\varphi\cap\{t\ge\eps\}$, so they are integrable and Fubini's
+theorem allows us to integrate in either order. Integrating the first
+identity in $t$ and the second in $x$,
+\[
+  I_\eps=\int_{\R^n}G_\eps(x)\varphi(\eps,x)\dd x+\int_\eps^\infty\!\!
+  \int_{\R^n}(\partial_tG-\Delta_xG)\,\varphi\dd x\dd t
+  =\int_{\R^n}G_\eps(x)\varphi(\eps,x)\dd x ,
+\]
+because $\partial_tG=\Delta_xG$ for $t>0$.
+
+\emph{The limit.} Write $\varphi(\eps,x)=\varphi(0,x)+\bigl(\varphi(\eps,
+x)-\varphi(0,x)\bigr)$. By the mean value theorem in $t$,
+$\abs{\varphi(\eps,x)-\varphi(0,x)}\le\eps\sup\abs{\partial_t\varphi}$ for
+every $x$, and $G_\eps\ge0$ has integral $1$, so
+\[
+  \Bigl|\int G_\eps(x)\bigl(\varphi(\eps,x)-\varphi(0,x)\bigr)\dd x\Bigr|
+  \le\eps\sup\abs{\partial_t\varphi}\int G_\eps(x)\dd x
+  =\eps\sup\abs{\partial_t\varphi}\longrightarrow0 .
+\]
+And $\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ as $\eps\to0^+$,
+because $G_\eps\to\delta$ in $\Dpr(\R^n)$ (\cref{convergence:ex:heat}) and
+$\varphi(0,\cdot)$ is a test function on $\R^n$. So $\lim_{\eps\to0^+}
+I_\eps=\varphi(0,0)=\pair\delta\varphi$.
 \end{proof}
 
 \begin{intuition}
@@ -510,7 +606,8 @@ support; and $-\int_0^\infty\partial_\eta\tilde\varphi(0,\eta)\dd\eta=
 \tilde\varphi(0,0)=\varphi(0,0)$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\textwidth}
 \centering
 \begin{tikzpicture}[scale=1.1]
   \fill[bookaccent!15] (0,0) -- (2.4,2.4) -- (-2.4,2.4) -- cycle;
@@ -524,7 +621,8 @@ support; and $-\int_0^\infty\partial_\eta\tilde\varphi(0,\eta)\dd\eta=
   \node[font=\small] at (1.9,0.6) {$E=0$};
   \node[font=\small] at (-1.9,0.6) {$E=0$};
 \end{tikzpicture}
-\caption{The fundamental solution $E=\frac12\Heav(t-\abs x)$ of the wave
+\captionof{figure}{The fundamental solution $E=\frac12\Heav(t-\abs x)$ of the
+wave
 operator $\partial_t^2-\partial_x^2$ (\cref{fundamental-solutions:thm:wave}).
 It equals $\frac12$ in the shaded forward cone and jumps across the two
 characteristic lines $x=\pm t$: a disturbance at the origin at time $0$ is
@@ -532,7 +630,8 @@ felt at the point $x$ from time $\abs x$ on (finite speed of
 propagation, speed $1$). Its singular support is the whole boundary of the
 cone, not just the origin.}
 \label{fundamental-solutions:fig:wave}
-\end{figure}
+\end{minipage}
+\end{center}
 
 % =====================================================================
 \section{The Cauchy--Riemann operator}
@@ -562,9 +661,13 @@ For $\eps>0$ put $E_\eps=\frac{\bar z}{\pi(\abs z^2+\eps^2)}=\frac{\bar z}
   \cdot z}{(z\bar z+\eps^2)^2}=\frac1\pi\,\frac{\eps^2}{(\abs z^2+\eps^2)^2}
   =g_\eps,\qquad g(w)=\frac1\pi\,\frac1{(1+\abs w^2)^2},
 \]
-with $g_\eps(z)=\eps^{-2}g(z/\eps)$; $\int g=1$ by
-\cref{fundamental-solutions:lem:integrals}. So $\partial_{\bar z}E_\eps\to
-\delta$. Moreover $\abs{E_\eps}=\frac{\abs z}{\pi(\abs z^2+\eps^2)}\le
+with $g_\eps(z)=\eps^{-2}g(z/\eps)$ (indeed $\eps^{-2}g(z/\eps)=\frac1\pi\,
+\eps^{-2}(1+\abs z^2/\eps^2)^{-2}=\frac1\pi\,\eps^2(\eps^2+\abs z^2)^{-2}$).
+By \cref{fundamental-solutions:lem:integrals} with $n=2$, $\int_{\R^2}
+(1+\abs w^2)^{-2}\dd w=\omega_1/2=\pi$, so $\int g=1$. Therefore, by
+\cref{convergence:thm:approx-identity}, $\partial_{\bar z}E_\eps=g_\eps
+\to\delta$ in $\Dpr(\R^2)$ as $\eps\to0$. Moreover $\abs{E_\eps}=\frac{\abs
+z}{\pi(\abs z^2+\eps^2)}\le
 \frac1{\pi\abs z}$, which is locally integrable on $\R^2$
 (\cref{integration:cor:powers}, $-1>-2$), and $E_\eps\to\frac{\bar z}
 {\pi\abs z^2}=\frac1{\pi z}$ for $z\ne0$. By
@@ -581,6 +684,13 @@ this is the Cauchy--Pompeiu formula of complex analysis.
 \label{fundamental-solutions:sec:hypoellipticity}
 % =====================================================================
 
+Recall that the singular support $\singsupp T$ of a distribution is the
+complement of the largest open set on which $T$ is a $C^\infty$ function
+(\cref{support:def:singsupp}). We know that supports add under
+convolution (part~5 of \cref{convolution:thm:rules}). The same is true of
+singular supports, and this is what makes a solution $u=E*f$ smooth where
+$f$ is smooth, as soon as $E$ is singular only at the origin.
+
 \begin{theorem}[Singular support of a convolution]
 \label{fundamental-solutions:thm:singsupp}
 Let $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$. Then
@@ -590,37 +700,129 @@ Let $S\in\Dpr(\R^n)$ and $T\in\Epr(\R^n)$. Then
 \end{theorem}
 
 \begin{proof}
-Let $A=\singsupp S$ (closed) and $B=\singsupp T$ (compact), and let
-$x_0\notin A+B$. The set $A+B$ is closed (proof of
+\emph{Step 0: the setting.} Let $A=\singsupp S$, a closed set, and
+$B=\singsupp T$, a compact set (it is closed and contained in $\supp T$).
+Let $x_0\notin A+B$; we must show that $S*T$ is smooth near $x_0$. The set
+$A+B$ is closed (a closed set plus a compact set; proof of
 \cref{test-functions:prop:conv-smooth}), so there is $d>0$ with
-$B(x_0,d)\cap(A+B)=\emptyset$. Let $A_r$, $B_r$ denote the sets of points
-within distance $r$ of $A$, $B$, and $r=d/4$. Choose $\theta\in
-\Cc^\infty(\R^n)$ equal to $1$ near $B$ and supported in $B_r$
-(\cref{test-functions:prop:cutoff}), and $\psi\in C^\infty(\R^n)$ equal to
-$1$ near $A$ and vanishing outside $A_r$ (the function
-$\ind_{A_{r/2}}*\rho_{r/4}$ works, by \cref{test-functions:prop:conv-smooth},
-as in the proof of \cref{test-functions:prop:cutoff}). Decompose
+$B(x_0,d)\cap(A+B)=\emptyset$. For $r>0$ let $A_r$, $B_r$ denote the
+(closed) sets of points within distance $r$ of $A$, of $B$; take $r=d/4$
+(\cref{fundamental-solutions:fig:singsupp}).
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[x=1.75cm, y=0.8cm]
+  % three copies of the real line; A=[0,1], B=[2,2.5], x0=5, d=1.5, r=3/8
+  \foreach \y in {2.4,1.2,0}
+    \draw[->, black!55] (-0.7,\y) -- (6.2,\y);
+  % line 1: A_r and A
+  \draw[bookaccent!35, line width=5pt] (-0.375,2.4) -- (1.375,2.4);
+  \draw[bookaccent, line width=2.2pt] (0,2.4) -- (1,2.4);
+  \node[bookaccent, font=\small, above] at (0.5,2.5) {$A$};
+  \node[bookaccent!70, font=\small, above] at (1.6,2.45) {$A_r$};
+  % line 2: B_r and B
+  \draw[bookexample!40, line width=5pt] (1.625,1.2) -- (2.875,1.2);
+  \draw[bookexample, line width=2.2pt] (2,1.2) -- (2.5,1.2);
+  \node[bookexample, font=\small, above] at (2.25,1.3) {$B$};
+  \node[bookexample!75, font=\small, above] at (3.1,1.25) {$B_r$};
+  % line 3: A+B, A_r+B_r, x0
+  \draw[bookpitfall!30, line width=5pt] (1.25,0) -- (4.25,0);
+  \draw[bookpitfall, line width=2.2pt] (2,0) -- (3.5,0);
+  \node[bookpitfall, font=\small, above] at (2.75,0.1) {$A+B$};
+  \node[bookpitfall!65, font=\small, above] at (1.5,0.1) {$A_r+B_r$};
+  \fill (5,0) circle (1.6pt) node[above, font=\small] {$x_0$};
+  \draw[thick, {Parenthesis[]}-{Parenthesis[]}] (4.25,0) -- (5.75,0);
+  \node[font=\small, below] at (5,-0.12) {$B(x_0,d/2)$};
+  \foreach \x/\l in {0/0,1/1,2/2,3.5/3.5}
+    \draw (\x,-0.07) -- (\x,0.07) node[below=5pt, font=\scriptsize] {$\l$};
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{fundamental-solutions:thm:singsupp} on the
+real line, with $A=\singsupp S=[0,1]$ (blue, top), $B=\singsupp T=[2,2.5]$
+(orange, middle) and $x_0=5$. Then $A+B=[2,3.5]$ (red, bottom), $d=1.5$
+and $r=d/4=0.375$. The cut-off $\psi$ vanishes outside $A_r$ (light blue)
+and $\theta$ outside $B_r$ (light orange). The only term that is not
+smooth, $(\psi S)*(\theta T)$, is supported in $A_r+B_r=[1.25,4.25]$
+(light red), which does not meet $B(x_0,d/2)=(4.25,5.75)$ (black
+parentheses).}
+\label{fundamental-solutions:fig:singsupp}
+\end{minipage}
+\end{center}
+
+\emph{Step 1: two cut-offs.} Choose $\theta\in\Cc^\infty(\R^n)$ equal to
+$1$ on an open set containing $B$ and vanishing outside $B_r$
+(\cref{test-functions:prop:cutoff}, applied in the interior of $B_r$).
+Choose $\psi\in C^\infty(\R^n)$ equal to $1$ on an open set containing $A$
+and vanishing outside $A_r$: the function $\psi=\ind_{A_{r/2}}*\rho_{r/4}$
+works. Indeed it is smooth (\cref{test-functions:prop:conv-smooth}); at a
+point $x$ within distance $r/4$ of $A$ the ball $\cl{B(x,r/4)}$ lies in
+$A_{r/2}$, so $\psi(x)=\int\rho_{r/4}=1$; and at a point $x\notin A_r$
+the ball $\cl{B(x,r/4)}$ does not meet $A_{r/2}$, so $\psi(x)=0$. ($A$ may
+be unbounded, so $\psi$ need not have compact support.) Since
+$S=(1-\psi)S+\psi S$ and $T=(1-\theta)T+\theta T$, bilinearity of the
+convolution gives
 \[
   S*T=S*\bigl((1-\theta)T\bigr)+\bigl((1-\psi)S\bigr)*(\theta T)
-  +(\psi S)*(\theta T).
+  +(\psi S)*(\theta T),
 \]
-\emph{First term.} $(1-\theta)T$ vanishes near $B$ and is smooth away from
-$B$, so it is a smooth function (\cref{support:lem:smooth-gluing});
-it has compact support, so it is a test
-function, and $S*((1-\theta)T)$ is smooth by \cref{convolution:thm:test}.
+each term having a compactly supported second factor.
 
-\emph{Second term.} $(1-\psi)S$ vanishes near $A$ and is smooth away from
-$A$: it is a smooth function $h$ (\cref{support:lem:smooth-gluing}). By
-\cref{convolution:lem:smooth-factor}, $h*(\theta T)$ is the smooth function
-$x\mapsto\pair{(\theta T)_y}{h(x-y)}$.
+\emph{Step 2: the first term is smooth on $\R^n$.} On the open set
+$\R^n\setminus B$ the distribution $T$ is a smooth function (definition
+of $B$), hence so is $(1-\theta)T$. On the open set where $\theta=1$,
+which contains $B$, $(1-\theta)T=0$. These two open sets cover $\R^n$ and
+$(1-\theta)T$ is smooth on each; therefore, by
+\cref{support:lem:smooth-gluing}, $(1-\theta)T$ is a smooth function
+$g_1$ on $\R^n$. Its support is compact (it lies in $\supp T$), so $g_1$
+is a test function, and $S*T_{g_1}$ is the smooth function $S*g_1$ of
+\cref{convolution:thm:test} (the two definitions agree, as noted after
+\cref{convolution:def:two}).
 
-\emph{Third term.} By \cref{convolution:thm:rules} (part~5) its support lies
-in $A_r+B_r$, which does not meet $B(x_0,d/2)$: if $a'+b'$ with
-$a'\in A_r$, $b'\in B_r$ were within $d/2$ of $x_0$, there would be $a\in A$,
-$b\in B$ with $\abs{(a+b)-x_0}<d/2+2r=d$, a contradiction.
+\emph{Step 3: the second term is smooth on $\R^n$.} In the same way,
+$(1-\psi)S$ is smooth on $\R^n\setminus A$ and vanishes on the open set
+where $\psi=1$, which contains $A$; by
+\cref{support:lem:smooth-gluing} it is a smooth function $h$ on $\R^n$
+(in general without compact support). The distribution $\theta T$ has
+compact support. Therefore, by \cref{convolution:lem:smooth-factor},
+$T_h*(\theta T)$ is the smooth function $x\mapsto\pair{(\theta T)_y}
+{h(x-y)}$.
 
-So $S*T$ is smooth on $B(x_0,d/2)$, and $x_0\notin\singsupp(S*T)$.
+\emph{Step 4: the third term vanishes near $x_0$.} We have $\supp(\psi
+S)\subset\supp\psi\subset A_r$ and $\supp(\theta T)\subset B_r$, so by
+part~5 of \cref{convolution:thm:rules} the support of $(\psi S)*(\theta
+T)$ lies in $A_r+B_r$. This set does not meet $B(x_0,d/2)$: if
+$\tilde a\in A_r$ and $\tilde b\in B_r$, there are $a\in A$ and $b\in B$
+with $\abs{\tilde a-a}\le r$ and $\abs{\tilde b-b}\le r$, and since
+$a+b\in A+B$ is at distance $\ge d$ from $x_0$,
+\[
+  \abs{(\tilde a+\tilde b)-x_0}\ge\abs{(a+b)-x_0}-\abs{\tilde a-a}
+  -\abs{\tilde b-b}\ge d-2r=\frac d2 .
+\]
+So $(\psi S)*(\theta T)$ vanishes on $B(x_0,d/2)$.
+
+\emph{Conclusion.} On $B(x_0,d/2)$, $S*T$ is the sum of two smooth
+functions and of $0$: it is smooth there, and $x_0\notin\singsupp(S*T)$.
 \end{proof}
+
+\begin{example*}[Singular supports of three convolutions on $\R$]
+\label{fundamental-solutions:ex:singsupp}
+For $S=\Heav$ and $T=\delta_1$: $S*T=\tau_1\Heav=
+\Heav(x-1)$, with singular support $\{1\}=\{0\}+\{1\}$; here the inclusion
+is an equality. For $S=\Heav$ and $T=\delta_1-\delta_3$:
+$S*T=\Heav(x-1)-\Heav(x-3)=\ind_{[1,3)}$, with singular support
+$\{1,3\}=\{0\}+\{1,3\}$. The inclusion can be strict: for the comb
+$S=\sum_{k\ge0}\delta_k$ (a distribution, the sum being finite on every
+test function) and $T=\delta_0-\delta_1$, part~3 of
+\cref{convolution:thm:rules} gives $S*T=S-\tau_1S$, and the sum
+telescopes:
+\[
+  S*T=\sum_{k\ge0}\delta_k-\sum_{k\ge0}\delta_{k+1}=\delta_0 .
+\]
+So $\singsupp(S*T)=\{0\}$, while
+\[
+  \singsupp S+\singsupp T=\{0,1,2,\dots\}+\{0,1\}=\{0,1,2,\dots\}.
+\]
+\end{example*}
 
 \begin{definition}[Hypoelliptic operator]
 \label{fundamental-solutions:def:hypoelliptic}
@@ -662,52 +864,151 @@ $C^\infty$ on $\R^{1+n}\setminus\{(0,0)\}$.
 \end{lemma}
 
 \begin{proof}
-On $\{t>0\}$ and on $\{t<0\}$, $E$ is smooth. It remains to treat a
-neighbourhood of a point $(0,x_0)$ with $x_0\ne0$. Put $c=\abs{x_0}/2$ and
-$W=\R\times B(x_0,c)$, on which $\abs x\ge c$.
+On the open set $\{t>0\}$, $E=G$ is smooth (a composition of smooth
+functions, as $t\ne0$), and on the open set $\{t<0\}$, $E=0$. It remains
+to treat a neighbourhood of a point $(0,x_0)$ with $x_0\ne0$. Put
+$c=\abs{x_0}/2$ and $W=\R\times B(x_0,c)$, an open neighbourhood of
+$(0,x_0)$; for $(t,x)\in W$, $\abs x\ge\abs{x_0}-\abs{x-x_0}>c$
+(\cref{fundamental-solutions:fig:heat-smooth}). The idea: on $W$ the
+exponential $\e^{-\abs x^2/(4t)}\le\e^{-c^2/(4t)}$ tends to $0$ as
+$t\to0^+$ faster than any power of $t$, and this beats the negative
+powers of $t$ that the derivatives of $G$ produce.
 
-\emph{Form of the derivatives for $t>0$.} We show by induction on
+\begin{center}
+\begin{minipage}{\textwidth}
+\noindent
+\begin{tikzpicture}[scale=0.85]
+  \fill[bookaccent!12] (-2.3,1.0) rectangle (2.6,2.0);
+  \draw[bookaccent, dashed] (-2.3,1.0) -- (2.6,1.0);
+  \draw[bookaccent, dashed] (-2.3,2.0) -- (2.6,2.0);
+  \draw[->] (-2.4,0) -- (2.8,0) node[right] {$t$};
+  \draw[->] (0,-0.6) -- (0,2.5) node[above] {$x$};
+  \fill (0,0) circle (1.6pt);
+  \node[font=\small, anchor=north west] at (0.02,-0.02) {$(0,0)$};
+  \fill[bookpitfall] (0,1.5) circle (1.6pt);
+  \node[bookpitfall, font=\small, anchor=east] at (-0.08,1.5) {$(0,x_0)$};
+  \node[bookaccent!80!black, font=\small] at (1.9,1.5) {$W$};
+  \node[font=\small] at (-1.4,0.5) {$E=0$};
+  \node[font=\small] at (1.5,0.5) {$E=G_t(x)$};
+  \draw[<->, thin] (2.75,1.0) -- (2.75,2.0);
+  \node[font=\small, anchor=west] at (2.78,1.5) {$2c$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.1cm, axis lines=left,
+  xmin=-0.3, xmax=1.05, ymin=0, ymax=0.26, xtick={0,0.5,1},
+  ytick={0,0.1,0.2}, xlabel={$t$}, xlabel style={at={(axis description
+  cs:1,0)}, anchor=north west}, samples=200,
+  title={$t\mapsto E(t,x)$ for fixed $x$, $n=1$}]
+  \addplot[thick, bookaccent, domain=-0.3:0] {0};
+  \addplot[thick, bookaccent, domain=0.004:1.05]
+    {exp(-1/(4*x))/sqrt(4*pi*x)};
+  \addplot[thick, bookexample, domain=0.004:1.05]
+    {exp(-2.25/(4*x))/sqrt(4*pi*x)};
+  \node[bookaccent, font=\small, anchor=west] at (axis cs:0.02,0.235)
+    {$x=1$};
+  \node[bookexample, font=\small, anchor=west] at (axis cs:0.62,0.105)
+    {$x=1.5$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{The proof of \cref{fundamental-solutions:lem:heat-smooth}.
+Left:
+in the $(t,x)$ plane (drawn for $n=1$), the strip $W=\R\times B(x_0,c)$
+(blue) around a point $(0,x_0)$ with $x_0\ne0$ (red dot) stays away from
+the origin (black dot). Right: for a fixed $x\ne0$, the function
+$t\mapsto E(t,x)$ is $0$ for $t\le0$ and $(4\pi t)^{-1/2}\e^{-x^2/(4t)}$
+for $t>0$ (blue: $x=1$; orange: $x=1.5$); it leaves the value $0$ flatter
+than any power of $t$, which is why all derivatives match across $t=0$.}
+\label{fundamental-solutions:fig:heat-smooth}
+\end{minipage}
+\end{center}
+
+\emph{Step 1: form of the derivatives for $t>0$.} We show by induction on
 $j+\abs\beta$ that
-\[
+\begin{equation}
+  \label{fundamental-solutions:eq:heat-form}
   \partial_t^j\partial_x^\beta G_t(x)=t^{-a}Q(t,x)\,\e^{-\abs x^2/(4t)},
-  \qquad a=\frac n2+2j+\abs\beta,
-\]
-where $Q=Q_{j,\beta}$ is a polynomial in $(t,x)$.
-For $j=\abs\beta=0$, $Q=(4\pi)^{-n/2}$. If the form
-holds with $a,Q$, then
+  \qquad a=a_{j,\beta}=\frac n2+2j+\abs\beta,
+\end{equation}
+where $Q=Q_{j,\beta}$ is a polynomial in $(t,x)$. For $j=\abs\beta=0$,
+$a=\frac n2$ and $Q=(4\pi)^{-n/2}$. Suppose the form holds for
+$(j,\beta)$, with $a$ and $Q$. Using $\partial_{x_k}\e^{-\abs x^2/(4t)}=
+-\frac{x_k}{2t}\e^{-\abs x^2/(4t)}$ and $\partial_t\e^{-\abs x^2/(4t)}=
+\frac{\abs x^2}{4t^2}\e^{-\abs x^2/(4t)}$, the product rule gives
 \begin{align*}
   \partial_{x_k}\bigl(t^{-a}Q\,\e^{-\abs x^2/(4t)}\bigr)
-  &=t^{-a-1}\Bigl(t\,\partial_{x_k}Q-\frac{x_k}2Q\Bigr)\e^{-\abs x^2/(4t)},\\
+  &=t^{-a}\Bigl(\partial_{x_k}Q-\frac{x_k}{2t}Q\Bigr)\e^{-\abs x^2/(4t)}
+  =t^{-a-1}\Bigl(t\,\partial_{x_k}Q-\frac{x_k}2Q\Bigr)\e^{-\abs x^2/(4t)},\\
   \partial_t\bigl(t^{-a}Q\,\e^{-\abs x^2/(4t)}\bigr)
+  &=\Bigl(-a\,t^{-a-1}Q+t^{-a}\partial_tQ+t^{-a}\frac{\abs x^2}{4t^2}Q
+  \Bigr)\e^{-\abs x^2/(4t)}\\
   &=t^{-a-2}\Bigl(-at\,Q+t^2\partial_tQ+\frac{\abs x^2}4Q\Bigr)
-  \e^{-\abs x^2/(4t)},
+  \e^{-\abs x^2/(4t)} .
 \end{align*}
-which are of the same form with $a$ increased by $1$ and by $2$
-respectively. (For odd $n$, $a$ is not an integer; this does not matter.)
+The brackets are polynomials in $(t,x)$, and the exponents $a+1$ and
+$a+2$ are $a_{j,\beta+e_k}$ and $a_{j+1,\beta}$. So the form holds for
+$(j,\beta+e_k)$ and for $(j+1,\beta)$. (For odd $n$, $a$ is not an
+integer; this does not matter.)
 
-\emph{Uniform decay.} Let $M=\sup\abs{Q_{j,\beta}}$ over $[0,1]\times
-\cl{B(x_0,c)}$. For $(t,x)\in W$ with $0<t\le1$, and every $b\ge0$,
-\[
+\emph{Step 2: uniform decay as $t\to0^+$.} Fix $(j,\beta)$, and let $M$ be
+the maximum of $\abs{Q_{j,\beta}}$ over the compact set $[0,1]\times
+\cl{B(x_0,c)}$. For $(t,x)\in W$ with $0<t\le1$ and every $b\ge0$, by
+\eqref{fundamental-solutions:eq:heat-form} and $\abs x\ge c$,
+\begin{equation}
+  \label{fundamental-solutions:eq:heat-decay}
   \abs{t^{-b}\,\partial_t^j\partial_x^\beta G_t(x)}\le M\,t^{-a-b}\,
-  \e^{-c^2/(4t)}=M s^{a+b}\e^{-c^2s/4}\qquad(s=1/t),
-\]
-which tends to $0$ as $t\to0^+$, uniformly in $x$ (an exponential beats a
-power, \cref{test-functions:lem:exp-powers}).
+  \e^{-c^2/(4t)}=M\,s^{a+b}\,\e^{-c^2s/4}\qquad(s=1/t).
+\end{equation}
+The right-hand side does not depend on $x$ and tends to $0$ as $t\to0^+$,
+that is, as $s\to+\infty$: an exponential beats a power
+(\cref{test-functions:lem:exp-powers}, with $p=a+b$ and the constant
+$c^2/4$).
 
-\emph{Induction.} For each $(j,\beta)$ let $D_{j,\beta}$ be the function on
-$W$ equal to $\partial_t^j\partial_x^\beta G_t(x)$ for $t>0$ and to $0$ for
-$t\le0$. By the decay with $b=0$, $D_{j,\beta}$ is continuous on $W$. We
-show that its first partial derivatives exist on $W$, with
-$\partial_{x_k}D_{j,\beta}=D_{j,\beta+e_k}$ and $\partial_tD_{j,\beta}=
-D_{j+1,\beta}$. At points with $t\ne0$ this is clear. At a point $(0,x)$:
-$D_{j,\beta}(0,\cdot)=0$, so $\partial_{x_k}D_{j,\beta}(0,x)=0$; and the
-difference quotient $(D_{j,\beta}(h,x)-D_{j,\beta}(0,x))/h$ is $0$ for
-$h<0$ and $h^{-1}\partial_t^j\partial_x^\beta G_h(x)$ for $0<h\le1$, which
-tends to $0$ by the decay with $b=1$; so $\partial_tD_{j,\beta}(0,x)=0$.
-Since $E=D_{0,0}$ on $W$, all partial derivatives of $E$ of all orders exist
-on $W$ and are continuous (they are the $D_{j,\beta}$); hence $E\in
-C^\infty(W)$.
+\emph{Step 3: the candidates for the derivatives of $E$ on $W$.} For each
+$(j,\beta)$ let $D_{j,\beta}$ be the function on $W$ equal to
+$\partial_t^j\partial_x^\beta G_t(x)$ for $t>0$ and to $0$ for $t\le0$; so
+$D_{0,0}=E$ on $W$. We claim that every $D_{j,\beta}$ is continuous on $W$
+and has first partial derivatives at every point of $W$, given by
+\[
+  \partial_{x_k}D_{j,\beta}=D_{j,\beta+e_k},\qquad
+  \partial_tD_{j,\beta}=D_{j+1,\beta} .
+\]
+\emph{At a point $(t,x)\in W$ with $t\ne0$}, $D_{j,\beta}$ is smooth near
+the point (it is a derivative of $G$ if $t>0$, and $0$ if $t<0$), and the
+two formulas hold by the definition of the functions $D$.
+
+\emph{Continuity at a point $(0,x_1)\in W$.} Here $D_{j,\beta}(0,x_1)=0$.
+For $(t,x)\in W$ with $t\le0$, $D_{j,\beta}(t,x)=0$, and for $0<t\le1$,
+\eqref{fundamental-solutions:eq:heat-decay} with $b=0$ gives
+$\abs{D_{j,\beta}(t,x)}\le M\,s^{a}\e^{-c^2s/4}$ with $s=1/t$. So
+$D_{j,\beta}(t,x)\to0$ as $(t,x)\to(0,x_1)$.
+
+\emph{Derivatives at a point $(0,x_1)\in W$.} The function $x\mapsto
+D_{j,\beta}(0,x)$ is identically $0$ on $B(x_0,c)$, so
+$\partial_{x_k}D_{j,\beta}(0,x_1)=0=D_{j,\beta+e_k}(0,x_1)$. In the
+variable $t$, the difference quotient
+\[
+  \frac{D_{j,\beta}(h,x_1)-D_{j,\beta}(0,x_1)}h=
+  \begin{cases}0&(h<0),\\ h^{-1}\,\partial_t^j\partial_x^\beta G_h(x_1)
+  &(0<h\le1),\end{cases}
+\]
+tends to $0$ as $h\to0$, by \eqref{fundamental-solutions:eq:heat-decay}
+with $b=1$. So $\partial_tD_{j,\beta}(0,x_1)=0=D_{j+1,\beta}(0,x_1)$.
+
+\emph{Step 4: conclusion.} By Step~3, $E=D_{0,0}$ has continuous first
+partial derivatives on $W$, namely $D_{1,0}$ and the $D_{0,e_k}$; so $E\in
+C^1(W)$. Each of these derivatives is again one of the functions
+$D_{j,\beta}$, so it has continuous first partial derivatives, which are
+again functions $D_{j,\beta}$; by induction on the order, all partial
+derivatives of $E$ of all orders exist and are continuous on $W$. Hence
+$E\in C^\infty(W)$.
 \end{proof}
+
+\begin{pitfall}[At the origin the heat kernel is not even bounded]
+The lemma excludes the point $(0,0)$, and it must: $E(t,0)=(4\pi t)^{-n/2}
+\to+\infty$ as $t\to0^+$. Along the parabola $\abs x^2=4t$ one gets
+$E(t,x)=(4\pi t)^{-n/2}\e^{-1}$, again unbounded, while along the axis
+$t=0$ the function is $0$. The decay of Step~2 needs $\abs x\ge c>0$.
+\end{pitfall}
 
 \begin{corollary}[Weyl's lemma, and two more]
 \label{fundamental-solutions:cor:weyl}
@@ -722,18 +1023,44 @@ hypoelliptic. In particular:
 \end{corollary}
 
 \begin{proof}
-The fundamental solutions found above are smooth away from the origin:
-$\frac12\abs x$ ($n=1$), $\ln\abs x$, $\abs x^{2-n}$, $\frac1{\pi z}$
-obviously; $\Heav(t)G_t(x)$
-because for $(t,x)\ne(0,0)$ either $t>0$ (where it is smooth), or $t<0$
-(where it is $0$), or $t=0$ and $x\ne0$
-(\cref{fundamental-solutions:lem:heat-smooth}). Their
-singular support is $\{0\}$ (it is not empty, since $P(\partial)E=\delta$
-is not smooth at $0$). Apply \cref{fundamental-solutions:thm:hypoelliptic}.
-For~1 and~2: $\singsupp u=\singsupp0=\emptyset$, so $u$ is a smooth
-function (\cref{support:lem:smooth-gluing}),
-and it satisfies the equation classically.
+\emph{The fundamental solutions are smooth away from the origin.} On
+$\R^n\setminus\{0\}$ the function $x\mapsto\abs x=(x_1^2+\dots+
+x_n^2)^{1/2}$ is smooth and positive, and $s\mapsto s^{2-n}$, $s\mapsto\ln
+s$ are smooth on $(0,\infty)$; so $\frac12\abs x$ ($n=1$,
+\cref{fundamental-solutions:sec:laplace}), $\frac1{2\pi}\ln\abs x$
+($n=2$) and $E_n=-\abs x^{2-n}/((n-2)\omega_{n-1})$ ($n\ge3$) are smooth
+on $\R^n\setminus\{0\}$. The function $\frac1{\pi z}$ is smooth on
+$\C\setminus\{0\}$. The heat kernel $\Heav(t)G_t(x)$ is smooth on
+$\R^{1+n}\setminus\{(0,0)\}$ by
+\cref{fundamental-solutions:lem:heat-smooth}. So in each case $\singsupp
+E\subset\{0\}$.
+
+\emph{The singular support is exactly $\{0\}$.} If $\singsupp E$ were
+empty, $E$ would be a smooth function on the whole space, and so would
+$P(\partial)E=\delta$; but $\delta$ is not a smooth function near $0$
+($\singsupp\delta=\{0\}$, \cref{support:sec:singsupp}). Hence $\singsupp
+E=\{0\}$, and \cref{fundamental-solutions:thm:hypoelliptic} applies: the
+three operators are hypoelliptic.
+
+\emph{Parts 1 and 2.} If $P(\partial)u=0$, then $\singsupp u=\singsupp
+P(\partial)u=\singsupp0=\emptyset$ by hypoellipticity; therefore, by
+\cref{support:lem:smooth-gluing}, $u$ is a smooth function on $\Omega$.
+For a smooth function the distributional derivatives are the classical
+ones (\cref{derivatives:prop:consistency}), so $P(\partial)u=0$ holds
+pointwise: for $P(\partial)=\Delta$, $u$ is a harmonic function; for
+$P(\partial)=\partial_{\bar z}$, $u$ is a $C^1$ function satisfying the
+Cauchy--Riemann equation $\partial_{\bar z}u=0$, hence a holomorphic
+function (\cref{fundamental-solutions:sec:cauchy-riemann}).
 \end{proof}
+
+\begin{pitfall}[``Smooth where the right side is smooth'' is local]
+Hypoellipticity says nothing about the size of $u$ or about its behaviour
+at the boundary of $\Omega$. The function $u(x)=\abs x^{2-n}$ is harmonic
+on $\Omega=\R^n\setminus\{0\}$ ($n\ge3$), smooth there as Weyl's lemma
+requires, and unbounded near the boundary point $0$. And on all of
+$\R^n$ it is not a counterexample to Weyl's lemma, because there
+$\Delta u=-(n-2)\omega_{n-1}\delta\ne0$.
+\end{pitfall}
 
 \begin{pitfall}[The wave operator is not hypoelliptic]
 $u(t,x)=\Heav(x-t)$ satisfies $(\partial_t^2-\partial_x^2)u=0$: with
