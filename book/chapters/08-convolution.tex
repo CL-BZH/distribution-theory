@@ -53,6 +53,60 @@ $y\mapsto\varphi(x,y)$, for fixed $x$.
 \label{convolution:sec:bracket}
 % =====================================================================
 
+The convolution of a distribution $T$ with a test function $\varphi$ will
+be the function $x\mapsto\pair{T_y}{\varphi(x-y)}$: the distribution acts
+in the variable $y$, and $x$ is a parameter. To show that such a function
+is smooth, and to compute its derivatives and its integral, we need to
+know how $\pair T{\varphi(\cdot,y)}$ depends on a parameter $y$. The
+answers are the same as for integrals $\int f(x)\varphi(x,y)\dd x$
+(\cref{integration:thm:differentiation,integration:thm:fubini}): one may
+differentiate and integrate ``under the bracket''. In this section the
+distribution acts in $x\in\Omega$ and the parameter is $y$.
+
+The first theorem needs a hypothesis on supports: each $\varphi(\cdot,y)$
+must be a test function on $\Omega$, and when $y$ stays in a compact set
+$M$ the supports of the functions $\varphi(\cdot,y)$ must stay in one
+compact set $K$ (\cref{convolution:fig:bracket}).
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % axes
+  \draw[->] (-0.3,0) -- (7.4,0) node[right] {$x\in\Omega$};
+  \draw[->] (0,-0.3) -- (0,3.5) node[above] {$y\in U$};
+  % strip M
+  \fill[bookaccent!10] (0,1.0) rectangle (7.2,2.4);
+  % support of phi: a slanted band
+  \fill[bookexample!35] (1.0,0.1) .. controls (1.6,1.2) and (2.4,2.2) ..
+    (3.6,3.3) -- (5.6,3.3) .. controls (4.6,2.2) and (3.8,1.2) ..
+    (3.2,0.1) -- cycle;
+  \node[bookexample!70!black, font=\small] at (3.25,1.7) {$\varphi\ne0$};
+  % M on the y axis
+  \draw[bookaccent, very thick] (0,1.0) -- (0,2.4);
+  \node[bookaccent, left, font=\small] at (0,2.15) {$M$};
+  % K on the x axis
+  \draw[bookpitfall, very thick] (1.55,0) -- (4.75,0);
+  \node[bookpitfall, below, font=\small] at (3.15,0) {$K$};
+  \draw[bookpitfall, dashed] (1.55,0) -- (1.55,2.4);
+  \draw[bookpitfall, dashed] (4.75,0) -- (4.75,2.4);
+  % a slice
+  \draw[thick] (2.07,1.4) -- (4.02,1.4);
+  \draw[densely dotted] (0,1.4) node[left, font=\small] {$y$} -- (2.07,1.4);
+  \node[font=\small, anchor=west] at (4.85,1.4)
+    {support of $\varphi(\cdot,y)$};
+\end{tikzpicture}
+\captionof{figure}{The hypothesis of \cref{convolution:thm:diff-bracket}.
+The orange region is the set where $\varphi(x,y)\ne0$; it need not be
+bounded in the plane. For a fixed $y$, the horizontal slice (black
+segment) carries the support of the test function $\varphi(\cdot,y)$. When
+$y$ runs through a compact set $M$ (blue, on the vertical axis; the light
+blue strip), all these slices stay above one compact set $K\subset\Omega$
+(red, on the horizontal axis).}
+\label{convolution:fig:bracket}
+\end{minipage}
+\end{center}
+
 \begin{theorem}[Differentiating under the bracket]
 \label{convolution:thm:diff-bracket}
 Let $\Omega\subset\R^n$ and $U\subset\R^p$ be open, $\varphi\in C^\infty(
@@ -108,6 +162,21 @@ and differentiable with the analogous formula; by induction on $\abs\beta$,
 $F\in C^\infty(U)$ with the stated derivatives.
 \end{proof}
 
+\begin{pitfall}[The supports must stay in a compact set]
+Take $\Omega=U=\R$, $T=1$ (the constant function) and
+$\varphi(x,y)=\chi(xy)$, where $\chi\in\Cc^\infty(\R)$ has $\chi(0)=1$
+and $\int\chi=1$. The function $\varphi$ is smooth on $\R^2$. For
+$y\ne0$, $\varphi(\cdot,y)$ is a test function, and
+$F(y)=\int\chi(xy)\dd x=1/\abs y$ (substitute $t=xy$). But
+$\varphi(\cdot,0)$ is the constant $1$, which is not a test function:
+$F(0)$ is not defined, and $F$ is unbounded near $0$. The hypothesis
+fails for $M=[-1,1]$: the support of $\varphi(\cdot,y)$ spreads out like
+$1/\abs y$ as $y\to0$, so no compact set $K$ contains all these supports.
+\end{pitfall}
+
+The second theorem says that a distribution, being linear and continuous,
+can be exchanged with an integral, as it can with a finite sum.
+
 \begin{theorem}[Integrating under the bracket]
 \label{convolution:thm:int-bracket}
 Let $\Omega\subset\R^n$ and $V\subset\R^p$ be open, $\varphi\in
@@ -143,8 +212,13 @@ meet $M$ (finitely many), with lower corners $y_c$, and put
   R_N(x)=\sum_{c\in\mathcal Q_N}\varphi(x,y_c)\,N^{-p},\qquad
   S_N=\sum_{c\in\mathcal Q_N}F(y_c)\,N^{-p}.
 \]
-These are Riemann sums: for each $x$, $R_N(x)$ is the integral of the step
-function equal to $\varphi(x,y_c)$ on the cube $c$, and similarly for $S_N$.
+These are Riemann sums: for each $x$, $R_N(x)$ is the integral over $y$ of
+the step function equal to $\varphi(x,y_c)$ on the cube $c$ (each cube has
+volume $N^{-p}$), and similarly for $S_N$. The idea of the proof is that
+$R_N$ is a \emph{finite} linear combination of the test functions
+$\varphi(\cdot,y_c)$, so that $\pair T{R_N}=\sum_c\pair T{\varphi(\cdot,
+y_c)}N^{-p}=S_N$ by linearity alone; it then remains to let $N\to\infty$
+on both sides.
 
 \emph{Step 3: passage to the limit.}
 Every $\partial_x^\alpha\varphi$ is uniformly continuous on
@@ -157,10 +231,18 @@ $\abs{\partial_x^\alpha\varphi(x,y)-\partial_x^\alpha\varphi(x,y_c)}\le
   (\sqrt p/N)\,\abs{M_1}\longrightarrow0,
 \]
 where $M_1$ is the set of points within distance $\sqrt p$ of $M$ (which
-contains all cubes of $\mathcal Q_N$). All $R_N$ vanish outside $K$, so
-$R_N\to\psi$ in $\Dsp(\Omega)$, and $\pair T{R_N}\to\pair T\psi$. By
-linearity $\pair T{R_N}=S_N$, and in the same way $S_N\to\int F$ ($F$ is
-continuous with compact support). So $\int F=\pair T\psi$.
+contains all cubes of $\mathcal Q_N$) and $\abs{M_1}$ is its measure.
+(Indeed $\partial^\alpha R_N(x)-\partial^\alpha\psi(x)=\sum_c\int_c
+\bigl(\partial_x^\alpha\varphi(x,y_c)-\partial_x^\alpha\varphi(x,y)\bigr)
+\dd y$, because $\varphi(x,\cdot)$ vanishes outside the union of the
+cubes.) All $R_N$ vanish outside $K$, so
+$R_N\to\psi$ in $\Dsp(\Omega)$; therefore, by sequential continuity
+(\cref{distributions:prop:sequential}), $\pair T{R_N}\to\pair T\psi$. By
+linearity $\pair T{R_N}=S_N$. Finally $S_N\to\int F$: the function $F$ is
+continuous with compact support, hence uniformly continuous with a modulus
+$\omega_F$, and as above $\abs{S_N-\int F}\le\omega_F(\sqrt p/N)\abs{M_1}
+\to0$. Passing to the limit in $\pair T{R_N}=S_N$ gives
+$\pair T\psi=\int F$.
 \end{proof}
 
 % =====================================================================
@@ -169,8 +251,24 @@ continuous with compact support). So $\int F=\pair T\psi$.
 % =====================================================================
 
 For functions $f$ on $\Omega_1\subset\R^{n_1}$ and $g$ on $\Omega_2\subset
-\R^{n_2}$, $(f\otimes g)(x,y)=f(x)g(y)$. A finite sum of such products of
-test functions is a test function on $\Omega_1\times\Omega_2$.
+\R^{n_2}$, the \emph{tensor product} is the function
+$(f\otimes g)(x,y)=f(x)g(y)$ on $\Omega_1\times\Omega_2$. A finite sum of
+such products of test functions is a test function on
+$\Omega_1\times\Omega_2$. We want to define $S\otimes T$ for distributions.
+For locally integrable $f$, $g$ and a test function $\varphi$ on the
+product, Fubini's theorem gives
+\[
+  \iint f(x)g(y)\varphi(x,y)\dd x\dd y
+  =\int f(x)\Bigl(\int g(y)\varphi(x,y)\dd y\Bigr)\dd x ,
+\]
+which suggests $\pair{S\otimes T}\varphi=\pair{S_x}{\pair{T_y}{\varphi
+(x,y)}}$: apply $T$ in $y$ with $x$ as a parameter (the result is a test
+function of $x$ by \cref{convolution:thm:diff-bracket}), then apply $S$.
+Two questions arise: is the result the same if $S$ is applied first? And
+is $S\otimes T$ determined by its values on products
+$\varphi_1\otimes\varphi_2$? Both answers are yes, and both rest on the
+following density lemma: a test function on the product need not be a
+finite sum of tensor products, but it is always a limit of such sums.
 
 \begin{lemma}[Density of tensor products]
 \label{convolution:lem:tensor-density}
@@ -274,11 +372,18 @@ variables. So $W_1(\varphi)=\pair{S_x}{\pair{T_y}{\varphi(x,y)}}$ is a
 distribution on $\Omega_1\times\Omega_2$, and so is $W_2(\varphi)=
 \pair{T_y}{\pair{S_x}{\varphi(x,y)}}$, by the same argument.
 
-\emph{They agree.} On $\varphi_1\otimes\varphi_2$ both give
-$\pair S{\varphi_1}\pair T{\varphi_2}$. By linearity they agree on finite
-sums of tensor products, and by \cref{convolution:lem:tensor-density} and
-sequential continuity (\cref{distributions:prop:sequential}) on all test
-functions. Put $S\otimes T=W_1=W_2$.
+\emph{They agree.} On $\varphi=\varphi_1\otimes\varphi_2$,
+$\pair{T_y}{\varphi_1(x)\varphi_2(y)}=\varphi_1(x)\pair T{\varphi_2}$, so
+$W_1(\varphi)=\pair S{\varphi_1}\pair T{\varphi_2}$; likewise
+$W_2(\varphi)=\pair T{\varphi_2}\pair S{\varphi_1}$. By linearity $W_1$
+and $W_2$ agree on finite sums of tensor products. Now let $\varphi$ be
+any test function on $\Omega_1\times\Omega_2$, and $(\varphi_j)$ a
+sequence of such finite sums with $\varphi_j\to\varphi$ in
+$\Dsp(\Omega_1\times\Omega_2)$ (\cref{convolution:lem:tensor-density}). By
+sequential continuity of the distributions $W_1$ and $W_2$
+(\cref{distributions:prop:sequential}),
+$W_1(\varphi)=\lim W_1(\varphi_j)=\lim W_2(\varphi_j)=W_2(\varphi)$. Put
+$S\otimes T=W_1=W_2$.
 
 \emph{Uniqueness.} Two distributions with the stated values on tensor
 products agree on their finite sums, hence everywhere, by the same density
@@ -313,7 +418,9 @@ $\varphi_1\otimes\varphi_2$.
 \]
 conclude by uniqueness.
 
-3. If $(x_0,y_0)\notin\supp S\times\supp T$, say $x_0\notin\supp S$, then
+3. Let $(x_0,y_0)\notin\supp S\times\supp T$, say $x_0\notin\supp S$ (the
+case $y_0\notin\supp T$ is symmetric, using the other iterated formula).
+Then
 $S$ vanishes on a neighbourhood $U$ of $x_0$, and for $\varphi$ supported in
 $U\times\Omega_2$, $\pair{S_x}{\pair{T_y}{\varphi(x,y)}}=0$ because the inner
 function of $x$ is supported in $U$. So $\supp(S\otimes T)\subset\supp S
@@ -322,8 +429,74 @@ a neighbourhood of $(x_0,y_0)$, it contains a product $U_1\times U_2$ of
 neighbourhoods, and there are test functions $\varphi_i$ supported in $U_i$
 with $\pair S{\varphi_1}\ne0$, $\pair T{\varphi_2}\neq0$ (otherwise $S$ or
 $T$ would vanish on $U_i$); then $\pair{S\otimes T}{\varphi_1\otimes
-\varphi_2}\ne0$, so $S\otimes T$ does not vanish on $W$.
+\varphi_2}\ne0$, so $S\otimes T$ does not vanish on $W$. Hence
+$(x_0,y_0)\in\supp(S\otimes T)$.
 \end{proof}
+
+\paragraph{Three examples in the plane.}
+Take $\Omega_1=\Omega_2=\R$ (\cref{convolution:fig:tensor}).
+
+\emph{A point.} $\delta_a\otimes\delta_b=\delta_{(a,b)}$: by the iterated
+formula, $\pair{\delta_a\otimes\delta_b}\varphi=\pair{(\delta_a)_x}{\varphi
+(x,b)}=\varphi(a,b)$.
+
+\emph{A line.} $1\otimes\delta$ is the distribution
+$\pair{1\otimes\delta}\varphi=\int_\R\pair{\delta_y}{\varphi(x,y)}\dd x=
+\int_\R\varphi(x,0)\dd x$: it integrates a test function along the
+$x$-axis. Its support is $\supp1\times\supp\delta=\R\times\{0\}$, a line.
+It is not a function on $\R^2$ (it vanishes outside a set of measure
+zero and is not $0$), and it is not a Dirac distribution at a point: it is
+a uniform mass spread on a line. With numbers: for
+$\varphi(x,y)=\e^{-x^2}\theta(x)\theta(y)$, where $\theta$ is a test
+function with $0\le\theta\le1$, equal to $1$ on $[-R,R]$, the value is
+$\int\e^{-x^2}\theta(x)\dd x$, which tends to $\sqrt\pi$ as $R\to\infty$
+(\cref{integration:prop:gaussian}).
+
+\emph{A quarter plane.} $\Heav\otimes\Heav$ is the indicator function of
+the closed quadrant $[0,\infty)^2$ (part~1), and part~2 gives
+$\partial_x\partial_y(\Heav\otimes\Heav)=\Heav'\otimes\Heav'=
+\delta\otimes\delta=\delta_{(0,0)}$, while $\partial_x(\Heav\otimes\Heav)=
+\delta\otimes\Heav$ is a uniform mass on the half-line $\{0\}\times
+[0,\infty)$.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+  \draw[->] (-1.6,0) -- (1.9,0) node[right] {$x$};
+  \draw[->] (0,-1.2) -- (0,1.7) node[above] {$y$};
+  \fill[bookpitfall] (1.1,0.8) circle (2.2pt);
+  \draw[densely dotted] (1.1,0) node[below, font=\small] {$a$} -- (1.1,0.8)
+    -- (0,0.8) node[left, font=\small] {$b$};
+  \node[font=\small] at (0.15,-1.65) {$\delta_a\otimes\delta_b$};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+  \draw[->] (-1.6,0) -- (1.9,0) node[right] {$x$};
+  \draw[->] (0,-1.2) -- (0,1.7) node[above] {$y$};
+  \draw[bookpitfall, line width=2.2pt] (-1.55,0) -- (1.75,0);
+  \node[font=\small] at (0.15,-1.65) {$1\otimes\delta$};
+\end{scope}
+\begin{scope}[xshift=10.8cm]
+  \fill[bookaccent!25] (0,0) rectangle (1.8,1.6);
+  \draw[->] (-1.6,0) -- (1.9,0) node[right] {$x$};
+  \draw[->] (0,-1.2) -- (0,1.7) node[above] {$y$};
+  \draw[bookpitfall, line width=2.2pt] (0,0) -- (0,1.6);
+  \fill[bookexample] (0,0) circle (2.6pt);
+  \node[font=\small] at (0.15,-1.65) {$\Heav\otimes\Heav$};
+\end{scope}
+\end{tikzpicture}
+\captionof{figure}{Supports of three tensor products on $\R^2$. Left:
+$\delta_a\otimes\delta_b$ is the Dirac distribution at the point $(a,b)$
+(red dot). Middle: $1\otimes\delta$ is supported on the $x$-axis (red
+line). Right: $\Heav\otimes\Heav$ is the indicator function of the
+quadrant (blue); its derivative $\partial_x(\Heav\otimes\Heav)=
+\delta\otimes\Heav$ is supported on the half-line $\{0\}\times[0,\infty)$
+(red), and $\partial_x\partial_y(\Heav\otimes\Heav)=\delta_{(0,0)}$ on the
+corner (orange dot).}
+\label{convolution:fig:tensor}
+\end{minipage}
+\end{center}
 
 % =====================================================================
 \section{Convolution with a test function}
@@ -340,8 +513,25 @@ $T*\varphi$ is
 \]
 \end{definition}
 
+The two expressions agree because $(\tau_x\check\varphi)(y)=
+\check\varphi(y-x)=\varphi(x-y)$: to compute $(T*\varphi)(x)$, reflect
+$\varphi$, move it to $x$, and apply $T$.
 For $T=T_f$ with $f\in\Lloc$, this is $\int f(y)\varphi(x-y)\dd y=
 (f*\varphi)(x)$, the convolution of \cref{test-functions:def:convolution}.
+Three examples on $\R$ show what the operation does:
+\begin{itemize}
+  \item $(\delta_a*\varphi)(x)=\varphi(x-a)$: convolution with $\delta_a$
+        translates by $a$, and convolution with $\delta$ does nothing;
+  \item $(\delta'*\varphi)(x)=\pair{\delta'_y}{\varphi(x-y)}=
+        -\frac{\dd}{\dd y}\bigl[\varphi(x-y)\bigr]_{y=0}=\varphi'(x)$:
+        convolution with $\delta'$ differentiates;
+  \item $(\Heav*\varphi)(x)=\int_0^\infty\varphi(x-y)\dd y=
+        \int_{-\infty}^x\varphi(t)\dd t$: convolution with $\Heav$ takes the
+        primitive that vanishes at $-\infty$. For $x$ to the right of
+        $\supp\varphi$ this equals the constant $\int\varphi$, so
+        $\Heav*\varphi$ is smooth but in general \emph{not} compactly
+        supported.
+\end{itemize}
 
 \begin{theorem}[Properties of $T*\varphi$]
 \label{convolution:thm:test}
@@ -425,17 +615,87 @@ then $\pair{u_j}\psi=\pair{T*\rho_{1/j}}{\chi_j\psi}=\pair{T*\rho_{1/j}}\psi
 \to\pair T\psi$.
 \end{proof}
 
+\begin{intuition}
+Every distribution, however singular, is a limit of smooth functions with
+compact support. So an identity between distributions that is known for
+test functions, and whose two sides are continuous for the convergence of
+$\Dpr$, holds for all distributions; and a distribution can be pictured
+through its regularisations $T*\rho_\eps$, which are honest smooth
+functions (for $T=\delta$ they are the bumps $\rho_\eps$ themselves, for
+$T=\delta'$ their derivatives $\rho_\eps'$, for $T=\Heav$ smoothed steps).
+\end{intuition}
+
+\begin{pitfall}[The convergence is that of $\Dpr$, nothing more]
+$T*\rho_\eps\to T$ means $\pair{T*\rho_\eps}\psi\to\pair T\psi$ for each
+test function $\psi$. It does not mean that the functions $T*\rho_\eps$
+converge pointwise or stay bounded: $(\delta*\rho_\eps)(0)=\rho_\eps(0)=
+\rho(0)\eps^{-n}\to\infty$. Pointwise or uniform convergence holds only
+when $T$ is itself a function with some regularity
+(\cref{test-functions:thm:mollify}).
+\end{pitfall}
+
 % =====================================================================
 \section{Convolution of two distributions}
 \label{convolution:sec:two}
 % =====================================================================
 
+To find the right definition we compute with functions. Let $f$ be locally
+integrable, $g$ integrable with compact support, and
+$(f*g)(z)=\int f(z-y)g(y)\dd y$. For a test function $\varphi$, the
+substitution $z=x+y$ gives (formally, by Fubini's theorem;
+\cref{convolution:prop:functions} gives the proof)
+\[
+  \int(f*g)(z)\varphi(z)\dd z=\iint f(x)g(y)\varphi(x+y)\dd x\dd y
+  =\int f(x)\Bigl(\int g(y)\varphi(x+y)\dd y\Bigr)\dd x .
+\]
+The inner integral is $\pair{(T_g)_y}{\varphi(x+y)}$. So the candidate is
+$\pair{S*T}\varphi=\pair{S_x}{\pair{T_y}{\varphi(x+y)}}$, that is, $S\otimes
+T$ applied to the function $(x,y)\mapsto\varphi(x+y)$. The difficulty is
+that $\varphi(x+y)$ is \emph{not} a test function on $\R^{2n}$: it is
+constant along the lines $x+y=c$, so its support is an unbounded strip
+(\cref{convolution:fig:strip}). If $T$ has compact support, only
+a bounded part of the strip matters, and the formula makes sense: the
+inner bracket $\pair{T_y}{\varphi(x+y)}$ is then a test function of $x$,
+as we now check.
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \fill[bookaccent!12] (-1.6,0.5) rectangle (2.4,1.5);
+  \fill[bookexample!15] (-0.6,1.6) -- (1.4,-0.4) -- (2.4,-0.4)
+    -- (0.4,1.6) -- cycle;
+  \fill[bookaccent!55] (0.5,0.5) -- (1.5,0.5) -- (0.5,1.5) -- (-0.5,1.5)
+    -- cycle;
+  \draw[->] (-1.6,0) -- (2.4,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,1.9) node[above] {$y$};
+  \node[bookaccent, anchor=east, font=\small] at (-1.6,1) {$y\in L$};
+  \node[bookexample, font=\small, anchor=south east] at (-0.1,1.6)
+    {$x+y\in K$};
+\end{tikzpicture}
+\captionof{figure}{Where $S\otimes T$ meets $\varphi(x+y)$, for $n=1$. The
+function $(x,y)\mapsto\varphi(x+y)$ is supported in the diagonal strip
+$x+y\in K=\supp\varphi$ (light orange), which is unbounded. If
+$\supp T\subset L$ compact, $S\otimes T$ lives in the horizontal strip
+$y\in L$ (light blue), whatever the support of $S$. Only the dark
+parallelogram, which is bounded, matters.}
+\label{convolution:fig:strip}
+\end{minipage}
+\end{center}
+
 For a compactly supported $T$, the reflected distribution $\check T$ has
 compact support too: $\supp\check T=-\supp T$, since $\pair{\check T}\varphi
 =\pair T{\check\varphi}$ and $\check\varphi$ is supported in an open set $U$
-exactly when $\varphi$ is supported in $-U$. Moreover
-$\check T*\varphi\in\Cc^\infty(\R^n)$ for every test
-function $\varphi$, with $(\check T*\varphi)(x)=\pair{T_y}{\varphi(x+y)}$.
+exactly when $\varphi$ is supported in $-U$. By part~2 of
+\cref{convolution:thm:test}, $\check T*\varphi\in\Cc^\infty(\R^n)$ for
+every test function $\varphi$, and
+\[
+  (\check T*\varphi)(x)=\pair{\check T_y}{\varphi(x-y)}
+  =\pair{T_y}{\varphi(x+y)} ,
+\]
+by the definition of $\check T$ (reflecting $y\mapsto\varphi(x-y)$ gives
+$y\mapsto\varphi(x+y)$). So the inner bracket of the candidate formula is
+$\check T*\varphi$.
 
 \begin{lemma}[Estimate for $\check T*\varphi$]
 \label{convolution:lem:estimate}
@@ -483,6 +743,20 @@ are the distribution of \cref{convolution:cor:two}
   =\bigl\langle S_x,\pair{T_y}{\varphi(x+y)}\bigr\rangle .
 \]
 \end{definition}
+
+The order of the factors plays no role in the definition: $S*T$ and $T*S$
+are, by definition, the same distribution, computed by letting the
+compactly supported factor act first (inside) and the other one second.
+In words: $\pair{S*T}\varphi$ is $S\otimes T$ applied to
+$(x,y)\mapsto\varphi(x+y)$. For instance, for $a,b\in\R^n$,
+\[
+  \pair{\delta_a*\delta_b}\varphi=\bigl\langle(\delta_a)_x,
+  \pair{(\delta_b)_y}{\varphi(x+y)}\bigr\rangle
+  =\pair{(\delta_a)_x}{\varphi(x+b)}=\varphi(a+b):
+\]
+$\delta_a*\delta_b=\delta_{a+b}$. Convolution adds the positions of point
+masses; this is the reason why supports add (part~5 of
+\cref{convolution:thm:rules}).
 
 When both $S$ and $T$ have compact support, the formula is used with the
 second factor $T$ in the role of the compactly supported one; part~2 of
@@ -564,9 +838,12 @@ term), which vanishes on a neighbourhood of $\supp S\times\supp T=
 not change the value (\cref{support:prop:properties}). The resulting
 expression is symmetric under exchanging $(S,x)$ with $(T,y)$.
 
-3. $\check\delta*\varphi=\varphi$ and $\check\delta_a*\varphi=\delta_{-a}*
-\varphi=\tau_{-a}\varphi$; so $\pair{S*\delta_a}\varphi=\pair S{\tau_{-a}
-\varphi}=\pair{\tau_aS}\varphi$.
+3. The reflection of $\delta_a$ is $\delta_{-a}$
+($\pair{\check\delta_a}\varphi=\check\varphi(a)=\varphi(-a)$), so by
+part~5 of \cref{convolution:thm:test}, $\check\delta_a*\varphi=\delta_{-a}*
+\varphi=\tau_{-a}\varphi$. Hence $\pair{S*\delta_a}\varphi=\pair
+S{\tau_{-a}\varphi}=\pair{\tau_aS}\varphi$ (\cref{operations:def:linear});
+for $a=0$ this is $S*\delta=S$.
 
 4. $\pair{\partial^\alpha(S*T)}\varphi=(-1)^{\abs\alpha}\pair S{\check T*
 \partial^\alpha\varphi}=(-1)^{\abs\alpha}\pair S{\partial^\alpha(\check T*
@@ -598,9 +875,26 @@ right side is $\pair{T*R}{\varphi(x+\cdot)}=\pair{T_y}{\pair{R_z}{\varphi
 (x+y+z)}}$ by \cref{convolution:def:two}, and the left side is
 $\pair{T_y}{(\check R*\varphi)(x+y)}=\pair{T_y}{\pair{R_z}{\varphi(x+y+z)}}$.
 
-7. $\pair{S_j*T}\varphi=\pair{S_j}{\check T*\varphi}\to\pair S{\check T*
-\varphi}$.
+7. For each test function $\varphi$, $\check T*\varphi$ is a fixed test
+function, so by the definition of convergence in $\Dpr$,
+$\pair{S_j*T}\varphi=\pair{S_j}{\check T*\varphi}\to\pair S{\check T*
+\varphi}=\pair{S*T}\varphi$.
 \end{proof}
+
+\begin{keyidea}[Differential operators are convolutions]
+By part~4, $\partial^\alpha S=(\partial^\alpha\delta)*S$. So a differential
+operator with constant coefficients $P(\partial)=\sum_{\abs\alpha\le m}
+a_\alpha\partial^\alpha$ acts by convolution:
+$P(\partial)S=(P(\partial)\delta)*S$. This is why convolution is the right
+tool for equations with constant coefficients: if $E$ is a distribution
+with $P(\partial)E=\delta$, then for every compactly supported $F$,
+\[
+  P(\partial)(E*F)=(P(\partial)E)*F=\delta*F=F ,
+\]
+so $E*F$ solves $P(\partial)u=F$. \cref{ch:fundamental-solutions} is built
+on this
+remark.
+\end{keyidea}
 
 \begin{remark}[Associativity when any two factors have compact support]
 \label{convolution:rem:associativity}
@@ -671,30 +965,18 @@ again give
 On $\R$, two distributions supported in $[0,\infty)$ can be convolved even
 without compact support: for a test function $\varphi$ supported in
 $(-\infty,R]$, only the part of $S\otimes T$ in the triangle
-$\{x\ge0,\ y\ge0,\ x+y\le R\}$ matters, and this triangle is compact.
+$\{x\ge0,\ y\ge0,\ x+y\le R\}$ matters, and this triangle is compact
+(\cref{convolution:fig:supports}).
 
 \begin{definition}[The space $\Dpr_+$]
 \label{convolution:def:dplus}
 $\Dpr_+$ is the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
 \end{definition}
 
-\begin{figure}[ht]
+\begin{center}
+\begin{minipage}{\textwidth}
 \centering
 \begin{tikzpicture}[scale=1.15]
-\begin{scope}
-  \fill[bookaccent!12] (-1.6,0.5) rectangle (2.4,1.5);
-  \fill[bookexample!15] (-0.6,1.6) -- (-0.6,1.6) -- (1.4,-0.4) -- (2.4,-0.4)
-    -- (0.4,1.6) -- cycle;
-  \fill[bookaccent!55] (0.5,0.5) -- (1.5,0.5) -- (0.5,1.5) -- (-0.5,1.5)
-    -- cycle;
-  \draw[->] (-1.6,0) -- (2.4,0) node[right] {$x$};
-  \draw[->] (0,-0.4) -- (0,1.9) node[above] {$y$};
-  \node[bookaccent, anchor=east, font=\small] at (-1.6,1) {$y\in L$};
-  \node[bookexample, font=\small, anchor=south east] at (-0.1,1.6)
-    {$x+y\in K$};
-  \node[font=\small] at (0.4,-0.75) {$T\in\Epr$, $\supp T\subset L$};
-\end{scope}
-\begin{scope}[xshift=5.6cm]
   \fill[bookaccent!12] (0,0) rectangle (2.6,1.9);
   \fill[bookaccent!55] (0,0) -- (1.6,0) -- (0,1.6) -- cycle;
   \draw[bookexample, thick] (-0.3,1.9) -- (2.1,-0.5);
@@ -702,17 +984,17 @@ $\Dpr_+$ is the set of $T\in\Dpr(\R)$ with $\supp T\subset[0,\infty)$.
   \draw[->] (0,-0.5) -- (0,1.9) node[above] {$y$};
   \node[bookexample, font=\small, anchor=east] at (-0.35,1.8)
     {$x+y=R$};
-  \node[font=\small] at (0.9,-0.75) {$S,T\in\Dpr_+$};
-\end{scope}
+  \node[font=\small, below] at (1.6,0) {$R$};
 \end{tikzpicture}
-\caption{Where $S\otimes T$ meets $\varphi(x+y)$. Left: if $\supp T\subset
-L$ (light horizontal strip) and $\supp\varphi\subset K$ (light diagonal
-strip), only the bounded dark parallelogram matters, whatever the support
-of $S$. Right: if $S$ and $T$ are supported in $[0,\infty)$ (light
-quarter plane) and $\supp\varphi\subset(-\infty,R]$, only the dark
-triangle under the line $x+y=R$ matters.}
+\captionof{figure}{Where $S\otimes T$ meets $\varphi(x+y)$ when $S$ and $T$
+are supported in $[0,\infty)$: $S\otimes T$ lives in the quarter plane
+(light blue), and if $\supp\varphi\subset(-\infty,R]$ the function
+$\varphi(x+y)$ vanishes above the line $x+y=R$ (orange). Only the compact
+dark triangle matters. Compare \cref{convolution:fig:strip}, where the
+compactness came from the support of $T$.}
 \label{convolution:fig:supports}
-\end{figure}
+\end{minipage}
+\end{center}
 
 \begin{proposition}[The algebra $\Dpr_+$]
 \label{convolution:prop:half-line}
@@ -849,7 +1131,11 @@ test function $\varphi$.
 \end{theorem}
 
 \begin{proof}
-Put $\pair T\varphi=(A\check\varphi)(0)$. It is linear, and sequentially
+If $A\varphi=T*\varphi$, then $(A\varphi)(0)=\pair{T_y}{\varphi(-y)}=
+\pair T{\check\varphi}$; replacing $\varphi$ by $\check\varphi$, this
+forces $\pair T\varphi=(A\check\varphi)(0)$. So there is only one
+candidate. Put $\pair T\varphi=(A\check\varphi)(0)$. It is linear, and
+sequentially
 continuous by hypothesis~2 (if $\varphi_j\to\varphi$ in $\Dsp$ then
 $\check\varphi_j\to\check\varphi$), so $T\in\Dpr(\R^n)$ by
 \cref{distributions:prop:sequential}. For $x\in\R^n$,
@@ -858,9 +1144,25 @@ $\check\varphi_j\to\check\varphi$), so $T\in\Dpr(\R^n)$ by
   =\bigl(A\tau_{-x}\varphi\bigr)(0)=(\tau_{-x}A\varphi)(0)=(A\varphi)(x),
 \]
 using that the reflection of $y\mapsto\varphi(x-y)$ is $y\mapsto\varphi(x+y)
-=(\tau_{-x}\varphi)(y)$. Uniqueness: if $T*\varphi=0$ for all $\varphi$,
-then $\pair T{\check\varphi}=(T*\varphi)(0)=0$ for all $\varphi$.
+=(\tau_{-x}\varphi)(y)$, then hypothesis~1 with $a=-x$, and
+$(\tau_{-x}g)(0)=g(x)$. Uniqueness: if $T*\varphi=0$ for all $\varphi$,
+then $\pair T{\check\varphi}=(T*\varphi)(0)=0$ for all $\varphi$, so
+$T=0$.
 \end{proof}
+
+For instance the identity $A\varphi=\varphi$ is convolution with $\delta$,
+the translation $A\varphi=\tau_a\varphi$ is convolution with $\delta_a$,
+the derivative $A\varphi=\partial^\alpha\varphi$ is convolution with
+$\partial^\alpha\delta$, and the primitive
+$A\varphi(x)=\int_{-\infty}^x\varphi$ on $\R$ is convolution with $\Heav$.
+In each case $T$ is found by the recipe of the proof,
+$\pair T\varphi=(A\check\varphi)(0)$: for the derivative on $\R$,
+$(A\check\varphi)(0)=(\check\varphi)'(0)=-\varphi'(0)=\pair{\delta'}
+\varphi$. Multiplication by a non-constant smooth function $a$ is linear
+and continuous but does not commute with translations, so it is not a
+convolution (every convolution $\varphi\mapsto T*\varphi$ commutes with
+translations: $(T*\tau_a\varphi)(x)=\pair{T_y}{\varphi(x-a-y)}=
+(T*\varphi)(x-a)$).
 
 \begin{mlthread}[Convolutional layers]
 A convolutional layer of a neural network is a linear map that commutes
@@ -1031,6 +1333,20 @@ a continuous function. Distributions are exactly what one gets by allowing
 derivatives of continuous functions, and nothing more exotic. The order of
 the derivative needed grows with the order of the distribution.
 \end{intuition}
+
+\emph{Examples on $\R$.} $\Heav=(x_+)'$ and $\delta=(x_+)''$: even $\delta$
+is the second derivative of the continuous function $x_+$. Likewise
+$\delta'=(x_+)'''$, and $\pv\frac1x=(\ln\abs x)'=(x\ln\abs x-x)''$
+(\cref{derivatives:prop:log}; and $x\ln\abs x-x=\int_0^x\ln\abs t\dd t$ is
+a continuous primitive of $\ln\abs x$ by
+\cref{derivatives:prop:primitive-function}).
+The theorem is \emph{local}: on a bounded open set $U$ one derivative
+$\partial^\kappa$ suffices, but $\kappa$ depends on $U$. The distribution
+$\varphi\mapsto\sum_{k\ge0}\varphi^{(k)}(k)$ of
+\cref{distributions:ex:infinite-order} has infinite order, so it is not
+$\partial^\kappa f$ on all of $\R$ for a single $\kappa$ and a continuous
+$f$ (such a derivative has order at most $\abs\kappa$, by
+\cref{derivatives:lem:transpose}).
 
 \begin{remark}[The Schwartz kernel theorem]
 Every sequentially continuous linear map $A$ from $\Cc^\infty(\R^p)$ to
