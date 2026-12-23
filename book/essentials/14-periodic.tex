@@ -67,17 +67,7 @@ proofs use $\sum_k(1+\abs k)^{-s}< \infty$ for $s>n$
 (\bk{periodic:lem:lattice}).
 \end{essthm}
 
-\begin{essthm}[3]{Derivatives, smoothness, Fourier transform}{periodic:cor:derivatives}
-Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for $l\in\Z^n$) with
-Fourier coefficients $c_k=c_k(T)$, $k\in\Z^n$
-(\bk{periodic:def:coefficients}). Then $c_k(\partial^\alpha T) =(\iu k)^\alpha
-c_k$ for every multi-index $\alpha$; $T$ is a smooth function if and only if
-$\abs{c_k} \le C_s(1+\abs k)^{-s}$ for every $s$, and a constant if and only
-if $c_k =0$ for $k\ne0$; and the Fourier transform of $T$ is $\hat T=(2\pi)^n
-\sum_kc_k\delta_k$, converging in $\Spr(\R^n)$.
-\end{essthm}
-
-\esssection{Convergence of Fourier series}
+\esssection{Fej\'er's theorem and its consequences}
 
 \begin{essthm}[2]{Fej\'er}{periodic:thm:fejer}
 Let $g$ be continuous and periodic on $\R^n$ ($g(x+2\pi l)=g(x)$ for
@@ -90,6 +80,16 @@ $\Phi_N(t)=\sum_{\abs m\le N}(1-\frac{\abs m}{N+1})\e^{\iu mt}$, equal to
 $\frac1{N+1}\bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\bigr)^2\ge0$ for $t\notin
 2\pi\Z$, with $\frac1{2\pi}\int_{-\pi}^\pi\Phi_N=1$, concentrating at $0$
 (\bk{periodic:lem:fejer-kernel}).
+\end{essthm}
+
+\begin{essthm}[3]{Derivatives, smoothness, Fourier transform}{periodic:cor:derivatives}
+Let $T\in\Dpr(\R^n)$ be periodic ($\tau_{2\pi l}T=T$ for $l\in\Z^n$) with
+Fourier coefficients $c_k=c_k(T)$, $k\in\Z^n$
+(\bk{periodic:def:coefficients}). Then $c_k(\partial^\alpha T) =(\iu k)^\alpha
+c_k$ for every multi-index $\alpha$; $T$ is a smooth function if and only if
+$\abs{c_k} \le C_s(1+\abs k)^{-s}$ for every $s$, and a constant if and only
+if $c_k =0$ for $k\ne0$; and the Fourier transform of $T$ is $\hat T=(2\pi)^n
+\sum_kc_k\delta_k$, converging in $\Spr(\R^n)$.
 \end{essthm}
 
 \begin{essthm}[3]{Fourier series in $L^2$}{periodic:thm:l2}

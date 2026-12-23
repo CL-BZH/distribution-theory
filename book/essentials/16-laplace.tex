@@ -95,15 +95,23 @@ and $\Lap(S*T)=\Lap S\, \Lap T$ on $\{\operatorname{Re}s>a\}$.
 \begin{essproof}[2]{Damp both factors, then use Fourier}{laplace:thm:convolution}
 Let $S,T$ be Laplace-transformable distributions on $\R$ supported in
 $[0,\infty)$, with abscissas $a_S$, $a_T$, and $a>\max(a_S,a_T)$; the claim is
-$\Lap(S*T)=\Lap S\,\Lap T$ on $\{\operatorname{Re}s>a\}$.
-$\e^{-ax}(S*T)=(\e^{-ax}S)*(\e^{-ax}T)$ (\bk{laplace:lem:exp-convolution}).
-With $\sigma=\operatorname{Re}s>a$, choose $a'$ admissible for $S$ and $T$
-with $a'<a$, and $\eps=\sigma-a'>0$: then $\e^{\eps x}\e^{-\sigma x}S
-=\e^{-a'x}S$ and $\e^{\eps x}\e^{-\sigma x}T$ are tempered, so the convolution
-of $\e^{-\sigma x}S$ and $\e^{-\sigma x}T$ is tempered with Fourier transform
-the product of theirs (\bk{laplace:prop:damped-convolution}); on the line
-$\operatorname{Re}s= \sigma$ these transforms are $\Lap S$ and $\Lap T$
-(\bk{laplace:prop:fourier}).
+that $a$ is admissible for $S*T$ and $\Lap(S*T)=\Lap S\,\Lap T$ on
+$\{\operatorname{Re}s>a\}$.
+
+\emph{Step 1: $a$ is admissible.} Choose $a'$ with $\max(a_S,a_T)<a'<a$,
+admissible for $S$ and $T$, and put $\eta=a-a'>0$, $A=\e^{-ax}S$,
+$B=\e^{-ax}T$. Then $\e^{\eta x}A=\e^{-a'x}S$ and $\e^{\eta x}B=\e^{-a'x}T$
+are tempered, so $A*B$ is tempered (\bk{laplace:prop:damped-convolution}),
+and $\e^{-ax}(S*T)=A*B$ (\bk{laplace:lem:exp-convolution}).
+
+\emph{Step 2: the product.} For $\sigma>a$ the same argument gives
+$\e^{-\sigma x}(S*T)=A_\sigma*B_\sigma$ with $A_\sigma=\e^{-\sigma x}S$,
+$B_\sigma=\e^{-\sigma x}T$, and $\widehat{A_\sigma*B_\sigma}=\hat A_\sigma
+\hat B_\sigma$ (\bk{laplace:prop:damped-convolution}). These three Fourier
+transforms are $\tau\mapsto\Lap(S*T)(\sigma+\iu\tau)$, $\Lap
+S(\sigma+\iu\tau)$ and $\Lap T(\sigma+\iu\tau)$ (\bk{laplace:prop:fourier}),
+continuous functions of $\tau$; so $\Lap(S*T)=\Lap S\,\Lap T$ on the line
+$\operatorname{Re}s=\sigma$.
 \end{essproof}
 
 \begin{essthm}[3]{Operational rules}{laplace:cor:rules}

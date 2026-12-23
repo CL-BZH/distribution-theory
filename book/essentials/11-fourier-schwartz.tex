@@ -122,8 +122,17 @@ f\e^{\iu x\cdot\xi}$ by dominated convergence.
 \emph{Step 3.} The right side tends to $f$ in $L^1(\R^n)$, by continuity of
 translations in $L^1$.
 
-\emph{Step 4.} Hence it converges a.e.\ along a subsequence, and at every
-point of continuity of $f$, as for approximate identities.
+\emph{Step 4.} Hence, for a sequence $\eps_k\to0$, a subsequence of
+$f*\gamma_{\eps_k}$ converges to $f$ almost everywhere; with Step~2 this
+gives the formula for almost every $x$.
+
+\emph{Step 5.} If $f$ is continuous at $x$, then $(f*\gamma_\eps)(x)\to
+f(x)$: split $\int\gamma_\eps(z)(f(x-z)-f(x))\dd z$ into $\abs z<\eta$ and
+$\abs z\ge\eta$, and use $\sup_{\abs z\ge\eta}\gamma_\eps\to0$ and
+$\int_{\abs z\ge\eta}\gamma_\eps\to0$ as $\eps\to0$ (the function $f$ need
+not be bounded, so the theorem on approximate identities does not apply as
+it stands). For $\varphi\in\Ssp(\R^n)$, both $\varphi$ and $\hat\varphi$ are
+integrable and $\varphi$ is continuous.
 \end{essproof}
 
 \begin{essthm}[3]{$\Four$ is a bijection of $\Ssp$}{fourier-schwartz:cor:bijection}
