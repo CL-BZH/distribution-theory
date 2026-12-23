@@ -67,6 +67,31 @@ with $(C_1,m_1)$ and $(C_2,m_2)$, then $\lambda_1T_1+\lambda_2T_2$ satisfies
 it with $C=\abs{\lambda_1}C_1+\abs{\lambda_2}C_2$ and $m=\max(m_1,m_2)$,
 because $p_{m_i}\le p_m$.
 
+\begin{pitfall}[One estimate for each compact set, not one for all]
+The definition does not ask for a single pair $(C,m)$ that works for all
+test functions, and it must not. Take the constant function $1$ on $\R$
+and the linear map $T\colon\varphi\mapsto\int_{\R}\varphi(x)\dd x$. On a
+compact set $K\subset[-R,R]$, $\abs{T(\varphi)}\le2R\,p_0(\varphi)$ for
+$\varphi\in C^\infty_K(\R)$, so $T$ is a distribution, with $C=2R$
+growing with $K$. No constant works for all test functions at once. Let
+$\chi\in\Cc^\infty(\R)$ with $0\le\chi\le1$ and $\chi=1$ on $[-1,1]$
+(\cref{test-functions:prop:cutoff}), and put $\varphi_R(x)=\chi(x/R)$
+for $R\ge1$. Then $\varphi_R^{(j)}(x)=R^{-j}\chi^{(j)}(x/R)$, so
+\[
+  p_m(\varphi_R)=\sum_{j=0}^mR^{-j}\sup\abs{\chi^{(j)}}\le p_m(\chi)
+  \quad\text{for every }m,
+\]
+while $\chi(x/R)=1$ for $\abs x\le R$ and $\chi\ge0$ give
+\[
+  T(\varphi_R)=\int_{\R}\chi(x/R)\dd x\ge\int_{-R}^R1\dd x=2R .
+\]
+An estimate $\abs{T(\varphi)}\le C\,p_m(\varphi)$ valid for all
+$\varphi\in\Cc^\infty(\R)$ would give $2R\le C\,p_m(\chi)$ for every
+$R\ge1$, which is false. In the same way the integer $m$ may have to
+grow with $K$: \cref{distributions:ex:infinite-order} below gives a
+distribution for which no single $m$ works.
+\end{pitfall}
+
 \begin{intuition}
 The estimate says: on test functions supported in a fixed compact set, the
 value $\pair T\varphi$ is controlled by the size of $\varphi$ and of
@@ -171,7 +196,9 @@ $\sup\abs{\varphi_\eps^{(j)}}=\eps^{a-j}\sup\abs{\psi^{(j)}}\le\eps
 \sup\abs{\psi^{(j)}}$, so $p_m(\varphi_\eps)\le\eps\,p_m(\psi)\to0$ as
 $\eps\to0$. An estimate $1=\abs{\pair T{\varphi_\eps}}\le C\,
 p_m(\varphi_\eps)\le C\eps\,p_m(\psi)$ for all $\eps$ is impossible. So
-$T$ does not have order at most $m$, for any $m$.
+$T$ does not have order at most $m$, for any $m$. (This scaling of
+a fixed function $\psi$ is pictured in
+\cref{distributions:fig:scaling}.)
 \end{example}
 
 \begin{intuition}
@@ -333,15 +360,91 @@ $1$ near $0$ with support in $\cl{B(0,1)}$
 supported in $\cl{B(a,\eps)}\subset K$. By the chain rule
 $\partial^\beta\varphi_\eps(x)=\eps^{k-\abs\beta}(\partial^\beta\psi)((x-a)/
 \eps)$; as $\psi=x^\alpha/\alpha!$ near $0$, $\partial^\alpha\varphi_\eps(a)
-=\partial^\alpha\psi(0)=1$, while for $\abs\beta\le k-1$, $\sup\abs{
-\partial^\beta\varphi_\eps}\le\eps\sup\abs{\partial^\beta\psi}$, so
-$p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$. Then $1\le C\eps\,p_{k-1}
-(\psi)$ for all small $\eps$, which is impossible.
+=\eps^{k-k}\,\partial^\alpha\psi(0)=1$ (because
+$\partial^\alpha x^\alpha=\alpha!$), while for $\abs\beta\le k-1$ the
+exponent $k-\abs\beta$ is at least $1$ and $\eps\le1$, so
+$\sup\abs{\partial^\beta\varphi_\eps}
+=\eps^{k-\abs\beta}\sup\abs{\partial^\beta\psi}
+\le\eps\sup\abs{\partial^\beta\psi}$. Summing over $\abs\beta\le k-1$,
+$p_{k-1}(\varphi_\eps)\le\eps\,p_{k-1}(\psi)$. The assumed estimate
+would then give
+$1=\abs{\partial^\alpha\varphi_\eps(a)}\le C\,p_{k-1}(\varphi_\eps)
+\le C\eps\,p_{k-1}(\psi)$ for every $\eps\in(0,r_0]$, which is false
+as soon as $\eps<1/(C\,p_{k-1}(\psi))$. Therefore the order is not at
+most $k-1$: it is exactly $k$.
 \end{proof}
 
-\Cref{distributions:exr:order-exact} extends this to combinations of such
-maps.
-In \cref{ch:derivatives} we shall see that this distribution is
+% keep the paragraph and its figure on one page
+\par\vskip 0pt plus 12\baselineskip\penalty-300
+\vskip 0pt plus -12\baselineskip
+\paragraph{The scaling argument.}
+The proof above and the second half of
+\cref{distributions:ex:infinite-order} use the same device, which
+returns in the exercises, to show that an order cannot be lowered. Start from a fixed test function $\psi$
+that equals the monomial $x^a/a!$ near $0$, and squeeze it:
+$\varphi_\eps(x)=\eps^a\psi(x/\eps)$ (translated to the point of
+interest). Each derivative brings out a factor $1/\eps$:
+$\varphi_\eps^{(j)}(x)=\eps^{a-j}\psi^{(j)}(x/\eps)$. So the derivatives
+of order $j<a$ are small, of size $\eps^{a-j}\le\eps$, while the
+derivative of order $a$ at the centre keeps the value $\psi^{(a)}(0)=1$.
+A distribution that reads this derivative of order $a$ cannot be
+controlled by the derivatives of order $<a$.
+\Cref{distributions:fig:scaling} shows the case $a=1$.
+
+\begin{figure}[!h]
+\noindent
+\begin{tikzpicture}[declare function={
+  clampt(\t)=min(max(\t,0.005),0.995);
+  sig(\t)=exp(-1/clampt(\t))/(exp(-1/clampt(\t))+exp(-1/(1-clampt(\t))));
+  psis(\x)=\x*sig((0.9-abs(\x))/0.6);
+  dpsis(\x)=(psis(\x+0.002)-psis(\x-0.002))/0.004;}]
+\begin{axis}[width=7.2cm, height=4.8cm, axis lines=middle,
+  xmin=-1.15, xmax=1.15, ymin=-0.62, ymax=0.75, xtick={-1,1},
+  ytick={-0.5,0.5}, title={$\varphi_\eps(x)=\eps\,\psi(x/\eps)$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent!35, domain=-1:1, samples=201] {psis(x)};
+  \addplot[thick, bookaccent!65, domain=-0.5:0.5, samples=201]
+    {0.5*psis(2*x)};
+  \addplot[thick, bookaccent, domain=-0.25:0.25, samples=201]
+    {0.25*psis(4*x)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[declare function={
+  clampt(\t)=min(max(\t,0.005),0.995);
+  sig(\t)=exp(-1/clampt(\t))/(exp(-1/clampt(\t))+exp(-1/(1-clampt(\t))));
+  psis(\x)=\x*sig((0.9-abs(\x))/0.6);
+  dpsis(\x)=(psis(\x+0.002)-psis(\x-0.002))/0.004;}]
+\begin{axis}[width=7.2cm, height=4.8cm, axis lines=middle,
+  xmin=-1.15, xmax=1.15, ymin=-2.7, ymax=1.6, xtick={-1,1},
+  ytick=\empty, title={$\varphi_\eps'(x)=\psi'(x/\eps)$},
+  title style={yshift=-3pt}]
+  \draw[dotted] (axis cs:-1.15,1) -- (axis cs:1.15,1);
+  \node[font=\small, anchor=south west, inner sep=1.5pt]
+    at (axis cs:-1.15,1) {$1$};
+  \addplot[thick, bookaccent!35, domain=-1:1, samples=201] {dpsis(x)};
+  \addplot[thick, bookaccent!65, domain=-0.5:0.5, samples=201]
+    {dpsis(2*x)};
+  \addplot[thick, bookaccent, domain=-0.25:0.25, samples=201]
+    {dpsis(4*x)};
+\end{axis}
+\end{tikzpicture}
+\caption{The scaling argument for one derivative ($a=1$), with
+$\psi(x)=x\,\chi(x)$, where $\chi$ is a cut-off equal to $1$ on
+$[-0.3,0.3]$ and to $0$ outside $(-0.9,0.9)$, and
+$\varphi_\eps(x)=\eps\,\psi(x/\eps)$ for $\eps=1,\frac12,\frac14$ (from
+the lightest curve to the darkest). Left: the functions shrink,
+$\sup\abs{\varphi_\eps}=\eps\sup\abs\psi\to0$. Right: their derivatives
+do not, and $\varphi_\eps'(0)=\psi'(0)=1$ for every $\eps$. So the map
+$\varphi\mapsto\varphi'(0)$ is not bounded by a constant times
+$p_0(\varphi)=\sup\abs\varphi$.}
+\label{distributions:fig:scaling}
+\end{figure}
+
+\Cref{distributions:exr:order-exact} extends
+\cref{distributions:prop:point-derivatives} to linear combinations of
+the maps $\varphi\mapsto\partial^\beta\varphi(a)$.
+In \cref{ch:derivatives} we shall see that the distribution
+$\varphi\mapsto\partial^\alpha\varphi(a)$ is
 $(-1)^{\abs\alpha}\partial^\alpha\delta_a$, the derivative of $\delta_a$.
 
 % =====================================================================
@@ -576,7 +679,9 @@ p_1(\varphi)$: so it is a distribution of order at most $1$.
 and $\varphi_k=0$ outside $(\frac1{2k},2)$ (\cref{test-functions:prop:cutoff}
 with $\Omega=(\frac1{2k},2)$ and $K=[\frac1k,1]$).
 Then $\varphi_k\in C^\infty_K(\R)$, $p_0(\varphi_k)=1$, and since
-$\varphi_k$ vanishes on $(-\infty,\frac1{2k}]$,
+$\varphi_k$ vanishes on $(-\infty,\frac1{2k}]$, the integral over
+$\abs x\ge\eps$ equals $\int_{1/(2k)}^2\varphi_k(x)/x\dd x$ for every
+$\eps<\frac1{2k}$; hence
 \[
   \Bigl\langle\pv\frac1x,\varphi_k\Bigr\rangle
   =\int_{1/(2k)}^2\frac{\varphi_k(x)}x\dd x\ge\int_{1/k}^1\frac{\dd x}{x}
@@ -599,6 +704,30 @@ $\pv\frac1x+c\,\delta$ also agrees with $1/x$ away from $0$, for every
 constant $c$. Among these, the principal value is the only odd one
 (\cref{ch:operations}), and \cref{ch:derivatives} shows it is the derivative
 of $\ln\abs x$.
+
+The symmetry of the removed interval matters. Remove $(-\eps,2\eps)$
+instead of $(-\eps,\eps)$: for $\varphi\in\Cc^\infty(\R)$,
+\[
+  \int_{x\le-\eps\ \text{or}\ x\ge2\eps}\frac{\varphi(x)}x\dd x
+  =\int_{\abs x\ge\eps}\frac{\varphi(x)}x\dd x
+  -\int_\eps^{2\eps}\frac{\varphi(x)}x\dd x ,
+\]
+and
+\[
+  \int_\eps^{2\eps}\frac{\varphi(x)}x\dd x
+  =\varphi(0)\int_\eps^{2\eps}\frac{\dd x}x
+  +\int_\eps^{2\eps}\frac{\varphi(x)-\varphi(0)}x\dd x
+  =\varphi(0)\ln2+\int_\eps^{2\eps}\frac{\varphi(x)-\varphi(0)}x\dd x .
+\]
+Since $\abs{\varphi(x)-\varphi(0)}\le x\sup\abs{\varphi'}$ for $x>0$,
+the last integral is at most $\eps\sup\abs{\varphi'}$ in absolute value
+and tends to $0$. So the limit as $\eps\to0^+$ exists and equals
+$\pair{\pv\frac1x}\varphi-(\ln2)\,\varphi(0)$: the asymmetric cut
+produces the distribution $\pv\frac1x-(\ln2)\,\delta$, another of the
+choices above. With a one-sided cut, $\int_{x\ge\eps}\varphi(x)/x\dd x$
+alone, there is no limit at all when $\varphi(0)\ne0$
+(\cref{why-distributions:exr:pv}: its solution shows that this
+integral is unbounded as $\eps\to0^+$).
 \end{pitfall}
 
 \begin{mlthread}[The Hilbert transform]
@@ -631,6 +760,44 @@ $\varphi(0)\neq0$: for some $\eta>0$, $\operatorname{Re}(\varphi(x)/\varphi(0))
 $\int_\eta^\infty x^\lambda\varphi\dd x$ does not depend on
 $\eps$. Hadamard's idea is to subtract exactly the divergent
 terms.
+
+\paragraph{The idea on one explicit integral.}
+Take $\lambda=-\frac32$ and, to have closed formulas, the function
+$\e^{-x}$ in place of $\varphi$ (it is not a test function, but all the
+integrals below converge). Integrating by parts, with
+$\frac{\dd}{\dd x}\bigl(-2x^{-1/2}\bigr)=x^{-3/2}$,
+\[
+  I(\eps)=\int_\eps^\infty x^{-3/2}\e^{-x}\dd x
+  =\Bigl[-2x^{-1/2}\e^{-x}\Bigr]_\eps^\infty
+  -2\int_\eps^\infty x^{-1/2}\e^{-x}\dd x
+  =\frac{2\,\e^{-\eps}}{\sqrt\eps}
+  -2\int_\eps^\infty x^{-1/2}\e^{-x}\dd x .
+\]
+As $\eps\to0$, the last integral tends to
+$\int_0^\infty x^{-1/2}\e^{-x}\dd x=2\int_0^\infty\e^{-s^2}\dd s
+=\sqrt\pi$ (substitute $x=s^2$; the Gaussian integral is in
+\cref{ch:integration}), and
+$\frac{2\e^{-\eps}}{\sqrt\eps}=\frac2{\sqrt\eps}
++\frac{2(\e^{-\eps}-1)}{\sqrt\eps}$, where
+$\abs{\e^{-\eps}-1}\le\eps$, so the second term is at most
+$2\sqrt\eps$ in absolute value. Hence
+\[
+  I(\eps)=\frac{2}{\sqrt\eps}-2\sqrt\pi+r(\eps),\qquad r(\eps)\to0 :
+\]
+the integral blows up like $2/\sqrt\eps$, and once this single term is
+removed a finite number remains, $-2\sqrt\pi\approx-3.5449$. Numerically:
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+$\eps$ & $10^{-1}$ & $10^{-2}$ & $10^{-4}$\\\hline
+$I(\eps)$ & $3.4018$ & $16.6548$ & $196.4751$\\
+$2/\sqrt\eps$ & $6.3246$ & $20$ & $200$\\
+$I(\eps)-2/\sqrt\eps$ & $-2.9228$ & $-3.3452$ & $-3.5249$
+\end{tabular}
+\end{center}
+The proposition below does the same for every test function and every
+non-integer $\lambda<-1$: the divergent terms are explicit powers of
+$\eps$, with coefficients given by the Taylor coefficients of $\varphi$
+at $0$, and what remains defines a distribution.
 
 \begin{proposition}[Expansion of the divergent integral]
 \label{distributions:prop:fp-expansion}
@@ -676,14 +843,33 @@ Since $\lambda+j+1\ne0$ for every $j$ (as $\lambda$ is not an integer),
   =\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}\,\frac{1-\eps^{\lambda+j+1}}
   {\lambda+j+1}.
 \]
-Finally $\int_\eps^1x^\lambda(\varphi-P)\to\int_0^1x^\lambda(\varphi-P)$ by
-dominated convergence (domination by $Cx^{\lambda+k}$). Collecting terms
-gives the formula, with $r(\eps)=-\int_0^\eps x^\lambda(\varphi-P)\dd x$.
+Finally, since $x^\lambda(\varphi-P)$ is integrable on $(0,1]$,
+\[
+  \int_\eps^1x^\lambda(\varphi-P)\dd x
+  =\int_0^1x^\lambda(\varphi-P)\dd x+r(\eps),\qquad
+  r(\eps)=-\int_0^\eps x^\lambda(\varphi-P)\dd x,
+\]
+and $\abs{r(\eps)}\le C\int_0^\eps x^{\lambda+k}\dd x
+=C\,\frac{\eps^{\lambda+k+1}}{\lambda+k+1}\to0$ as $\eps\to0$, because
+$\lambda+k+1>0$. Substituting the last two displays into the split,
+\[
+  \int_\eps^\infty x^\lambda\varphi\dd x
+  =\underbrace{\int_0^1x^\lambda(\varphi-P)\dd x
+  +\int_1^\infty x^\lambda\varphi\dd x
+  +\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!\,(\lambda+j+1)}}_{F_\lambda(\varphi)}
+  -\sum_{j<k}\frac{\varphi^{(j)}(0)}{j!}\,
+  \frac{\eps^{\lambda+j+1}}{\lambda+j+1}+r(\eps),
+\]
+which is the formula of the statement.
 \end{proof}
 
 The terms $\eps^{\lambda+j+1}$ with $j<k$ have negative exponents
 ($\lambda+j+1\le\lambda+k<0$), so they blow up as $\eps\to0$: they are the
-divergent part. $F_\lambda(\varphi)$ is what remains.
+divergent part. $F_\lambda(\varphi)$ is what remains. The integers
+$\lambda=-1,-2,\dots$ are excluded because one of the exponents
+$\lambda+j$ in $\int_\eps^1x^{\lambda+j}\dd x$ is then $-1$, and
+$\int_\eps^1x^{-1}\dd x=\ln\frac1\eps$: the divergent part contains a
+logarithm instead of a power. This book does not use that case.
 
 \begin{definition}[Finite part of $x_+^\lambda$]
 \label{distributions:def:fp}
