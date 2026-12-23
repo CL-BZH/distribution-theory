@@ -652,6 +652,7 @@ right by $a$ has the same effect as moving the test function to the
 of $\tau_a$ is $\tau_{-a}$.
 
 \begin{center}
+\begin{minipage}{\textwidth}
 \pgfmathdeclarefunction{trtri}{1}{\pgfmathparse{max(1-abs(#1),0)}}
 \pgfmathdeclarefunction{trbmp}{1}{%
   \pgfmathparse{(abs(#1)<1)*exp(1-1/max(1-(#1)^2,0.02))}}
@@ -698,6 +699,7 @@ position of $\varphi$ is dashed). The relative position of the two solid
 graphs is the same in both panels, so the shaded areas under the products
 $f(x-a)\varphi(x)$ and $f(y)\varphi(y+a)$ are equal.}
 \label{operations:fig:translation}
+\end{minipage}
 \end{center}
 
 \begin{lemma}[Translations and linear substitutions of test functions]

@@ -52,9 +52,16 @@ $f\in\Lloc(\Omega)$ it is $T_{f|_U}$.
 \end{lemma}
 
 \begin{proof}
-A compact $K\cc U$ is a compact subset of $\Omega$, and the estimate of $T$
-on $K$ is an estimate of the form on $K$. For $\varphi\in\Cc^\infty(U)$,
-$\int_\Omega f\varphi=\int_Uf|_U\,\varphi$, as $\varphi=0$ outside $U$.
+The form is linear, as the restriction of the linear form $T$ to the
+subspace $\Cc^\infty(U)$. Let $K\cc U$. Then $K$ is also a compact subset
+of $\Omega$, so there are $C$ and $m$ with $\abs{\pair T\varphi}\le
+C\,p_m(\varphi)$ for every $\varphi\in C^\infty_K(\Omega)$. A function
+$\varphi\in C^\infty_K(U)$, extended by $0$, belongs to
+$C^\infty_K(\Omega)$ and has the same $p_m(\varphi)$ (the extension adds
+only zeros); hence the same estimate holds on $C^\infty_K(U)$, and the
+form is a distribution on $U$. Finally, for $f\in\Lloc(\Omega)$ and
+$\varphi\in\Cc^\infty(U)$, $\int_\Omega f\varphi\dd x=\int_Uf|_U\,
+\varphi\dd x$, as $\varphi=0$ outside $U$.
 \end{proof}
 
 \begin{definition}[Restriction]
@@ -63,6 +70,43 @@ For $T\in\Dpr(\Omega)$ and $U\subset\Omega$ open, the \emph{restriction}
 $T|_U\in\Dpr(U)$ is the distribution $\pair{T|_U}\varphi=\pair T\varphi$ of
 \cref{support:lem:restriction}. $T$ \emph{vanishes on $U$} if $T|_U=0$.
 \end{definition}
+
+In words: $T|_U$ is $T$, tested only against test functions supported in
+$U$; and $T$ vanishes on $U$ when $\pair T\varphi=0$ for every test
+function $\varphi$ with $\supp\varphi\subset U$. For instance $\delta$
+vanishes on $\R^n\setminus\{0\}$, since $\varphi(0)=0$ when
+$0\notin\supp\varphi$. Two distributions $S,T$ \emph{agree on $U$} if
+$S|_U=T|_U$. Restrictions compose: for open sets $V\subset U\subset\Omega$,
+$(T|_U)|_V=T|_V$, both sides being $\varphi\mapsto\pair T\varphi$ on
+$\Cc^\infty(V)$.
+
+\begin{pitfall}[Not every distribution on $U$ is a restriction]
+Restricting loses information, and it is not onto: a distribution on $U$
+may be too wild near the boundary of $U$ to come from a distribution on
+$\Omega$. On $U=(0,\infty)\subset\R$ put
+\[
+  \pair S\varphi=\sum_{k=1}^\infty\varphi^{(k)}(1/k),\qquad\varphi\in
+  \Cc^\infty((0,\infty)).
+\]
+A compact subset of $(0,\infty)$ lies in some $[\frac1N,N]$, so only the
+terms $k\le N$ are non-zero, and $\abs{\pair S\varphi}\le p_N(\varphi)$
+there: $S\in\Dpr((0,\infty))$. But there is no $T\in\Dpr(\R)$ with
+$T|_{(0,\infty)}=S$. Such a $T$ would satisfy $\abs{\pair T\varphi}\le
+C\,p_m(\varphi)$ for all $\varphi\in C^\infty_{[0,2]}(\R)$, for some $C$
+and $m$. Take $k=m+1$ and the functions $\varphi_\eps(x)=\eps^k\psi((x-
+\frac1k)/\eps)$ of \cref{distributions:ex:infinite-order} (with
+$\psi(x)=x^k\chi(x)/k!$), which for small $\eps$ are supported in an
+interval around $\frac1k$ containing no other point $\frac1j$ and
+contained in $(0,2)$: then $\pair T{\varphi_\eps}=\pair S{\varphi_\eps}=
+\varphi_\eps^{(k)}(\frac1k)=1$, while $p_m(\varphi_\eps)\le\eps\,
+p_m(\psi)\to0$, a contradiction. The orders of $S$ near the points
+$\frac1k$ are unbounded as these points approach $0$, and a distribution
+on $\R$ has finite order on the compact set $[0,2]$.
+\end{pitfall}
+
+Restriction goes from large sets to small ones. The next theorem goes the
+other way: a distribution is determined by its restrictions to the sets of
+an open cover, and compatible local pieces can always be put together.
 
 \begin{theorem}[Gluing]
 \label{support:thm:gluing}
@@ -77,45 +121,149 @@ $T|_{U_i}=T_i$ for every $i$.
 call an \emph{adapted partition} a finite family
 $(i_1,\chi_1),\dots,(i_m,\chi_m)$ with $\chi_k\in\Cc^\infty(U_{i_k})$ and
 $\sum_k\chi_k=1$ on a neighbourhood of $K$. Adapted partitions exist: $K$
-is covered by the $U_i$, hence by finitely many, and
-\cref{test-functions:thm:partition} applies.
+is covered by the open sets $U_i$, hence by finitely many of them,
+$U_{i_1},\dots,U_{i_m}$ (compactness), and
+\cref{test-functions:thm:partition} gives $\chi_k\in\Cc^\infty(U_{i_k})$
+with $\sum_k\chi_k=1$ on an open set containing $K$.
+\cref{support:fig:gluing} shows an adapted partition for two sets.
 
 \emph{The value does not depend on the partition.} Let $\varphi\in
 \Cc^\infty(\Omega)$ with support $K$, and let $(i_k,\chi_k)_{k\le m}$ and
 $(j_l,\chi'_l)_{l\le m'}$ be two adapted partitions for $K$. Since
-$\sum_l\chi'_l=1$ near $K$, $\chi_k\varphi=\sum_l\chi'_l\chi_k\varphi$, and
-$\chi'_l\chi_k\varphi$ is a test function with support in
-$U_{i_k}\cap U_{j_l}$, where $T_{i_k}$ and $T_{j_l}$ agree. So
+$\sum_l\chi'_l=1$ on a neighbourhood of $K=\supp\varphi$, we have
+$\varphi=\sum_l\chi'_l\varphi$, hence $\chi_k\varphi=\sum_l\chi'_l\chi_k
+\varphi$ for each $k$; in the same way $\chi'_l\varphi=\sum_k\chi_k\chi'_l
+\varphi$ for each $l$. The function $\chi'_l\chi_k\varphi$ is a test
+function with support in $\supp\chi_k\cap\supp\chi'_l\subset U_{i_k}\cap
+U_{j_l}$, and on this intersection $T_{i_k}$ and $T_{j_l}$ agree by
+hypothesis, so $\pair{T_{i_k}}{\chi'_l\chi_k\varphi}=\pair{T_{j_l}}
+{\chi'_l\chi_k\varphi}$. Therefore
 \[
   \sum_k\pair{T_{i_k}}{\chi_k\varphi}
   =\sum_k\sum_l\pair{T_{i_k}}{\chi'_l\chi_k\varphi}
   =\sum_l\sum_k\pair{T_{j_l}}{\chi_k\chi'_l\varphi}
   =\sum_l\pair{T_{j_l}}{\chi'_l\varphi},
 \]
-the last step by the same argument with the roles exchanged. Define
-$\pair T\varphi=\sum_k\pair{T_{i_k}}{\chi_k\varphi}$ for any adapted
+where the first equality is the linearity of $T_{i_k}$, the second is the
+agreement on overlaps, and the third is the linearity of $T_{j_l}$. We may
+therefore define
+$\pair T\varphi=\sum_k\pair{T_{i_k}}{\chi_k\varphi}$, using any adapted
 partition for $\supp\varphi$.
 
-\emph{$T$ is a distribution.} An adapted partition for a compact $K$ is
-adapted for every compact subset of $K$, so for all $\varphi\in
-C^\infty_K(\Omega)$ the same partition can be used. This gives linearity on
-$C^\infty_K(\Omega)$, hence on $\Cc^\infty(\Omega)$ (two test functions have
-supports in a common compact set). For the estimate, $\chi_k\varphi$ has
-support in the fixed compact set $\supp\chi_k\cc U_{i_k}$, so with $C_k,m_k$
-the constants of $T_{i_k}$ there and \cref{operations:lem:multiplication},
-$\abs{\pair T\varphi}\le\sum_kC_k\,p_{m_k}(\chi_k\varphi)\le C\,p_m(\varphi)$
-with $m=\max_km_k$.
+\emph{$T$ is a distribution.} Let $K\cc\Omega$ and fix an adapted partition
+$(i_k,\chi_k)_{k\le m}$ for $K$. It is adapted for every compact subset of
+$K$, so the formula $\pair T\varphi=\sum_k\pair{T_{i_k}}{\chi_k\varphi}$
+holds with this one partition for all $\varphi\in C^\infty_K(\Omega)$. The
+right-hand side is linear in $\varphi$; so $T$ is linear on
+$C^\infty_K(\Omega)$, hence on $\Cc^\infty(\Omega)$ (two test functions
+have their supports in a common compact set). For the estimate, let
+$\varphi\in C^\infty_K(\Omega)$. The function $\chi_k\varphi$ has support
+in the fixed compact set $K_k=\supp\chi_k\cc U_{i_k}$. Let $C_k,m_k$ be
+constants of $T_{i_k}$ on $K_k$, put $M=\max_km_k$, and let $C'_k$ be the
+constant of \cref{operations:lem:multiplication} for $\chi_k$, $K$ and
+$m_k$. Then
+\[
+  \abs{\pair T\varphi}\le\sum_kC_k\,p_{m_k}(\chi_k\varphi)
+  \le\sum_kC_kC'_k\,p_{m_k}(\varphi)\le C\,p_M(\varphi),\qquad
+  C=\sum_kC_kC'_k ,
+\]
+because $p_{m_k}\le p_M$. So $T\in\Dpr(\Omega)$.
 
-\emph{Restrictions.} If $\varphi\in\Cc^\infty(U_i)$, take the adapted
-partition consisting of $i$ alone with a cut-off $\chi\in\Cc^\infty(U_i)$
-equal to $1$ near $\supp\varphi$: $\pair T\varphi=\pair{T_i}{\chi\varphi}=
-\pair{T_i}\varphi$. So $T|_{U_i}=T_i$.
+\emph{Restrictions.} Let $\varphi\in\Cc^\infty(U_i)$. The single pair
+$(i,\chi)$, with a cut-off $\chi\in\Cc^\infty(U_i)$ equal to $1$ near
+$\supp\varphi$ (\cref{test-functions:prop:cutoff}), is an adapted partition
+for $\supp\varphi$, and $\chi\varphi=\varphi$. Hence $\pair T\varphi=
+\pair{T_i}{\chi\varphi}=\pair{T_i}\varphi$. So $T|_{U_i}=T_i$.
 
-\emph{Uniqueness.} If $S|_{U_i}=T_i$ for all $i$, then for any $\varphi$ and
-any adapted partition, $\pair S\varphi=\sum_k\pair S{\chi_k\varphi}=
-\sum_k\pair{T_{i_k}}{\chi_k\varphi}=\pair T\varphi$ (as
-$\varphi=\sum_k\chi_k\varphi$).
+\emph{Uniqueness.} Let $S\in\Dpr(\Omega)$ with $S|_{U_i}=T_i$ for all $i$.
+For a test function $\varphi$ and an adapted partition $(i_k,\chi_k)$ for
+$\supp\varphi$, we have $\varphi=\sum_k\chi_k\varphi$ with $\chi_k\varphi\in
+\Cc^\infty(U_{i_k})$, so
+\[
+  \pair S\varphi=\sum_k\pair S{\chi_k\varphi}
+  =\sum_k\pair{S|_{U_{i_k}}}{\chi_k\varphi}
+  =\sum_k\pair{T_{i_k}}{\chi_k\varphi}=\pair T\varphi .
+\]
+Thus $S=T$.
 \end{proof}
+
+\begin{figure}[ht]
+\pgfmathdeclarefunction{gluh}{1}{\pgfmathparse{(#1>0)*exp(-1/max(#1,0.02))}}
+\pgfmathdeclarefunction{glus}{1}{%
+  \pgfmathparse{gluh(#1)/(gluh(#1)+gluh(1-#1))}}
+\pgfmathdeclarefunction{gluphi}{1}{%
+  \pgfmathparse{(abs(#1)<2)*exp(1-1/max(1-((#1)/2)^2,0.02))}}
+\noindent
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.6cm, axis lines=middle,
+  axis y line=none, xmin=-3.4, xmax=3.4, ymin=-0.95, ymax=1.3,
+  xtick={-2,-0.5,0.5,2}, xticklabels={$-2$,$-\frac12$,$\frac12$,$2$},
+  samples=240, domain=-3.39:3.39, clip=false,
+  title={a partition of unity adapted to $K=\supp\varphi$}]
+  \addplot[thick, black!55] {gluphi(x)};
+  \addplot[thick, bookaccent, domain=-3:0.6] {glus(3+x)*(1-glus(x+0.5))};
+  \addplot[thick, bookexample, domain=-0.6:3] {glus(x+0.5)*glus(3-x)};
+  \node[black!65, anchor=south] at (axis cs:0,1.0) {$\varphi$};
+  \node[bookaccent, anchor=south] at (axis cs:-2.0,1.0) {$\chi_1$};
+  \node[bookexample, anchor=south] at (axis cs:2.0,1.0) {$\chi_2$};
+  \draw[bookaccent, thick, {Parenthesis[]}-{Parenthesis[]}]
+    (axis cs:-3.2,-0.5) -- node[below, font=\small, pos=0.3] {$U_1$}
+    (axis cs:0.9,-0.5);
+  \draw[bookexample, thick, {Parenthesis[]}-{Parenthesis[]}]
+    (axis cs:-0.9,-0.62) -- node[below, font=\small, pos=0.7] {$U_2$}
+    (axis cs:3.2,-0.62);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.6cm, axis lines=middle,
+  axis y line=none, xmin=-3.4, xmax=3.4, ymin=-0.95, ymax=1.3,
+  xtick={-2,-0.5,0.5,2}, xticklabels={$-2$,$-\frac12$,$\frac12$,$2$},
+  samples=240, domain=-3.39:3.39, clip=false,
+  title={$\varphi=\chi_1\varphi+\chi_2\varphi$}]
+  \addplot[thin, black!55, dashed] {gluphi(x)};
+  \addplot[thick, bookaccent, domain=-3:0.6]
+    {glus(3+x)*(1-glus(x+0.5))*gluphi(x)};
+  \addplot[thick, bookexample, domain=-0.6:3]
+    {glus(x+0.5)*glus(3-x)*gluphi(x)};
+  \node[bookaccent, anchor=south east] at (axis cs:-1.05,0.72)
+    {$\chi_1\varphi$};
+  \node[bookexample, anchor=south west] at (axis cs:1.05,0.72)
+    {$\chi_2\varphi$};
+  \draw[bookaccent, thick, {Parenthesis[]}-{Parenthesis[]}]
+    (axis cs:-3.2,-0.5) -- node[below, font=\small, pos=0.3] {$U_1$}
+    (axis cs:0.9,-0.5);
+  \draw[bookexample, thick, {Parenthesis[]}-{Parenthesis[]}]
+    (axis cs:-0.9,-0.62) -- node[below, font=\small, pos=0.7] {$U_2$}
+    (axis cs:3.2,-0.62);
+\end{axis}
+\end{tikzpicture}
+\caption{Gluing with two open sets $U_1=(-3.2,0.9)$ and $U_2=(-0.9,3.2)$
+(the brackets under the axis). Left: a test function $\varphi$ (grey) with
+support $K=[-2,2]$, which lies in neither $U_1$ nor $U_2$, and an adapted
+partition: $\chi_1$ (blue) supported in $U_1$ and $\chi_2$ (orange)
+supported in $U_2$, with $\chi_1+\chi_2=1$ on a neighbourhood of $K$; the
+transition takes place on $[-\frac12,\frac12]$, inside $U_1\cap U_2$. Right:
+$\varphi$ (dashed) is split into $\chi_1\varphi$ (blue), a test function
+on $U_1$, and $\chi_2\varphi$ (orange), a test function on $U_2$; the glued
+distribution is defined by $\pair T\varphi=\pair{T_1}{\chi_1\varphi}+
+\pair{T_2}{\chi_2\varphi}$.}
+\label{support:fig:gluing}
+\end{figure}
+
+\begin{pitfall}[The pieces must agree on the overlaps]
+Without the compatibility condition there is nothing to glue. On $\R$,
+with $U_1=(-\infty,1)$ and $U_2=(-1,\infty)$, the constant functions
+$T_1=0$ on $U_1$ and $T_2=1$ on $U_2$ do not agree on $U_1\cap U_2=(-1,1)$,
+and no $T\in\Dpr(\R)$ restricts to both: its restriction to $(-1,1)$ would
+have to be $0$ and $1$ at the same time. With $T_1=0$ on $(-\infty,0)$
+and $T_2=1$ on $(0,\infty)$ instead, the overlap is empty and the
+condition holds trivially; but these two sets do not cover $\R$, so the
+theorem says nothing about $\R$, and indeed there are many distributions
+on $\R$ with these restrictions: $\Heav$, $\Heav+\delta$,
+$\Heav+\delta'$, \dots{} A distribution is determined by its restrictions
+to the sets of a \emph{cover}, not by its restrictions to
+$\R\setminus\{0\}$.
+\end{pitfall}
 
 \begin{corollary}[Vanishing is local]
 \label{support:cor:local}
@@ -124,8 +272,11 @@ vanishes on $\bigcup_iU_i$.
 \end{corollary}
 
 \begin{proof}
-Apply the uniqueness in \cref{support:thm:gluing} on $U=\bigcup U_i$ to
-$T|_U$ and $0$, which have the same restrictions $0$ to every $U_i$.
+Put $U=\bigcup_iU_i$, an open set covered by the $U_i$. The distributions
+$T|_U$ and $0$ on $U$ have the same restriction to every $U_i$, namely
+$(T|_U)|_{U_i}=T|_{U_i}=0$. Therefore, by the uniqueness in
+\cref{support:thm:gluing} (applied on $U$, with the pieces $T_i=0$),
+$T|_U=0$.
 \end{proof}
 
 % =====================================================================
@@ -141,9 +292,15 @@ on $\mathcal V$.
 \end{lemma}
 
 \begin{proof}
-A union of open sets is open; $T$ vanishes on it by
-\cref{support:cor:local}.
+A union of open sets is open, so $\mathcal V$ is open. $T$ vanishes on
+each set of the family whose union is $\mathcal V$; therefore, by
+\cref{support:cor:local}, $T$ vanishes on $\mathcal V$.
 \end{proof}
+
+So $\mathcal V$ is the \emph{largest} open set on which $T$ vanishes: $T$
+vanishes on $\mathcal V$, and every open set on which $T$ vanishes is, by
+definition, contained in $\mathcal V$. This is not a formality: it rests on
+the gluing theorem, that is, on partitions of unity.
 
 \begin{definition}[Support]
 \label{support:def:support}
@@ -151,12 +308,24 @@ The \emph{support} of $T\in\Dpr(\Omega)$ is $\supp T=\Omega\setminus
 \mathcal V$, with $\mathcal V$ as in \cref{support:lem:largest}.
 \end{definition}
 
-So $\supp T$ is closed in $\Omega$, $T$ vanishes on $\Omega\setminus
-\supp T$, and $\supp T$ is the smallest closed set with this property. A
-point $x$ is \emph{not} in $\supp T$ if and only if $T$ vanishes on some
-neighbourhood of $x$. In particular, $\pair T\varphi=0$ whenever
-$\supp\varphi\cap\supp T=\emptyset$, since then $\varphi\in
-\Cc^\infty(\Omega\setminus\supp T)$.
+The definition has three immediate consequences, used constantly.
+\begin{itemize}
+  \item $\supp T$ is closed in $\Omega$, and $T$ vanishes on
+        $\Omega\setminus\supp T=\mathcal V$. It is the smallest closed set
+        with this property: if $F\subset\Omega$ is closed in $\Omega$ and
+        $T$ vanishes on $\Omega\setminus F$, then $\Omega\setminus F\subset
+        \mathcal V$, that is, $\supp T\subset F$.
+  \item A point $x\in\Omega$ is \emph{not} in $\supp T$ if and only if $T$
+        vanishes on some open neighbourhood of $x$. (If $x\in\mathcal V$,
+        the set $\mathcal V$ is such a neighbourhood; conversely an open
+        set on which $T$ vanishes is contained in $\mathcal V$.) So
+        $x\in\supp T$ if and only if every open neighbourhood $U$ of $x$
+        carries a test function $\varphi\in\Cc^\infty(U)$ with
+        $\pair T\varphi\ne0$.
+  \item $\pair T\varphi=0$ whenever $\supp\varphi\cap\supp T=\emptyset$,
+        since then $\varphi\in\Cc^\infty(\Omega\setminus\supp T)$.
+\end{itemize}
+In particular $\supp T=\emptyset$ if and only if $T=0$.
 
 \begin{proposition}[Properties of the support]
 \label{support:prop:properties}
@@ -176,59 +345,113 @@ Let $T,S\in\Dpr(\Omega)$, $a\in C^\infty(\Omega)$.
 \end{proposition}
 
 \begin{proof}
-1. If $f$ vanishes on an open $U$, so does $T_f$. Conversely, if $T_f$
-vanishes on $U$, then $f|_U=0$ a.e.\ (\cref{test-functions:lem:dubois}),
-and $f|_U=0$ everywhere since $\{x\in U:f(x)\ne0\}$ is open and of measure
-zero, hence empty. So the open sets where $T_f$ vanishes are those where
-$f$ vanishes, and the supports agree. For $f\in\Lloc(\Omega)$, the same
-argument without the last step shows that $T_f$ vanishes on an open $U$ if
-and only if $f=0$ a.e.\ on $U$; so the union $\mathcal V$ of the open sets
-on which $f=0$ a.e.\ is the largest open set on which $T_f$ vanishes
-(\cref{support:lem:largest}), hence the largest open set on which $f=0$
+\emph{Part 1, $f$ locally integrable.} Let $U\subset\Omega$ be open. If
+$f=0$ a.e.\ on $U$, then $\pair{T_f}\varphi=\int_Uf\varphi\dd x=0$ for
+$\varphi\in\Cc^\infty(U)$: $T_f$ vanishes on $U$. Conversely, if $T_f$
+vanishes on $U$, then $\int_Uf\varphi\dd x=0$ for every
+$\varphi\in\Cc^\infty(U)$; therefore, by \cref{test-functions:lem:dubois}
+applied on $U$, $f=0$ a.e.\ on $U$. So the open sets on which $T_f$
+vanishes are exactly the open sets on which $f=0$ a.e. Consequently the
+largest open set $\mathcal V$ on which $T_f$ vanishes
+(\cref{support:lem:largest}) is also the largest open set on which $f=0$
 a.e., and $\supp T_f=\Omega\setminus\mathcal V$.
 
-2. If $T$ vanishes on $U$ and $\varphi\in\Cc^\infty(U)$, then
-$\partial^\alpha\varphi$ and $a\varphi$ are in $\Cc^\infty(U)$, so
-$\pair{\partial^\alpha T}\varphi=\pm\pair T{\partial^\alpha\varphi}=0$ and
-$\pair{aT}\varphi=\pair T{a\varphi}=0$. Also, on the open set where $a$
-vanishes, $a\varphi=0$. If $\varphi\in\Cc^\infty(\Omega\setminus(\supp S
-\cup\supp T))$, then $\pair S\varphi=\pair T\varphi=0$, so $S+T$ vanishes
-on that open set.
+\emph{Part 1, $f$ continuous.} If $f$ is continuous and $f=0$ a.e.\ on an
+open set $U$, then $f=0$ everywhere on $U$: the set
+$\{x\in U:f(x)\ne0\}$ is open (by continuity) and has measure zero, and a
+non-empty open set has positive measure. So $\mathcal V$ is the largest
+open set on which $f$ vanishes identically, that is, the complement of the
+closure in $\Omega$ of $\{f\ne0\}$. Hence $\supp T_f=\supp f$
+(\cref{test-functions:def:support}).
 
-3. For $\varphi$ supported in $\Omega\setminus\{a\}$, $\partial^\alpha\varphi
-(a)=0$, so $\partial^\alpha\delta_a$ vanishes there and its support is in
-$\{a\}$; it is not empty since $\partial^\alpha\delta_a\neq0$ (a
-distribution with empty support vanishes on $\Omega$). Indeed, with $\chi$ a
-test function equal to $1$ near $a$, $\pair{\partial^\alpha\delta_a}
-{(x-a)^\alpha\chi}=(-1)^{\abs\alpha}\partial^\alpha((x-a)^\alpha)(a)=
-(-1)^{\abs\alpha}\alpha!\ne0$.
+\emph{Part 2.} Let $U$ be an open set on which $T$ vanishes, and
+$\varphi\in\Cc^\infty(U)$. Then $\partial^\alpha\varphi$ and $a\varphi$ are
+in $\Cc^\infty(U)$, so
+$\pair{\partial^\alpha T}\varphi=(-1)^{\abs\alpha}\pair
+T{\partial^\alpha\varphi}=0$ and
+$\pair{aT}\varphi=\pair T{a\varphi}=0$. Taking $U=\Omega\setminus\supp T$:
+$\partial^\alpha T$ and $aT$ vanish on $\Omega\setminus\supp T$, so their
+supports are contained in $\supp T$. Next, if
+$\varphi\in\Cc^\infty(\Omega\setminus\supp a)$, then $a\varphi=0$, so
+$\pair{aT}\varphi=0$: $aT$ also vanishes on $\Omega\setminus\supp a$, and
+$\supp(aT)\subset\supp a$. Together, $\supp(aT)\subset\supp a\cap\supp T$.
+Finally, if $\varphi\in\Cc^\infty(\Omega\setminus(\supp S\cup\supp T))$,
+then $\pair S\varphi=\pair T\varphi=0$, so $S+T$ vanishes on the open set
+$\Omega\setminus(\supp S\cup\supp T)$; hence
+$\supp(S+T)\subset\supp S\cup\supp T$.
 
-4. If $\varphi=0$ on an open $V\supset\supp T$, then $\supp\varphi\subset
-\Omega\setminus V\subset\Omega\setminus\supp T$.
+\emph{Part 3.} For $\varphi\in\Cc^\infty(\Omega\setminus\{a\})$, $\varphi$
+vanishes near $a$, so
+$\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}\partial^\alpha
+\varphi(a)=0$. Thus $\partial^\alpha\delta_a$ vanishes on
+$\Omega\setminus\{a\}$, and $\supp\partial^\alpha\delta_a\subset\{a\}$.
+The support is not empty, because $\partial^\alpha\delta_a\ne0$: with
+$\chi$ a test function equal to $1$ near $a$,
+\[
+  \pair{\partial^\alpha\delta_a}{(x-a)^\alpha\chi}
+  =(-1)^{\abs\alpha}\partial^\alpha\bigl((x-a)^\alpha\bigr)(a)
+  =(-1)^{\abs\alpha}\alpha!\ne0 .
+\]
+Hence $\supp\partial^\alpha\delta_a=\{a\}$ (the case $\alpha=0$ is
+$\delta_a$).
+
+\emph{Part 4.} Let $\varphi=0$ on an open set $V\supset\supp T$. The set
+$\{\varphi\ne0\}$ is contained in $\Omega\setminus V$, which is closed in
+$\Omega$, so $\supp\varphi\subset\Omega\setminus V\subset\Omega\setminus
+\supp T$. Thus $\varphi\in\Cc^\infty(\Omega\setminus\supp T)$, and
+$\pair T\varphi=0$ because $T$ vanishes on $\Omega\setminus\supp T$.
 \end{proof}
 
 \begin{pitfall}[Vanishing on the support is not enough]
 In part~4 the test function must vanish on a \emph{neighbourhood} of the
 support. The test function $\varphi(x)=x\chi(x)$ (with $\chi$ a cut-off
 equal to $1$ near $0$) vanishes on $\supp\delta'=\{0\}$, but
-$\pair{\delta'}\varphi=-\varphi'(0)=-1$.
+$\pair{\delta'}\varphi=-\varphi'(0)=-1$. The distribution $\delta'$ has
+order $1$ and sees the slope of $\varphi$ at $0$, not only its value. For
+$\delta$ itself, of order $0$, the value $\varphi(0)=0$ is enough. In
+general a distribution of order $m$ supported at a point sees the
+derivatives of $\varphi$ up to order $m$ at that point, and nothing else
+(\cref{support:thm:point}).
+\end{pitfall}
+
+\begin{pitfall}[The inclusions of part~2 can be strict]
+Differentiating or multiplying can make the support smaller, never larger:
+$\supp\Heav=[0,\infty)$ but $\supp\Heav'=\supp\delta=\{0\}$; and
+$x\delta=0$ has empty support although $\supp x\cap\supp\delta=\{0\}$
+(\cref{support:exr:strict}). Likewise $\supp(S+T)$ can be smaller than
+$\supp S\cup\supp T$ (take $S=-T$).
 \end{pitfall}
 
 \begin{example}[Supports]
 \label{support:ex:supports}
-$\supp\Heav=[0,\infty)$, its essential support (part~1 of
-\cref{support:prop:properties}): $\Heav=0$ on $(-\infty,0)$, while an open
-set containing a point $x\ge0$ contains $(x,x+\eps)$ for some $\eps>0$,
-where $\Heav=1$ on a set of positive measure;
-$\supp\pv\frac1x=\R$ (it is $1/x$ on
-$\R\setminus\{0\}$, which vanishes on no open interval, so the support
-contains $\R\setminus\{0\}$, and it is closed); for $a>0$, the support of the
-Dirac comb $\sum_{k\in\Z}\delta_{ka}$ is $a\Z$ (it vanishes on the open set
-$\R\setminus
-a\Z$, where every test function supported there is zero at each $ka$; and
-on $(ka-a,ka+a)$ it equals $\delta_{ka}$, whose support is $\{ka\}$ by
-part~3 of \cref{support:prop:properties}).
-For $f=\ind_\Q$, which is $0$ a.e., the essential support is empty.
+All the distributions are on $\R$.
+
+\emph{$\supp\Heav=[0,\infty)$.} By part~1 of
+\cref{support:prop:properties} this is the essential support of the
+function $\Heav$. On the open set $(-\infty,0)$, $\Heav=0$. An open set
+containing a point $x\ge0$ contains an interval $(x,x+\eps)$, $\eps>0$,
+on which $\Heav=1$; so $\Heav$ is not a.e.\ zero on it. Hence the largest
+open set on which $\Heav=0$ a.e.\ is $(-\infty,0)$.
+
+\emph{$\supp\pv\frac1x=\R$.} For $\varphi\in\Cc^\infty(\R\setminus\{0\})$,
+$\pair{\pv\frac1x}\varphi=\int\varphi(x)/x\dd x$: the restriction of
+$\pv\frac1x$ to $\R\setminus\{0\}$ is the continuous function $1/x$, which
+vanishes nowhere. So no point $x\ne0$ has a neighbourhood on which
+$\pv\frac1x$ vanishes: $\R\setminus\{0\}\subset\supp\pv\frac1x$. The
+support is closed, so it also contains $0$.
+
+\emph{The Dirac comb.} For $a>0$, $\supp\sum_{k\in\Z}\delta_{ka}=a\Z$.
+Indeed, a test function supported in the open set $\R\setminus a\Z$ is
+zero at each $ka$, so the comb vanishes on $\R\setminus a\Z$. On the
+interval $(ka-a,ka+a)$ the comb equals $\delta_{ka}$, whose support is
+$\{ka\}$ (part~3 of \cref{support:prop:properties}); so the comb vanishes
+on no neighbourhood of $ka$.
+
+\emph{A function that is zero almost everywhere.} For $f=\ind_\Q$, the
+closure of $\{f\ne0\}$ is $\R$, but $f=0$ a.e., so $T_f=0$ and the
+essential support is empty. For functions that are not continuous, the
+support of $T_f$ is the essential support, not the closure of
+$\{f\ne0\}$.
 \end{example}
 
 % =====================================================================
@@ -250,13 +473,19 @@ smooth on $\mathcal W$.
 \end{lemma}
 
 \begin{proof}
-For each such open $U$ let $f_U\in C^\infty(U)$ with $T|_U=T_{f_U}$. On
-$U\cap U'$, $T_{f_U}=T_{f_{U'}}$, so $f_U=f_{U'}$ a.e.\ there, hence
-everywhere there (two continuous functions equal a.e.\ are equal). So the
-$f_U$ glue into a function $f$ on $\mathcal W$, equal to $f_U$ on each $U$;
-$f$ is $C^\infty$ (smoothness is local). The distributions $T|_{\mathcal W}$
-and $T_f$ have the same restriction to each $U$, so they are equal by the
-uniqueness in \cref{support:thm:gluing}.
+$\mathcal W$ is open as a union of open sets. For each open set $U$ on
+which $T$ is smooth, let $f_U\in C^\infty(U)$ with $T|_U=T_{f_U}$. Let $U$,
+$U'$ be two such sets. On $U\cap U'$, both $T_{f_U}$ and $T_{f_{U'}}$ are
+the restriction of $T$, so $f_U=f_{U'}$ a.e.\ on $U\cap U'$
+(\cref{distributions:prop:lloc}), hence everywhere on $U\cap U'$: the
+continuous function $f_U-f_{U'}$ is zero a.e.\ on an open set, so it is
+zero on it (as in the proof of part~1 of \cref{support:prop:properties}).
+So we may define a function $f$ on $\mathcal W$ by $f(x)=f_U(x)$ for any
+$U$ containing $x$. This $f$ is $C^\infty$, because near each point it
+coincides with some $f_U$. The distributions $T|_{\mathcal W}$ and $T_f$
+on $\mathcal W$ have the same restriction $T_{f_U}$ to each $U$; therefore,
+by the uniqueness in \cref{support:thm:gluing} (on $\mathcal W$, covered by
+the sets $U$), $T|_{\mathcal W}=T_f$.
 \end{proof}
 
 \begin{definition}[Singular support]
@@ -266,16 +495,40 @@ The \emph{singular support} of $T\in\Dpr(\Omega)$ is $\singsupp T=\Omega
 with $\mathcal W$ as in \cref{support:lem:smooth-gluing}.
 \end{definition}
 
-Clearly $\singsupp T\subset\supp T$ (on the open set where $T$ vanishes it
-is the smooth function $0$). Examples: $\singsupp\Heav=\singsupp\abs x=
-\singsupp\pv\frac1x=\singsupp\delta=\{0\}$; for the Dirac comb, the
-singular support equals the support $a\Z$. Each of these is smooth on the
-complement of the set given. On a neighbourhood of $0$ none of them is a
-smooth function $f$: for $\Heav$, $\abs x$, $\pv\frac1x$, such an $f$ would
-equal $\Heav$, $\abs x$, $1/x$ a.e.\ off $0$, hence everywhere off $0$ by
-continuity, and it would have two different one-sided limits at $0$, not be
-differentiable at $0$, or be unbounded near $0$; for $\delta$, and for the
-comb near each $ka$, use \cref{distributions:prop:dirac-not-function}.
+So $\singsupp T$ is closed in $\Omega$, and a point $x$ is \emph{not} in
+$\singsupp T$ if and only if $T$ is a $C^\infty$ function on some open
+neighbourhood of $x$. Moreover $\singsupp T\subset\supp T$: on the open
+set $\Omega\setminus\supp T$, $T$ is the smooth function $0$, so
+$\Omega\setminus\supp T\subset\mathcal W$. The support says where $T$ is
+not zero; the singular support says where $T$ is not a smooth function.
+The standard examples on $\R$ show how different the two sets can be:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+$T$ & $\supp T$ & $\singsupp T$ & near the singular support\\\hline
+a function $f\in C^\infty(\R)$ & $\supp f$ & $\emptyset$ & --\\
+$\Heav$ & $[0,\infty)$ & $\{0\}$ & a jump\\
+$\abs x$ & $\R$ & $\{0\}$ & a corner\\
+$\pv\frac1x$ & $\R$ & $\{0\}$ & unbounded\\
+$\delta$ & $\{0\}$ & $\{0\}$ & not a function\\
+Dirac comb $\sum_k\delta_{ka}$ & $a\Z$ & $a\Z$ & not a function
+\end{tabular}
+\end{center}
+We justify the third column. Each of $\Heav$, $\abs x$, $\pv\frac1x$,
+$\delta$ restricted to $\R\setminus\{0\}$ is a smooth function (locally
+constant, $\pm x$, $1/x$ and $0$ respectively), and so is the comb on
+$\R\setminus a\Z$ (it is $0$ there); so the singular supports are
+contained in the sets given. Conversely, suppose that on an interval
+$J=(-\eta,\eta)$ one of the first three were equal to a function
+$f\in C^\infty(J)$. Then $f$ would equal $\Heav$ (respectively $\abs x$,
+$1/x$) almost everywhere on $J\setminus\{0\}$, hence everywhere on
+$J\setminus\{0\}$, both functions being continuous there. This is
+impossible: $f$ is continuous at $0$ while $\Heav$ has the one-sided
+limits $0$ and $1$; $f$ is differentiable at $0$ while $\abs x$ has the
+one-sided slopes $-1$ and $1$; $f$ is bounded near $0$ while $1/x$ is not.
+For $\delta$ on $J$, and for the comb on a small interval around $ka$
+(where it equals $\delta_{ka}$), \cref{distributions:prop:dirac-not-function}
+says that the restriction is not even a locally integrable function. So
+$0$, respectively each $ka$, belongs to the singular support.
 
 \begin{proposition}[Products with disjoint singular supports]
 \label{support:prop:product}
@@ -287,29 +540,70 @@ $(ST)|_V=g\,S|_V$.
 \end{proposition}
 
 \begin{proof}
-$U\cup V=\Omega$ because the singular supports are disjoint. On $U\cap V$,
-both $S$ and $T$ are smooth: for $\varphi\in\Cc^\infty(U\cap V)$,
-$\pair{fT|_U}\varphi=\pair T{f\varphi}=\int gf\varphi$, since $f\varphi\in
-\Cc^\infty(U\cap V)$ and $T=T_g$ there, and likewise $\pair{gS|_V}\varphi=
-\pair S{g\varphi}=\int fg\varphi$. So
-the two distributions $fT|_U$ and $gS|_V$ agree on the overlap, and
-\cref{support:thm:gluing} gives a unique $ST$.
+The products $f\,T|_U\in\Dpr(U)$ and $g\,S|_V\in\Dpr(V)$ are products of a
+distribution by a smooth function (\cref{operations:def:multiplication}).
+The open sets $U$ and $V$ cover $\Omega$: $\Omega\setminus(U\cup V)=
+\singsupp S\cap\singsupp T=\emptyset$. We check that the two pieces agree
+on $U\cap V$, where both $S$ and $T$ are smooth functions. Let
+$\varphi\in\Cc^\infty(U\cap V)$. Then $f\varphi\in\Cc^\infty(U\cap V)$, and
+$T=T_g$ on $V$, so
+\[
+  \pair{f\,T|_U}\varphi=\pair T{f\varphi}=\int g\,f\varphi\dd x .
+\]
+Likewise $g\varphi\in\Cc^\infty(U\cap V)$ and $S=T_f$ on $U$, so
+$\pair{g\,S|_V}\varphi=\pair S{g\varphi}=\int f\,g\varphi\dd x$. The two
+values are equal; therefore, by \cref{support:thm:gluing} with the cover
+$\{U,V\}$, there is a unique $ST\in\Dpr(\Omega)$ with the two prescribed
+restrictions.
 \end{proof}
+
+In words: away from the singularities of $S$, the product is ``the smooth
+function $S$ times $T$''; away from those of $T$, it is ``the smooth
+function $T$ times $S$''; where both are smooth, it is the ordinary product
+$fg$ of functions. If $S$ is a smooth function on all of $\Omega$, then
+$U=\Omega$ and $ST=fT$ is the product of
+\cref{operations:def:multiplication}. The product is commutative by
+construction ($ST$ and $TS$ are defined by the same two conditions). This
+does not contradict \cref{operations:thm:no-product}: the product is
+defined only for special pairs, and the triple $\delta$, $x$,
+$\pv\frac1x$ used there contains the pair $\delta$, $\pv\frac1x$, whose
+singular supports are both $\{0\}$.
 
 \begin{example}
 \label{support:ex:product}
-$\Heav\cdot\delta_1=\delta_1$: here $\singsupp\Heav=\{0\}$ and
-$\singsupp\delta_1=\{1\}$; on $V=\R\setminus\{1\}$, $\delta_1$ is $0$ and the
-product is $0$; on $U=\R\setminus\{0\}$, $\Heav$ is smooth and
-$\Heav\delta_1=\Heav(1)\delta_1=\delta_1$. Both descriptions are consistent
-with $\delta_1$. The product $\Heav\cdot\delta$ is \emph{not} defined: both
-singular supports are $\{0\}$, and indeed no reasonable value exists. For a
-mollifier $\rho_\eps$ (smooth, $\ge0$, integral $1$), the product
-$(\Heav*\rho_\eps)\delta=(\Heav*\rho_\eps)(0)\delta$, and $(\Heav*\rho_\eps)
-(0)=\int\Heav(-y)\rho_\eps(y)\dd y=\int_{-\infty}^0\rho_\eps$. For the even
-mollifier this is $\frac12$ for every $\eps$; for a mollifier supported in
-$(-\infty,0)$ it is $1$, for one supported in $(0,\infty)$ it is $0$. Different
-smoothings give different limits.
+\emph{$\Heav\cdot\delta_1=\delta_1$.} Take $S=\Heav$ and $T=\delta_1$ on
+$\R$. Here $\singsupp\Heav=\{0\}$ and $\singsupp\delta_1=\{1\}$ are
+disjoint, $U=\R\setminus\{0\}$, $f=\Heav|_U$ (smooth on $U$), and
+$V=\R\setminus\{1\}$, $g=0$. The two conditions are
+$(ST)|_U=f\,\delta_1|_U=f(1)\delta_1=\delta_1$ (by
+\cref{operations:ex:delta}, as $f(1)=1$) and $(ST)|_V=0\cdot\Heav|_V=0$.
+The distribution $\delta_1$ satisfies both (it vanishes on $V$), so by
+uniqueness $\Heav\cdot\delta_1=\delta_1$. In the same way
+$\Heav\cdot\delta_{-1}=\Heav(-1)\delta_{-1}=0$.
+
+\emph{$\Heav\cdot\delta$ is not defined.} Both singular supports are
+$\{0\}$, so the proposition does not apply, and indeed no reasonable value
+exists. Let us try to define the product by smoothing $\Heav$. Let $\rho$
+be a smooth function $\ge0$ with compact support and integral $1$, not
+necessarily even, and $\rho_\eps(x)=\eps^{-1}\rho(x/\eps)$. Then
+$\Heav*\rho_\eps$ is smooth (\cref{test-functions:prop:conv-smooth}), so
+by \cref{operations:ex:delta}
+$(\Heav*\rho_\eps)\,\delta=(\Heav*\rho_\eps)(0)\,\delta$, where
+\[
+  (\Heav*\rho_\eps)(0)=\int\Heav(-y)\rho_\eps(y)\dd y
+  =\int_{-\infty}^0\rho_\eps(y)\dd y=\int_{-\infty}^0\rho(t)\dd t ,
+\]
+a number that does not depend on $\eps$ (substitute $y=\eps t$). If $\rho$
+is even, it is $\frac12$; if $\rho$ is supported in $(-\infty,0)$ it is
+$1$; if $\rho$ is supported in $(0,\infty)$ it is $0$
+(\cref{support:fig:product}). All three families $\Heav*\rho_\eps$
+converge to $\Heav$ in $\Dpr(\R)$ (indeed $(\Heav*\rho_\eps)(x)=
+\int_{-\infty}^{x/\eps}\rho(t)\dd t$ is bounded by $1$ and tends to
+$\Heav(x)$ for every $x\ne0$, so dominated convergence applies to
+$\int(\Heav*\rho_\eps)\varphi\dd x$), yet the products with $\delta$ converge
+to $\frac12\delta$, $\delta$ and $0$: different smoothings give different
+limits, so there is no value of ``$\Heav\delta$'' that is stable under
+approximation.
 \end{example}
 
 \begin{figure}[ht]
@@ -352,6 +646,23 @@ $\psi_j\to\psi$ \emph{in $\Esp(\Omega)$} if $\partial^\alpha\psi_j\to
 $\alpha$.
 \end{definition}
 
+Compare with convergence in $\Dsp(\Omega)$
+(\cref{test-functions:def:convergence}): there, all the functions must be
+supported in one fixed compact set. In $\Esp(\Omega)$ nothing is asked
+about supports or about the behaviour near the boundary of $\Omega$ or at
+infinity, so convergence in $\Dsp(\Omega)$ implies convergence in
+$\Esp(\Omega)$, but not conversely. For instance, with $\chi\in\Cc^\infty
+(\R)$ equal to $1$ near $0$, the test functions $\chi(x/j)$ converge to
+the constant $1$ in $\Esp(\R)$ (on a compact set $[-R,R]$,
+$\chi(x/j)=1$ and all its derivatives vanish as soon as $j$ is large
+enough), but they do not converge in $\Dsp(\R)$, since their supports
+are not contained in a fixed compact set.
+
+A distribution $T$ on $\Omega$ is so far defined on test functions only.
+If $T$ has compact support, it should not matter what the function tested
+does far from $\supp T$; so we can cut any smooth function $\psi$ off near
+$\supp T$ and feed the result to $T$.
+
 \begin{lemma}[Extension to smooth functions]
 \label{support:lem:extension}
 Let $T\in\Dpr(\Omega)$ have compact support. For $\psi\in C^\infty(\Omega)$
@@ -362,11 +673,15 @@ cut-offs exist, and $\psi\mapsto\pair T{\chi\psi}$ is linear.
 
 \begin{proof}
 Cut-offs exist by \cref{test-functions:prop:cutoff}, $\supp T$ being a
-compact subset of $\Omega$; linearity is that of $T$. If
-$\chi_1,\chi_2$ are two such cut-offs, $(\chi_1-\chi_2)\psi$ is a test
-function vanishing on a neighbourhood of $\supp T$ (the intersection of the
-two neighbourhoods), so $\pair T{(\chi_1-\chi_2)\psi}=0$ by
-\cref{support:prop:properties}.
+compact subset of $\Omega$. For such a $\chi$, the product $\chi\psi$ is a
+test function on $\Omega$ (smooth, with support in $\supp\chi$), so
+$\pair T{\chi\psi}$ makes sense, and $\psi\mapsto\pair T{\chi\psi}$ is
+linear because $\psi\mapsto\chi\psi$ and $T$ are. Let $\chi_1,\chi_2$ be
+two such cut-offs, equal to $1$ on the open sets $V_1,V_2\supset\supp T$.
+Then $(\chi_1-\chi_2)\psi$ is a test function that vanishes on $V_1\cap
+V_2$, an open set containing $\supp T$; therefore, by part~4 of
+\cref{support:prop:properties}, $\pair T{(\chi_1-\chi_2)\psi}=0$, that is,
+$\pair T{\chi_1\psi}=\pair T{\chi_2\psi}$.
 \end{proof}
 
 \begin{definition}[$\Epr(\Omega)$]
@@ -377,10 +692,28 @@ $\pair T\psi=\pair T{\chi\psi}$, with $\chi$ as in
 \cref{support:lem:extension}.
 \end{definition}
 
-For a test function $\psi$ this is the old value, since $(1-\chi)\psi$
-vanishes near $\supp T$. For instance, $\pair{\delta_a}\psi=\psi(a)$ for
-every smooth $\psi$, and $\pair{T}{1}$ is defined for every $T\in
-\Epr(\Omega)$: it is the ``total mass''.
+For a test function $\psi$ this is the old value: $\psi-\chi\psi=
+(1-\chi)\psi$ is a test function that vanishes near $\supp T$, so
+$\pair T{\psi}-\pair T{\chi\psi}=0$ (part~4 of
+\cref{support:prop:properties}). For instance,
+$\pair{\delta_a}\psi=(\chi\psi)(a)=\psi(a)$ and
+$\pair{\partial^\alpha\delta_a}\psi=(-1)^{\abs\alpha}\partial^\alpha
+(\chi\psi)(a)=(-1)^{\abs\alpha}\partial^\alpha\psi(a)$ for
+every smooth $\psi$ (as $\chi=1$ near $a$); with numbers,
+$\pair{\delta'}{\e^{3x}}=-3$ and $\pair{\delta_2}{x^2}=4$. The number
+$\pair{T}{1}$ is defined for every $T\in\Epr(\Omega)$: it is the ``total
+mass'' of $T$. For a compactly supported integrable function $f$,
+$\pair{T_f}\psi=\int f\chi\psi\dd x=\int f\psi\dd x$, and the total mass
+is $\int f$.
+
+Compact support cannot be dropped. The constant function $1\in\Dpr(\R)$
+would give $\pair11=\int_\R1\dd x=\infty$, and the Dirac comb would give
+$\sum_k1$; the function $\Heav$ can be paired with $\e^{-x}$ but not with
+$\e^{x}$. A distribution without compact support can be applied to some
+smooth functions that are not test functions (those that decay fast enough
+where the distribution lives), but not to all of them; which ones depends
+on the distribution. Tempered distributions (\cref{ch:tempered}) are the
+systematic study of one such situation.
 
 \begin{theorem}[Compactly supported distributions]
 \label{support:thm:compact}
@@ -405,35 +738,102 @@ $\Lambda$ is its extension of \cref{support:def:compact}.
 \end{theorem}
 
 \begin{proof}
-1. Choose a cut-off $\chi$ equal to $1$ near $\supp T$ with
-$\supp\chi\subset L$ (possible by \cref{test-functions:prop:cutoff} applied
-in the interior of $L$, which contains a neighbourhood of the compact set
-$\supp T$). Let $C_0,m$ be constants of $T$ on the compact set
-$\supp\chi$. For $\psi\in C^\infty(\Omega)$, $\chi\psi\in C^\infty_{\supp\chi}
-(\Omega)$, so $\abs{\pair T\psi}=\abs{\pair T{\chi\psi}}\le C_0\,
-p_m(\chi\psi)$, and by Leibniz's formula $p_m(\chi\psi)\le C_1\sum_{\abs
-\alpha\le m}\sup_L\abs{\partial^\alpha\psi}$, with $C_1$ depending on $\chi$
-and $m$ only (the derivatives of $\chi\psi$ vanish outside $\supp\chi
-\subset L$). For test functions this estimate gives
-$\abs{\pair T\varphi}\le C\,p_m(\varphi)$ with the same $m$ for every
-compact set: $T$ has order at most $m$. So $T$ has finite order; if $m_0$
-is its order, the estimate of $T$ on $\supp\chi$ holds with $m_0$ (by the
-definition of order), and the same argument, run with $m_0$, gives
-\eqref{support:eq:compact-estimate} with $m=m_0$.
+\emph{Part 1, an estimate with some integer $m_1$.} The interior of $L$ is
+an open set containing the compact set $\supp T$; by
+\cref{test-functions:prop:cutoff} applied in this open set there is a
+cut-off $\chi$ equal to $1$ near $\supp T$ with $\supp\chi\subset L$. Let
+$C_0,m_1$ be constants of $T$ on the compact set $\supp\chi$
+(\cref{distributions:def:distribution}). For $\psi\in C^\infty(\Omega)$,
+$\chi\psi\in C^\infty_{\supp\chi}(\Omega)$, so
+\[
+  \abs{\pair T\psi}=\abs{\pair T{\chi\psi}}\le C_0\,p_{m_1}(\chi\psi).
+\]
+For $\abs\alpha\le m_1$, the function $\partial^\alpha(\chi\psi)$ vanishes
+outside $\supp\chi\subset L$, and on $L$ Leibniz's formula
+(\cref{test-functions:prop:leibniz}) gives
+\[
+  \abs{\partial^\alpha(\chi\psi)}\le\sum_{\beta\le\alpha}\binom\alpha\beta
+  \sup\abs{\partial^{\alpha-\beta}\chi}\,\sup_L\abs{\partial^\beta\psi}
+  \le A\,B_\alpha\sum_{\abs\beta\le m_1}\sup_L\abs{\partial^\beta\psi},
+\]
+with $A=\max_{\abs\gamma\le m_1}\sup\abs{\partial^\gamma\chi}$ and
+$B_\alpha=\sum_{\beta\le\alpha}\binom\alpha\beta$. Summing over
+$\abs\alpha\le m_1$,
+\begin{equation}
+  \label{support:eq:compact-estimate-proof}
+  \abs{\pair T\psi}\le C\sum_{\abs\beta\le m_1}\sup_L\abs{\partial^\beta
+  \psi}\quad\text{for every }\psi\in C^\infty(\Omega),\qquad
+  C=C_0A\sum_{\abs\alpha\le m_1}B_\alpha .
+\end{equation}
 
-2. Apply \eqref{support:eq:compact-estimate} to $\psi_j-\psi$; each
-$\sup_L\abs{\partial^\alpha(\psi_j-\psi)}$ tends to $0$.
+\emph{Part 1, finite order.} For a test function $\varphi$, whatever its
+support, \eqref{support:eq:compact-estimate-proof} gives
+$\abs{\pair T\varphi}\le C\,p_{m_1}(\varphi)$, because $\sup_L\le\sup$.
+The same integer $m_1$ serves for every compact set; therefore $T$ has
+order at most $m_1$ (\cref{distributions:def:order}): its order $m$ is
+finite, and $m\le m_1$.
 
-Converse. The restriction to test functions satisfies
-$\abs{\Lambda\varphi}\le C\,p_m(\varphi)$, so it is a distribution $T$. If
-$\varphi$ is a test function with support in $\Omega\setminus L$, all
-$\partial^\alpha\varphi$ vanish on $L$, so $\Lambda\varphi=0$: $T$ vanishes
-on $\Omega\setminus L$, and $\supp T\subset L$. For $\psi\in C^\infty(\Omega)$
-and a cut-off $\chi$ equal to $1$ on a neighbourhood $V$ of $L$ (which
-contains a neighbourhood of $\supp T$), $\psi-\chi\psi$ vanishes on $V$,
-hence with all derivatives on $L$, so $\Lambda(\psi-\chi\psi)=0$ and
-$\Lambda\psi=\Lambda(\chi\psi)=\pair T{\chi\psi}=\pair T\psi$.
+\emph{Part 1, the estimate with the order $m$.} By the definition of the
+order, $T$ satisfies an estimate $\abs{\pair T\varphi}\le
+C'_0\,p_m(\varphi)$ on the compact set $\supp\chi$. Repeating the first
+step with $(C'_0,m)$ in place of $(C_0,m_1)$ gives
+\eqref{support:eq:compact-estimate}.
+
+\emph{Part 2.} If $\psi_j\to\psi$ in $\Esp(\Omega)$, then
+$\sup_L\abs{\partial^\alpha(\psi_j-\psi)}\to0$ for each $\alpha$, as $L$
+is compact. By \eqref{support:eq:compact-estimate} applied to
+$\psi_j-\psi$,
+\[
+  \abs{\pair T{\psi_j}-\pair T\psi}\le C\sum_{\abs\alpha\le m}\sup_L
+  \abs{\partial^\alpha(\psi_j-\psi)}\longrightarrow0 .
+\]
+
+\emph{Converse.} For a test function $\varphi$, $\sup_L\abs{\partial^\alpha
+\varphi}\le\sup\abs{\partial^\alpha\varphi}$, so
+\eqref{support:eq:compact-estimate} gives
+$\abs{\Lambda\varphi}\le C\,p_m(\varphi)$: the restriction of $\Lambda$ to
+test functions is a distribution $T$. If $\varphi$ is a test function with
+support in $\Omega\setminus L$, all $\partial^\alpha\varphi$ vanish on
+$L$, so the right-hand side of \eqref{support:eq:compact-estimate} is $0$
+and $\Lambda\varphi=0$. Thus $T$ vanishes on the open set
+$\Omega\setminus L$, and $\supp T\subset L$; in particular $T\in
+\Epr(\Omega)$. Finally let $\psi\in C^\infty(\Omega)$ and let $\chi$ be a
+cut-off equal to $1$ on an open set $V\supset L$ (so $\chi$ is admissible
+in \cref{support:def:compact}, as $V\supset\supp T$). The function
+$\psi-\chi\psi$ vanishes on $V$, hence all its derivatives vanish on $L$,
+so $\Lambda(\psi-\chi\psi)=0$ by \eqref{support:eq:compact-estimate}.
+Hence $\Lambda\psi=\Lambda(\chi\psi)=\pair T{\chi\psi}=\pair T\psi$.
 \end{proof}
+
+\begin{intuition}
+The theorem identifies $\Epr(\Omega)$ with the linear forms on
+$C^\infty(\Omega)$ that satisfy an estimate
+\eqref{support:eq:compact-estimate} by finitely many derivatives on a
+compact set, just as $\Dpr(\Omega)$ consists of the linear forms on
+$\Cc^\infty(\Omega)$ that satisfy such an estimate on each $C^\infty_K
+(\Omega)$. This explains the notation: $\Epr$ is the space of ``continuous
+linear forms'' on $\Esp$, as $\Dpr$ is for $\Dsp$. The smaller the space of
+functions, the larger the space of linear forms: $\Dsp\subset\Esp$ and
+$\Epr\subset\Dpr$.
+\end{intuition}
+
+\begin{pitfall}[Finite order is special to compact supports]
+On a compact set every distribution satisfies an estimate with some
+integer $m$, but $m$ may grow with the compact set. The distribution
+$T\colon\varphi\mapsto\sum_{k\ge0}\varphi^{(k)}(k)$ of
+\cref{distributions:ex:infinite-order} has
+infinite order; its support $\{0,1,2,\dots\}$ is not compact. Cutting it
+off restores a finite order: for $\chi\in\Cc^\infty(\R)$ supported in
+$(-\frac12,N+\frac12)$ and equal to $1$ near $[0,N]$, the product
+$\chi T\colon\varphi\mapsto\sum_{k=0}^N\varphi^{(k)}(k)$ has order at most
+$N$.
+\end{pitfall}
+
+A distribution $S$ with compact support in $\Omega$ does nothing near the
+boundary of $\Omega$, so it should also be a distribution on all of
+$\R^n$. The next lemma makes this precise; it is what allows us, in later
+chapters, to convolve or Fourier transform a compactly supported
+distribution given on an open set.
 
 \begin{lemma}[Extension by zero]
 \label{support:lem:extension-zero}
@@ -450,16 +850,27 @@ $\pair{S^0}\varphi=\pair S{(\theta\varphi)|_\Omega}$. Then:
 \end{lemma}
 
 \begin{proof}
-1. Let $K=\supp\theta$, a compact subset of $\Omega$. For $\varphi\in
+1. Let $K=\supp\theta$, a compact subset of $\Omega$, and extend $\theta$
+by $0$ to a test function on $\R^n$. For $\varphi\in
 \Cc^\infty(\R^n)$, $(\theta\varphi)|_\Omega$ is a test function on $\Omega$
-supported in $K$. If $C,m$ are constants of $S$ on $K$, Leibniz's formula
-gives $\abs{\pair{S^0}\varphi}\le C\,p_m(\theta\varphi)\le CC'p_m(\varphi)$,
-with $C'$ depending only on $\theta$ and $m$; this holds for every
-$\varphi$, so $S^0$ (which is clearly linear) is a distribution on $\R^n$.
+supported in $K$, and $\varphi\mapsto\pair S{(\theta\varphi)|_\Omega}$ is
+linear. Let $C,m$ be constants of $S$ on $K$. By
+\cref{operations:lem:multiplication} (on $\R^n$, with $a=\theta$; the
+constant $A$ of its proof can be taken as $\max_{\abs\gamma\le m}
+\sup_{\R^n}\abs{\partial^\gamma\theta}$, which does not depend on the
+support of $\varphi$) there is $C'$, depending only on $\theta$ and $m$,
+with $p_m(\theta\varphi)\le C'p_m(\varphi)$ for every test function
+$\varphi$ on $\R^n$. Hence
+\[
+  \abs{\pair{S^0}\varphi}\le C\,p_m(\theta\varphi)\le CC'\,p_m(\varphi)
+  \qquad\text{for every }\varphi\in\Cc^\infty(\R^n),
+\]
+and $S^0$ is a distribution on $\R^n$ (of finite order).
 If $\theta_1,\theta_2$ are two admissible functions, $((\theta_1-\theta_2)
 \varphi)|_\Omega$ is a test function on $\Omega$ vanishing on a neighbourhood
-of $\supp S$, so $S$ gives it the value $0$ (part~4 of
-\cref{support:prop:properties}).
+of $\supp S$; therefore, by part~4 of \cref{support:prop:properties},
+$\pair S{((\theta_1-\theta_2)\varphi)|_\Omega}=0$: the two functions
+$\theta_1$, $\theta_2$ define the same $S^0$.
 
 2. For $\varphi\in\Cc^\infty(\Omega)$, extended by $0$ to $\R^n$,
 $(\theta\varphi)|_\Omega-\varphi=(\theta-1)\varphi$ vanishes on a
@@ -516,9 +927,18 @@ $c_\alpha$, $\abs\alpha\le m$, with
 \end{theorem}
 
 \begin{proof}
-By \cref{support:thm:compact}, $T$ has finite order; let $m$ be its
-order. Choose $r>0$ with $\cl{B(a,r)}\subset\Omega$, and let $C$ be the
-constant of the order-$m$ estimate of $T$ on $K=\cl{B(a,r)}$.
+The support of $T$ is compact (it is $\{a\}$ or empty); therefore, by
+\cref{support:thm:compact}, $T$ has finite order. Let $m$ be its order.
+Choose $r>0$ with $\cl{B(a,r)}\subset\Omega$, and let $C$ be the constant
+of the order-$m$ estimate of $T$ on $K=\cl{B(a,r)}$: $\abs{\pair
+T\psi}\le C\,p_m(\psi)$ for $\psi\in C^\infty_K(\Omega)$.
+
+The plan is the following. Step~1 shows that $T$ gives the value $0$ to
+every test function whose derivatives up to order $m$ vanish at $a$ (but
+which need not vanish near $a$). Step~2 subtracts from an arbitrary test
+function its Taylor polynomial of order $m$ at $a$, which leaves a
+function of the kind treated in Step~1; what remains of $\pair T\varphi$
+is then a combination of the Taylor coefficients of $\varphi$ at $a$.
 
 \emph{Step 1: test functions that vanish to order $m$ at $a$.} Let $\varphi$
 be a test function with $\partial^\beta\varphi(a)=0$ for $\abs\beta\le m$.
@@ -531,6 +951,60 @@ is supported in $K$, so
 \[
   \abs{\pair T\varphi}\le C\,p_m(\chi_\eps\varphi).
 \]
+The left-hand side does not depend on $\eps$. We now show that the
+right-hand side tends to $0$ with $\eps$: the functions $\chi_\eps\varphi$
+become small together with their derivatives up to order $m$
+(\cref{support:fig:point}).
+
+\begin{center}
+\begin{minipage}{\textwidth}
+% pts(u) = h(u)/(h(u)+h(1-u)) with h(u)=exp(-1/u): a smooth step from 0
+% (u<=0) to 1 (u>=1), written as 1/(1+exp(1/u-1/(1-u))) with the exponent
+% clamped for numerical stability
+\pgfmathdeclarefunction{pts}{1}{%
+  \pgfmathparse{(#1>=1)+(#1>0)*(#1<1)/(1+exp(min(max(1/max(#1,0.001)
+    -1/max(1-#1,0.001),-30),30)))}}
+\pgfmathdeclarefunction{ptF}{2}{%
+  \pgfmathparse{pts(2-2*abs((#1)/(#2)))*(#1)^2}}
+\noindent
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.3cm, axis lines=middle,
+  xmin=-1.15, xmax=1.15, ymin=-0.09, ymax=0.62, xtick={-1,1},
+  xticklabels={$-1$,$1$}, ytick={0.5},
+  samples=301, domain=-1.1:1.1, title={$\chi_\eps\varphi$}]
+  \addplot[thin, black!55, dashed, domain=-0.78:0.78] {x^2};
+  \addplot[thick, bookaccent!40] {ptF(x,1)};
+  \addplot[thick, bookaccent!70] {ptF(x,0.5)};
+  \addplot[thick, bookaccent] {ptF(x,0.25)};
+  \node[black!65, anchor=east] at (axis cs:-0.74,0.56) {$\varphi$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.3cm, axis lines=middle,
+  xmin=-1.15, xmax=1.15, ymin=-3.1, ymax=3.1, xtick={-1,1},
+  xticklabels={$-1$,$1$}, ytick={-2,2},
+  samples=301, domain=-1.1:1.1, title={$(\chi_\eps\varphi)'$}]
+  \addplot[thick, bookexample!40]
+    {(ptF(x+0.004,1)-ptF(x-0.004,1))/0.008};
+  \addplot[thick, bookexample!70]
+    {(ptF(x+0.004,0.5)-ptF(x-0.004,0.5))/0.008};
+  \addplot[thick, bookexample]
+    {(ptF(x+0.004,0.25)-ptF(x-0.004,0.25))/0.008};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Step~1 for $n=1$, $a=0$, $m=1$, $r=1$ and
+$\varphi(x)=x^2$ near $0$ (dashed), which vanishes at $0$ together with
+its first derivative. Left: $\chi_\eps\varphi$ for $\eps=1,\frac12,\frac14$
+(from the lightest curve to the darkest); the cut-off $\chi_\eps$ equals
+$1$ on $[-\frac\eps2,\frac\eps2]$ and vanishes outside $(-\eps,\eps)$, so
+the height of $\chi_\eps\varphi$ is at most $\eps^2$. Right: the
+derivatives $(\chi_\eps\varphi)'$, in the same order; their size is
+proportional to $\eps$. So $p_1(\chi_\eps\varphi)\to0$, although
+$\pair T{\chi_\eps\varphi}=\pair T\varphi$ for every $\eps$.}
+\label{support:fig:point}
+\end{minipage}
+\end{center}
+
 By Leibniz's formula, for $\abs\beta\le m$,
 \[
   \partial^\beta(\chi_\eps\varphi)(x)=\sum_{\gamma\le\beta}\binom\beta\gamma
@@ -552,11 +1026,24 @@ with $M$ depending on $\varphi$ and $m$ only (we used $\abs{(x-a)^\mu}\le
 \[
   \abs{\partial^\beta(\chi_\eps\varphi)(x)}\le\sum_{\gamma\le\beta}
   \binom\beta\gamma\eps^{-\abs\gamma}\sup\abs{\partial^\gamma\chi}\,M
-  (\eps r)^{m+1-\abs\beta+\abs\gamma}\le M'\eps^{m+1-\abs\beta}\le M'\eps,
+  (\eps r)^{m+1-\abs\beta+\abs\gamma}= M'_\beta\,\eps^{m+1-\abs\beta}
+  \le M'_\beta\,\eps,
 \]
-where $M'$ depends on $\varphi$, $\chi$, $r$ and $m$ only
-since $\abs\beta\le m$. So $p_m(\chi_\eps\varphi)\le M''\eps$, and letting
-$\eps\to0$ gives $\pair T\varphi=0$.
+where $M'_\beta=\sum_{\gamma\le\beta}\binom\beta\gamma\sup\abs{\partial^
+\gamma\chi}\,M\,r^{m+1-\abs\beta+\abs\gamma}$ depends on $\varphi$, $\chi$,
+$r$ and $m$ only. The powers of $\eps$ combine as $\eps^{-\abs\gamma}
+\eps^{m+1-\abs\beta+\abs\gamma}=\eps^{m+1-\abs\beta}$: each derivative that
+falls on the cut-off costs a factor $\eps^{-1}$, and the flatness of
+$\varphi$ at $a$ pays it back with one factor $\eps$ to spare. The last
+inequality holds because $m+1-\abs\beta\ge1$ and $\eps\le1$. Summing over
+$\abs\beta\le m$ gives $p_m(\chi_\eps\varphi)\le M''\eps$ with
+$M''=\sum_{\abs\beta\le m}M'_\beta$, so
+\[
+  \abs{\pair T\varphi}\le C\,p_m(\chi_\eps\varphi)\le CM''\eps
+  \qquad\text{for every }\eps\in(0,1].
+\]
+Letting $\eps\to0$ gives $\pair T\varphi=0$.
+
 
 \emph{Step 2: general test functions.} Fix $\theta\in\Cc^\infty(\Omega)$
 equal to $1$ on a neighbourhood of $a$. For a test function $\varphi$, the
@@ -565,11 +1052,16 @@ test function
   \varphi-\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(a)}{\alpha!}
   \,(x-a)^\alpha\theta
 \]
-has all derivatives of order $\le m$ equal to $0$ at $a$: near $a$ it is
+has all derivatives of order $\le m$ equal to $0$ at $a$. Indeed, near $a$
+we have $\theta=1$, so the function is
 $\varphi(x)-\sum_{\abs\alpha\le
 m}\partial^\alpha\varphi(a)(x-a)^\alpha/\alpha!$,
 and $\partial^\beta((x-a)^\alpha)(a)=\alpha!$ if $\beta=\alpha$ and $0$
-otherwise. By Step~1,
+otherwise; hence its derivative of order $\beta$ at $a$, for
+$\abs\beta\le m$, is $\partial^\beta\varphi(a)-\partial^\beta\varphi(a)=0$.
+By Step~1, $T$ gives this function the value $0$; by linearity, and since
+$\pair{\partial^\alpha\delta_a}\varphi=(-1)^{\abs\alpha}\partial^\alpha
+\varphi(a)$,
 \[
   \pair T\varphi=\sum_{\abs\alpha\le m}\frac{\partial^\alpha\varphi(a)}
   {\alpha!}\pair T{(x-a)^\alpha\theta}
@@ -580,7 +1072,9 @@ otherwise. By Step~1,
 \emph{Uniqueness.} If $\sum c_\alpha\partial^\alpha\delta_a=0$, test against
 $(x-a)^\beta\theta$: $\pair{\partial^\alpha\delta_a}{(x-a)^\beta\theta}=
 (-1)^{\abs\alpha}\partial^\alpha((x-a)^\beta)(a)=(-1)^{\abs\beta}\beta!$ if
-$\alpha=\beta$, and $0$ otherwise; so $c_\beta=0$.
+$\alpha=\beta$, and $0$ otherwise; so $(-1)^{\abs\beta}\beta!\,c_\beta=0$,
+that is, $c_\beta=0$. Applied to the difference of two representations of
+$T$, this shows that the coefficients $c_\alpha$ are unique.
 \end{proof}
 
 \begin{intuition}
@@ -589,6 +1083,24 @@ At a single point a distribution can only see finitely many derivatives
 combinations of their values at that point. Point charges, dipoles,
 quadrupoles\dots: nothing else lives at a point.
 \end{intuition}
+
+\paragraph{Worked example: $xT=0$ again.}
+The theorem gives a second proof that the solutions of $xT=0$ in
+$\Dpr(\R)$ are the multiples of $\delta$
+(\cref{operations:thm:division}), by a method that works for many
+equations. \emph{Locate the support.} On $\R\setminus\{0\}$ the function
+$1/x$ is smooth, so $T=\frac1x(xT)=0$ there: $\supp T\subset\{0\}$.
+\emph{Apply the theorem.} Hence $T=\sum_{k=0}^mc_k\delta^{(k)}$ for some
+$m$. \emph{Compute.} For $k\ge1$, Leibniz's formula gives
+$(x\varphi)^{(k)}(0)=k\,\varphi^{(k-1)}(0)$, so
+\[
+  \pair{x\delta^{(k)}}\varphi=(-1)^k(x\varphi)^{(k)}(0)
+  =(-1)^kk\,\varphi^{(k-1)}(0)=-k\,\pair{\delta^{(k-1)}}\varphi ,
+\]
+that is, $x\delta^{(k)}=-k\,\delta^{(k-1)}$, while $x\delta=0$. Therefore
+$0=xT=-\sum_{k=1}^mk\,c_k\,\delta^{(k-1)}$. \emph{Use uniqueness.} The
+coefficients of a combination of derivatives of $\delta$ are unique, so
+$k\,c_k=0$, that is, $c_k=0$, for every $k\ge1$. Thus $T=c_0\delta$.
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
