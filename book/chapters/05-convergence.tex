@@ -91,8 +91,22 @@ The converse fails badly. $f_j(x)=\sin(jx)$ converges to $0$ in $\Dpr(\R)$
 $\sin x=0$) and $\int_0^{2\pi}\abs{\sin jx}\dd x=
 2j\int_0^{\pi/j}\sin(jx)\dd x=4$ for every $j\ge1$. And
 $f_j=j\ind_{(0,1/j)}$ tends to $0$ at every point, yet converges to
-$\delta\ne0$ in $\Dpr(\R)$ (\cref{convergence:thm:approx-identity}). The
+$\delta\ne0$ in $\Dpr(\R)$ (\cref{convergence:thm:approx-identity} with
+$g=\ind_{(0,1)}$ and $\eps=1/j$: $\int f_j\varphi\dd x
+=j\int_0^{1/j}\varphi\dd x\to\varphi(0)$). The
 pointwise limit and the distributional limit are different things.
+
+The second example does not contradict part~4 of
+\cref{convergence:prop:functions}: the functions $f_j=j\ind_{(0,1/j)}$
+converge everywhere, but no locally integrable $g$ dominates them all.
+A dominating function would satisfy $g(x)\ge f_j(x)=j$ whenever
+$0<x<1/j$; for $\frac1{j+1}\le x<\frac1j$ this gives $g(x)\ge j$, so
+\[
+  \int_0^1g\dd x\ge\sum_{j=1}^\infty j\Bigl(\frac1j-\frac1{j+1}\Bigr)
+  =\sum_{j=1}^\infty\frac1{j+1}=\infty .
+\]
+The domination in part~4 is what prevents mass from concentrating at a
+point.
 \end{pitfall}
 
 \begin{proposition}[Differentiation is continuous]
@@ -119,6 +133,31 @@ differentiable (everything is) and its derivative is the limit of the
 derivatives. The proof is one line, because the derivative is defined by
 moving it onto the test function, which does not change with $j$.
 \end{intuition}
+
+Two illustrations. First, $\sin(jx)/j\to0$ uniformly on $\R$ (its
+absolute value is at most $1/j$), hence in $\Dpr(\R)$ by part~3 of
+\cref{convergence:prop:functions}. By
+\cref{convergence:prop:derivatives} its derivative $\cos(jx)$ tends to
+$0$ in $\Dpr(\R)$, although $\cos(jx)$ has no limit at any point other
+than the multiples of $2\pi$; differentiating again, $-j\sin(jx)\to0$
+in $\Dpr(\R)$, although these functions are unbounded.
+\Cref{convergence:prop:oscillation} below proves the same facts
+directly.
+
+Second, the mollified Heaviside function $\Heav*\rho_\eps$ of
+\cref{test-functions:fig:mollified-step} satisfies
+$\int_\R\abs{\Heav*\rho_\eps-\Heav}\dd x\le2\eps$ (computed below that
+figure), so $\Heav*\rho_\eps\to\Heav$ in $\Dpr(\R)$ by part~1 of
+\cref{convergence:prop:functions}. Its classical derivative is
+$\rho_\eps$, because $(\Heav*\rho_\eps)(x)=\int_{-\infty}^x\rho_\eps(y)
+\dd y$. Therefore, by \cref{convergence:prop:derivatives} and
+$\Heav'=\delta$ (\cref{derivatives:prop:basic}),
+\[
+  \rho_\eps=(\Heav*\rho_\eps)'\longrightarrow\Heav'=\delta
+  \qquad\text{in }\Dpr(\R)\text{ as }\eps\to0 :
+\]
+the smooth steps converge to the jump, and their slopes converge to the
+point mass that is the derivative of the jump.
 
 % =====================================================================
 \section{Approximate identities}
@@ -241,14 +280,77 @@ statements for $\sin$ and $\cos$ follow by taking imaginary and real parts
 handled in the same way).
 \end{proof}
 
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.3cm, height=4cm, axis lines=middle, xmin=-1.25,
+  xmax=1.25, ymin=-0.46, ymax=0.5, xtick={-1,1}, ytick=\empty,
+  title={$\varphi(x)\cos(8x)$}, title style={yshift=-3pt}]
+  \addplot[thin, dashed, black!55, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))};
+  \addplot[thin, dashed, black!55, domain=-0.995:0.995, samples=101]
+    {-exp(-1/(1-x^2))};
+  \addplot[thick, bookaccent, domain=-0.995:0.995, samples=301]
+    {exp(-1/(1-x^2))*cos(deg(8*x))};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.3cm, height=4cm, axis lines=middle, xmin=-1.25,
+  xmax=1.25, ymin=-0.46, ymax=0.5, xtick={-1,1}, ytick=\empty,
+  title={$\varphi(x)\cos(32x)$}, title style={yshift=-3pt}]
+  \addplot[thin, dashed, black!55, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))};
+  \addplot[thin, dashed, black!55, domain=-0.995:0.995, samples=101]
+    {-exp(-1/(1-x^2))};
+  \addplot[thick, bookaccent, domain=-0.995:0.995, samples=801]
+    {exp(-1/(1-x^2))*cos(deg(32*x))};
+\end{axis}
+\end{tikzpicture}
+\caption{The integrand of $\pair{\cos(jx)}\varphi$ for the bump
+$\varphi(x)=\e^{-1/(1-x^2)}$ on $(-1,1)$ (dashed: $\pm\varphi$), for
+$j=8$ (left) and $j=32$ (right). Neighbouring arches have opposite signs
+and nearly equal areas, because $\varphi$ changes little over one
+half-period $\pi/j$; the integral, which is the sum of these signed
+areas, is small, and smaller for larger $j$.}
+\label{convergence:fig:oscillation}
+\end{figure}
+
 \begin{intuition}
 Against a smooth test function, a fast oscillation averages out: the
-positive and negative half-waves nearly cancel. The faster the
+positive and negative half-waves nearly cancel
+(\cref{convergence:fig:oscillation}). The faster the
 oscillation, the better the cancellation, and the smoothness of $\varphi$
 buys one factor $1/j$ for each derivative, which can absorb any power
 $j^k$. This is the distributional form of the Riemann--Lebesgue lemma
 (\cref{ch:fourier-schwartz}).
 \end{intuition}
+
+\paragraph{How smoothness enters, with numbers.}
+The cancellation of \cref{convergence:fig:oscillation} depends on the
+weight that multiplies the oscillation, as two weights that are not
+test functions show. For the box $\ind_{[-1,1]}$,
+\[
+  \int_{-1}^1\cos(jx)\dd x=\Bigl[\frac{\sin(jx)}j\Bigr]_{-1}^1
+  =\frac{2\sin j}{j},
+\]
+which is about $-0.109$ for $j=10$ and $-0.0101$ for $j=100$: it decays
+like $1/j$, no faster. For the tent $\tau(x)=\max(1-\abs x,0)$, one
+integration by parts on $[0,1]$ gives
+\begin{align*}
+  \int_{-1}^1\tau(x)\cos(jx)\dd x&=2\int_0^1(1-x)\cos(jx)\dd x\\
+  &=2\Bigl[(1-x)\frac{\sin(jx)}j\Bigr]_0^1+\frac2j\int_0^1\sin(jx)\dd x
+  =\frac{2(1-\cos j)}{j^2},
+\end{align*}
+which is about $0.0368$ for $j=10$ and $2.75\times10^{-5}$ for $j=100$:
+it decays like $1/j^2$. The box jumps, and one integration by parts is
+all that it allows; the tent is continuous with a derivative that jumps,
+and allows two. A test function allows as many as we like, and the proof
+of \cref{convergence:prop:oscillation} gives, for every $m\ge1$, the
+bound $\abs{\int\e^{\iu jx}\varphi\dd x}\le j^{-m}\int\abs{\varphi^{(m)}}
+\dd x$: faster than any power of $1/j$. This is why $j^k\e^{\iu jx}\to0$
+in $\Dpr(\R)$ for every $k$, whereas $\int_{-1}^1j\cos(jx)\dd x=2\sin j$
+has no limit: multiplied by $j$, the oscillation still averages to zero
+against smooth weights, but not against the box.
 
 % =====================================================================
 \section{Series of distributions}
@@ -304,6 +406,55 @@ The limit $1+F''$ is identified in \cref{ch:periodic}: it is the Dirac
 comb $2\pi\sum_{m\in\Z}\delta_{2\pi m}$ (the Poisson summation formula).
 For now, note that the terms $\e^{\iu kx}$ do not tend to $0$ at any $x$
 ($\abs{\e^{\iu kx}}=1$), so the series diverges at every point.
+
+The partial sums can be drawn. Pairing $k$ with $-k$ and using
+$\e^{\iu kx}+\e^{-\iu kx}=2\cos(kx)$,
+\[
+  S_N(x)=1+2\sum_{k=1}^N\cos(kx),
+\]
+a real, even, $2\pi$-periodic function with $S_N(2\pi m)=2N+1$ for
+every integer $m$. Since $\int_{-\pi}^\pi\cos(kx)\dd x
+=\bigl[\frac{\sin(kx)}k\bigr]_{-\pi}^{\pi}=0$ for $k\ge1$,
+\[
+  \int_{-\pi}^{\pi}S_N(x)\dd x=2\pi\qquad\text{for every }N .
+\]
+\Cref{convergence:fig:dirichlet} shows $S_2$ and $S_8$: a peak of
+height $2N+1$ grows at each multiple of $2\pi$, and between the peaks
+$S_N$ oscillates faster and faster without becoming small. The
+oscillations average out against a test function, as in
+\cref{convergence:sec:oscillation}, and each peak keeps the total
+integral $2\pi$ of one period: this is how a comb of point masses
+$2\pi\,\delta_{2\pi m}$ can be the limit.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=5.4cm, axis x line=bottom,
+  axis y line=left, xmin=-4.2,
+  xmax=10.6, ymin=-5, ymax=19,
+  xtick={-3.14159,0,3.14159,6.28319,9.42478},
+  xticklabels={$-\pi$,$0$,$\pi$,$2\pi$,$3\pi$}, ytick={0,5,17},
+  extra y ticks={0}, extra y tick labels={},
+  extra y tick style={grid=major},
+  legend style={at={(0.5,0.95)}, anchor=north, draw=none, font=\small,
+    fill=none}, legend cell align=left]
+  \addplot[thick, bookexample, domain=-4.2:10.6, samples=400]
+    {1+2*(cos(deg(x))+cos(deg(2*x)))};
+  \addlegendentry{$S_2$}
+  \addplot[thick, bookaccent, domain=-4.2:10.6, samples=900]
+    {1+2*(cos(deg(x))+cos(deg(2*x))+cos(deg(3*x))+cos(deg(4*x))
+      +cos(deg(5*x))+cos(deg(6*x))+cos(deg(7*x))+cos(deg(8*x)))};
+  \addlegendentry{$S_8$}
+\end{axis}
+\end{tikzpicture}
+\caption{The symmetric partial sums
+$S_N(x)=\sum_{k=-N}^N\e^{\iu kx}=1+2\sum_{k=1}^N\cos(kx)$ of
+\cref{convergence:prop:fourier-series}, for $N=2$ (orange) and $N=8$
+(blue). At $x=0$ and $x=2\pi$ they take the value $2N+1$, that is, $5$
+and $17$; elsewhere they oscillate. The integral of $S_N$ over one
+period is $2\pi$ for every $N$.}
+\label{convergence:fig:dirichlet}
+\end{figure}
 
 % =====================================================================
 \section{The Sokhotski--Plemelj formula}
@@ -436,10 +587,18 @@ The proof uses Baire's theorem on the complete metric space
 $C^\infty_K(\Omega)$ and is given in \cref{ch:tvs}
 (\cref{tvs:thm:banach-steinhaus-distributions}). Part~1 follows from
 part~2: $T$ is linear as a limit of linear maps, and the uniform estimate
-passes to the limit. Part~3 follows from part~2 too: if all $\varphi_j$
+passes to the limit: for $\varphi\in C^\infty_K(\Omega)$,
+$\abs{\pair T\varphi}=\lim_j\abs{\pair{T_j}\varphi}\le C\,p_m(\varphi)$,
+so $T$ satisfies \eqref{distributions:eq:estimate} on $K$ and is a
+distribution; and $T_j\to T$ by the definition of $T$. Part~3 follows from part~2 too: if all $\varphi_j$
 and $\varphi$ are supported in $K$, then
 $\abs{\pair{T_j}{\varphi_j}-\pair{T_j}\varphi}\le C\,p_m(\varphi_j-\varphi)
-\to0$ and $\pair{T_j}\varphi\to\pair T\varphi$.
+\to0$ and $\pair{T_j}\varphi\to\pair T\varphi$; adding,
+$\pair{T_j}{\varphi_j}=\bigl(\pair{T_j}{\varphi_j}-\pair{T_j}\varphi\bigr)
++\pair{T_j}\varphi\to\pair T\varphi$. The uniformity in $j$ of the
+constant $C$ is what makes the first difference small: without part~2,
+each $T_j$ would have its own constant $C_j$, and
+$C_j\,p_m(\varphi_j-\varphi)$ need not tend to $0$.
 
 \begin{corollary}[Series]
 \label{convergence:cor:series}
