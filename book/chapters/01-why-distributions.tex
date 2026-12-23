@@ -776,7 +776,8 @@ which is $C^1$, with derivative $-2u''(x)=A'(x)-D'(x)=f(x)+f(x)=2f(x)$.
 So $u\in C^2(\R)$ and $-u''=f$.
 \end{proof}
 
-\begin{intuition}[A worked case: the tent as source]
+\begin{example*}[The tent as source]
+\label{why-distributions:ex:tent-source}
 Take for $f$ the tent $f(y)=\max(1-\abs{y},0)$, which is in $\Cc(\R)$,
 vanishes outside $[-1,1]$, and has $\int_{\R}f=1$ and
 $\int_{\R}yf(y)\dd y=0$ (the integrand is odd).
@@ -809,7 +810,7 @@ As a check, $u'(1)=-1+\frac12=-\frac12$, the slope of $G$ to the right of
 $0$. \Cref{why-distributions:fig:superposition} shows the result: the
 corner of $G$ has been rounded over the interval $[-1,1]$ where the
 source sits, and nothing else has changed.
-\end{intuition}
+\end{example*}
 
 \begin{figure}[ht]
 \centering
@@ -837,7 +838,8 @@ source sits, and nothing else has changed.
   \node[font=\small, anchor=south west] at (axis cs:1,0.05) {$1$};
 \end{axis}
 \end{tikzpicture}
-\caption{The worked case of \cref{why-distributions:sec:green}: the tent
+\caption{The example ``The tent as source''
+(p.~\pageref{why-distributions:ex:tent-source}): the tent
 $f(y)=\max(1-\abs{y},0)$ (orange) and the solution
 $u(x)=\int G(x-y)f(y)\dd y$ of $-u''=f$ (thick blue). Outside $[-1,1]$,
 $u$ coincides with $G$ (dashed); on $[-1,1]$ the corner of $G$ is

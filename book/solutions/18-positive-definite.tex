@@ -58,7 +58,10 @@ Proposition~\ref*{book-fourier-schwartz:prop:l1}, $\widehat{e*e}=
   \int_0^x\e^{-x}\dd y+\int_x^\infty\e^{x-2y}\dd y\\
   &=\frac{\e^{-x}}2+x\e^{-x}+\frac{\e^{-x}}2=(1+x)\e^{-x},
 \end{align*}
-and the function is even. So $G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$. The
+and $(e*e)(x)=\frac14\int_\R\e^{-\abs{x-y}-\abs y}\dd y=\frac14(1+x)
+\e^{-x}$ for $x\ge0$. The function $e*e$ is even, because $e$ is
+(substitute $y\mapsto-y$ in the integral). So
+$G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$. The
 Mat\'ern kernel with $\nu=\frac32$ and $\ell=\sqrt3$ is $(1+r)\e^{-r}=4G_2(r)$,
 in agreement with $\nu=s-\frac n2=2-\frac12$ and $\ell=\sqrt{2\nu}$.
 

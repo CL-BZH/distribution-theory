@@ -20,17 +20,28 @@ For Example~\ref*{book-laplace:ex:oscillator} (where $\omega>0$, and
 $f\in C([0,\infty))$ with $\e^{-bx}f\in L^1$, for
 $\operatorname{Re}s>\max(b,0)$): $P(D)=D^2+\omega^2$, so $c_2=1$,
 $c_1=0$, $c_0=\omega^2$, and $q(s)=c_1y_0+c_2(sy_0+y_1)=sy_0+y_1$.
-Theorem~\ref*{book-laplace:thm:ivp} gives $\Lap(\Heav y)=(\Lap(\Heav f)+sy_0+
-y_1)/(s^2+\omega^2)$. On the other hand, the
-first term of $y$ gives $\Heav w=E*\Heav f$
-with $E=\Heav\sin(\omega x)/\omega$
-(Proposition~\ref*{book-convolution:prop:half-line-functions}), so by
-Theorem~\ref*{book-laplace:thm:convolution} and the transforms above,
+\emph{First way.} Theorem~\ref*{book-laplace:thm:ivp} gives
 \[
-  \Lap(\Heav y)=\Lap(\Heav f)\cdot\frac1{s^2+\omega^2}+y_0\frac s{s^2+\omega^2}+
-  \frac{y_1}\omega\cdot\frac\omega{s^2+\omega^2},
+  \Lap(\Heav y)(s)=\frac{\Lap(\Heav f)(s)+sy_0+y_1}{s^2+\omega^2} .
 \]
-which is the same.
+\emph{Second way.} The example gives, on $[0,\infty)$,
+\[
+  y=w+y_0\cos\omega x+y_1\frac{\sin\omega x}\omega,\qquad
+  w(x)=\frac1\omega\int_0^x\sin(\omega(x-t))f(t)\dd t .
+\]
+By
+Proposition~\ref*{book-convolution:prop:half-line-functions}, $\Heav w$ is
+the convolution $E*\Heav f$ in $\Dpr_+$, with $E=\Heav\sin(\omega x)/
+\omega$. By Theorem~\ref*{book-laplace:thm:convolution} and the transforms
+computed above, $\Lap(\Heav w)=\Lap E\cdot\Lap(\Heav f)$ with $\Lap E(s)=
+\frac1\omega\cdot\frac\omega{s^2+\omega^2}=\frac1{s^2+\omega^2}$. By
+linearity,
+\[
+  \Lap(\Heav y)(s)=\frac{\Lap(\Heav f)(s)}{s^2+\omega^2}+y_0\,\frac s{s^2+
+  \omega^2}+\frac{y_1}\omega\cdot\frac\omega{s^2+\omega^2}
+  =\frac{\Lap(\Heav f)(s)+sy_0+y_1}{s^2+\omega^2} ,
+\]
+the same function.
 
 % ---------------------------------------------------------------------
 \solution{laplace:exr:comb}
@@ -78,15 +89,27 @@ Laplace-transformable.
 
 % ---------------------------------------------------------------------
 \solution{laplace:exr:gamma-convolution}
-$Y_\alpha$ is locally integrable (since $\operatorname{Re}\alpha>0$),
-vanishes on $(-\infty,0)$ and, as in the proof of
-Theorem~\ref*{book-laplace:thm:abel}, is the sum of an $L^1$ function and a
-polynomially bounded one; so $0$ is admissible, and by
-Example~\ref*{book-laplace:ex:basic}, $\Lap Y_\alpha(s)=s^{-\alpha}$ for
-$\operatorname{Re}s>0$. By Theorem~\ref*{book-laplace:thm:convolution},
-$\Lap(Y_\alpha*Y_\beta)(s)=s^{-\alpha}s^{-\beta}=\exp(-(\alpha+\beta)
-\operatorname{Log}s)=\Lap Y_{\alpha+\beta}(s)$, so $Y_\alpha*Y_\beta=
-Y_{\alpha+\beta}$ by Corollary~\ref*{book-laplace:cor:inversion}.
+$Y_\alpha$ is locally integrable (since $\abs{x^{\alpha-1}}=
+x^{\operatorname{Re}\alpha-1}$ and $\operatorname{Re}\alpha>0$) and
+vanishes on $(-\infty,0)$. By part~3 of
+Example~\ref*{book-laplace:ex:basic} (with $\lambda=\alpha$, divided by
+$\Gamma(\alpha)$), $Y_\alpha$ is Laplace-transformable, every $a>0$ is
+admissible, and
+\[
+  \Lap Y_\alpha(s)=s^{-\alpha}=\exp(-\alpha\operatorname{Log}s)\qquad
+  (\operatorname{Re}s>0).
+\]
+The same holds for $Y_\beta$ and, since $\operatorname{Re}(\alpha+\beta)>
+0$, for $Y_{\alpha+\beta}$. By
+Theorem~\ref*{book-laplace:thm:convolution}, for $\operatorname{Re}s>0$,
+\[
+  \Lap(Y_\alpha*Y_\beta)(s)=s^{-\alpha}s^{-\beta}
+  =\exp(-\alpha\operatorname{Log}s)\exp(-\beta\operatorname{Log}s)
+  =\exp(-(\alpha+\beta)\operatorname{Log}s)=\Lap Y_{\alpha+\beta}(s).
+\]
+Two Laplace-transformable distributions whose transforms agree on a
+half-plane are equal (Corollary~\ref*{book-laplace:cor:inversion}); so
+$Y_\alpha*Y_\beta=Y_{\alpha+\beta}$.
 
 For the integral: by
 Proposition~\ref*{book-convolution:prop:half-line-functions},

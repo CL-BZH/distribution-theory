@@ -349,8 +349,10 @@ $G\in C^{k+1}(I)$. Hence $U$ is a $C^{k+1}$ function, and so is the product
 $T=\e^AU$.
 \end{proof}
 
-\paragraph{Worked example: a right-hand side that is not a function.}
-Solve $T'=2xT+\delta$ in $\Dpr(\R)$. Here $a(x)=2x$, $A(x)=x^2$ and
+\begin{example*}[A right-hand side that is not a function]
+\label{operations:ex:delta-rhs}
+Solve $T'=2xT+\delta$ in $\Dpr(\R)$ with
+\cref{operations:thm:first-order}. Here $a(x)=2x$, $A(x)=x^2$ and
 $S=\delta$. By \cref{operations:ex:delta}, $\e^{-A}S=\e^{-x^2}\delta=
 \e^{0}\delta=\delta$. The primitives of $\delta$ are $U=\Heav+c$, $c\in\C$
 ($\Heav'=\delta$ by \cref{derivatives:prop:basic}, and two primitives differ
@@ -363,7 +365,9 @@ $(0,\infty)$ (namely $c\,\e^{x^2}$ and $(1+c)\e^{x^2}$), and the two pieces
 are glued with a jump equal to $1$ at $0$: by the jump formula
 (\cref{derivatives:thm:jump}), a jump $1$ in $T$ is exactly what produces
 the term $\delta$ in $T'$. None of these solutions is $C^1$, in agreement
-with the theorem: $S=\delta$ is not a $C^0$ function.
+with \cref{operations:thm:first-order}: $S=\delta$ is not a $C^0$
+function.
+\end{example*}
 
 \begin{theorem}[Constant coefficients]
 \label{operations:thm:constant-coefficients}

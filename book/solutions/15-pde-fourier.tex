@@ -21,8 +21,14 @@ $\xi\ne0$) and the symbol has no real zeros. By
 Theorem~\ref*{book-pde-fourier:thm:unique}, $\Four^{-1}(1/(\mu^2+\xi^2))=E$ is
 the only tempered fundamental solution.
 
-(Directly: $E$ is piecewise $C^1$ with $E'=-\frac12\sgn(x)\e^{-\mu\abs x}$,
-which jumps by $-1$ at $0$, so $E''=\mu^2E-\delta$ by the jump formula.)
+\emph{Direct check with the jump formula}
+(Theorem~\ref*{book-derivatives:thm:jump}). $E$ is continuous and piecewise
+$C^1$, with pointwise derivative $-\frac12\sgn(x)\e^{-\mu\abs x}$ and no
+jump; so $E'=-\frac12\sgn(x)\e^{-\mu\abs x}$ in $\Dpr(\R)$. This function
+is piecewise $C^1$ with pointwise derivative $\frac\mu2\e^{-\mu\abs x}=
+\mu^2E$ for $x\ne0$, and at $0$ it jumps from $+\frac12$ (limit from the
+left) to $-\frac12$ (limit from the right), that is, by $-1$. So
+$E''=\mu^2E-\delta$, which is $(\mu^2-\frac{\dd^2}{\dd x^2})E=\delta$.
 
 % ---------------------------------------------------------------------
 \solution{pde-fourier:exr:position}
@@ -70,21 +76,32 @@ by part~1 of Lemma~\ref*{book-pde-fourier:lem:complex-gaussian}. Since
 $\operatorname{Log}(cz)=\ln c+\operatorname{Log}z$ for $c>0$, and
 $\operatorname{Log}(1/z)=-\operatorname{Log}z$ for $\operatorname{Re}z>0$
 (the arguments lie in $(-\frac\pi2,\frac\pi2)$),
-\[
-  (2\pi)^{-n/2}(\pi/b)^{n/2}=\exp\Bigl(\frac n2\operatorname{Log}\frac1{2b}
-  \Bigr)=(2b)^{-n/2}=(1+2\iu t)^{-n/2},
-\]
-and $4b=2(1+2\iu t)$. So
+\begin{align*}
+  (2\pi)^{-n/2}\Bigl(\frac\pi b\Bigr)^{n/2}
+  &=\exp\Bigl(-\frac n2\ln(2\pi)\Bigr)\exp\Bigl(\frac n2\bigl(\ln\pi-
+  \operatorname{Log}b\bigr)\Bigr)
+  =\exp\Bigl(-\frac n2\bigl(\ln2+\operatorname{Log}b\bigr)\Bigr)\\
+  &=\exp\Bigl(-\frac n2\operatorname{Log}(2b)\Bigr)=(2b)^{-n/2}
+  =(1+2\iu t)^{-n/2},
+\end{align*}
+since $2b=1+2\iu t$; and $4b=2(1+2\iu t)$. So
 $u(t,x)=(1+2\iu t)^{-n/2}\e^{-\abs x^2/(2(1+2\iu t))}$.
 
-For the modulus, $\abs{1+2\iu t}=(1+4t^2)^{1/2}$ and $\operatorname{Re}
-\frac1{1+2\iu t}=\frac1{1+4t^2}$, so
+For the modulus we use $\abs{\e^z}=\e^{\operatorname{Re}z}$ twice. First,
+$\abs{(1+2\iu t)^{-n/2}}=\exp\bigl(-\frac n2\ln\abs{1+2\iu t}\bigr)=
+\abs{1+2\iu t}^{-n/2}$, with $\abs{1+2\iu t}=(1+4t^2)^{1/2}$. Second,
+$\frac1{1+2\iu t}=\frac{1-2\iu t}{1+4t^2}$ has real part
+$\frac1{1+4t^2}$, so the exponent $-\frac{\abs x^2}{2(1+2\iu t)}$ has real
+part $-\frac{\abs x^2}{2(1+4t^2)}$. Hence
 \[
   \abs{u(t,x)}=(1+4t^2)^{-n/4}\exp\Bigl(-\frac{\abs x^2}{2(1+4t^2)}\Bigr).
 \]
 The packet keeps its Gaussian shape, its width grows like $(1+4t^2)^{1/2}$,
-and its height decays like $\abs t^{-n/2}$, in agreement with the dispersive
-estimate.
+and its height $(1+4t^2)^{-n/4}$ decays like $(2\abs t)^{-n/2}$ as
+$\abs t\to\infty$, in agreement with the dispersive estimate
+$\abs{u(t,x)}\le\norm{u_0}_1(4\pi\abs t)^{-n/2}$ of
+Theorem~\ref*{book-pde-fourier:thm:schrodinger} (here $\norm{u_0}_1=
+(2\pi)^{n/2}$, so the bound is $(2\abs t)^{-n/2}$).
 
 % ---------------------------------------------------------------------
 \solution{pde-fourier:exr:not-elliptic}

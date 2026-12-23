@@ -1374,7 +1374,10 @@ $x\mapsto\int_0^x(x-t)^{-1/2}f(t)\dd t$ of the statement, by
 last assertion.
 \end{proof}
 
-Two worked cases. For $f=1$, $F=\Heav$, and by the derivative rule
+\begin{example*}[Abel's equation for $f=1$ and for $f(x)=x$]
+\label{laplace:ex:abel-two-cases}
+We solve Abel's equation with \cref{laplace:thm:abel} in two cases. For
+$f=1$, $F=\Heav$, and by the derivative rule
 $Y=\frac1\pi(K*\Heav)'=\frac1\pi K*\Heav'=\frac1\pi K*\delta=\frac1\pi K$:
 the solution is the function $y(x)=\frac1{\pi\sqrt x}$. Check: with $t=xu$,
 \[
@@ -1388,6 +1391,7 @@ the solution is the function $y(x)=\frac1{\pi\sqrt x}$. Check: with $t=xu$,
   y(x)=\frac1\pi\int_0^xt^{-1/2}\dd t=\frac2\pi\sqrt x\qquad(x>0).
 \]
 In both cases the solution is found without any guess.
+\end{example*}
 
 \begin{pitfall}[The inverse of $K$ is not a function]
 $K^{-1}=\frac1\pi K'$ is the derivative, in the sense of distributions, of

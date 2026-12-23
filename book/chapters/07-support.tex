@@ -1084,13 +1084,16 @@ combinations of their values at that point. Point charges, dipoles,
 quadrupoles\dots: nothing else lives at a point.
 \end{intuition}
 
-\paragraph{Worked example: $xT=0$ again.}
-The theorem gives a second proof that the solutions of $xT=0$ in
+\begin{example*}[$xT=0$ again]
+\label{support:ex:xT-again}
+\Cref{support:thm:point} gives a second proof that the solutions of
+$xT=0$ in
 $\Dpr(\R)$ are the multiples of $\delta$
 (\cref{operations:thm:division}), by a method that works for many
 equations. \emph{Locate the support.} On $\R\setminus\{0\}$ the function
 $1/x$ is smooth, so $T=\frac1x(xT)=0$ there: $\supp T\subset\{0\}$.
-\emph{Apply the theorem.} Hence $T=\sum_{k=0}^mc_k\delta^{(k)}$ for some
+\emph{Apply \cref{support:thm:point}.} Hence $T=\sum_{k=0}^mc_k\delta^{(k)}$
+for some
 $m$. \emph{Compute.} For $k\ge1$, Leibniz's formula gives
 $(x\varphi)^{(k)}(0)=k\,\varphi^{(k-1)}(0)$, so
 \[
@@ -1101,6 +1104,7 @@ that is, $x\delta^{(k)}=-k\,\delta^{(k-1)}$, while $x\delta=0$. Therefore
 $0=xT=-\sum_{k=1}^mk\,c_k\,\delta^{(k-1)}$. \emph{Use uniqueness.} The
 coefficients of a combination of derivatives of $\delta$ are unique, so
 $k\,c_k=0$, that is, $c_k=0$, for every $k\ge1$. Thus $T=c_0\delta$.
+\end{example*}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}

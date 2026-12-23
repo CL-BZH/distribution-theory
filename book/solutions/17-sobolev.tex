@@ -5,13 +5,23 @@ Results quoted by number are those of the book.
 
 % ---------------------------------------------------------------------
 \solution{sobolev:exr:indicator}
-Let $f=\ind_{[-1,1]}$. Then $\hat f(\xi)=2\sin\xi/\xi$ ($\xi\ne0$), $\hat f(0)=
-2$, and $\abs{\hat f(\xi)}\le\min(2,2/\abs\xi)$. So $\int(1+\xi^2)^s\abs{\hat
-f}^2$ is finite on $\abs\xi\le1$, and on $\abs\xi>1$ it is at most
-$\int_{\abs\xi>1}4(2\xi^2)^{\max(s,0)}\xi^{-2}\dd\xi$, finite when
-$2s-2<-1$. So $f\in H^s$ for $s<\frac12$.
+Let $f=\ind_{[-1,1]}$. Then $\hat f(\xi)=\int_{-1}^1\e^{-\iu x\xi}\dd x=
+\frac{\e^{\iu\xi}-\e^{-\iu\xi}}{\iu\xi}=\frac{2\sin\xi}\xi$ for $\xi\ne0$,
+$\hat f(0)=2$, and $\abs{\hat f(\xi)}\le\min(2,2/\abs\xi)$ (because
+$\abs{\sin\xi}\le\min(\abs\xi,1)$). By
+Definition~\ref*{book-sobolev:def:hs}, $f\in H^s(\R)$ exactly when
+$\int(1+\xi^2)^s\abs{\hat f(\xi)}^2\dd\xi<\infty$.
 
-For $s\ge\frac12$: $(1+\xi^2)^s\ge\abs\xi$ for $\abs\xi\ge1$. On the
+\emph{$s<\frac12$.} On $\abs\xi\le1$ the integrand is bounded (by
+$4\cdot2^{\max(s,0)}$), so that part of the integral is finite. On
+$\abs\xi>1$: if $s\le0$, $(1+\xi^2)^s\le1$ and the integrand is at most
+$4\xi^{-2}$, which is integrable on $\abs\xi>1$; if $0<s<\frac12$,
+$(1+\xi^2)^s\le(2\xi^2)^s$ and the integrand is at most
+$4\cdot2^s\abs\xi^{2s-2}$, integrable on $\abs\xi>1$ because $2s-2<-1$. So
+$f\in H^s$ for $s<\frac12$.
+
+\emph{$s\ge\frac12$.} As $1+\xi^2\ge1$, $(1+\xi^2)^s\ge(1+\xi^2)^{1/2}\ge
+\abs\xi$. On the
 intervals $J_k=[k\pi+\frac\pi4,k\pi+\frac{3\pi}4]$, $k\ge1$, we have
 $\sin^2\xi\ge\frac12$, so the integrand is at least $\abs\xi\cdot\frac{4
 \cdot\frac12}{\xi^2}=\frac2\xi\ge\frac2{(k+1)\pi}$, and
@@ -26,24 +36,47 @@ $H^{1/2}$.
 % ---------------------------------------------------------------------
 \solution{sobolev:exr:delta-prime}
 $\widehat{\delta'}=\iu\xi$ (Proposition~\ref*{book-tempered:prop:basic}), so
-$\delta'\in H^s(\R)$ iff $\int(1+\xi^2)^s\xi^2\dd\xi<\infty$. The integrand
-is comparable to $\abs\xi^{2s+2}$ for $\abs\xi\ge1$ and bounded near $0$, so
-the condition is $2s+2<-1$: $s<-\frac32$.
+$\delta'\in H^s(\R)$ iff $\int(1+\xi^2)^s\xi^2\dd\xi<\infty$. On
+$\abs\xi\le1$ the integrand is bounded. For $\abs\xi\ge1$ we have
+$\xi^2\le1+\xi^2\le2\xi^2$, so $(1+\xi^2)^s$ lies between
+$\min(1,2^s)\abs\xi^{2s}$ and $\max(1,2^s)\abs\xi^{2s}$, and the integrand
+lies between two positive multiples of $\abs\xi^{2s+2}$. The integral
+$\int_{\abs\xi\ge1}\abs\xi^{2s+2}\dd\xi$ is finite exactly when
+$2s+2<-1$. So the condition is $s<-\frac32$.
 
-For $\delta_{(0,0)}$ on $\R^2$, $\hat\delta=1$, and $\int_{\R^2}(1+\abs
-\xi^2)^s\dd\xi<\infty$ iff $2s<-2$
-(Corollary~\ref*{book-integration:cor:powers} with
-$n=2$): $s<-1$. This is Example~\ref*{book-sobolev:ex:delta} with $n=2$.
+For $\delta_{(0,0)}$ on $\R^2$, $\hat\delta=1$, and the condition is
+$\int_{\R^2}(1+\abs\xi^2)^s\dd\xi<\infty$. As above, on $\abs\xi\ge1$ the
+integrand lies between two positive multiples of $\abs\xi^{2s}$, and
+$\int_{\abs\xi\ge1}\abs\xi^{2s}\dd\xi$ is finite on $\R^2$ exactly when
+$2s<-2$ (Corollary~\ref*{book-integration:cor:powers} with $n=2$). So the
+condition is $s<-1$. This is Example~\ref*{book-sobolev:ex:delta} with $n=2$.
 
 % ---------------------------------------------------------------------
 \solution{sobolev:exr:dirichlet-example}
-Let $u(x)=\frac12x(1-x)$. It is in $C^2([0,1])$ with $-u''=1$ and
-$u(0)=u(1)=0$, so $u\in H^1_0(0,1)$ by Theorem~\ref*{book-sobolev:thm:h10}. For
-$\varphi\in\Cc^\infty(0,1)$, integration by parts gives $\int u'\overline{
-\varphi'}=-\int u''\bar\varphi=\int\bar\varphi$. If $v\in H^1_0$, choose test
-functions $\varphi_j\to v$ in $H^1$; both sides of $\int u'\overline{\varphi_j'}
-=\int\overline{\varphi_j}$ converge (Cauchy--Schwarz), so $\int u'\overline{v'}
-=\int\bar v$: this is \eqref{book-sobolev:eq:weak} with $c=0$, $f=1$. By the
+\emph{The candidate.} Solving $-u''=1$ classically gives $u(x)=-\frac
+{x^2}2+ax+b$; the conditions $u(0)=0$ and $u(1)=0$ give $b=0$ and
+$a=\frac12$. So let $u(x)=\frac12x(1-x)$, with $u'(x)=\frac12-x$ and
+$u''=-1$. It is in $C^2([0,1])$, hence in $H^1(0,1)$, and $u(0)=u(1)=0$,
+so $u\in H^1_0(0,1)$ by Theorem~\ref*{book-sobolev:thm:h10}.
+
+\emph{The weak formulation on test functions.} For
+$\varphi\in\Cc^\infty(0,1)$, integration by parts (no boundary terms,
+$\varphi$ vanishing near $0$ and $1$) gives
+\[
+  \int_0^1u'\,\overline{\varphi'}\dd x=-\int_0^1u''\,\bar\varphi\dd x
+  =\int_0^1\bar\varphi\dd x .
+\]
+\emph{On all of $H^1_0$.} Let $v\in H^1_0(0,1)$ and choose test functions
+$\varphi_j\to v$ in $H^1(0,1)$. By the Cauchy--Schwarz inequality,
+\[
+  \Bigl|\int_0^1u'\,\overline{(\varphi_j'-v')}\Bigr|\le\norm{u'}_2\,
+  \norm{\varphi_j'-v'}_2\to0,\qquad
+  \Bigl|\int_0^1\overline{(\varphi_j-v)}\Bigr|\le\norm{\varphi_j-v}_2\to0
+\]
+(the interval has length $1$). Passing to the limit in
+$\int u'\overline{\varphi_j'}=\int\overline{\varphi_j}$ gives
+$\int u'\overline{v'}=\int\bar v$: this is \eqref{book-sobolev:eq:weak} with
+$c=0$, $f=1$. By the
 uniqueness in Theorem~\ref*{book-sobolev:thm:dirichlet}, $u$ is the weak
 solution.
 
