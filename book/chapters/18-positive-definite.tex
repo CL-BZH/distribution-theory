@@ -65,10 +65,67 @@ does the method then work? The first is answered by
 \cref{positive-definite:thm:feature} below: exactly the positive definite
 kernels. The second is answered by the RKHS of $k$.
 
+Two small examples show what is gained. On $\R$, take $\Phi(x)=(x,x^2)\in
+\R^2$, so that $k(x,y)=xy+x^2y^2$. The points $-\frac12,\frac12$ (first
+class) and $-2,2$ (second class) cannot be separated by a threshold on the
+line, since the first class lies between the two points of the second. Their
+images $(\mp\frac12,\frac14)$ and $(\mp2,4)$ lie on a parabola and are
+separated by the horizontal line of height $1$
+(\cref{positive-definite:fig:feature}): a linear method applied to the
+features does what no linear method can do on the points themselves. On
+$\R^2$, take $\Phi(x)=(x_1^2,\sqrt2\,x_1x_2,x_2^2)\in\R^3$. Then
+\[
+  \langle\Phi(x),\Phi(y)\rangle=x_1^2y_1^2+2x_1x_2y_1y_2+x_2^2y_2^2=(x_1y_1+
+  x_2y_2)^2=(x\cdot y)^2 :
+\]
+the inner product of the features is computed from $x\cdot y$ alone, without
+ever forming $\Phi(x)$. For $x=(1,2)$ and $y=(3,1)$: $x\cdot y=5$ and
+$\Phi(x)\cdot\Phi(y)=(1,2\sqrt2,4)\cdot(9,3\sqrt2,1)=9+12+4=25$. This matters
+when $F$ has a large or infinite dimension, as for the Gaussian kernel.
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  \draw[->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+  \foreach \t in {-2,-1,1,2} \draw (\t,0.08) -- (\t,-0.08);
+  \node[below] at (-2,-0.08) {$-2$};
+  \node[below] at (2,-0.08) {$2$};
+  \fill[bookaccent] (-0.5,0) circle (2.6pt) (0.5,0) circle (2.6pt);
+  \draw[bookexample, thick, fill=white] (-2,0) circle (2.6pt)
+    (2,0) circle (2.6pt);
+  \node[bookaccent, above] at (0,0.15) {$\pm\frac12$};
+  \node at (0,-1.2) {the points on the line};
+  \node at (0,4.4) {};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  \draw[->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,4.5) node[above] {$x^2$};
+  \draw[black!45, domain=-2.1:2.1, samples=61] plot (\x,{\x*\x});
+  \draw[bookpitfall, thick, dashed] (-2.5,1) -- (2.6,1);
+  \node[bookpitfall] at (-1.95,1.3) {height $1$};
+  \fill[bookaccent] (-0.5,0.25) circle (2.6pt) (0.5,0.25) circle (2.6pt);
+  \draw[bookexample, thick, fill=white] (-2,4) circle (2.6pt)
+    (2,4) circle (2.6pt);
+  \node at (0,-1.2) {the features $\Phi(x)=(x,x^2)$};
+\end{tikzpicture}
+\caption{A feature map makes a linear separation possible. Left: on the
+line, the two points $\pm\frac12$ (blue, filled) lie between the two points
+$\pm2$ (orange, hollow); no threshold separates the two classes. Right:
+their images under $\Phi(x)=(x,x^2)$ lie on the parabola (grey) and are
+separated by the dashed red line of height $1$.}
+\label{positive-definite:fig:feature}
+\end{figure}
+
 % =====================================================================
 \section{Hilbert spaces}
 \label{positive-definite:sec:hilbert}
 % =====================================================================
+
+This section collects, with proofs, the three facts about Hilbert spaces
+that the chapter (and \cref{sobolev:sec:dirichlet}) uses. Throughout,
+vector spaces are complex; the real case is the same without the
+conjugations.
 
 \begin{definition}[Inner product]
 \label{positive-definite:def:inner}
@@ -80,7 +137,12 @@ $\langle f,f\rangle=0$ only for $f=0$. Then $\norm f=\langle f,f\rangle^{1/2}$.
 \end{definition}
 
 The map is then conjugate-linear in the second variable:
-$\langle f,ag+bh\rangle=\bar a\langle f,g\rangle+\bar b\langle f,h\rangle$.
+$\langle f,ag+bh\rangle=\overline{\langle ag+bh,f\rangle}=\bar a\langle
+f,g\rangle+\bar b\langle f,h\rangle$. The models are $\C^N$ with $\langle
+c,d\rangle=\sum_ic_i\bar d_i$ and $L^2(\Omega)$ with $\langle f,g\rangle=
+\int f\bar g$. A semi-inner product that is not an inner product: on
+$C^1([0,1])$, $\langle f,g\rangle=\int_0^1f'\,\overline{g'}$, for which the
+constants have ``length'' $0$.
 
 \begin{proposition}[Cauchy--Schwarz]
 \label{positive-definite:prop:cauchy-schwarz}
@@ -89,15 +151,32 @@ For a semi-inner product, $\abs{\langle f,g\rangle}^2\le\langle f,f\rangle
 \end{proposition}
 
 \begin{proof}
-For $t\in\C$, $0\le\langle f-tg,f-tg\rangle=\langle f,f\rangle-2
-\operatorname{Re}\bigl(\bar t\langle f,g\rangle\bigr)+\abs t^2\langle g,g
-\rangle$. If $\langle g,g\rangle>0$, take $t=\langle f,g\rangle/\langle g,g
-\rangle$: this gives $0\le\langle f,f\rangle-\abs{\langle f,g\rangle}^2/
+For $t\in\C$, expanding by linearity in the first variable and
+conjugate-linearity in the second,
+\[
+  0\le\langle f-tg,f-tg\rangle=\langle f,f\rangle-\bar t\langle f,g\rangle
+  -t\,\overline{\langle f,g\rangle}+\abs t^2\langle g,g\rangle
+  =\langle f,f\rangle-2
+  \operatorname{Re}\bigl(\bar t\langle f,g\rangle\bigr)+\abs t^2\langle g,g
+  \rangle .
+\]
+If $\langle g,g\rangle>0$, take $t=\langle f,g\rangle/\langle g,g
+\rangle$: then $\bar t\langle f,g\rangle=\abs{\langle f,g\rangle}^2/\langle
+g,g\rangle=\abs t^2\langle g,g\rangle$, and the inequality reads $0\le\langle
+f,f\rangle-\abs{\langle f,g\rangle}^2/
 \langle g,g\rangle$. If $\langle g,g\rangle=0$, take $t=r\langle f,g\rangle$
-with $r>0$: $0\le\langle f,f\rangle-2r\abs{\langle f,g\rangle}^2$ for all $r$,
-so $\langle f,g\rangle=0$. For the triangle inequality,
-$\norm{f+g}^2=\norm f^2+2\operatorname{Re}\langle f,g\rangle+\norm g^2\le
-(\norm f+\norm g)^2$. Homogeneity, $\norm{af}=\abs a\norm f$, and
+with $r>0$: $0\le\langle f,f\rangle-2r\abs{\langle f,g\rangle}^2$ for all
+$r>0$, which forces $\langle f,g\rangle=0$. In both cases the inequality
+holds.
+
+For the triangle inequality, by the inequality just proved,
+$\operatorname{Re}\langle f,g\rangle\le\abs{\langle f,g\rangle}\le\norm f
+\norm g$, so
+\[
+  \norm{f+g}^2=\norm f^2+2\operatorname{Re}\langle f,g\rangle+\norm g^2\le
+  \norm f^2+2\norm f\norm g+\norm g^2=(\norm f+\norm g)^2 .
+\]
+Homogeneity, $\norm{af}=\abs a\norm f$, and
 $\norm f=0\Rightarrow f=0$ are immediate from the definition.
 \end{proof}
 
@@ -108,6 +187,16 @@ distance $\norm{f-g}$ (a distance by
 \cref{positive-definite:prop:cauchy-schwarz}).
 \end{definition}
 
+$\C^N$ and $L^2(\Omega)$ are Hilbert spaces (\cref{integration:thm:lp}), and
+so are the Sobolev spaces $H^k(\Omega)$ and $H^s(\R^n)$
+(\cref{sobolev:prop:complete,sobolev:prop:hs}). The space $\Cc(\R)$ with the
+inner product of $L^2$ is not complete: it is dense in $L^2(\R)$
+(\cref{test-functions:cor:density}) and different from it. Completeness is
+what makes the next two theorems true. For instance, on $\Cc(\R)$ the linear
+form $\Lambda(f)=\int_0^1f$ satisfies $\abs{\Lambda(f)}\le\norm f_2$, but it
+is not of the form $f\mapsto\int f\bar z$ with $z\in\Cc(\R)$: such a $z$
+would be equal to $\ind_{[0,1]}$ almost everywhere.
+
 \begin{theorem}[Orthogonal projection]
 \label{positive-definite:thm:projection}
 Let $H$ be a Hilbert space, $M\subset H$ a closed subspace and $f\in H$.
@@ -116,24 +205,70 @@ $f-m$ is orthogonal to $M$: $\langle f-m,v\rangle=0$ for every $v\in M$. We
 write $m=P_Mf$.
 \end{theorem}
 
+\Cref{positive-definite:fig:projection} shows the statement in the plane:
+$m$ is the foot of the perpendicular from $f$ to $M$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\small}]
+  \draw[thick, bookaccent] (-2.6,-0.65) -- (4.2,1.05) node[right] {$M$};
+  \coordinate (m) at (1.6,0.4);
+  \coordinate (f) at (1.0,2.8);
+  \coordinate (v) at (3.4,0.85);
+  \draw[->, thick, bookexample] (m) -- (f);
+  \draw[densely dashed] (f) -- (v);
+  \fill (f) circle (1.8pt) node[above] {$f$};
+  \fill[bookaccent] (m) circle (1.8pt);
+  \node[bookaccent] at (2.0,-0.25) {$m=P_Mf$};
+  \fill[bookaccent] (v) circle (1.8pt) node[below right] {$v$};
+  \node[bookexample, left] at (1.25,1.7) {$f-m$};
+  \draw (1.82,0.455) -- (1.765,0.675) -- (1.545,0.62);
+  \fill (0,0) circle (1.2pt) node[below] {$0$};
+\end{tikzpicture}
+\caption{Orthogonal projection onto a closed subspace $M$ (blue line through
+$0$). The point $m=P_Mf$ of $M$ closest to $f$ is characterised by $f-m\perp
+M$ (orange arrow). For any other $v\in M$, Pythagoras gives $\norm{f-v}^2=
+\norm{f-m}^2+\norm{m-v}^2$, so the dashed segment is longer.}
+\label{positive-definite:fig:projection}
+\end{figure}
+
 \begin{proof}
+\emph{Existence.}
 Let $d$ be the infimum and $m_j\in M$ with $\norm{f-m_j}\to d$. The
 \emph{parallelogram law} $\norm{a+b}^2+\norm{a-b}^2=2\norm a^2+2\norm b^2$
-(expand both sides) with $a=f-m_j$, $b=f-m_l$ gives
+(expand both sides) with $a=f-m_j$, $b=f-m_l$, for which $a-b=m_l-m_j$ and
+$a+b=2(f-\frac{m_j+m_l}2)$, gives
 \begin{align*}
   \norm{m_l-m_j}^2&=2\norm{f-m_j}^2+2\norm{f-m_l}^2-4\Bigl\|f-\frac{m_j+m_l}2
   \Bigr\|^2\\
   &\le2\norm{f-m_j}^2+2\norm{f-m_l}^2-4d^2,
 \end{align*}
-since $\frac{m_j+m_l}2\in M$. The right side tends to $0$, so $(m_j)$ is
-Cauchy; it converges to some $m$, which is in $M$ because $M$ is closed, and
-$\norm{f-m}=d$. If $m'$ is another minimiser, the same identity with $m_j=m$,
-$m_l=m'$ gives $\norm{m-m'}^2\le0$. For $v\in M$ and $t\in\C$,
-$m+tv\in M$, so $\norm{f-m-tv}^2\ge d^2$, that is $-2\operatorname{Re}(\bar t
-\langle f-m,v\rangle)+\abs t^2\norm v^2\ge0$. With $t=r\langle f-m,v\rangle$,
-$r>0$: $\abs{\langle f-m,v\rangle}^2(-2r+r^2\norm v^2)\ge0$ for all small
-$r>0$, so $\langle f-m,v\rangle=0$.
+since $\frac{m_j+m_l}2\in M$. The right side tends to $2d^2+2d^2-4d^2=0$ as
+$j,l\to\infty$, so $(m_j)$ is a
+Cauchy sequence; as $H$ is complete it converges to some $m$, which is in
+$M$ because $M$ is closed, and
+$\norm{f-m}=\lim\norm{f-m_j}=d$.
+
+\emph{Uniqueness.} If $m'$ is another minimiser, the same identity with
+$m_j=m$,
+$m_l=m'$ gives $\norm{m-m'}^2\le2d^2+2d^2-4d^2=0$.
+
+\emph{Orthogonality.} Let $v\in M$ and $t\in\C$. Then
+$m+tv\in M$, so $\norm{f-m-tv}^2\ge d^2=\norm{f-m}^2$; expanding as in the
+proof of \cref{positive-definite:prop:cauchy-schwarz},
+\[
+  -2\operatorname{Re}\bigl(\bar t
+  \langle f-m,v\rangle\bigr)+\abs t^2\norm v^2\ge0 .
+\]
+With $t=r\langle f-m,v\rangle$,
+$r>0$, this reads $\abs{\langle f-m,v\rangle}^2\,(-2r+r^2\norm v^2)\ge0$. For
+small $r>0$ the factor $-2r+r^2\norm v^2$ is negative, so
+$\langle f-m,v\rangle=0$.
 \end{proof}
+
+Conversely, a point $m\in M$ with $f-m\perp M$ is the minimiser: for $v\in
+M$, $m-v\in M$, so $\norm{f-v}^2=\norm{f-m}^2+\norm{m-v}^2\ge\norm{f-m}^2$.
+In this form the theorem is used in \cref{positive-definite:thm:representer}.
 
 \begin{theorem}[Riesz representation theorem]
 \label{positive-definite:thm:riesz}
@@ -142,19 +277,31 @@ $\abs{\Lambda(f)}\le C\norm f$ for all $f$. There is exactly one $z\in H$
 with $\Lambda(f)=\langle f,z\rangle$ for every $f\in H$, and $\norm z\le C$.
 \end{theorem}
 
+In $\C^N$ the theorem is familiar: a linear form is $\Lambda(c)=\sum_i
+a_ic_i$, and $z=\bar a$. In a Hilbert space of infinite dimension it says
+that the bounded linear forms are exactly the inner products with a fixed
+vector.
+
 \begin{proof}
 \emph{Uniqueness.} If $\langle f,z\rangle=\langle f,z'\rangle$ for all $f$,
-take $f=z-z'$.
+take $f=z-z'$: $\norm{z-z'}^2=0$.
 
 \emph{Existence.} If $\Lambda=0$ take $z=0$. Otherwise $M=\ker\Lambda$ is a
-closed subspace (by the bound, $\Lambda$ is continuous) different from $H$.
-Pick $w\notin M$ and put $z_0=w-P_Mw$; it is non-zero and orthogonal to $M$
-(\cref{positive-definite:thm:projection}), and $\Lambda(z_0)\ne0$ (otherwise
-$z_0\in M$ and $\langle z_0,z_0\rangle=0$). Let $u=z_0/\Lambda(z_0)$, so
-$\Lambda(u)=1$. For $f\in H$, $f-\Lambda(f)u\in M$, hence
-$\langle f-\Lambda(f)u,u\rangle=0$, that is $\langle f,u\rangle=\Lambda(f)
-\norm u^2$. So $z=u/\norm u^2$ works. Finally $\norm z^2=\Lambda(z)\le
-C\norm z$.
+subspace different from $H$, and it is closed: if $f_j\in M$ and $f_j\to f$,
+then $\abs{\Lambda(f)}=\abs{\Lambda(f-f_j)}\le C\norm{f-f_j}\to0$.
+Pick $w\notin M$ and put $z_0=w-P_Mw$; it is orthogonal to $M$
+(\cref{positive-definite:thm:projection}), and non-zero because $w\notin M$.
+Moreover $\Lambda(z_0)\ne0$: otherwise
+$z_0\in M$, and $z_0\perp M$ would give $\langle z_0,z_0\rangle=0$. Let
+$u=z_0/\Lambda(z_0)$, so that $u\perp M$ and
+$\Lambda(u)=1$. For $f\in H$, $\Lambda(f-\Lambda(f)u)=\Lambda(f)-\Lambda(f)=
+0$, so $f-\Lambda(f)u\in M$, hence
+\[
+  0=\langle f-\Lambda(f)u,u\rangle=\langle f,u\rangle-\Lambda(f)\norm u^2 .
+\]
+So $z=u/\norm u^2$ satisfies $\langle f,z\rangle=\Lambda(f)$ for every $f$.
+Finally $\norm z^2=\langle z,z\rangle=\Lambda(z)\le
+C\norm z$, so $\norm z\le C$.
 \end{proof}
 
 % =====================================================================
@@ -175,8 +322,26 @@ semidefinite:
 \end{definition}
 
 The name is traditional; ``positive semidefinite'' would be more precise.
-With $N=1$: $k(x,x)\ge0$. With $N=2$, the determinant of the Gram matrix is
-$\ge0$: $\abs{k(x,y)}^2\le k(x,x)k(y,y)$.
+With $N=1$: $k(x,x)\ge0$. With $N=2$, the determinant of the Gram matrix
+$\begin{pmatrix}k(x,x)&k(x,y)\\k(y,x)&k(y,y)\end{pmatrix}$ is
+$\ge0$ (a Hermitian positive semidefinite matrix has eigenvalues $\ge0$):
+\begin{equation}
+  \label{positive-definite:eq:two-points}
+  \abs{k(x,y)}^2\le k(x,x)\,k(y,y) .
+\end{equation}
+These two necessary conditions already exclude many functions. On $\R$,
+$k(x,y)=\abs{x-y}$ is not positive definite: $k(x,x)=0$ but $k(0,1)=1$,
+against \eqref{positive-definite:eq:two-points}. Nor is $k(x,y)=x+y$:
+$k(-1,-1)=-2<0$. But the conditions for $N\le2$ are not sufficient: for
+$k(x,y)=\ind_{\{\abs{x-y}\le1\}}$ and the points $0,1,2$ the Gram matrix is
+\[
+  \begin{pmatrix}1&1&0\\1&1&1\\0&1&1\end{pmatrix},\qquad
+  \text{with }c=(1,-1,1):\quad\sum_{i,j}c_ic_j\,k(x_i,x_j)=3-4=-1<0,
+\]
+(three diagonal terms equal to $1$ and the four off-diagonal entries $1$,
+each with $c_ic_j=-1$), although all $2\times2$ Gram matrices of this kernel
+are positive semidefinite. Positive definiteness is a condition on all
+finite sets of points at once.
 
 \begin{theorem}[Feature maps]
 \label{positive-definite:thm:feature}
@@ -213,36 +378,57 @@ Let $k_1,k_2$ be positive definite kernels on $X$.
 \end{proposition}
 
 \begin{proof}
-1. The two conditions are preserved by these operations.
+1. Fix $x_1,\dots,x_N$ and $c\in\C^N$. Hermitian symmetry passes to $ak_1+
+bk_2$ because $a,b$ are real, and $\sum c_i\bar c_j(ak_1+bk_2)(x_i,x_j)=a
+\sum c_i\bar c_jk_1(x_i,x_j)+b\sum c_i\bar c_jk_2(x_i,x_j)\ge0$. If
+$k^{(m)}\to k$ pointwise, then $k(x_j,x_i)=\lim_mk^{(m)}(x_j,x_i)=\lim_m
+\overline{k^{(m)}(x_i,x_j)}=\overline{k(x_i,x_j)}$, and the finite sum $\sum
+c_i\bar c_jk(x_i,x_j)$ is the limit of non-negative numbers.
 
 2. Fix $x_1,\dots,x_N$, $K_1=[k_1(x_i,x_j)]$, $K_2=[k_2(x_i,x_j)]$. $K_2$ is
 Hermitian positive semidefinite, so $K_2=\sum_r\lambda_rv_rv_r^*$ with
 $\lambda_r\ge0$ and $v_r\in\C^N$ (an orthonormal eigenbasis); entrywise,
-$k_2(x_i,x_j)=\sum_r\lambda_rv_r(i)\overline{v_r(j)}$. Then
+$k_2(x_i,x_j)=\sum_r\lambda_rv_r(i)\overline{v_r(j)}$. Then, with
+$d^{(r)}_i=c_iv_r(i)$,
 \[
   \sum_{i,j}c_i\bar c_jk_1(x_i,x_j)k_2(x_i,x_j)=\sum_r\lambda_r\sum_{i,j}
-  \bigl(c_iv_r(i)\bigr)\overline{\bigl(c_jv_r(j)\bigr)}k_1(x_i,x_j)\ge0 .
+  d^{(r)}_i\,\overline{d^{(r)}_j}\,k_1(x_i,x_j)\ge0 ,
 \]
-Hermitian symmetry of the product is clear.
+because each inner sum is $\ge0$ ($k_1$ is positive definite) and
+$\lambda_r\ge0$.
+Hermitian symmetry of the product is clear: $k_1(y,x)k_2(y,x)=\overline{
+k_1(x,y)}\,\overline{k_2(x,y)}$.
 
 3. $\sum c_i\bar c_jf(x_i)k_1(x_i,x_j)\overline{f(x_j)}=\sum d_i\bar d_j
-k_1(x_i,x_j)$ with $d_i=c_if(x_i)$.
+k_1(x_i,x_j)\ge0$ with $d_i=c_if(x_i)$, and $f(y)k_1(y,x)\overline{f(x)}$ is
+the conjugate of $f(x)k_1(x,y)\overline{f(y)}$.
 
-4. By part~2, each $k_1^r$ is positive definite ($k_1^0=1$ is: its Gram
-matrix has all entries $1$, and $\sum c_i\bar c_j=\abs{\sum c_i}^2$); by
-part~1, so are the partial sums and their limit.
+4. The constant kernel $k_1^0=1$ is positive definite: its Gram
+matrix has all entries $1$, and $\sum c_i\bar c_j=\abs{\sum c_i}^2\ge0$. By
+part~2 and induction, each power $k_1^r$ is positive definite; by
+part~1, so are the partial sums $\sum_{r\le R}a_rk_1^r$ (as $a_r\ge0$) and
+their pointwise limit. For $\e^{k_1}$, $a_r=1/r!$.
 \end{proof}
 
 \begin{example}[Standard kernels on $\R^n$]
 \label{positive-definite:ex:kernels}
 \begin{enumerate}
-  \item \emph{Linear}: $x\cdot y$ (feature map $\Phi(x)=x\in\R^n$).
+  \item \emph{Linear}: $x\cdot y$ (feature map $\Phi(x)=x\in\R^n$,
+        \cref{positive-definite:thm:feature}).
   \item \emph{Polynomial}: $(1+x\cdot y)^d$, $d\ge1$: $1+x\cdot y$ is a sum of
-        positive definite kernels, and products are positive definite.
-  \item \emph{Gaussian}:
-        $\e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
-        \,\e^{x\cdot y/\sigma^2}\,\e^{-\abs y^2/(2\sigma^2)}$: positive
-        definite by parts~3 and~4 of \cref{positive-definite:prop:closure}.
+        two positive definite kernels (the constant $1$ and the linear
+        kernel), and products are positive definite
+        (\cref{positive-definite:prop:closure}, parts~1 and~2).
+  \item \emph{Gaussian}, $\sigma>0$: expanding $\abs{x-y}^2=\abs x^2-2x\cdot
+        y+\abs y^2$,
+        \[
+          \e^{-\abs{x-y}^2/(2\sigma^2)}=\e^{-\abs x^2/(2\sigma^2)}
+          \,\e^{x\cdot y/\sigma^2}\,\e^{-\abs y^2/(2\sigma^2)} .
+        \]
+        The middle factor is positive definite by part~4 of
+        \cref{positive-definite:prop:closure} applied to the real kernel
+        $k_1(x,y)=x\cdot y/\sigma^2$, and the product is positive
+        definite by part~3 with $f(x)=\e^{-\abs x^2/(2\sigma^2)}$.
   \item \emph{Laplace}: $\e^{-\abs{x-y}}$ on $\R$. Here no algebraic trick is
         at hand; it follows from Bochner's theorem
         (\cref{positive-definite:ex:spectral}).
@@ -262,6 +448,19 @@ operations, such that for every $x\in X$ the evaluation $f\mapsto f(x)$
 satisfies $\abs{f(x)}\le C_x\norm f$ for some $C_x$.
 \end{definition}
 
+The elements of an RKHS are genuine functions, with a value at every point,
+not classes of functions equal almost everywhere. The useful form of the
+condition is the following: \emph{convergence in the norm implies
+convergence at every point},
+\[
+  \abs{f_j(x)-f(x)}\le C_x\norm{f_j-f}\qquad(x\in X).
+\]
+The simplest example is $\C^N$, seen as the space of functions on
+$X=\{1,\dots,N\}$, with $\langle c,d\rangle=\sum_ic_i\bar d_i$: $\abs{c_i}\le
+\norm c$. The Sobolev space $H^1(I)$ of a bounded interval is an RKHS on
+$[a,b]$ by the last bound of \cref{sobolev:thm:h1-continuous}, once each
+element is identified with its continuous representative.
+
 \begin{theorem}[The reproducing kernel]
 \label{positive-definite:thm:rkhs-kernel}
 Let $H$ be an RKHS on $X$. For each $x$ there is exactly one $k_x\in H$ with
@@ -274,19 +473,42 @@ $H$, and the linear span of $\{k_x:x\in X\}$ is dense in $H$.
 \end{theorem}
 
 \begin{proof}
-$k_x$ is given by \cref{positive-definite:thm:riesz}, applied to the bounded
-linear map $f\mapsto f(x)$. Applying the reproducing property to $f=k_x$ at
+\emph{Existence and uniqueness of $k_x$.} The map $f\mapsto f(x)$ is linear
+and bounded by $C_x\norm f$; by \cref{positive-definite:thm:riesz} there is
+exactly one $k_x\in H$ with $f(x)=\langle f,k_x\rangle$ for all $f\in H$.
+
+\emph{The kernel.} Applying the reproducing property to the function
+$f=k_x$ at
 the point $y$: $k_x(y)=\langle k_x,k_y\rangle$. So $k(x,y)=k_y(x)=\langle
-k_y,k_x\rangle$, $k(y,x)=\langle k_x,k_y\rangle=\overline{k(x,y)}$, and
+k_y,k_x\rangle$ and $k(y,x)=\langle k_x,k_y\rangle=\overline{k(x,y)}$. For
+$c\in\C^N$, using $c_i\bar c_j\langle k_{x_j},k_{x_i}\rangle=\langle\bar
+c_jk_{x_j},\bar c_ik_{x_i}\rangle$,
 \[
   \sum_{i,j}c_i\bar c_jk(x_i,x_j)=\sum_{i,j}c_i\bar c_j\langle k_{x_j},
   k_{x_i}\rangle=\Bigl\langle\sum_j\bar c_jk_{x_j},\sum_i\bar c_ik_{x_i}
   \Bigr\rangle=\Bigl\|\sum_i\bar c_ik_{x_i}\Bigr\|^2\ge0 .
 \]
-Let $M$ be the closure of the span. If $f\in H$, then
-$g=f-P_Mf$ is orthogonal to every $k_x$, so $g(x)=\langle g,k_x\rangle=0$
-for all $x$: $g=0$ and $f\in M$.
+
+\emph{Density.}
+Let $M$ be the closure of the span of the $k_x$, a closed subspace. Let
+$f\in H$ and
+$g=f-P_Mf$. By \cref{positive-definite:thm:projection}, $g$ is orthogonal to
+$M$, in particular to every $k_x$, so $g(x)=\langle g,k_x\rangle=0$
+for all $x$: $g$ is the zero function, and $f=P_Mf\in M$.
 \end{proof}
+
+\begin{intuition}
+The function $k_x$ plays inside $H$ the role that $\delta_x$ plays for test
+functions: pairing with it evaluates at $x$. Its norm measures how
+strongly the value at $x$ is controlled: $\norm{k_x}^2=\langle k_x,k_x
+\rangle=k(x,x)$, and by Cauchy--Schwarz
+\[
+  \abs{f(x)}=\abs{\langle f,k_x\rangle}\le k(x,x)^{1/2}\,\norm f ,
+\]
+with equality for $f=k_x$; so $k(x,x)^{1/2}$ is the smallest possible
+constant $C_x$. For $\C^N$ as above, $k_i$ is the $i$-th basis vector and the
+kernel is the identity matrix.
+\end{intuition}
 
 \begin{proposition}[$L^2$ is not an RKHS]
 \label{positive-definite:prop:l2}
@@ -297,22 +519,65 @@ RKHS.
 \end{proposition}
 
 \begin{proof}
-Let $f_\eps(x)=(1-\abs x/\eps)_+$. Then $f_\eps(0)=1$ and $\norm{f_\eps}_2^2=
-2\int_0^\eps(1-x/\eps)^2\dd x=\frac{2\eps}3\to0$, so no $C$ works. (Another
+Let $f_\eps(x)=(1-\abs x/\eps)_+$ for $\eps>0$, a ``tent'' of height $1$ and
+width $2\eps$ (\cref{positive-definite:fig:tents}). Then $f_\eps(0)=1$ and
+\[
+  \norm{f_\eps}_2^2=
+  2\int_0^\eps\Bigl(1-\frac x\eps\Bigr)^2\dd x=2\Bigl[-\frac\eps3\Bigl(1-\frac
+  x\eps\Bigr)^3\Bigr]_0^\eps=\frac{2\eps}3\longrightarrow0\quad(\eps\to0),
+\]
+so no $C$ works: $1=\abs{f_\eps(0)}\le C(2\eps/3)^{1/2}$ fails for small
+$\eps$. (Another
 view: were evaluation bounded on $\Cc(\R)$, it would extend by continuity
 to a bounded linear functional on the closure of $\Cc(\R)$ in $L^2$, which
 is $L^2(\R)$ (\cref{test-functions:cor:density}), and
 \cref{positive-definite:thm:riesz} would give $g\in L^2$ with $\int f\bar g=
 f(0)$ for all $f\in\Cc(\R)$, contradicting
-\cref{why-distributions:prop:no-dirac}.) A Hilbert space $H$ of functions on
-$\R$ containing $\Cc(\R)$, with the $L^2$ norm, has unbounded evaluation at
-$0$, since its restriction to $\Cc(\R)$ is unbounded.
+\cref{why-distributions:prop:no-dirac}.) If a Hilbert space $H$ of functions
+on
+$\R$ contains $\Cc(\R)$ and its norm is the $L^2$ norm on $\Cc(\R)$, then
+evaluation at $0$ is unbounded on $H$, since it is already unbounded on the
+subspace $\Cc(\R)$; so $H$ is not an RKHS.
 \end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm, height=4.4cm, axis lines=left, xmin=-1.3,
+  xmax=1.3, ymin=0, ymax=1.2, xtick={-1,-0.5,0,0.5,1}, ytick={0,1},
+  xlabel={$x$}, legend style={draw=none, font=\small, at={(1.02,0.5)},
+  anchor=west}, legend cell align=left]
+  \addplot[very thick, bookaccent] coordinates
+    {(-1.3,0) (-1,0) (0,1) (1,0) (1.3,0)};
+  \addlegendentry{$\eps=1$: $\norm{f_\eps}_2\approx0.82$}
+  \addplot[very thick, bookexample] coordinates
+    {(-1.3,0) (-0.3,0) (0,1) (0.3,0) (1.3,0)};
+  \addlegendentry{$\eps=0.3$: $\norm{f_\eps}_2\approx0.45$}
+  \addplot[very thick, bookpitfall] coordinates
+    {(-1.3,0) (-0.05,0) (0,1) (0.05,0) (1.3,0)};
+  \addlegendentry{$\eps=0.05$: $\norm{f_\eps}_2\approx0.18$}
+\end{axis}
+\end{tikzpicture}
+\caption{The tents $f_\eps(x)=(1-\abs x/\eps)_+$ of the proof of
+\cref{positive-definite:prop:l2}. All take the value $1$ at $0$, while their
+$L^2$ norms $(2\eps/3)^{1/2}$ tend to $0$: the $L^2$ norm does not control
+the value at a point.}
+\label{positive-definite:fig:tents}
+\end{figure}
 
 % =====================================================================
 \section{The Moore--Aronszajn theorem}
 \label{positive-definite:sec:moore-aronszajn}
 % =====================================================================
+
+\Cref{positive-definite:thm:rkhs-kernel} goes from the space to the kernel.
+The converse direction is the important one in practice: one chooses a
+positive definite kernel $k$, and the theorem below provides the space. The
+construction is forced by the previous theorem: the space must contain the
+functions $k_x=k(\cdot,x)$, their inner products must be $\langle k_x,k_y
+\rangle=k(y,x)$, and their span must be dense. So one starts from the finite
+combinations of the $k_x$, with the only possible inner product, and
+completes.
 
 \begin{theorem}[Moore--Aronszajn]
 \label{positive-definite:thm:moore-aronszajn}
@@ -418,6 +683,18 @@ $4\langle f,g\rangle=\sum_{m=0}^3\iu^m\norm{f+\iu^mg}^2$) the same inner
 product.
 \end{proof}
 
+Two examples in which the space can be written down. For the constant
+kernel $k=1$ on a set $X$, every $k_x$ is the constant function $1$, $H_0$ is
+the space of constant functions with $\norm{a\cdot1}^2=\abs a^2k(x,x)=\abs
+a^2$, and it is already complete: the RKHS is the one-dimensional space of
+constants. For the linear kernel $k(x,y)=x\cdot y$ on $\R^n$, $k_y(x)=x\cdot
+y$, and a finite combination $\sum_ia_ik_{y_i}$ is the linear function
+$x\mapsto x\cdot w$ with $w=\sum_ia_iy_i$; its squared norm is $\sum_{i,j}a_i
+\bar a_j\,y_j\cdot y_i=\abs w^2$ for real $a_i$. So (for real scalars) the
+RKHS is the space of linear functions $f_w(x)=x\cdot w$ with $\norm{f_w}=\abs
+w$, of dimension $n$, and the reproducing property reads $f_w(y)=w\cdot y$.
+A richer example is $\min(x,y)$ (\cref{positive-definite:exr:min}).
+
 \emph{The converse of \cref{positive-definite:thm:feature}.} In the RKHS of
 $k$, $\langle k_x,k_y\rangle=k_x(y)=k(y,x)=\overline{k(x,y)}$: the feature
 map $x\mapsto k_x$ represents $\bar k$, not $k$, unless $k$ is real-valued.
@@ -501,7 +778,34 @@ $\langle u,k_y\rangle=\int u\,\overline{(-k_y''+k_y)}=\int u\,\delta_y=u(y)$.
 This is why reproducing kernels of Sobolev spaces are Green's functions.
 The sharp bound $\sup\abs u\le\frac1{\sqrt2}\norm u_1$ of
 \cref{sobolev:exr:sharp-constant} is $k(y,y)^{1/2}=\frac1{\sqrt2}$.
+\Cref{positive-definite:fig:sobolev-kernels} compares $G_1$ with the kernel
+$G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$ of $H^2(\R)$
+(\cref{positive-definite:exr:matern}).
 \end{example}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=4.6cm, axis lines=left, xmin=-4.2,
+  xmax=4.2, ymin=0, ymax=0.58, xtick={-4,-2,0,2,4}, ytick={0,0.25,0.5},
+  yticklabel style={/pgf/number format/fixed}, xlabel={$x$},
+  legend style={draw=none, font=\small, at={(1.02,0.5)}, anchor=west},
+  legend cell align=left]
+  \addplot[very thick, bookaccent, domain=-4.2:4.2, samples=201]
+    {0.5*exp(-abs(x))};
+  \addlegendentry{$G_1(x)=\frac12\e^{-\abs x}$}
+  \addplot[very thick, bookexample, domain=-4.2:4.2, samples=201]
+    {0.25*(1+abs(x))*exp(-abs(x))};
+  \addlegendentry{$G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$}
+\end{axis}
+\end{tikzpicture}
+\caption{The reproducing kernels $G_s(x-y)$ of $H^1(\R)$ (blue, $s=1$) and
+$H^2(\R)$ (orange, $s=2$), as functions of $x-y$. The kernel of $H^1$ has a
+corner at $0$; the kernel of $H^2$ is $C^2$ there (it is in $H^s$ for every
+$s<\frac72$, since $\hat G_2=(1+\xi^2)^{-2}$): the smoother the space, the
+smoother its kernel. The values at $0$ are $k(y,y)=\frac12$ and $\frac14$.}
+\label{positive-definite:fig:sobolev-kernels}
+\end{figure}
 
 \begin{remark}[Mat\'ern kernels]
 In Gaussian process regression these kernels are known as the
@@ -523,6 +827,14 @@ kernel of \cref{positive-definite:ex:h1}.
 \section{Bochner's theorem}
 \label{positive-definite:sec:bochner}
 % =====================================================================
+
+The Gaussian kernel, the Laplace kernel and the Sobolev kernels $G_s(x-y)$
+depend on $x-y$ only: they are invariant under translations. For such
+kernels positive definiteness can be read on the Fourier transform. The
+kernel $G_s(x-y)$ shows the pattern: its transform $(1+\abs\xi^2)^{-s}$ is a
+positive function. Bochner's theorem says that this is the general
+situation, provided ``positive function'' is replaced by ``positive
+measure''.
 
 \begin{definition}[Positive definite function]
 \label{positive-definite:def:function}
@@ -555,7 +867,19 @@ with Hermitian symmetry from $\overline{\e^{\iu(x_i-x_j)\cdot\xi}}=
   \varphi(x-y)=\langle\Phi(x),\Phi(y)\rangle_{L^2(\mu)},\qquad
   \Phi(x)=\bigl(\xi\mapsto\e^{\iu x\cdot\xi}\bigr).
 \]
-For the converse we need three lemmas. Let $\varphi$ be continuous and
+For example, $\cos x=\frac12(\e^{\iu x}+\e^{-\iu x})$ on $\R$ is positive
+definite, with $\mu=\frac12(\delta_1+\delta_{-1})$ (a measure that has no
+density), and $\varphi(0)=\mu(\R)=1$. The theorem can also be used to show
+that a function is \emph{not} positive definite: by
+\cref{positive-definite:lem:bounded} below, $\varphi(x)=\e^{-x}$ and
+$\varphi(x)=1+x^2$ are excluded at once, since $\abs{\varphi(x)}\le\varphi(0)$
+fails.
+
+The converse is the hard part. The plan is: $\varphi$ is bounded, hence
+tempered; its Fourier transform is a \emph{positive} distribution; a
+positive distribution is a measure (\cref{distributions:thm:positive}); this
+measure is finite, and inverting the Fourier transform gives the formula.
+We need three lemmas. Let $\varphi$ be continuous and
 positive definite.
 
 \begin{lemma}[Boundedness]
@@ -564,9 +888,12 @@ $\varphi(-x)=\overline{\varphi(x)}$ and $\abs{\varphi(x)}\le\varphi(0)$.
 \end{lemma}
 
 \begin{proof}
-The Gram matrix of the points $x,0$ is $\begin{pmatrix}\varphi(0)&\varphi(x)
-\\\varphi(-x)&\varphi(0)\end{pmatrix}$; it is Hermitian with non-negative
-determinant.
+The Gram matrix of the points $x_1=x$, $x_2=0$ for the kernel
+$\varphi(x_i-x_j)$ is $\begin{pmatrix}\varphi(0)&\varphi(x)
+\\\varphi(-x)&\varphi(0)\end{pmatrix}$. It is Hermitian, so
+$\varphi(-x)=\overline{\varphi(x)}$ and $\varphi(0)\ge0$; and its
+determinant is non-negative, $\varphi(0)^2-\varphi(x)\varphi(-x)=\varphi(0)^2
+-\abs{\varphi(x)}^2\ge0$.
 \end{proof}
 
 \begin{lemma}[Integral form of positive definiteness]
@@ -760,22 +1087,48 @@ minimiser on $H$:
 
 \begin{proof}
 By \cref{positive-definite:thm:representer} it suffices to minimise over
-$V$. For $f=\sum_j\beta_jk_{x_j}$, $f(x_i)=(K\beta)_i$ and $\norm f^2=
-\beta^*K\beta$ (\cref{positive-definite:thm:rkhs-kernel}: $\langle k_{x_j},
-k_{x_i}\rangle=k(x_i,x_j)$; we write $K\beta$ for the vector with entries
-$\sum_jk(x_i,x_j)\beta_j$ and $\beta^*K\beta=\sum_{i,j}\bar\beta_ik(x_i,x_j)
-\beta_j$). $K$ is Hermitian positive semidefinite, so $K+\lambda I$ is
+$V$. For $f=\sum_j\beta_jk_{x_j}$ with $\beta\in\C^N$, the reproducing
+property gives $f(x_i)=\sum_j\beta_jk(x_i,x_j)=(K\beta)_i$ and
+\[
+  \norm f^2=\sum_{i,j}\beta_j\bar\beta_i\langle k_{x_j},k_{x_i}\rangle=
+  \sum_{i,j}\bar\beta_i\,k(x_i,x_j)\,\beta_j=\beta^*K\beta
+\]
+(\cref{positive-definite:thm:rkhs-kernel}: $\langle k_{x_j},
+k_{x_i}\rangle=k(x_i,x_j)$). So, with the Euclidean norm of $\C^N$,
+\[
+  J(f)=\norm{y-K\beta}^2+\lambda\,\beta^*K\beta=:J(\beta) .
+\]
+$K$ is Hermitian positive semidefinite, so the eigenvalues of $K+\lambda I$
+are at least $\lambda>0$ and $K+\lambda I$ is
 invertible; let $\alpha$ solve $(K+\lambda I)\alpha=y$. For $\beta=\alpha+
-\eta$,
+\eta$, expanding the two squares and using $K^*=K$,
+\begin{align*}
+  \norm{y-K\alpha-K\eta}^2&=\norm{y-K\alpha}^2-2\operatorname{Re}\bigl(\eta^*
+  K(y-K\alpha)\bigr)+\norm{K\eta}^2,\\
+  (\alpha+\eta)^*K(\alpha+\eta)&=\alpha^*K\alpha+2\operatorname{Re}\bigl(
+  \eta^*K\alpha\bigr)+\eta^*K\eta .
+\end{align*}
+Adding the first line and $\lambda$ times the second,
 \[
   J(\alpha+\eta)=J(\alpha)+\norm{K\eta}^2+\lambda\eta^*K\eta-2
   \operatorname{Re}\bigl(\eta^*K(y-K\alpha-\lambda\alpha)\bigr)
-  =J(\alpha)+\norm{K\eta}^2+\lambda\eta^*K\eta
+  =J(\alpha)+\norm{K\eta}^2+\lambda\eta^*K\eta ,
 \]
-(expand, using $K^*=K$), and $y-K\alpha-\lambda\alpha=0$. So $J(\alpha+
-\eta)\ge J(\alpha)$, with equality only if $\eta^*K\eta=0$, that is
-$\norm{\sum_j\eta_jk_{x_j}}=0$: the minimising function is unique.
+because $y-K\alpha-\lambda\alpha=0$. So $J(\alpha+
+\eta)\ge J(\alpha)$, with equality only if $\eta^*K\eta=0$, that is,
+$\norm{\sum_j\eta_jk_{x_j}}=0$: then $\sum_j(\alpha_j+\eta_j)k_{x_j}$ is the
+same function as $\sum_j\alpha_jk_{x_j}$. The minimising function is unique
+(the vector $\beta$ need not be, when the $k_{x_j}$ are linearly dependent).
 \end{proof}
+
+\begin{intuition}
+The problem is posed in a space $H$ that may have infinite dimension, and
+its solution is found by solving $N$ linear equations in $N$ unknowns: only
+the Gram matrix of the data points is needed. The parameter $\lambda$
+balances fidelity to the data and the size of $f$: for small $\lambda$,
+$K\alpha\approx y$ and $f^\star$ nearly interpolates; for large $\lambda$,
+$\alpha\approx y/\lambda$ and $f^\star$ is close to $0$.
+\end{intuition}
 
 \begin{example}[A computation with numbers]
 \label{positive-definite:ex:krr}
@@ -866,6 +1219,11 @@ inequality: with $Y=\abs{k_D-c}^2\ge0$, $\eps^2\ind_{\{Y\ge\eps^2\}}\le Y$,
 so taking expectations, $\mathbb P(\abs{k_D-c}\ge\eps)=\mathbb P(Y\ge\eps^2)
 \le\eps^{-2}\mathbb EY=\frac{1-\abs c^2}{D\eps^2}\le\frac1{D\eps^2}$.
 \end{proof}
+
+The error is of order $D^{-1/2}$, whatever the dimension $n$: for instance
+with $D=1000$ features the root mean square error is at most
+$1000^{-1/2}\approx0.032$, and the probability of an error of at least
+$\eps=0.1$ is at most $1/(1000\cdot0.01)=0.1$.
 
 For the Gaussian kernel $\e^{-\abs{x-y}^2/2}$ the $\xi_j$ are standard
 Gaussian vectors (\cref{positive-definite:ex:spectral}). For real-valued
