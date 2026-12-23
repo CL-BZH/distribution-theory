@@ -157,6 +157,19 @@ classical derivative when $f\in C^k$. Concretely, $g$ is the weak
 derivative $\partial^\alpha f$ when $\int g\varphi=(-1)^{\abs\alpha}\int f
 \partial^\alpha\varphi$ for every test function $\varphi$.
 
+\begin{pitfall}[Every function has a derivative; not every function has a
+weak derivative]
+The distribution $\partial^\alpha T_f$ exists for every
+$f\in\Lloc(\Omega)$. A \emph{weak} derivative exists only when this
+distribution happens to be a function. On $\R$, the function $\abs x$ has
+the weak derivative $\sgn$ (formula \eqref{why-distributions:eq:abs} of
+\cref{why-distributions:prop:three}), but the Heaviside function $\Heav$
+has none: by formula \eqref{why-distributions:eq:H} of the same
+proposition its derivative is $\delta$, which is not a function
+(\cref{distributions:prop:dirac-not-function}). The derivative of
+$\Heav$ exists as a distribution, and that is all.
+\end{pitfall}
+
 % =====================================================================
 \section{First examples}
 \label{derivatives:sec:examples}
@@ -261,9 +274,9 @@ the branches of $1/x$ near $0$ are paired symmetrically and cancel.}
 
 \begin{definition}[Piecewise $C^1$ function]
 \label{derivatives:def:piecewise}
-Let $I=(\alpha,\beta)$ be an open interval ($-\infty\le\alpha<\beta\le
-+\infty$) and $a_1<\dots<a_N$ points of $I$; put $a_0=\alpha$,
-$a_{N+1}=\beta$. A function $f\colon I\setminus\{a_1,\dots,a_N\}\to\C$ is
+Let $I=(a_0,a_{N+1})$ be an open interval
+($-\infty\le a_0<a_{N+1}\le+\infty$) and $a_1<\dots<a_N$ points of $I$.
+A function $f\colon I\setminus\{a_1,\dots,a_N\}\to\C$ is
 \emph{piecewise $C^1$ with jumps at the $a_i$} if, on each interval
 $(a_{i-1},a_i)$, $f$ is $C^1$, and $f$ and $f'$ extend continuously to
 every end point $a_i$ with $1\le i\le N$ (from the side of that interval).
@@ -309,10 +322,18 @@ Here $f_i(b_i)=f(a_i^-)$ and $f_i(b_{i-1})=f(a_{i-1}^+)$ at interior
 points, while $\varphi(c)=\varphi(d)=0$.
 
 \emph{Step 3: the sum over the pieces.}
-Summing over $i=1,\dots,N+1$,
-the boundary terms are
-$\sum_{i=1}^N\bigl(f(a_i^-)-f(a_i^+)\bigr)\varphi(a_i)=-\sum_i[f]_{a_i}
-\varphi(a_i)$. Hence
+Sum the identity of Step~2 over $i=1,\dots,N+1$. The point
+$b_i=a_i$, $1\le i\le N$, is the right end of the $i$-th piece, where it
+contributes $f(a_i^-)\varphi(a_i)$, and the left end of the $(i+1)$-th
+piece, where it contributes $-f(a_i^+)\varphi(a_i)$; the two outer
+points $b_0=c$ and $b_{N+1}=d$ contribute $0$. So
+\[
+  \int_If\varphi'\dd x
+  =\sum_{i=1}^N\bigl(f(a_i^-)-f(a_i^+)\bigr)\varphi(a_i)
+  -\int_I\{f'\}\varphi\dd x
+  =-\sum_{i=1}^N[f]_{a_i}\varphi(a_i)-\int_I\{f'\}\varphi\dd x .
+\]
+Hence
 \[
   \pair{f'}\varphi=-\int_If\varphi'\dd x
   =\int_I\{f'\}\varphi\dd x+\sum_{i=1}^N[f]_{a_i}\varphi(a_i). \qedhere
@@ -346,9 +367,101 @@ $[f']_{a_i}$ is the jump of $\{f'\}$ at $a_i$.
 \end{corollary}
 
 \begin{proof}
-Differentiate the jump formula: $f''=(\{f'\})'+\sum_i[f]_{a_i}\delta_{a_i}'$,
-and apply the jump formula to $\{f'\}$.
+Differentiate the jump formula: $f''=(\{f'\})'+\sum_i[f]_{a_i}\delta_{a_i}'$.
+The function $\{f'\}$ is piecewise $C^1$ by hypothesis, so
+\cref{derivatives:thm:jump} applies to it:
+$(\{f'\})'=\{f''\}+\sum_i[f']_{a_i}\delta_{a_i}$. Substituting gives the
+formula.
 \end{proof}
+
+Two checks. For $f(x)=\abs x$: $f$ is continuous, so $[f]_0=0$;
+$\{f'\}=\sgn$ jumps from $-1$ to $1$, so $[f']_0=2$; and $\{f''\}=0$.
+The corollary gives $\abs x''=2\delta$, as in
+\cref{derivatives:prop:basic}. For $f(x)=\Heav(x)\cos x$ of
+\cref{derivatives:ex:hcos}: $[f]_0=1$; $\{f'\}=-\Heav(x)\sin x$ is
+continuous at $0$ (both one-sided limits are $0$), so $[f']_0=0$; and
+$\{f''\}=-\Heav(x)\cos x$. The corollary gives
+$f''=-\Heav(x)\cos x+\delta'$, that is, $f''+f=\delta'$. A kink (a jump
+of the slope) produces a $\delta$ in the second derivative, and a jump
+of the function itself produces a $\delta'$.
+
+% keep the paragraph and its figure on one page
+\par\vskip 0pt plus 16\baselineskip\penalty-300
+\vskip 0pt plus -16\baselineskip
+\paragraph{A function with two jumps.}
+On $I=\R$ take the jump points $a_1=0$, $a_2=2$ and
+\[
+  f(x)=-x\quad(x<0),\qquad f(x)=1+\frac x2\quad(0<x<2),\qquad
+  f(x)=\frac12\quad(x>2).
+\]
+The one-sided limits are $f(0^-)=0$, $f(0^+)=1$, $f(2^-)=2$,
+$f(2^+)=\frac12$, so the jumps are $[f]_0=1-0=1$ and
+$[f]_2=\frac12-2=-\frac32$. The pointwise derivative is
+$\{f'\}=-1$ on $(-\infty,0)$, $\frac12$ on $(0,2)$ and $0$ on
+$(2,\infty)$. By \cref{derivatives:thm:jump},
+\[
+  f'=\{f'\}+\delta_0-\frac32\,\delta_2 :
+\]
+an upward jump gives a positive point mass and a downward jump a
+negative one (\cref{derivatives:fig:jump}).
+For the second derivative, $\{f'\}$ is piecewise constant, so
+$\{f''\}=0$, with jumps $[f']_0=\frac12-(-1)=\frac32$ and
+$[f']_2=0-\frac12=-\frac12$; \cref{derivatives:cor:jump-second} gives
+$f''=\frac32\,\delta_0-\frac12\,\delta_2+\delta_0'-\frac32\,\delta_2'$.
+
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5cm, axis lines=middle, xmin=-1.8,
+  xmax=4.3, ymin=-1.9, ymax=2.5, xtick={2}, ytick={1,2},
+  title={$f$}, title style={yshift=-3pt}]
+  \addplot[thick, bookaccent, domain=-1.8:0] {-x};
+  \addplot[thick, bookaccent, domain=0:2] {1+x/2};
+  \addplot[thick, bookaccent, domain=2:4.3] {0.5};
+  \addplot[only marks, mark=o, mark size=1.6pt, bookaccent, fill=white]
+    coordinates {(0,0) (0,1) (2,2) (2,0.5)};
+  \draw[bookpitfall, thick, {Stealth[length=4pt]}-{Stealth[length=4pt]}]
+    (axis cs:0.2,0.06) -- (axis cs:0.2,0.94);
+  \node[bookpitfall, font=\small, anchor=west] at (axis cs:0.26,0.45)
+    {$[f]_0=1$};
+  \draw[bookpitfall, thick, {Stealth[length=4pt]}-{Stealth[length=4pt]}]
+    (axis cs:2.18,0.56) -- (axis cs:2.18,1.94);
+  \node[bookpitfall, font=\small, anchor=west] at (axis cs:2.22,1.3)
+    {$[f]_2=-\frac32$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=5cm, axis lines=middle, xmin=-1.8,
+  xmax=4.3, ymin=-1.9, ymax=2.5, xtick={2}, xticklabels={},
+  ytick={-1,0.5}, yticklabels={},
+  title={$f'=\{f'\}+\delta_0-\frac32\delta_2$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookexample, domain=-1.8:0] {-1};
+  \addplot[thick, bookexample, domain=0:2] {0.5};
+  \addplot[very thick, bookexample, domain=2:4.3] {0};
+  \node[font=\small, anchor=south east] at (axis cs:1.98,0) {$2$};
+  \node[font=\small, anchor=west] at (axis cs:0.05,-1) {$-1$};
+  \node[font=\small, anchor=east] at (axis cs:-0.05,0.5) {$\frac12$};
+  \draw[bookpitfall, very thick, -{Stealth[length=6pt]}]
+    (axis cs:0,0) -- (axis cs:0,1);
+  \node[bookpitfall, font=\small, anchor=west] at (axis cs:0.08,1.05)
+    {$\delta_0$};
+  \draw[bookpitfall, very thick, -{Stealth[length=6pt]}]
+    (axis cs:2,0) -- (axis cs:2,-1.5);
+  \node[bookpitfall, font=\small, anchor=west] at (axis cs:2.08,-1.45)
+    {$-\frac32\,\delta_2$};
+  \node[bookexample, font=\small, anchor=south] at (axis cs:3.2,0.05)
+    {$\{f'\}$};
+\end{axis}
+\end{tikzpicture}
+\caption{The jump formula for the function $f$ with two jumps of the
+text. Left: $f$ (blue), with its jumps $[f]_0=1$ and $[f]_2=-\frac32$
+marked in red. Right: the derivative of $f$ in $\Dpr(\R)$: the pointwise
+derivative $\{f'\}$ (orange; equal to $-1$, $\frac12$ and $0$ on the
+three pieces) plus a point mass at each jump, drawn as a red arrow whose
+length and direction give the weight ($1$ at $0$, $-\frac32$ at $2$).}
+\label{derivatives:fig:jump}
+\end{figure}
 
 % =====================================================================
 \section{Primitives in dimension one}
@@ -380,6 +493,67 @@ and $\psi(x)=\int_c^d\varphi=0$ for $x\ge d$. Two such $\psi$ differ by a
 constant (their difference has derivative $0$ on the interval $I$) which
 vanishes near the ends of $I$, hence is $0$.
 \end{proof}
+
+% keep the paragraph and its figure on one page
+\par\vskip 0pt plus 14\baselineskip\penalty-300
+\vskip 0pt plus -14\baselineskip
+\noindent The lemma says which test functions are derivatives of test functions:
+those with integral $0$. The primitive
+$x\mapsto\int_c^x\varphi$ of a test function $\varphi$ is always smooth,
+but beyond the support of $\varphi$ it stays at the value
+$\int_I\varphi$, so it has compact support only when this value is $0$.
+A general test function is therefore not a derivative, but it becomes
+one after subtracting $\bigl(\int_I\varphi\bigr)\theta$, which has the
+same integral (\cref{derivatives:fig:primitive}). The next two theorems
+rest on this decomposition:
+\begin{equation}
+  \label{derivatives:eq:decomposition}
+  \varphi=\Bigl(\int_I\varphi\Bigr)\theta+\psi',\qquad
+  \psi\in\Cc^\infty(I).
+\end{equation}
+
+\input{figures/ch4-primitive}
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.6cm, axis lines=left, xmin=-1.5,
+  xmax=3.5, ymin=0, ymax=0.85, xtick={-1,0,1,2,3}, ytick={0.2,0.4,0.6},
+  title={$\varphi$ and $\bigl(\int\varphi\bigr)\theta$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent, domain=-0.995:0.995, samples=121]
+    {exp(-1/(1-x^2))};
+  \addplot[thick, bookexample, domain=2.0025:2.9975, samples=121]
+    {2*exp(-1/(1-(2*x-5)^2))};
+  \node[bookaccent, font=\small] at (axis cs:0,0.46) {$\varphi$};
+  \node[bookexample, font=\small, anchor=east] at (axis cs:2.15,0.6)
+    {$\bigl(\int\varphi\bigr)\theta$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.6cm, axis lines=left, xmin=-1.5,
+  xmax=3.5, ymin=0, ymax=0.6, xtick={-1,0,1,2,3}, ytick={0.2,0.4},
+  title={primitives}, title style={yshift=-3pt}]
+  \addplot[thick, dashed, bookaccent] coordinates {\primitivephi};
+  \addplot[thick, bookpitfall] coordinates {\primitivepsi};
+  \node[bookaccent, font=\small, anchor=south] at (axis cs:2.75,0.455)
+    {$\int_{-1}^x\varphi$};
+  \node[bookpitfall, font=\small, anchor=north] at (axis cs:1.5,0.42)
+    {$\psi$};
+\end{axis}
+\end{tikzpicture}
+\caption{The decomposition \eqref{derivatives:eq:decomposition} on
+$I=\R$, for the bump $\varphi(x)=\e^{-1/(1-x^2)}$ on $(-1,1)$, whose
+integral is about $0.444$, and a test function $\theta$ with integral $1$
+supported in $[2,3]$. Left: $\varphi$ (blue) and
+$\bigl(\int\varphi\bigr)\theta$ (orange) have the same integral. Right:
+the primitive $\int_{-1}^x\varphi$ (dashed blue) stays at the value
+$\int\varphi\approx0.444$ for $x\ge1$, so it is not a test function; the
+primitive $\psi(x)=\int_{-1}^x\bigl(\varphi-(\int\varphi)\theta\bigr)$
+(red) coincides with it up to $x=2$ and then comes back to $0$ at $x=3$:
+it is a test function. The values are computed by
+\texttt{tools/chapter4\_figures.py}.}
+\label{derivatives:fig:primitive}
+\end{figure}
 
 \begin{theorem}[Distributions with zero derivative]
 \label{derivatives:thm:constant}
@@ -451,6 +625,15 @@ $\pair{T'}\varphi=-\pair T{\varphi'}=\pair S{A\varphi'}=\pair S\varphi$.
 \emph{Uniqueness.} If $T_1'=T_2'=S$, then $(T_1-T_2)'=0$ and $T_1-T_2$ is a
 constant by \cref{derivatives:thm:constant}.
 \end{proof}
+
+For example, on $\R$: the primitives of $\delta$ are the distributions
+$\Heav+c$, because $\Heav'=\delta$ (\cref{derivatives:prop:basic}) and
+two primitives differ by a constant; the primitives of $\pv\frac1x$ are
+$\ln\abs x+c$ (\cref{derivatives:prop:log}); and the primitives of
+$\delta'$ are $\delta+c$. The last example shows that a primitive need
+not be a function. The hypothesis that $I$ is an interval is essential
+for uniqueness: see the pitfall on connectedness at the end of the
+chapter (p.~\pageref{derivatives:pitfall:connected}).
 
 \begin{proposition}[Primitives of functions]
 \label{derivatives:prop:primitive-function}
@@ -528,13 +711,43 @@ Since $\varphi=0$ outside $[c,d]$ and $\varphi(c)=0$, this is
 $\int_\R\varphi\dd\mu_F$.
 \end{proof}
 
+\input{figures/ch4-cantor}
+\begin{figure}[!ht]
+\noindent
+\begin{minipage}[c]{0.5\textwidth}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=7.6cm, height=5.4cm, axis lines=left, xmin=-0.15,
+  xmax=1.15, ymin=0, ymax=1.08,
+  xtick={0,0.3333,0.6667,1},
+  xticklabels={$0$,$\frac13$,$\frac23$,$1$},
+  ytick={0.25,0.5,0.75,1},
+  yticklabels={$\frac14$,$\frac12$,$\frac34$,$1$}]
+  \addplot[thick, bookaccent] coordinates {\cantordata};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\caption{The Cantor function $F$ of \cref{derivatives:ex:cantor},
+extended by $0$ to the left of $0$ and by $1$ to the right of $1$. It is
+constant on every interval removed in the construction of the Cantor
+set: $\frac12$ on $(\frac13,\frac23)$, $\frac14$ on
+$(\frac19,\frac29)$, $\frac34$ on $(\frac79,\frac89)$, and so on. All its
+increase, from $0$ to $1$, takes place on the Cantor set, which has
+measure $0$. The curve is drawn through the exact values of $F$ at the
+end points of the intervals removed in the first six steps, computed by
+\texttt{tools/chapter4\_figures.py}.}
+\label{derivatives:fig:cantor}
+\end{minipage}
+\end{figure}
+
 \begin{example}[The Cantor function]
 \label{derivatives:ex:cantor}
 Let $F$ be the Cantor function on $[0,1]$ ([MT], Chapter~3, Proposition
 \emph{The Cantor function}), extended by $F=0$ on $(-\infty,0)$ and $F=1$ on
 $(1,\infty)$. It is continuous and non-decreasing, and constant on each
 open interval removed in the construction of the Cantor set $\mathcal C$,
-which has Lebesgue measure $0$ ([MT], Chapter~2). By
+which has Lebesgue measure $0$ ([MT], Chapter~2); see
+\cref{derivatives:fig:cantor}. By
 \cref{derivatives:prop:monotone}, $F'=\mu_F$. The measure $\mu_F$ gives
 mass $0$ to each removed interval $J$ (on $J=(a,b)$, $\mu_F(J)=\lim_k
 \mu_F((a,b-1/k])=\lim_k(F(b-1/k)-F(a))=0$ as $F$
@@ -662,6 +875,7 @@ $\varphi=\sum_j\chi_j\varphi$ with $\chi_j\varphi\in\Cc^\infty(Q_j)$, and
 \end{proof}
 
 \begin{pitfall}[Connectedness]
+\label{derivatives:pitfall:connected}
 On $\Omega=(-1,0)\cup(0,1)$ the function equal to $0$ on $(-1,0)$ and $1$
 on $(0,1)$ has derivative $0$ in $\Dpr(\Omega)$ but is not constant. On
 $(-1,1)$, the same function (that is, $\Heav$ restricted to $(-1,1)$) has
