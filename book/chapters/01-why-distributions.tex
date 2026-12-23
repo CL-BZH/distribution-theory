@@ -114,7 +114,8 @@ $\Heav$ is not constant.
 \begin{axis}[name=A, at={(H.east)}, anchor=west, xshift=0.6cm,
   width=5cm, height=4.2cm, axis lines=middle,
   xmin=-2, xmax=2, ymin=-1.3, ymax=1.6, xtick=\empty, ytick={1},
-  title={$\abs{x}$, and its slope $\sgn x$}, title style={yshift=-4pt}]
+  title={$\abs{x}$\\(dashed: slope $\sgn x$)},
+  title style={yshift=-4pt, align=center}]
   \addplot[thick, bookaccent, domain=-2:2, samples=41] {abs(x)};
   \addplot[thick, dashed, bookexample, domain=-2:-0.03] {-1};
   \addplot[thick, dashed, bookexample, domain=0.03:2] {1};
@@ -122,8 +123,8 @@ $\Heav$ is not constant.
 \begin{axis}[name=R, at={(A.east)}, anchor=west, xshift=0.6cm,
   width=5cm, height=4.2cm, axis lines=middle,
   xmin=-2, xmax=2, ymin=-1.3, ymax=1.6, xtick=\empty, ytick={1},
-  title={$\mathrm{ReLU}$, and its slope $\Heav$},
-  title style={yshift=-4pt}]
+  title={$\mathrm{ReLU}$\\(dashed: slope $\Heav$)},
+  title style={yshift=-4pt, align=center}]
   \addplot[thick, bookaccent, domain=-2:2, samples=41] {max(x,0)};
   \addplot[thick, dashed, bookexample, domain=-2:-0.03] {0};
   \addplot[thick, dashed, bookexample, domain=0.03:2] {1};
@@ -172,7 +173,15 @@ can be used to say what $f'$ ``should be'': a function $g$ deserves to be
 called a derivative of $f$ if $\int g\varphi=-\int f\varphi'$ for every
 $\varphi\in\Cc^1(\R)$. The boundary terms disappear because $\varphi$
 vanishes outside a bounded interval; this is why the test functions
-$\varphi$ are required to have compact support.
+$\varphi$ are required to have compact support. Without compact support
+the formula fails: for $f(x)=\arctan x$ and the constant function
+$\varphi=1$, the left-hand side of \eqref{why-distributions:eq:ibp} is
+$\int_{\R}\frac{1}{1+x^2}\dd x
+=\lim_{x\to\infty}\arctan x-\lim_{x\to-\infty}\arctan x
+=\frac\pi2+\frac\pi2=\pi$, while the right-hand side is
+$-\int_{\R}\arctan x\cdot0\dd x=0$. The difference $\pi$ is the boundary
+term $\bigl[f\varphi\bigr]_{-\infty}^{\infty}$, which a function $\varphi$
+with compact support removes.
 \end{intuition}
 
 Let us compute the right-hand side of \eqref{why-distributions:eq:ibp}
@@ -193,7 +202,10 @@ For every $\varphi\in\Cc^1(\R)$,
 \end{proposition}
 
 \begin{proof}
-Let $\varphi$ vanish outside $[-R,R]$, with $R>0$.
+Let $\varphi$ vanish outside $[-R,R]$, with $R>0$. Then
+$\varphi(R)=\varphi(-R)=0$: the function $\varphi$ is continuous and
+vanishes on $(R,\infty)$ and on $(-\infty,-R)$, so its values at $R$ and
+at $-R$ are limits of zeros.
 
 For \eqref{why-distributions:eq:H}: $\Heav=0$ on $(-\infty,0)$ and
 $\Heav=1$ on $[0,\infty)$, so by the fundamental theorem of calculus
@@ -246,6 +258,27 @@ jump would be something that, tested against $\varphi$, returns the
 value of $\varphi$ at the jump. \Cref{why-distributions:sec:dirac} shows
 that no function does that.
 \end{intuition}
+
+\begin{pitfall}[The pointwise derivative of $\Heav$ is not its integrated
+derivative]
+For $\abs{x}$ and $\mathrm{ReLU}$, the derivative in the integrated sense
+is the pointwise derivative, computed at the points $x\ne0$ where it
+exists. It is tempting to do the same for $\Heav$, whose pointwise
+derivative is $0$ at every $x\neq0$, and to say that the derivative of
+$\Heav$ is the function $g=0$. This is false: for $g=0$ we have
+$\int_{\R}g\varphi\dd x=0$, while \eqref{why-distributions:eq:H} gives
+$-\int_{\R}\Heav\varphi'\dd x=\varphi(0)$, and $\varphi(0)\neq0$ for some
+$\varphi\in\Cc^1(\R)$: for example $\varphi(x)=(1-x^2)^2$ for
+$\abs{x}\le1$, $\varphi(x)=0$ for $\abs{x}>1$, has $\varphi(0)=1$ (it is
+$C^1$ because $\varphi$ and $\varphi'(x)=-4x(1-x^2)$ vanish at
+$x=\pm1$). The difference between the two cases
+is the jump: $\abs{x}$ and $\mathrm{ReLU}$ are continuous, and each is
+recovered from its pointwise derivative by integration
+($\abs{x}=\int_0^x\sgn s\dd s$ and
+$\mathrm{ReLU}(x)=\int_0^x\Heav(s)\dd s$), whereas
+$\int_0^x0\dd s=0$ does not give back $\Heav$. The pointwise derivative
+does not see the jump of $\Heav$; the integrated derivative does.
+\end{pitfall}
 
 \begin{mlthread}[ReLU networks]
 A network built from ReLU units is a piecewise linear function of its
@@ -333,6 +366,37 @@ $\varphi$ at $0$. Nothing is assumed about the sign of $g$: the weights
 may be negative somewhere, as long as they are integrable and add up
 to~$1$.
 \end{intuition}
+
+\begin{pitfall}[What each hypothesis of
+\cref{why-distributions:prop:approx-identity} is for]
+\emph{Total integral $1$.} If $\int_{\R}g=c$ instead of $1$, the same
+proof gives $\int_{\R}g_k\varphi\dd x\to c\,\varphi(0)$: the last line
+of the proof becomes $\varphi(0)\int_{\R}g=c\,\varphi(0)$.
+
+\emph{Continuity at $0$.} Take $\varphi=\Heav$, which is bounded but
+jumps at $0$. For the box $g=\ind_{[-1/2,1/2]}$,
+$g_k=k\,\ind_{[-1/(2k),1/(2k)]}$ and
+\[
+  \int_{\R}g_k\Heav\dd x=k\int_0^{1/(2k)}1\dd x=k\cdot\frac1{2k}
+  =\frac12\qquad\text{for every }k,
+\]
+which is not $\Heav(0)=1$. For $g=\ind_{[0,1]}$ the same computation
+gives $\int_{\R}g_k\Heav\dd x=k\int_0^{1/k}1\dd x=1$, and for
+$g=\ind_{[-1,0]}$ it gives $k\int_{-1/k}^{0}0\dd x=0$. At a jump the
+limit depends on the weights $g$: there is no value for the averages to
+recover.
+
+\emph{Boundedness.} Take $g(y)=\frac{1}{\pi(1+y^2)}$, which is
+integrable with $\int_{\R}g=\frac1\pi\bigl(\frac\pi2+\frac\pi2\bigr)=1$,
+and the continuous unbounded function $\varphi(x)=x^2$. Then
+$g_k(x)\varphi(x)=\frac{k\,x^2}{\pi(1+k^2x^2)}\to\frac{1}{\pi k}$ as
+$\abs{x}\to\infty$, so $g_k\varphi$ is not integrable and
+$\int_{\R}g_k\varphi\dd x$ does not exist. When $g$ vanishes outside
+$[-1,1]$, the integral only involves the values of $\varphi$ on
+$[-1/k,1/k]\subset[-1,1]$, and it is enough that $\varphi$ be bounded on
+$[-1,1]$; the proof of \cref{why-distributions:cor:determined} below uses
+this.
+\end{pitfall}
 
 \begin{example}[Two approximate identities, with numbers]
 \label{why-distributions:ex:two-approx}
@@ -501,22 +565,70 @@ tents (bump functions), so the result stays true when $\varphi$ is only
 allowed to be smooth (\cref{distributions:prop:dirac-not-function}).
 \end{intuition}
 
-And yet \cref{why-distributions:prop:approx-identity} says that the
-functions $g_k$ of \cref{why-distributions:fig:approx}, which are
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm, height=4.6cm, axis lines=left,
+  xmin=-1.3, xmax=1.3, ymin=0, ymax=1.25, xtick={-1,-0.5,0,0.5,1},
+  ytick={0.5,1}, title={$\tau_\eps(x)=\max(1-\abs{x}/\eps,0)$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookpitfall!35] coordinates
+    {(-1.3,0) (-1,0) (0,1) (1,0) (1.3,0)};
+  \addplot[thick, bookpitfall!65] coordinates
+    {(-1.3,0) (-0.5,0) (0,1) (0.5,0) (1.3,0)};
+  \addplot[thick, bookpitfall] coordinates
+    {(-1.3,0) (-0.25,0) (0,1) (0.25,0) (1.3,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm, height=4.6cm, axis lines=left,
+  xmin=-1.3, xmax=1.3, ymin=0, ymax=4.6, xtick={-1,-0.5,0,0.5,1},
+  ytick={1,2,4}, title={$g_k(x)=k\max(1-k\abs{x},0)$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent!35] coordinates
+    {(-1.3,0) (-1,0) (0,1) (1,0) (1.3,0)};
+  \addplot[thick, bookaccent!65] coordinates
+    {(-1.3,0) (-0.5,0) (0,2) (0.5,0) (1.3,0)};
+  \addplot[thick, bookaccent] coordinates
+    {(-1.3,0) (-0.25,0) (0,4) (0.25,0) (1.3,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Two families of tents, from the lightest curve to the darkest.
+Left: the tents $\tau_\eps$ of the proof of
+\cref{why-distributions:prop:no-dirac}, for $\eps=1,\frac12,\frac14$;
+their height stays $1$ and their area $\eps$ tends to $0$. Right: the
+approximate identity built from the tent $g=\tau_1$ (used in the proof of
+\cref{why-distributions:cor:determined}), for $k=1,2,4$; the area of
+$g_k=k\,\tau_{1/k}$ stays $1$ and its height $k$ tends to $\infty$.}
+\label{why-distributions:fig:tents}
+\end{figure}
+
+The two families of tents of \cref{why-distributions:fig:tents} pull in
+opposite directions. Against a locally integrable function $f$, the
+tents $\tau_\eps$ of height $1$ give
+$\abs{\int f\tau_\eps}\le\int_{-\eps}^{\eps}\abs{f}\to0$ (this is the
+proof above), whereas a Dirac delta would have to return
+$\tau_\eps(0)=1$ every time. The tents $g_k=k\,\tau_{1/k}$ of area $1$
+are the same functions multiplied by $k$, and
+\cref{why-distributions:prop:approx-identity} says that the
+functions $g_k$, which are
 perfectly ordinary, satisfy \eqref{why-distributions:eq:dirac-formal} in
 the limit:
 \[
   \int_{\R}g_k\varphi\dd x\longrightarrow\varphi(0)
   \quad\text{for every bounded continuous }\varphi .
 \]
-They do not converge to a function. Fix $x\neq0$. For the box,
+The same holds for the box and the Gaussian of
+\cref{why-distributions:fig:approx}. The functions $g_k$ do not converge
+to a function. Fix $x\neq0$. For the tent, $g_k(x)=0$ as soon as
+$1/k\le\abs{x}$, that is, $k\ge1/\abs{x}$. For the box,
 $g_k(x)=0$ as soon as $1/(2k)<\abs{x}$, that is, $k>1/(2\abs{x})$. For the
 Gaussian, $g_k(x)=\frac{k}{\sqrt{2\pi}}\e^{-k^2x^2/2}\to0$, because
 $\e^{-k^2x^2/2}\le\frac{2}{k^2x^2}$ (from $\e^{t}\ge1+t\ge t$ for
-$t\ge0$), so $g_k(x)\le\frac{2}{\sqrt{2\pi}\,k x^2}$. In both cases
-$g_k(x)\to0$, while $g_k(0)=k$ for the box and
+$t\ge0$, hence $\e^{-t}\le1/t$ for $t>0$, with $t=k^2x^2/2$), so $g_k(x)\le\frac{2}{\sqrt{2\pi}\,k x^2}$. In both cases
+$g_k(x)\to0$, while $g_k(0)=k$ for the tent and the box and
 $g_k(0)=k/\sqrt{2\pi}$ for the Gaussian,
-which tend to $\infty$. What they converge to
+which tend to $\infty$. What the functions $g_k$ converge to
 is the \emph{rule} $\varphi\mapsto\varphi(0)$. This rule is linear in
 $\varphi$, and it is what \eqref{why-distributions:eq:dirac-formal}
 really describes.
@@ -664,6 +776,75 @@ which is $C^1$, with derivative $-2u''(x)=A'(x)-D'(x)=f(x)+f(x)=2f(x)$.
 So $u\in C^2(\R)$ and $-u''=f$.
 \end{proof}
 
+\begin{intuition}[A worked case: the tent as source]
+Take for $f$ the tent $f(y)=\max(1-\abs{y},0)$, which is in $\Cc(\R)$,
+vanishes outside $[-1,1]$, and has $\int_{\R}f=1$ and
+$\int_{\R}yf(y)\dd y=0$ (the integrand is odd).
+
+\emph{For $x\ge1$}, every $y$ in $[-1,1]$ satisfies $y\le x$, so
+$\abs{x-y}=x-y$ and
+\begin{align*}
+  u(x)=-\frac12\int_{-1}^{1}(x-y)f(y)\dd y
+  &=-\frac12\Bigl(x\int_{-1}^1f-\int_{-1}^1yf(y)\dd y\Bigr)\\
+  &=-\frac12(x\cdot1-0)=-\frac x2=G(x).
+\end{align*}
+In the same way $u(x)=-\frac12\int_{-1}^1(y-x)f(y)\dd y=\frac x2=G(x)$
+for $x\le-1$. Far from the source, the potential of the unit mass spread
+by $f$ is the potential $G$ of a unit point mass.
+
+\emph{For $0\le x\le1$}, the proposition gives $u''(x)=-f(x)=-(1-x)$, and
+$u$ is even (substitute $y\to-y$ in the integral and use $f(-y)=f(y)$),
+so $u'(0)=0$. Integrating twice from $0$,
+\[
+  u'(x)=-x+\frac{x^2}{2},\qquad
+  u(x)=u(0)-\frac{x^2}{2}+\frac{x^3}{6}.
+\]
+The value $u(0)$ follows from $u(1)=G(1)=-\frac12$:
+$u(0)-\frac12+\frac16=-\frac12$, so $u(0)=-\frac16$. By evenness,
+\[
+  u(x)=-\frac16-\frac{x^2}{2}+\frac{\abs{x}^3}{6}\quad(\abs{x}\le1),
+  \qquad u(x)=-\frac{\abs{x}}{2}\quad(\abs{x}\ge1).
+\]
+As a check, $u'(1)=-1+\frac12=-\frac12$, the slope of $G$ to the right of
+$0$. \Cref{why-distributions:fig:superposition} shows the result: the
+corner of $G$ has been rounded over the interval $[-1,1]$ where the
+source sits, and nothing else has changed.
+\end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=4.6cm, axis lines=middle, xmin=-2.4,
+  xmax=2.4, ymin=-1.35, ymax=1.3, xtick={-2,-1,1,2},
+  xticklabels={$-2$,,,$2$}, ytick={-1},
+  legend style={at={(1.02,0.5)}, anchor=west, draw=none, font=\small},
+  legend cell align=left]
+  \addplot[thick, bookexample, domain=-2.4:2.4, samples=97]
+    {max(1-abs(x),0)};
+  \addlegendentry{source $f$ (tent)}
+  \addplot[thick, dashed, bookaccent!60, domain=-2.4:2.4, samples=49]
+    {-abs(x)/2};
+  \addlegendentry{$G(x)=-\abs{x}/2$}
+  \addplot[very thick, bookaccent, domain=-1:1, samples=61]
+    {-1/6-x^2/2+abs(x)^3/6};
+  \addlegendentry{$u=G*f$}
+  \addplot[very thick, bookaccent, domain=-2.4:-1, samples=2,
+    forget plot] {-abs(x)/2};
+  \addplot[very thick, bookaccent, domain=1:2.4, samples=2,
+    forget plot] {-abs(x)/2};
+  \node[font=\small, anchor=west] at (axis cs:0.12,1.08) {$1$};
+  \node[font=\small, anchor=south east] at (axis cs:-1,0.05) {$-1$};
+  \node[font=\small, anchor=south west] at (axis cs:1,0.05) {$1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The worked case of \cref{why-distributions:sec:green}: the tent
+$f(y)=\max(1-\abs{y},0)$ (orange) and the solution
+$u(x)=\int G(x-y)f(y)\dd y$ of $-u''=f$ (thick blue). Outside $[-1,1]$,
+$u$ coincides with $G$ (dashed); on $[-1,1]$ the corner of $G$ is
+rounded, and $u(0)=-\frac16$ instead of $G(0)=0$.}
+\label{why-distributions:fig:superposition}
+\end{figure}
+
 \begin{remark}
 The solution is not unique: $u+\alpha+\beta x$ is another solution for
 any constants $\alpha,\beta$, since affine functions have zero second
@@ -684,31 +865,49 @@ The \emph{transport equation}
   \label{why-distributions:eq:transport}
   \partial_t u+c\,\partial_x u=0,\qquad c\in\R,
 \end{equation}
-describes a profile carried at speed $c$ without change of shape. For
-$g\in C^1(\R)$, the function $u(t,x)=g(x-ct)$ is a solution: by the chain
-rule, $\partial_t u=-c\,g'(x-ct)$ and $\partial_x u=g'(x-ct)$. For the
+describes a profile carried at speed $c$ without change of shape
+(\cref{why-distributions:fig:transport} shows the profile
+$\Heav$).
+
+\begin{figure}[!ht]
+\noindent
+\begin{minipage}[c]{0.46\textwidth}
+\begin{tikzpicture}[scale=1.02, baseline=(current bounding box.center)]
+  \fill[bookaccent!15] (0,0) -- (3,0) -- (3,2) -- (2,2) -- cycle;
+  \begin{scope}
+    \clip (-2.6,0) rectangle (3,2);
+    \foreach \y in {-2,-1.2,-0.4,0.8,1.6,2.4}
+      \draw[thin, gray] (\y,0) -- (\y+2,2);
+  \end{scope}
+  \draw[-{Stealth}] (-2.6,0) -- (3.3,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,0) -- (0,2.3) node[above] {$t$};
+  \draw[thick, bookpitfall] (0,0) -- (2,2)
+    node[above, font=\small] {$x=ct$};
+  \node[font=\small, fill=white, inner sep=1pt] at (-1.3,1.3) {$u=0$};
+  \node[font=\small, fill=bookaccent!15, inner sep=1pt] at (2.3,0.6)
+    {$u=1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\caption{The travelling jump $u(t,x)=\Heav(x-ct)$ of
+\cref{why-distributions:sec:transport}, drawn for $c=1$ and $t\ge0$. It
+equals $1$ in the shaded region $x\ge ct$ and $0$ elsewhere, and jumps
+along the red line $x=ct$, where it has no partial derivatives. The thin
+grey lines are other lines $x-ct=y$ (for $y=-2,-1.2,-0.4,0.8,1.6,2.4$);
+$u$ is constant, equal to $\Heav(y)$, along each of them.}
+\label{why-distributions:fig:transport}
+\end{minipage}
+\end{figure}
+
+For $g\in C^1(\R)$, the function $u(t,x)=g(x-ct)$ is a solution of
+\eqref{why-distributions:eq:transport}: by the chain
+rule, $\partial_t u=-c\,g'(x-ct)$ and $\partial_x u=g'(x-ct)$, so
+$\partial_tu+c\,\partial_xu=-c\,g'(x-ct)+c\,g'(x-ct)=0$. For the
 profile $g=\Heav$ (a front, or a shock) the function
 $u(t,x)=\Heav(x-ct)$ jumps along the line $x=ct$
 (\cref{why-distributions:fig:transport}) and has no partial derivatives
 there, although it is the physically correct solution.
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.1]
-  \fill[bookaccent!15] (0,0) -- (3,0) -- (3,2.6) -- (2.6,2.6) -- cycle;
-  \draw[-{Stealth}] (-2.6,0) -- (3.3,0) node[right] {$x$};
-  \draw[-{Stealth}] (0,0) -- (0,2.9) node[above] {$t$};
-  \draw[thick, bookpitfall] (0,0) -- (2.6,2.6)
-    node[above, font=\small] {$x=ct$};
-  \node[font=\small] at (-1.3,1.4) {$u=0$};
-  \node[font=\small] at (2.2,0.8) {$u=1$};
-\end{tikzpicture}
-\caption{The travelling jump $u(t,x)=\Heav(x-ct)$ of
-\cref{why-distributions:sec:transport}, drawn for $c=1$ and $t\ge0$. It
-equals $1$ in the shaded region $x\ge ct$ and $0$ elsewhere, and jumps
-along the line $x=ct$, where it has no partial derivatives.}
-\label{why-distributions:fig:transport}
-\end{figure}
 
 As in \cref{why-distributions:sec:derivatives}, integration by parts
 gives a meaning to \eqref{why-distributions:eq:transport} that does not
@@ -771,7 +970,9 @@ which is continuous and vanishes outside the same rectangle. The function
 $(s,y)\mapsto g(y)\,\theta(s,y+cs)$ is measurable (a measurable function of
 $y$ times a continuous function of $(s,y)$). It vanishes unless
 $\abs{s}\le R$ and $\abs{y+cs}\le R$, hence unless $\abs{s}\le R$ and
-$\abs{y}\le R(1+\abs{c})$; it is bounded there by
+$\abs{y}\le R(1+\abs{c})$ (because
+$\abs{y}\le\abs{y+cs}+\abs{c}\abs{s}\le R+\abs{c}R$); it is bounded
+there by
 $\sup\abs{\theta}\,\abs{g(y)}$, which is integrable on this rectangle since
 $g$ is locally integrable. So it is integrable on $\R^2$.
 
