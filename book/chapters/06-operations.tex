@@ -54,8 +54,29 @@ $\pair{MT}\varphi=\pair T{L\varphi}$ is the natural definition of $M$ on
 distributions: it agrees with $M$ on functions, by
 \eqref{operations:eq:transpose}. $L$ is the \emph{transpose} of $M$. For
 the derivative, $M=\partial^\alpha$ and $L=(-1)^{\abs\alpha}\partial^\alpha$
-(\cref{derivatives:lem:ibp}). The only thing to check is that
-$\varphi\mapsto\pair T{L\varphi}$ is a distribution.
+(\cref{derivatives:lem:ibp}). The operations of this chapter and their
+transposes are listed below; each line is checked in the section that
+introduces the operation.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+operation $M$ on a function $f$ & transpose $L$ on a test function
+$\varphi$ & where\\\hline
+$\partial^\alpha f$ & $(-1)^{\abs\alpha}\partial^\alpha\varphi$ &
+\cref{derivatives:def:derivative}\\
+$af$, with $a\in C^\infty$ & $a\varphi$ &
+\cref{operations:def:multiplication}\\
+$f(x-a)$ & $\varphi(x+a)$ & \cref{operations:def:linear}\\
+$f(-x)$ & $\varphi(-x)$ & \cref{operations:def:linear}\\
+$f(Ax)$, with $A$ an invertible matrix &
+$\abs{\det A}^{-1}\varphi(A^{-1}x)$ & \cref{operations:def:linear}
+\end{tabular}
+\end{center}
+In each case there is one thing to check: that the linear form
+$\varphi\mapsto\pair T{L\varphi}$ is a distribution. This requires two
+properties of $L$. First, $L$ must send test functions to test functions,
+and must not spread their supports out of control. Second, the derivatives
+of $L\varphi$ must be bounded by derivatives of $\varphi$. The next lemma
+states the two properties precisely and proves that they are enough.
 
 \begin{lemma}[Transposition]
 \label{operations:lem:transpose}
@@ -69,19 +90,51 @@ $p_m(L\varphi)\le C_m\,p_{m'}(\varphi)$ for $\varphi\in C^\infty_{K'}
 \end{lemma}
 
 \begin{proof}
-The map is linear. Given $K'$, take $K$ as in the hypothesis and $C,m$
-for $T$ on $K$. For $\varphi\in C^\infty_{K'}(\Omega')$,
-$\abs{\pair T{L\varphi}}\le C\,p_m(L\varphi)\le CC_m\,p_{m'}(\varphi)$.
+The map $\varphi\mapsto\pair T{L\varphi}$ is linear, because $L$ and $T$
+are. Let $K'\cc\Omega'$, and take $K\cc\Omega$ as in the hypothesis. Since
+$T$ is a distribution on $\Omega$, there are a constant $C$ and an integer
+$m$ such that $\abs{\pair T\psi}\le C\,p_m(\psi)$ for every $\psi\in
+C^\infty_K(\Omega)$ (\cref{distributions:def:distribution}). For this $m$,
+the hypothesis gives $C_m$ and $m'$. Let $\varphi\in
+C^\infty_{K'}(\Omega')$. Then $L\varphi\in C^\infty_K(\Omega)$, so the
+estimate of $T$ applies to $\psi=L\varphi$:
+\[
+  \abs{\pair T{L\varphi}}\le C\,p_m(L\varphi)\le C\,C_m\,p_{m'}(\varphi).
+\]
+This is the estimate of \cref{distributions:def:distribution} on $K'$, with
+the constant $CC_m$ and the integer $m'$. Since $K'$ was arbitrary,
+$\varphi\mapsto\pair T{L\varphi}$ is a distribution on $\Omega'$.
 \end{proof}
+
+\begin{pitfall}[The transpose must produce test functions]
+Multiplication by the Heaviside function $\Heav$ is a perfectly good
+operation on locally integrable functions, and it satisfies
+\eqref{operations:eq:transpose} with $L\varphi=\Heav\varphi$. But
+$\Heav\varphi$ is not a test function when $\varphi(0)\ne0$: it jumps at
+$0$. So $\pair T{\Heav\varphi}$ has no meaning for a general distribution
+$T$. For $T=\delta$ it would be ``the value of $\Heav\varphi$ at $0$'',
+which changes if $\Heav$ is modified at the single point $0$ (a
+modification that does not change $\Heav$ as a distribution); for
+$T=\delta'$ it would be a derivative that does not exist. This is why the
+lemma asks that $L$ map $\Cc^\infty(\Omega')$ into $\Cc^\infty(\Omega)$,
+and why this chapter multiplies distributions by \emph{smooth} functions
+only: ``$\Heav\delta$'' is not defined.
+\end{pitfall}
 
 % =====================================================================
 \section{Multiplication by smooth functions}
 \label{operations:sec:multiplication}
 % =====================================================================
 
-For $a\in C^\infty(\Omega)$ and $f\in\Lloc(\Omega)$,
-$\int(af)\varphi=\int f(a\varphi)$: the transpose of multiplication by $a$
-is multiplication by $a$.
+For $a\in C^\infty(\Omega)$, $f\in\Lloc(\Omega)$ and a test function
+$\varphi$, the product $af$ is locally integrable ($a$ is bounded on every
+compact set) and
+\[
+  \int_\Omega(af)\,\varphi\dd x=\int_\Omega f\,(a\varphi)\dd x .
+\]
+This is \eqref{operations:eq:transpose} with $Mf=af$ and
+$L\varphi=a\varphi$: the transpose of multiplication by $a$ is
+multiplication by $a$.
 
 \begin{lemma}[Multiplication of test functions]
 \label{operations:lem:multiplication}
@@ -91,15 +144,31 @@ C^\infty_K(\Omega)$; and $a\varphi\in C^\infty_K(\Omega)$.
 \end{lemma}
 
 \begin{proof}
-$a\varphi$ is $C^\infty$ and vanishes where $\varphi$ does, so
-$\supp(a\varphi)\subset K$. By Leibniz's formula
-(\cref{test-functions:prop:leibniz}), for $\abs\alpha\le m$ and $x\in K$,
-$\abs{\partial^\alpha(a\varphi)(x)}\le\sum_{\beta\le\alpha}\binom\alpha\beta
-\sup_K\abs{\partial^{\alpha-\beta}a}\,\sup\abs{\partial^\beta\varphi}$.
-With $A=\max_{\abs\gamma\le m}\sup_K\abs{\partial^\gamma a}$ (finite, as
-$K$ is compact) and $B=\max_{\abs\alpha\le m}\sum_{\beta\le\alpha}
-\binom\alpha\beta$, this is at most $AB\,p_m(\varphi)$; summing over the
-finitely many $\alpha$ with $\abs\alpha\le m$ gives the constant $C$.
+The product $a\varphi$ is $C^\infty$ and vanishes wherever $\varphi$
+vanishes, so $\supp(a\varphi)\subset\supp\varphi\subset K$; therefore
+$a\varphi\in C^\infty_K(\Omega)$. For the estimate, let $\abs\alpha\le m$.
+Outside $K$, $\partial^\alpha(a\varphi)=0$. For $x\in K$, Leibniz's formula
+(\cref{test-functions:prop:leibniz}) gives
+\[
+  \abs{\partial^\alpha(a\varphi)(x)}
+  =\Bigl|\sum_{\beta\le\alpha}\binom\alpha\beta\,
+  \partial^{\alpha-\beta}a(x)\,\partial^\beta\varphi(x)\Bigr|
+  \le\sum_{\beta\le\alpha}\binom\alpha\beta
+  \sup_K\abs{\partial^{\alpha-\beta}a}\,\sup\abs{\partial^\beta\varphi}.
+\]
+Put $A=\max_{\abs\gamma\le m}\sup_K\abs{\partial^\gamma a}$, which is finite
+because each $\partial^\gamma a$ is continuous and $K$ is compact. In the
+sum, $\sup_K\abs{\partial^{\alpha-\beta}a}\le A$ (as $\abs{\alpha-\beta}\le
+m$) and $\sup\abs{\partial^\beta\varphi}\le p_m(\varphi)$ (as
+$\abs\beta\le m$, and $p_m(\varphi)$ is the sum of these suprema over all
+$\abs\beta\le m$). Hence
+\[
+  \sup\abs{\partial^\alpha(a\varphi)}\le A\,B_\alpha\,p_m(\varphi),
+  \qquad B_\alpha=\sum_{\beta\le\alpha}\binom\alpha\beta .
+\]
+Summing over the finitely many $\alpha$ with $\abs\alpha\le m$ gives
+$p_m(a\varphi)\le C\,p_m(\varphi)$ with $C=A\sum_{\abs\alpha\le m}B_\alpha$.
+The constant $C$ depends on $a$, $K$ and $m$, not on $\varphi$.
 \end{proof}
 
 \begin{corollary}
@@ -110,12 +179,22 @@ $T$.
 \end{corollary}
 
 \begin{proof}
-The map $\varphi\mapsto a\varphi$ is linear and, by
+The map $L\varphi=a\varphi$ is linear and, by
 \cref{operations:lem:multiplication}, satisfies the hypotheses of
-\cref{operations:lem:transpose} with $K'=K$ and $m'=m$. If $T$ has order
-at most $m_0$, with constant $C_K$ on $K$, then $\abs{\pair T{a\varphi}}\le
-C_K\,p_{m_0}(a\varphi)\le C_KC\,p_{m_0}(\varphi)$ for $\varphi\in
-C^\infty_K(\Omega)$.
+\cref{operations:lem:transpose} with $\Omega'=\Omega$, $K=K'$ and $m'=m$;
+therefore, by \cref{operations:lem:transpose}, $\varphi\mapsto\pair
+T{a\varphi}$ is a distribution on $\Omega$. For the order, suppose that $T$
+has order at most $m_0$: for every $K\cc\Omega$ there is $C_K$ with
+$\abs{\pair T\psi}\le C_K\,p_{m_0}(\psi)$ for $\psi\in C^\infty_K(\Omega)$
+(\cref{distributions:def:order}). Let $C$ be the constant of
+\cref{operations:lem:multiplication} for $a$, $K$ and $m=m_0$. Then, for
+$\varphi\in C^\infty_K(\Omega)$,
+\[
+  \abs{\pair T{a\varphi}}\le C_K\,p_{m_0}(a\varphi)\le
+  C_KC\,p_{m_0}(\varphi),
+\]
+an estimate with the same integer $m_0$ on every compact set. Thus
+$\varphi\mapsto\pair T{a\varphi}$ has order at most $m_0$.
 \end{proof}
 
 \begin{definition}[Product by a smooth function]
@@ -125,19 +204,33 @@ the distribution $\pair{aT}\varphi=\pair T{a\varphi}$ of
 \cref{operations:cor:multiplication}.
 \end{definition}
 
-For a function, $aT_f=T_{af}$. Moreover $(ab)T=a(bT)$, since
-$\pair{(ab)T}\varphi=\pair T{ab\varphi}=\pair{bT}{a\varphi}=\pair{a(bT)}
-\varphi$; $1T=T$ and the bilinearity of $(a,T)\mapsto aT$ are read off the
-definition.
+\emph{Consistency.} For $f\in\Lloc(\Omega)$, $aT_f=T_{af}$:
+$\pair{aT_f}\varphi=\pair{T_f}{a\varphi}=\int f\,(a\varphi)\dd x=\int(af)\,
+\varphi\dd x=\pair{T_{af}}\varphi$.
+
+\emph{Rules.} For $a,b\in C^\infty(\Omega)$, $(ab)T=a(bT)$, since
+$\pair{(ab)T}\varphi=\pair T{ab\varphi}=\pair T{b(a\varphi)}=
+\pair{bT}{a\varphi}=\pair{a(bT)}\varphi$. Also $1T=T$
+($\pair{1T}\varphi=\pair T{1\varphi}$), and $(a,T)\mapsto aT$ is bilinear:
+$\pair{(a+b)T}\varphi=\pair T{a\varphi+b\varphi}=\pair{aT}\varphi+
+\pair{bT}\varphi$ and $\pair{a(S+T)}\varphi=\pair S{a\varphi}+\pair
+T{a\varphi}$.
 
 \begin{example}[Smooth functions times $\delta$ and its derivatives]
 \label{operations:ex:delta}
-For $a\in C^\infty(\R^n)$: $\pair{a\delta_b}\varphi=a(b)\varphi(b)$, so
-$a\delta_b=a(b)\delta_b$. In particular $x_j\delta=0$. In one variable,
+For $a\in C^\infty(\R^n)$ and $b\in\R^n$: $\pair{a\delta_b}\varphi=
+\pair{\delta_b}{a\varphi}=a(b)\varphi(b)=a(b)\pair{\delta_b}\varphi$, so
+$a\delta_b=a(b)\delta_b$. In particular, for the coordinate function
+$a(x)=x_j$ and $b=0$, $x_j\delta=0$. In one variable, since
+$\pair{\delta'}\psi=-\psi'(0)$ (\cref{derivatives:prop:basic}),
 \[
-  \pair{a\delta'}\varphi=-(a\varphi)'(0)=-a(0)\varphi'(0)-a'(0)\varphi(0),
+  \pair{a\delta'}\varphi=\pair{\delta'}{a\varphi}=-(a\varphi)'(0)
+  =-a(0)\varphi'(0)-a'(0)\varphi(0)
+  =a(0)\pair{\delta'}\varphi-a'(0)\pair\delta\varphi,
 \]
-so $a\delta'=a(0)\delta'-a'(0)\delta$; in particular $x\delta'=-\delta$.
+so $a\delta'=a(0)\delta'-a'(0)\delta$. In particular, for $a(x)=x$
+($a(0)=0$, $a'(0)=1$): $x\delta'=-\delta$. With numbers: for
+$a(x)=\e^{2x}$, $a(0)=1$ and $a'(0)=2$, so $\e^{2x}\delta'=\delta'-2\delta$.
 \end{example}
 
 \begin{pitfall}[$a\delta'$ is not $a(0)\delta'$]
@@ -155,20 +248,51 @@ $\partial^\alpha(aT)=\sum_{\beta\le\alpha}\binom\alpha\beta\partial^\beta a\,
 \end{proposition}
 
 \begin{proof}
-For a test function $\varphi$, $\partial_j(a\varphi)=(\partial_ja)\varphi+
-a\partial_j\varphi$, so
+\emph{One derivative.} For a test function $\varphi$,
+$\partial_j(a\varphi)=(\partial_ja)\varphi+a\,\partial_j\varphi$, that is,
+$a\,\partial_j\varphi=\partial_j(a\varphi)-(\partial_ja)\varphi$. Hence, by
+the definitions of the derivative and of the product,
+\begin{align*}
+  \pair{\partial_j(aT)}\varphi&=-\pair{aT}{\partial_j\varphi}
+  =-\pair T{a\,\partial_j\varphi}
+  =-\pair T{\partial_j(a\varphi)}+\pair T{(\partial_ja)\varphi}\\
+  &=\pair{a\,\partial_jT}\varphi+\pair{(\partial_ja)T}\varphi ,
+\end{align*}
+where the last step uses $-\pair T{\partial_j(a\varphi)}=
+\pair{\partial_jT}{a\varphi}=\pair{a\,\partial_jT}\varphi$.
+
+\emph{Several derivatives in the same variable.} We prove by induction on
+$k\ge1$ that
 \[
-  \pair{\partial_j(aT)}\varphi=-\pair T{a\partial_j\varphi}
-  =-\pair T{\partial_j(a\varphi)}+\pair T{(\partial_ja)\varphi}
-  =\pair{a\partial_jT}\varphi+\pair{(\partial_ja)T}\varphi .
+  \partial_j^k(aT)=\sum_{i=0}^k\binom ki\,
+  \partial_j^ia\,\partial_j^{k-i}T .
 \]
-In one variable $x_j$, $\partial_j^k(aT)=\sum_{i\le k}\binom ki\,
-\partial_j^ia\,\partial_j^{k-i}T$ follows by induction on $k$: apply
-$\partial_j$ to both sides, use the rule for one derivative on each term,
-and Pascal's identity $\binom ki+\binom k{i-1}=\binom{k+1}i$. For a general
-$\alpha$, apply this formula successively in $x_n,\dots,x_1$, as in the
-proof of \cref{test-functions:prop:leibniz} (derivatives in different
-variables commute, on test functions and hence on distributions).
+For $k=1$ this is the first step. If the formula holds for $k$, apply
+$\partial_j$ to both sides and use the first step on each term (with the
+smooth function $\partial_j^ia$ and the distribution $\partial_j^{k-i}T$):
+\[
+  \partial_j^{k+1}(aT)=\sum_{i=0}^k\binom ki\bigl(\partial_j^{i+1}a\,
+  \partial_j^{k-i}T+\partial_j^ia\,\partial_j^{k+1-i}T\bigr)
+  =\sum_{i=0}^{k+1}\Bigl[\binom k{i-1}+\binom ki\Bigr]
+  \partial_j^ia\,\partial_j^{k+1-i}T ,
+\]
+after shifting the index of the first sum by one (with $\binom k{-1}=
+\binom k{k+1}=0$). By Pascal's identity $\binom k{i-1}+\binom ki=
+\binom{k+1}i$, this is the formula for $k+1$.
+
+\emph{General $\alpha$.} Write $\partial^\alpha=\partial_1^{\alpha_1}\cdots
+\partial_n^{\alpha_n}$ and apply the one-variable formula first for
+$\partial_n^{\alpha_n}$, then for $\partial_{n-1}^{\alpha_{n-1}}$ on each
+term, and so on down to $\partial_1^{\alpha_1}$. The result is a sum over
+$\beta=(\beta_1,\dots,\beta_n)$ with $0\le\beta_i\le\alpha_i$ of
+$\binom{\alpha_1}{\beta_1}\cdots\binom{\alpha_n}{\beta_n}\,\partial^\beta
+a\,\partial^{\alpha-\beta}T$, and $\binom{\alpha_1}{\beta_1}\cdots
+\binom{\alpha_n}{\beta_n}=\binom\alpha\beta$
+(\cref{test-functions:def:multi-index}). The order in which the derivatives
+are applied does not matter: derivatives in different variables commute on
+test functions, hence on distributions
+($\pair{\partial_i\partial_jT}\varphi=\pair T{\partial_j\partial_i\varphi}=
+\pair T{\partial_i\partial_j\varphi}=\pair{\partial_j\partial_iT}\varphi$).
 \end{proof}
 
 % =====================================================================
@@ -191,14 +315,55 @@ Let $a\in C^\infty(I)$, $A$ a primitive of $a$, and $S\in\Dpr(I)$.
 \end{theorem}
 
 \begin{proof}
-For any $T$, Leibniz's rule gives $(\e^{-A}T)'=-a\e^{-A}T+\e^{-A}T'
-=\e^{-A}(T'-aT)$. So $T'=aT+S$ if and only if $(\e^{-A}T)'=\e^{-A}S$,
-that is, $U=\e^{-A}T$ is a primitive of $\e^{-A}S$; and then
-$T=\e^{A}U$ since $\e^A\e^{-A}=1$. For $S=0$ the primitives are the
-constants (\cref{derivatives:thm:constant}). If $S$ is $C^k$, then
-$\e^{-A}S$ is $C^k$ and its primitives are $C^{k+1}$ functions
-(\cref{derivatives:prop:primitive-function}), hence so is $T=\e^AU$.
+The idea is the classical integrating factor: multiply the unknown by
+$\e^{-A}$, a smooth function that never vanishes.
+
+\emph{Reduction to a primitive.} Let $T\in\Dpr(I)$. Since
+$(\e^{-A})'=-a\,\e^{-A}$, Leibniz's rule (\cref{operations:prop:leibniz})
+gives
+\[
+  (\e^{-A}T)'=-a\,\e^{-A}T+\e^{-A}T'=\e^{-A}(T'-aT).
+\]
+If $T'=aT+S$, then $(\e^{-A}T)'=\e^{-A}S$. Conversely, if
+$(\e^{-A}T)'=\e^{-A}S$, then $\e^{-A}(T'-aT)=\e^{-A}S$, and multiplying both
+sides by $\e^{A}$ gives $T'-aT=S$ (because $\e^A(\e^{-A}R)=(\e^A\e^{-A})R=R$
+for every distribution $R$). So
+\[
+  T'=aT+S\iff U=\e^{-A}T\text{ is a primitive of }\e^{-A}S,
+\]
+and $T$ is recovered from $U$ by $T=\e^A(\e^{-A}T)=\e^AU$. Primitives of
+the distribution $\e^{-A}S$ exist, and two of them differ by a constant
+(\cref{derivatives:thm:primitive}). This proves the first sentence of
+part~2.
+
+\emph{Part 1.} For $S=0$, $U$ is a primitive of $0$, that is, $U'=0$;
+therefore, by \cref{derivatives:thm:constant}, $U$ is a constant $c$, and
+$T=c\,\e^A$.
+
+\emph{Regularity.} If $S$ is a $C^k$ function, then $\e^{-A}S$ is a $C^k$
+function. Fix $x_0\in I$ and put $G(x)=\int_{x_0}^x\e^{-A(t)}S(t)\dd t$. By
+\cref{derivatives:prop:primitive-function}, every primitive $U$ of
+$\e^{-A}S$ is $G+c$ for a constant $c$. By the fundamental theorem of
+calculus, $G$ is differentiable with $G'=\e^{-A}S\in C^k(I)$, so
+$G\in C^{k+1}(I)$. Hence $U$ is a $C^{k+1}$ function, and so is the product
+$T=\e^AU$.
 \end{proof}
+
+\paragraph{Worked example: a right-hand side that is not a function.}
+Solve $T'=2xT+\delta$ in $\Dpr(\R)$. Here $a(x)=2x$, $A(x)=x^2$ and
+$S=\delta$. By \cref{operations:ex:delta}, $\e^{-A}S=\e^{-x^2}\delta=
+\e^{0}\delta=\delta$. The primitives of $\delta$ are $U=\Heav+c$, $c\in\C$
+($\Heav'=\delta$ by \cref{derivatives:prop:basic}, and two primitives differ
+by a constant). Hence the solutions are
+\[
+  T=\e^{x^2}(\Heav+c),\qquad c\in\C .
+\]
+Each of them is a classical solution of $T'=2xT$ on $(-\infty,0)$ and on
+$(0,\infty)$ (namely $c\,\e^{x^2}$ and $(1+c)\e^{x^2}$), and the two pieces
+are glued with a jump equal to $1$ at $0$: by the jump formula
+(\cref{derivatives:thm:jump}), a jump $1$ in $T$ is exactly what produces
+the term $\delta$ in $T'$. None of these solutions is $C^1$, in agreement
+with the theorem: $S=\delta$ is not a $C^0$ function.
 
 \begin{theorem}[Constant coefficients]
 \label{operations:thm:constant-coefficients}
@@ -210,15 +375,33 @@ $P(D)=D^2+1$ they are $a\cos x+b\sin x$.
 \end{theorem}
 
 \begin{proof}
-By induction on $m$. Factor $P(\lambda)=(\lambda-\mu)Q(\lambda)$ over
-$\C$, with $\deg Q=m-1$; since the operators commute (constant
-coefficients), $P(D)=(D-\mu)Q(D)$. For $m=1$, $Q=1$ and the claim is
-\cref{operations:thm:first-order} with $a=\mu$, $S=g$. For $m\ge2$,
-$S=Q(D)T$ satisfies $(D-\mu)S=g$, so $S$ is a $C^\infty$ function by the
-case $m=1$. Then $Q(D)T=S$ with $S$ smooth, and by the induction
-hypothesis $T$ is a $C^\infty$ function. By
-\cref{derivatives:prop:consistency} its distributional derivatives are its
-classical derivatives, so $P(D)T=g$ classically.
+By induction on $m$. By the fundamental theorem of algebra, the polynomial
+$P(\lambda)=\lambda^m+c_{m-1}\lambda^{m-1}+\dots+c_0$ has a root
+$\mu\in\C$, and $P(\lambda)=(\lambda-\mu)Q(\lambda)$ with $Q$ a polynomial
+of degree $m-1$ and leading coefficient $1$. The same identity holds with
+$D$ in place of $\lambda$, that is, $P(D)T=(D-\mu)\bigl(Q(D)T\bigr)$ for
+every $T\in\Dpr(I)$: expanding the product only uses
+$D^i(c\,D^kT)=c\,D^{i+k}T$ for constants $c$, which is true for
+distributions.
+
+\emph{Case $m=1$.} Then $P(D)=D-\mu$, and the equation is $T'=\mu T+g$.
+Since $g$ is $C^k$ for every $k$, \cref{operations:thm:first-order} (with
+$a=\mu$, $S=g$) shows that $T$ is a $C^{k+1}$ function for every $k$:
+$T\in C^\infty(I)$.
+
+\emph{Case $m\ge2$, assuming the theorem for $m-1$.} Put $S=Q(D)T\in
+\Dpr(I)$. Then $(D-\mu)S=P(D)T=g$; therefore, by the case $m=1$, $S$ is a
+$C^\infty$ function. Now $Q(D)T=S$ is an equation of order $m-1$ with a
+$C^\infty$ right-hand side, so, by the induction hypothesis, $T$ is a
+$C^\infty$ function.
+
+\emph{Classical solution.} Since $T$ is a $C^\infty$ function, its
+distributional derivatives are its classical derivatives
+(\cref{derivatives:prop:consistency}). So the continuous function
+$P(D)T-g$, computed with classical derivatives, is zero as a distribution;
+therefore it is zero almost everywhere (\cref{test-functions:lem:dubois}),
+hence at every point, being continuous: $T$ is a classical solution. In particular, for $g=0$, the solutions in
+$\Dpr(I)$ are exactly the classical solutions.
 
 For $P(D)=D^2+1=(D-\iu)(D+\iu)$: if $u''+u=0$, then $v=(D+\iu)u$ satisfies
 $(D-\iu)v=0$, so $v=c_1\e^{\iu x}$ (\cref{operations:thm:first-order}
@@ -231,9 +414,14 @@ $a\cos x+b\sin x$, $a,b\in\C$.
 \end{proof}
 
 \begin{remark}
-The theorem fails for equations whose leading coefficient vanishes: $xT'=0$
-has the solution $T=\Heav$, which is not smooth, since $x\delta=0$. Such
-equations are studied through the division problem below.
+Both theorems need a leading coefficient that does not vanish. For the
+equation $xT'=0$ on $\R$, whose leading coefficient $x$ vanishes at $0$,
+the Heaviside function $T=\Heav$ is a solution, because
+$x\Heav'=x\delta=0$ (\cref{operations:ex:delta}); and $\Heav$ is not a
+smooth function, although the right-hand side $0$ is. The classical
+solutions of $xu'=0$ are only the constants, so here distributions give a
+new solution. Such equations are studied through the division problem
+below: $xT'=0$ says that $R=T'$ solves $xR=0$.
 \end{remark}
 
 % =====================================================================
@@ -258,29 +446,104 @@ $m$, $R$ and $\chi$.
 \end{lemma}
 
 \begin{proof}
-Put $g=\varphi-\varphi(0)\chi$, a test function with $g(0)=0$ (as
-$\chi(0)=1$). By the fundamental theorem of calculus applied to
-$t\mapsto g(tx)$,
+\emph{Linearity.} $Q$ is linear because $\varphi\mapsto\varphi(0)$ and
+$\varphi\mapsto\varphi'(0)$ are.
+
+\emph{An integral formula.} Put $g=\varphi-\varphi(0)\chi$, a test function
+with $g(0)=\varphi(0)-\varphi(0)\chi(0)=0$ (as $\chi(0)=1$). Fix $x\in\R$.
+By the fundamental theorem of calculus applied to $t\mapsto g(tx)$, whose
+derivative is $x\,g'(tx)$,
 \[
-  g(x)=\int_0^1\frac{\dd}{\dd t}g(tx)\dd t=x\int_0^1g'(tx)\dd t .
+  g(x)=g(x)-g(0)=\int_0^1\frac{\dd}{\dd t}g(tx)\dd t=x\int_0^1g'(tx)\dd t .
 \]
-So for $x\ne0$, $(Q\varphi)(x)=\int_0^1g'(tx)\dd t$, and this formula also
-gives $g'(0)=\varphi'(0)$ at $x=0$ (since $\chi'(0)=0$). By
-\cref{integration:cor:smooth} (differentiation under the integral sign,
-with $t\in[0,1]$ and all derivatives of $g'(tx)$ in $x$ bounded by
-$\sup\abs{g^{(k+1)}}$), $Q\varphi\in C^\infty$ and
+So for $x\ne0$, $(Q\varphi)(x)=g(x)/x=\int_0^1g'(tx)\dd t$. At $x=0$ the
+integral equals $g'(0)=\varphi'(0)-\varphi(0)\chi'(0)=\varphi'(0)$, since
+$\chi'=0$ near $0$ ($\chi$ is constant there). Hence
+\[
+  (Q\varphi)(x)=\int_0^1g'(tx)\dd t\qquad\text{for every }x\in\R .
+\]
+
+\emph{Smoothness.} The function $(x,t)\mapsto g'(tx)$ is $C^\infty$ in $x$,
+with $\partial_x^k[g'(tx)]=t^kg^{(k+1)}(tx)$, bounded by the constant
+$\sup\abs{g^{(k+1)}}$, which is integrable over $t\in[0,1]$. Therefore, by
+\cref{integration:cor:smooth} (differentiation under the integral sign),
+$Q\varphi\in C^\infty(\R)$ and
 \[
   (Q\varphi)^{(k)}(x)=\int_0^1t^k\,g^{(k+1)}(tx)\dd t,\qquad
-  \sup\abs{(Q\varphi)^{(k)}}\le\sup\abs{g^{(k+1)}} .
+  \sup\abs{(Q\varphi)^{(k)}}\le\sup\abs{g^{(k+1)}}\int_0^1t^k\dd t
+  \le\sup\abs{g^{(k+1)}} .
 \]
-If $\abs x>R$, then $g(x)=0$, so $Q\varphi(x)=0$: the support is in
-$[-R,R]$. Since $\sup\abs{g^{(k+1)}}\le\sup\abs{\varphi^{(k+1)}}+
-\abs{\varphi(0)}\sup\abs{\chi^{(k+1)}}\le(1+\sup\abs{\chi^{(k+1)}})
-p_{k+1}(\varphi)$, summing over $k\le m$ gives the estimate. The identity
-$\varphi=\varphi(0)\chi+xQ\varphi$ holds for $x\ne0$ by definition and at
-$x=0$ trivially. Finally, for $\varphi=x\psi$, $\varphi(0)=0$ and
-$Q\varphi=x\psi/x=\psi$ for $x\neq0$, hence everywhere by continuity.
+
+\emph{Support.} Let $\supp\varphi\cup\supp\chi\subset[-R,R]$. If
+$\abs x>R$, then $\varphi(x)=\chi(x)=0$, so $g(x)=0$ and
+$(Q\varphi)(x)=g(x)/x=0$. Thus $\supp Q\varphi\subset[-R,R]$; in particular
+$Q\varphi\in\Cc^\infty(\R)$.
+
+\emph{Estimate.} Since $g^{(k+1)}=\varphi^{(k+1)}-\varphi(0)\chi^{(k+1)}$
+and both $\abs{\varphi(0)}$ and $\sup\abs{\varphi^{(k+1)}}$ are at most
+$p_{k+1}(\varphi)$,
+\[
+  \sup\abs{(Q\varphi)^{(k)}}\le\sup\abs{g^{(k+1)}}
+  \le\sup\abs{\varphi^{(k+1)}}+\abs{\varphi(0)}\sup\abs{\chi^{(k+1)}}
+  \le\bigl(1+\sup\abs{\chi^{(k+1)}}\bigr)\,p_{k+1}(\varphi).
+\]
+For $k\le m$, $p_{k+1}(\varphi)\le p_{m+1}(\varphi)$. Summing over
+$k=0,\dots,m$ gives $p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$ with
+$C_m=\sum_{k=0}^m\bigl(1+\sup\abs{\chi^{(k+1)}}\bigr)$. (This $C_m$ depends
+only on $m$ and $\chi$; the number $R$ enters only through the support.)
+
+\emph{The two identities.} For $x\ne0$, $x\,(Q\varphi)(x)=g(x)=\varphi(x)-
+\varphi(0)\chi(x)$ by definition of $Q$; at $x=0$ both sides of
+$\varphi=\varphi(0)\chi+x\,Q\varphi$ equal $\varphi(0)$. Finally, let
+$\psi$ be a test function and $\varphi=x\psi$. Then $\varphi(0)=0$, so
+$(Q\varphi)(x)=x\psi(x)/x=\psi(x)$ for $x\ne0$; the continuous functions
+$Q\varphi$ and $\psi$ agree on $\R\setminus\{0\}$, hence everywhere.
 \end{proof}
+
+\begin{figure}[ht]
+\pgfmathdeclarefunction{divh}{1}{\pgfmathparse{(#1>0)*exp(-1/max(#1,0.02))}}
+\pgfmathdeclarefunction{divs}{1}{%
+  \pgfmathparse{divh(#1)/(divh(#1)+divh(1-#1))}}
+\pgfmathdeclarefunction{divchi}{1}{\pgfmathparse{divs(2-abs(#1))}}
+\pgfmathdeclarefunction{divphi}{1}{%
+  \pgfmathparse{(abs(#1-0.6)<2)*exp(1-1/max(1-((#1-0.6)/2)^2,0.02))}}
+\pgfmathdeclarefunction{divg}{1}{%
+  \pgfmathparse{divphi(#1)-0.9059*divchi(#1)}}
+\noindent
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.6cm, axis lines=middle,
+  xmin=-3, xmax=3.2, ymin=-1.05, ymax=1.35, xtick={-2,-1,1,2},
+  ytick={1}, samples=240, domain=-2.99:3.19,
+  title={$\varphi$ and $\varphi(0)\chi$}]
+  \addplot[thick, bookaccent] {divphi(x)};
+  \addplot[thick, bookexample, dashed] {0.9059*divchi(x)};
+  \node[bookaccent, anchor=west] at (axis cs:1.95,0.8) {$\varphi$};
+  \node[bookexample, anchor=east] at (axis cs:-1.55,0.62)
+    {$\varphi(0)\chi$};
+  \fill (axis cs:0,0.9059) circle (1.3pt);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=3.6cm, axis lines=middle,
+  xmin=-3, xmax=3.2, ymin=-1.05, ymax=1.35, xtick={-2,-1,1,2},
+  ytick={1}, samples=240, domain=-2.99:3.19,
+  title={$g=\varphi-\varphi(0)\chi$ and $Q\varphi=g/x$}]
+  \addplot[thick, bookaccent] {divg(x)};
+  \addplot[thick, bookpitfall] {divg(x)/x};
+  \node[bookaccent, anchor=south west] at (axis cs:2.1,0.3) {$g$};
+  \node[bookpitfall, anchor=south east] at (axis cs:-1.3,0.72)
+    {$Q\varphi$};
+\end{axis}
+\end{tikzpicture}
+\caption{The division of \cref{operations:lem:division}, for a test
+function $\varphi$ supported in $[-1.4,2.6]$ and a cut-off $\chi$ equal to
+$1$ on $[-1,1]$ and supported in $[-2,2]$. Left: $\varphi$ (solid blue)
+and $\varphi(0)\chi$ (dashed orange) have the same value at $0$ (the dot).
+Right: their difference $g$ (blue) vanishes at $0$, so $g/x$ extends to the
+smooth function $Q\varphi$ (red), with $(Q\varphi)(0)=g'(0)=\varphi'(0)$.
+Both curves of the right panel vanish outside $[-2,2.6]$.}
+\label{operations:fig:division}
+\end{figure}
 
 \begin{theorem}[The division problem]
 \label{operations:thm:division}
@@ -294,21 +557,76 @@ $Q\varphi=x\psi/x=\psi$ for $x\neq0$, hence everywhere by continuity.
 \end{theorem}
 
 \begin{proof}
-1. For a test function $\varphi$, by \cref{operations:lem:division},
-$\pair T\varphi=\varphi(0)\pair T\chi+\pair T{xQ\varphi}=\varphi(0)
-\pair T\chi+\pair{xT}{Q\varphi}=c\,\varphi(0)$ with $c=\pair T\chi$.
+Throughout, $\chi$ and $Q$ are those of \cref{operations:lem:division}.
 
-2. $T_0$ is a distribution by \cref{operations:lem:transpose} and the
-estimate of \cref{operations:lem:division} (with $K'\subset[-R,R]$, $R$
-large enough that $\supp\chi\subset[-R,R]$, and $K=[-R,R]$). It solves the
-equation: $\pair{xT_0}\varphi=\pair{T_0}{x\varphi}=\pair S{Q(x\varphi)}=
-\pair S\varphi$. If $xT=S$, then $x(T-T_0)=0$, so $T-T_0=c\delta$ by part~1.
+\emph{Part 1.} Let $xT=0$ and let $\varphi$ be a test function. By
+\cref{operations:lem:division}, $\varphi=\varphi(0)\chi+x\,Q\varphi$ with
+$Q\varphi$ a test function, so
+\[
+  \pair T\varphi=\varphi(0)\pair T\chi+\pair T{x\,Q\varphi}
+  =\varphi(0)\pair T\chi+\pair{xT}{Q\varphi}
+  =\varphi(0)\pair T\chi ,
+\]
+because $xT=0$. With $c=\pair T\chi$ this reads $\pair T\varphi=
+c\,\varphi(0)=\pair{c\delta}\varphi$: thus $T=c\delta$. Conversely every
+$c\delta$ satisfies $x(c\delta)=0$ (\cref{operations:ex:delta}).
 
-3. $x\pv\frac1x=1$: for a test function $\psi$, $\pair{x\pv\frac1x}\psi=
-\pair{\pv\frac1x}{x\psi}=\lim_{\eps\to0}\int_{\abs x\ge\eps}\psi(x)\dd x=
-\int\psi$, since $\psi$ is integrable (see also
-\cref{distributions:exr:x-pv}). Apply part~1 to $T-\pv\frac1x$.
+\emph{Part 2.} We first check that $T_0$ is a distribution, with
+\cref{operations:lem:transpose} applied to $L=Q$ and
+$\Omega=\Omega'=\R$. Let $K'\cc\R$, and choose $R$ with
+$K'\cup\supp\chi\subset[-R,R]$. By \cref{operations:lem:division}, $Q$ is
+linear, maps $C^\infty_{K'}(\R)$ into $C^\infty_K(\R)$ with $K=[-R,R]$, and
+$p_m(Q\varphi)\le C_m\,p_{m+1}(\varphi)$: these are the hypotheses of
+\cref{operations:lem:transpose}, with $m'=m+1$. Therefore
+$\varphi\mapsto\pair S{Q\varphi}$ is a distribution.
+
+$T_0$ solves the equation: for a test function $\varphi$, using
+$Q(x\varphi)=\varphi$,
+\[
+  \pair{xT_0}\varphi=\pair{T_0}{x\varphi}=\pair S{Q(x\varphi)}=
+  \pair S\varphi .
+\]
+Finally, $T$ solves $xT=S$ if and only if $x(T-T_0)=xT-S=0$, that is, by
+part~1, if and only if $T-T_0=c\delta$ for a constant $c$.
+
+\emph{Part 3.} We show $x\pv\frac1x=1$; then part~1, applied to
+$T-\pv\frac1x$, gives the claim. For a test function $\psi$, by the
+definition of the principal value (\cref{distributions:def:pv}),
+\[
+  \Bigl\langle x\pv\frac1x,\psi\Bigr\rangle
+  =\Bigl\langle\pv\frac1x,x\psi\Bigr\rangle
+  =\lim_{\eps\to0}\int_{\abs x\ge\eps}\frac{x\psi(x)}x\dd x
+  =\lim_{\eps\to0}\int_{\abs x\ge\eps}\psi(x)\dd x=\int_\R\psi\dd x
+  =\pair1\psi ,
+\]
+since $\bigl|\int_{\abs x<\eps}\psi\dd x\bigr|\le2\eps\sup\abs\psi\to0$
+(see also \cref{distributions:exr:x-pv}).
 \end{proof}
+
+\emph{The particular solution depends on $\chi$.} The solution $T_0$ of part~2 is built from $Q$, hence from the chosen
+cut-off $\chi$. Another cut-off $\tilde\chi$ (again equal to $1$ near $0$)
+gives another operator $\tilde Q$ with
+$\tilde Q\varphi-Q\varphi=\varphi(0)\,(\chi-\tilde\chi)/x$, where
+$(\chi-\tilde\chi)/x$ is a test function (it is $0$ near $0$). So
+$\tilde T_0-T_0=c\,\delta$ with $c=\pair S{(\chi-\tilde\chi)/x}$: changing
+$\chi$ moves $T_0$ inside the family $T_0+c\delta$, as it must.
+
+\begin{pitfall}[There is no distribution that deserves to be called
+``the'' $1/x$]
+The function $1/x$ is not locally integrable on $\R$, so it is not a
+distribution by itself; what the theorem gives is a one-parameter family of
+distributions $T$ with $xT=1$. Three members of this family have already
+appeared: $\pv\frac1x$ (take $c=0$), and the two limits of
+\cref{convergence:thm:plemelj},
+\[
+  \lim_{\eps\to0^+}\frac1{x+\iu\eps}=\pv\frac1x-\iu\pi\delta,\qquad
+  \lim_{\eps\to0^+}\frac1{x-\iu\eps}=\pv\frac1x+\iu\pi\delta
+\]
+(take $c=\mp\iu\pi$). All three coincide with the function $1/x$ away from
+$0$ and all three satisfy $xT=1$; they differ by multiples of $\delta$,
+which multiplication by $x$ cannot see. A computation that ``divides by
+$x$'' must say which solution is meant.
+\end{pitfall}
 
 \begin{intuition}
 Multiplication by $x$ kills exactly the multiples of $\delta$ (whose
@@ -326,6 +644,62 @@ For a test function $\varphi$ on $\R^n$, $a\in\R^n$ and an invertible
 $n\times n$ matrix $A$, put $(\tau_a\varphi)(x)=\varphi(x-a)$,
 $\check\varphi(x)=\varphi(-x)$ and $(\varphi\circ A)(x)=\varphi(Ax)$.
 
+The transposition principle tells us how to carry these operations over to
+distributions. For the translation, the substitution $y=x-a$ gives
+$\int f(x-a)\varphi(x)\dd x=\int f(y)\varphi(y+a)\dd y$: moving $f$ to the
+right by $a$ has the same effect as moving the test function to the
+\emph{left} by $a$ (\cref{operations:fig:translation}). So the transpose
+of $\tau_a$ is $\tau_{-a}$.
+
+\begin{center}
+\pgfmathdeclarefunction{trtri}{1}{\pgfmathparse{max(1-abs(#1),0)}}
+\pgfmathdeclarefunction{trbmp}{1}{%
+  \pgfmathparse{(abs(#1)<1)*exp(1-1/max(1-(#1)^2,0.02))}}
+\noindent
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=2.5cm, axis lines=middle,
+  xmin=-2.6, xmax=4.4, ymin=0, ymax=1.55, xtick={-1,1.5,2.5},
+  xticklabels={$-1$,$a$,$c$}, ytick=\empty, samples=351,
+  domain=-2.59:4.39, title={$f(x-a)$ against $\varphi(x)$}]
+  \addplot[draw=none, fill=bookkey!35, domain=1.5:2.5]
+    {trtri(x-1.5)*trbmp(x-2.5)} \closedcycle;
+  \addplot[thick, bookaccent] {trtri(x-1.5)};
+  \addplot[thick, bookexample] {trbmp(x-2.5)};
+  \node[bookaccent, anchor=east] at (axis cs:0.95,0.55) {$\tau_af$};
+  \node[bookexample, anchor=west] at (axis cs:3.25,0.7) {$\varphi$};
+  \draw[-{Stealth[length=4pt]}, bookaccent] (axis cs:0,1.2) --
+    node[above, font=\scriptsize, inner sep=1.5pt] {$+a$} (axis cs:1.5,1.2);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.6cm, height=2.5cm, axis lines=middle,
+  xmin=-2.6, xmax=4.4, ymin=0, ymax=1.55, xtick={-1,1,2.5},
+  xticklabels={$-1$,$c-a$,$c$}, ytick=\empty, samples=351,
+  domain=-2.59:4.39, title={$f(y)$ against $\varphi(y+a)$}]
+  \addplot[draw=none, fill=bookkey!35, domain=0:1]
+    {trtri(x)*trbmp(x-1)} \closedcycle;
+  \addplot[thick, bookaccent] {trtri(x)};
+  \addplot[thick, bookexample] {trbmp(x-1)};
+  \addplot[thin, bookexample, dashed] {trbmp(x-2.5)};
+  \node[bookaccent, anchor=east] at (axis cs:-0.55,0.55) {$f$};
+  \node[bookexample, anchor=west] at (axis cs:3.3,0.7) {$\varphi$};
+  \node[bookexample, anchor=south] at (axis cs:0.75,1.02)
+    {$\tau_{-a}\varphi$};
+  \draw[-{Stealth[length=4pt]}, bookexample] (axis cs:2.5,1.2) --
+    node[above, font=\scriptsize, inner sep=1.5pt] {$-a$} (axis cs:1.55,1.2);
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Why the transpose of $\tau_a$ is $\tau_{-a}$. Left: the
+triangle $f$, moved to the right by $a$ (blue, $\tau_af$), is integrated
+against a bump $\varphi$ centred at $c$ (orange). Right: the same integral
+after the substitution $y=x-a$: $f$ stays in place and $\varphi$ is moved
+to the \emph{left} by $a$ (solid orange, $\tau_{-a}\varphi$; the original
+position of $\varphi$ is dashed). The relative position of the two solid
+graphs is the same in both panels, so the shaded areas under the products
+$f(x-a)\varphi(x)$ and $f(y)\varphi(y+a)$ are equal.}
+\label{operations:fig:translation}
+\end{center}
+
 \begin{lemma}[Translations and linear substitutions of test functions]
 \label{operations:lem:linear}
 Let $T\in\Dpr(\R^n)$. The forms $\varphi\mapsto\pair T{\tau_{-a}\varphi}$,
@@ -334,16 +708,46 @@ T{\varphi\circ A^{-1}}$ are distributions on $\R^n$.
 \end{lemma}
 
 \begin{proof}
-We apply \cref{operations:lem:transpose}. The three maps are linear and
-send test functions with support in $K'$ to test functions with support in
-$K'-a$, $-K'$ and $AK'$ (compact sets). Clearly
-$p_m(\tau_{-a}\varphi)=p_m(\check\varphi)=p_m(\varphi)$. Put $B=A^{-1}$. By
-the chain rule, $\partial_j(\varphi\circ B)=\sum_iB_{ij}(\partial_i\varphi)
-\circ B$; by induction on $\abs\alpha$, $\partial^\alpha(\varphi\circ B)$
-is a sum of at most $n^{\abs\alpha}$ terms, each a product of
-$\abs\alpha$ entries of $B$ times $(\partial^\gamma\varphi)\circ B$ with
-$\abs\gamma=\abs\alpha$. So $p_m(\varphi\circ B)\le C_m\,p_m(\varphi)$
-with $C_m=\sum_{\abs\alpha\le m}(n\max_{i,j}\abs{B_{ij}})^{\abs\alpha}$.
+We apply \cref{operations:lem:transpose} with $\Omega=\Omega'=\R^n$ to the
+three linear maps $\varphi\mapsto\tau_{-a}\varphi$,
+$\varphi\mapsto\check\varphi$ and $\varphi\mapsto\varphi\circ A^{-1}$.
+
+\emph{Supports.} Let $\supp\varphi\subset K'$, compact. The function
+$(\tau_{-a}\varphi)(x)=\varphi(x+a)$ vanishes unless $x+a\in K'$, so its
+support is in $K'-a=\{y-a:y\in K'\}$. Likewise $\check\varphi$ is supported
+in $-K'$, and $\varphi\circ A^{-1}$ vanishes unless $A^{-1}x\in K'$, so its
+support is in $AK'$. The sets $K'-a$, $-K'$ and $AK'$ are compact (images
+of a compact set under continuous maps).
+
+\emph{Estimates for $\tau_{-a}$ and the reflection.} By the chain rule,
+$\partial^\alpha(\tau_{-a}\varphi)=\tau_{-a}(\partial^\alpha\varphi)$ and
+$\partial^\alpha\check\varphi=(-1)^{\abs\alpha}(\partial^\alpha\varphi)
+\check{\ }$. A function and its translate or its reflection have the same
+supremum of absolute values, so $p_m(\tau_{-a}\varphi)=p_m(\check\varphi)=
+p_m(\varphi)$.
+
+\emph{Estimate for $\varphi\circ A^{-1}$.} Put $B=A^{-1}$ and
+$b=\max_{i,j}\abs{B_{ij}}$. By the chain rule,
+\[
+  \partial_j(\varphi\circ B)(x)=\sum_{i=1}^nB_{ij}\,
+  (\partial_i\varphi)(Bx),
+\]
+a sum of $n$ terms, each an entry of $B$ times a first derivative of
+$\varphi$ composed with $B$. Applying this formula again to each
+$(\partial_i\varphi)\circ B$, and so on, we find by induction on
+$\abs\alpha$ that $\partial^\alpha(\varphi\circ B)$ is a sum of
+$n^{\abs\alpha}$ terms, each a product of $\abs\alpha$ entries of $B$ times
+$(\partial^\gamma\varphi)\circ B$ for some $\gamma$ with
+$\abs\gamma=\abs\alpha$. Each term is bounded by $b^{\abs\alpha}
+\sup\abs{\partial^\gamma\varphi}\le b^{\abs\alpha}p_m(\varphi)$ when
+$\abs\alpha\le m$. Hence $\sup\abs{\partial^\alpha(\varphi\circ B)}\le
+(nb)^{\abs\alpha}p_m(\varphi)$, and summing over $\abs\alpha\le m$,
+\[
+  p_m(\varphi\circ B)\le C_m\,p_m(\varphi),\qquad
+  C_m=\sum_{\abs\alpha\le m}(nb)^{\abs\alpha}.
+\]
+In the three cases the hypotheses of \cref{operations:lem:transpose} hold
+(with $m'=m$); therefore the three forms are distributions.
 \end{proof}
 
 \begin{definition}[Translation, reflection, linear change of variables]
@@ -357,28 +761,57 @@ distributions of \cref{operations:lem:linear} define
 \]
 \end{definition}
 
-\emph{Consistency.} For a function $f$, $\tau_af=f(\cdot-a)$,
-$\check f=f(-\cdot)$ and $f\circ A$ have, by the change of variables
-$y=x-a$, $y=-x$, $y=Ax$ (\cref{integration:thm:change}),
-\[
-  \int f(x-a)\varphi(x)\dd x=\int f(y)\varphi(y+a)\dd y,\quad
-  \int f(Ax)\varphi(x)\dd x=\abs{\det A}^{-1}\int f(y)\varphi(A^{-1}y)\dd y,
-\]
-which are the formulas of the definition. So the definition extends the
-operations on functions, and we write $T(x-a)$, $T(-x)$, $T(Ax)$ for
-$\tau_aT$, $\check T$, $T\circ A$.
+\emph{Consistency.} Let $f\in\Lloc(\R^n)$. The functions
+$\tau_af=f(\cdot-a)$, $\check f=f(-\cdot)$ and $f\circ A$ are locally
+integrable, and the changes of variables $y=x-a$, $y=-x$ and $y=Ax$
+(\cref{integration:thm:change}; for $y=Ax$, $\dd y=\abs{\det A}\dd x$) give
+\begin{align*}
+  \int f(x-a)\varphi(x)\dd x&=\int f(y)\varphi(y+a)\dd y
+  =\int f\,(\tau_{-a}\varphi)\dd y,\\
+  \int f(-x)\varphi(x)\dd x&=\int f(y)\varphi(-y)\dd y
+  =\int f\,\check\varphi\dd y,\\
+  \int f(Ax)\varphi(x)\dd x&=\abs{\det A}^{-1}\int f(y)\varphi(A^{-1}y)\dd y .
+\end{align*}
+These are the formulas of the definition for $T=T_f$: $\tau_aT_f=
+T_{\tau_af}$, $(T_f)\check{\ }=T_{\check f}$ and $T_f\circ A=T_{f\circ A}$.
+So the definition extends the operations on functions, and we write
+$T(x-a)$, $T(-x)$, $T(Ax)$ for $\tau_aT$, $\check T$, $T\circ A$.
+
 
 \begin{example}
 \label{operations:ex:dilation-delta}
 $\tau_a\delta=\delta_a$, since $\pair{\tau_a\delta}\varphi=
-(\tau_{-a}\varphi)(0)=\varphi(a)$. For $\lambda\ne0$ and $A=\lambda I$,
-$\pair{\delta(\lambda x)}\varphi=\abs\lambda^{-n}\varphi(0)$: so
-$\delta(\lambda x)=\abs\lambda^{-n}\delta$. In one variable,
-$\delta(2x-1)$, meaning $\tau_{1/2}(\delta\circ2)$ (the composition with
-$x\mapsto2(x-\frac12)$), is $\frac12\delta_{1/2}$:
-$\pair{\tau_{1/2}(\delta\circ2)}\varphi=\frac12(\tau_{-1/2}\varphi)(0)=
-\frac12\varphi(\frac12)$.
+\pair\delta{\tau_{-a}\varphi}=(\tau_{-a}\varphi)(0)=\varphi(0+a)=
+\varphi(a)$: translating by $a$ moves the mass from $0$ to $a$, as for
+functions. For real $\lambda\ne0$ and $A=\lambda I$ (so $\det A=\lambda^n$
+and $A^{-1}x=x/\lambda$),
+\[
+  \pair{\delta(\lambda x)}\varphi=\abs\lambda^{-n}\pair\delta{\varphi
+  (\cdot/\lambda)}=\abs\lambda^{-n}\varphi(0),
+  \qquad\text{so}\qquad\delta(\lambda x)=\abs\lambda^{-n}\delta .
+\]
+With numbers, in $\R^3$: $\delta(2x)=\frac18\delta$. In one variable,
+$\delta(2x-1)$ means $\tau_{1/2}(\delta\circ2)$, because substituting
+$x-\frac12$ for $x$ in $\delta(2x)$ gives $\delta(2(x-\frac12))=
+\delta(2x-1)$. Since $\delta\circ2=\frac12\delta$,
+\[
+  \pair{\tau_{1/2}(\delta\circ2)}\varphi
+  =\pair{\tfrac12\delta}{\tau_{-1/2}\varphi}
+  =\tfrac12(\tau_{-1/2}\varphi)(0)=\tfrac12\varphi(\tfrac12),
+  \qquad\text{so}\qquad\delta(2x-1)=\tfrac12\delta_{1/2} .
+\]
 \end{example}
+
+\begin{pitfall}[$\delta(\lambda x)$ is not $\delta$]
+A function that is ``infinite at $0$ and zero elsewhere'' would not change
+under $x\mapsto\lambda x$. The distribution $\delta$ does change: it is
+multiplied by $\abs\lambda^{-n}$. The factor is forced by consistency with
+functions: if $g_\eps\to\delta$ with $\int g_\eps=1$, then
+$\int g_\eps(\lambda x)\dd x=\abs\lambda^{-n}$, so the compressed functions
+$g_\eps(\lambda x)$ carry the total mass $\abs\lambda^{-n}$, not $1$
+(\cref{operations:fig:delta-composition} shows this for a non-linear
+change of variable).
+\end{pitfall}
 
 \begin{definition}[Even, odd, homogeneous]
 \label{operations:def:homogeneous}
@@ -389,26 +822,61 @@ $\pair{T(tx)}\varphi=t^{-n}\pair T{\varphi(\cdot/t)}$. $T$ is
 $t>0$.
 \end{definition}
 
-A function $f$ with $f(tx)=t^\lambda f(x)$ for $t>0$, $x\ne0$, and locally
-integrable, is homogeneous in this sense (by consistency). Examples:
-$\abs x^\lambda$ for $\lambda>-n$ (degree $\lambda$); $\delta$ (degree $-n$,
-by \cref{operations:ex:dilation-delta}); $\partial^\alpha\delta$ (degree
-$-n-\abs\alpha$: $\pair{(\partial^\alpha\delta)(tx)}\varphi=t^{-n}(-1)^{\abs
-\alpha}\partial^\alpha[\varphi(\cdot/t)](0)=t^{-n-\abs\alpha}\pair{\partial^
-\alpha\delta}\varphi$, see also
-\cref{operations:exr:homogeneous}); $\pv\frac1x$, which is
-odd and homogeneous of degree $-1$: substituting $x=ty$,
+The formula for $T(tx)$ is \cref{operations:def:linear} with $A=tI$:
+$\abs{\det A}=t^n$ and $A^{-1}x=x/t$. By the consistency just proved, a
+locally integrable function $f$ with $f(tx)=t^\lambda f(x)$ for all $t>0$
+and $x\ne0$ is homogeneous of degree $\lambda$ as a distribution, and an
+even (odd) locally integrable function is an even (odd) distribution.
+Here are the standard examples.
+
+\emph{Powers.} $\abs x^\lambda$, for real $\lambda>-n$, is locally
+integrable on $\R^n$ (\cref{integration:cor:powers}) and satisfies
+$\abs{tx}^\lambda=t^\lambda\abs x^\lambda$: it is even and homogeneous of
+degree $\lambda$.
+
+\emph{$\delta$ and its derivatives.} $\delta$ is even, since
+$\pair{\check\delta}\varphi=\check\varphi(0)=\varphi(0)$, and homogeneous
+of degree $-n$, since $\delta(tx)=t^{-n}\delta$
+(\cref{operations:ex:dilation-delta}). Note that the degree is $-n$, not
+$0$. For a multi-index $\alpha$, the chain rule gives
+$\partial^\alpha[\varphi(\cdot/t)]=t^{-\abs\alpha}(\partial^\alpha\varphi)
+(\cdot/t)$, so
+\[
+  \pair{(\partial^\alpha\delta)(tx)}\varphi
+  =t^{-n}\pair{\partial^\alpha\delta}{\varphi(\cdot/t)}
+  =t^{-n}(-1)^{\abs\alpha}\,t^{-\abs\alpha}\,\partial^\alpha\varphi(0)
+  =t^{-n-\abs\alpha}\pair{\partial^\alpha\delta}\varphi :
+\]
+$\partial^\alpha\delta$ is homogeneous of degree $-n-\abs\alpha$
+(\cref{operations:exr:homogeneous} shows more generally that each
+derivative lowers the degree by one).
+
+\emph{The principal value.} $\pv\frac1x$ is homogeneous of degree $-1$ on
+$\R$, like the function $1/x$. Indeed, for $t>0$, substituting $x=ty$
+($\dd x=t\dd y$, and $\abs x\ge\eps$ becomes $\abs y\ge\eps/t$),
 \[
   \Bigl\langle\pv\frac1x,\varphi(\cdot/t)\Bigr\rangle
   =\lim_{\eps\to0}\int_{\abs x\ge\eps}\frac{\varphi(x/t)}x\dd x
-  =\lim_{\eps\to0}\int_{\abs y\ge\eps/t}\frac{\varphi(y)}{y}\dd y
+  =\lim_{\eps\to0}\int_{\abs y\ge\eps/t}\frac{\varphi(y)}{ty}\,t\dd y
   =\Bigl\langle\pv\frac1x,\varphi\Bigr\rangle ,
 \]
-so $\pv\frac1{tx}=t^{-1}\pv\frac1x$; and $\check\varphi$ in place of
-$\varphi$ changes the sign of the integral. Since $\delta$ is even
-($\check\varphi(0)=\varphi(0)$), $\pv\frac1x+c\delta$ is odd only for
-$c=0$: among the solutions of $xT=1$ (\cref{operations:thm:division}),
-$\pv\frac1x$ is the only odd one.
+so that $\pair{(\pv\frac1x)(tx)}\varphi=t^{-1}\pair{\pv\frac1x}{\varphi
+(\cdot/t)}=t^{-1}\pair{\pv\frac1x}\varphi$. It is also odd: substituting
+$x=-y$ (the domain $\abs x\ge\eps$ is symmetric),
+\[
+  \Bigl\langle\pv\frac1x,\check\varphi\Bigr\rangle
+  =\lim_{\eps\to0}\int_{\abs x\ge\eps}\frac{\varphi(-x)}x\dd x
+  =\lim_{\eps\to0}\int_{\abs y\ge\eps}\frac{\varphi(y)}{-y}\dd y
+  =-\Bigl\langle\pv\frac1x,\varphi\Bigr\rangle .
+\]
+
+\emph{Parity singles out one solution of $xT=1$.} The solutions are
+$T=\pv\frac1x+c\delta$ (\cref{operations:thm:division}). Since
+$\pv\frac1x$ is odd and $\delta$ is even, $\check T=-\pv\frac1x+c\delta$,
+and $\check T=-T$ if and only if $2c\delta=0$, that is, $c=0$. So
+$\pv\frac1x$ is the only odd solution of $xT=1$. (All the solutions are
+homogeneous of degree $-1$, since $\delta$ is homogeneous of degree
+$-n=-1$ on $\R$: homogeneity does not single out one of them.)
 
 \begin{theorem}[Translation-invariant distributions]
 \label{operations:thm:translation-invariant}
@@ -417,12 +885,23 @@ constant function.
 \end{theorem}
 
 \begin{proof}
-Fix $j$ and a test function $\varphi$. For $h\ne0$,
-$0=\pair{\tau_{he_j}T-T}\varphi/h=\pair T{(\tau_{-he_j}\varphi-\varphi)/h}$.
-The test functions $(\tau_{-he_j}\varphi-\varphi)/h=(\varphi(\cdot+he_j)-
-\varphi)/h$ converge to $\partial_j\varphi$ in $\Dsp(\R^n)$ along $h=1/k$,
-$k\to\infty$. Indeed, for $0<\abs h\le1$ they are supported in
-$\supp\varphi+\cl{B(0,1)}$, a fixed compact set; and for each $\alpha$,
+The idea is that invariance under small translations in the direction
+$e_j$ (the $j$-th vector of the canonical basis), divided by the size of
+the translation, says that $\partial_jT=0$.
+
+Fix $j$ and a test function $\varphi$. For $h\ne0$, the hypothesis with
+$a=he_j$ gives
+\[
+  0=\frac1h\pair{\tau_{he_j}T-T}\varphi
+  =\Bigl\langle T,\frac{\tau_{-he_j}\varphi-\varphi}h\Bigr\rangle ,
+  \qquad\frac{\tau_{-he_j}\varphi-\varphi}h(x)=
+  \frac{\varphi(x+he_j)-\varphi(x)}h .
+\]
+These difference quotients are test functions, and we claim that they
+converge to $\partial_j\varphi$ in $\Dsp(\R^n)$ along $h=1/k$,
+$k\to\infty$ (\cref{test-functions:def:convergence}). First, for
+$0<\abs h\le1$ they are supported in
+$\supp\varphi+\cl{B(0,1)}$, a fixed compact set. Second, for each $\alpha$,
 \cref{test-functions:cor:taylor-estimate} applied with $m=1$ to the function
 $t\mapsto\partial^\alpha\varphi(x+te_j)$ of one variable gives
 \[
@@ -430,21 +909,40 @@ $t\mapsto\partial^\alpha\varphi(x+te_j)$ of one variable gives
   -\partial_j\partial^\alpha\varphi(x)\Bigr|\le\frac{\abs h}2\sup\abs{
   \partial_j^2\partial^\alpha\varphi},
 \]
-uniformly in $x$. By sequential
-continuity (\cref{distributions:prop:sequential}),
-$0=\pair T{\partial_j\varphi}=-\pair{\partial_jT}\varphi$. So
-$\partial_jT=0$ for every $j$, and $T$ is constant by
-\cref{derivatives:thm:gradient} ($\R^n$ is connected).
+for every $x$; the left-hand side is the $\partial^\alpha$-derivative of
+the difference quotient minus that of $\partial_j\varphi$, and the
+right-hand side does not depend on $x$ and tends to $0$ with $h$. This
+proves the claim. By sequential continuity
+(\cref{distributions:prop:sequential}),
+\[
+  0=\lim_{k\to\infty}\Bigl\langle T,\frac{\tau_{-e_j/k}\varphi-\varphi}
+  {1/k}\Bigr\rangle=\pair T{\partial_j\varphi}=-\pair{\partial_jT}\varphi .
+\]
+Since $\varphi$ and $j$ were arbitrary, $\partial_jT=0$ for every $j$;
+therefore, by \cref{derivatives:thm:gradient} ($\R^n$ is connected), $T$ is
+a constant function.
 \end{proof}
+
+The converse is clear: a constant function $c$ satisfies
+$\pair{\tau_ac}\varphi=c\int\varphi(x+a)\dd x=c\int\varphi(x)\dd x$. The
+theorem says that nothing else is invariant under all translations. In
+contrast, invariance under a \emph{single} translation is a weak condition:
+the Dirac comb $\sum_{k\in\Z}\delta_k$ (\cref{convergence:ex:comb}) is
+invariant under $\tau_1$ and is not a function.
 
 % =====================================================================
 \section{Composition: \texorpdfstring{$\delta(g(x))$}{delta(g(x))}}
 \label{operations:sec:composition}
 % =====================================================================
 
-Physicists write $\delta(g(x))$ for a function $g$. The natural meaning is
-the limit of $\rho_\eps(g(x))$, where $\rho_\eps$ is the standard
-mollifier on $\R$.
+Physicists write $\delta(g(x))$ for a function $g$ that is not linear, for
+instance $\delta(x^2-a^2)$. The transposition principle does not apply
+directly ($g$ need not be invertible), so we go back to what $\delta$
+stands for: the limit of the standard mollifier $\rho_\eps(t)=\eps^{-1}
+\rho(t/\eps)$ on $\R$ (\cref{test-functions:def:mollifier}), which is
+supported in $[-\eps,\eps]$, has integral $1$ and tends to $\delta$ as
+$\eps\to0$ (\cref{convergence:thm:approx-identity}). The natural meaning of
+$\delta(g(x))$ is then the limit of the functions $x\mapsto\rho_\eps(g(x))$.
 
 \begin{proposition}[$\delta$ composed with a function with simple zeros]
 \label{operations:prop:delta-composition}
@@ -462,14 +960,18 @@ all simple: $g'(x_i)\ne0$. Then, in $\Dpr(I)$,
 Let $\varphi\in\Cc^\infty(I)$ with support $L$. Each $x_i$ has an open
 interval $U_i\ni x_i$ on which $\abs{g'}\ge\frac12\abs{g'(x_i)}>0$ (by
 continuity of $g'$); choose them pairwise disjoint, with
-$\cl{U_i}\subset I$. On $U_i$, $g'\ne0$, so $g$ is strictly
-monotone, hence a bijection onto an open interval $V_i\ni0$, whose inverse
-$g_i^{-1}$ is $C^\infty$, with derivative $1/g'\circ g_i^{-1}$ (the
+$\cl{U_i}\subset I$. On $U_i$, the continuous function $g'$ does not
+vanish, so it has a constant sign and $g$ is strictly monotone. Hence $g$
+is a bijection from $U_i$ onto an open interval $V_i$, which contains
+$g(x_i)=0$; we write $g_i^{-1}\colon V_i\to U_i$ for the inverse of this
+restriction. It is $C^\infty$, with derivative $1/(g'\circ g_i^{-1})$ (the
 derivative of an inverse function).
-The set $L'=L\setminus(U_1\cup\dots\cup U_N)$ is compact and contains no
-zero of $g$, so $c=\min_{L'}\abs g>0$ (or $L'=\emptyset$). For $\eps<c$,
-$\rho_\eps(g(x))=0$ on $L'$ (as $\rho_\eps$ vanishes outside $[-\eps,\eps]$),
-so
+The set $L'=L\setminus(U_1\cup\dots\cup U_N)$ is compact (a closed subset
+of the compact set $L$) and contains no zero of $g$, so $c=\min_{L'}\abs
+g>0$ (if $L'=\emptyset$, take $c=1$). For $\eps<c$ and $x\in L'$,
+$\abs{g(x)}\ge c>\eps$, so $\rho_\eps(g(x))=0$ (as $\rho_\eps$ vanishes
+outside $[-\eps,\eps]$). Outside $L$, $\varphi=0$. So the integrand
+$\rho_\eps(g(x))\varphi(x)$ vanishes outside $U_1\cup\dots\cup U_N$, and
 \[
   \int_I\rho_\eps(g(x))\varphi(x)\dd x=\sum_{i=1}^N\int_{U_i}
   \rho_\eps(g(x))\varphi(x)\dd x .
@@ -486,12 +988,20 @@ $x=g_i^{-1}(y)$, $\dd x=\dd y/\abs{g'(g_i^{-1}(y))}$, so
 
 \emph{Step 3: the limit.}
 The function $\psi_i$ is continuous on $V_i$ and bounded by
-$2\sup\abs\varphi/\abs{g'(x_i)}$. Choose $\eta_i>0$ with $[-\eta_i,\eta_i]
-\subset V_i$; for $\eps<\eta_i$ the integral is over $[-\eps,\eps]$, and
-\cref{convergence:thm:approx-identity} (applied to $\psi_i$ extended
-continuously and boundedly outside $[-\eta_i,\eta_i]$, which does not
-change the integral) gives the limit $\psi_i(0)=\varphi(x_i)/
-\abs{g'(x_i)}$.
+$2\sup\abs\varphi/\abs{g'(x_i)}$ (because $\abs{g'}\ge\frac12\abs{g'(x_i)}$
+on $U_i$). Extend $\psi_i$ by $0$ outside $V_i$: the extension is bounded,
+measurable, and continuous at $0$ (an interior point of $V_i$). Choose
+$\eta_i>0$ with $[-\eta_i,\eta_i]\subset V_i$. For $\eps<\eta_i$, the
+support $[-\eps,\eps]$ of $\rho_\eps$ lies in $V_i$, so
+$\int_{V_i}\rho_\eps\psi_i\dd y=\int_\R\rho_\eps\psi_i\dd y$, and
+\cref{convergence:thm:approx-identity} (with $g=\rho$) gives
+\[
+  \lim_{\eps\to0}\int_{V_i}\rho_\eps(y)\psi_i(y)\dd y=\psi_i(0)
+  =\frac{\varphi(g_i^{-1}(0))}{\abs{g'(g_i^{-1}(0))}}
+  =\frac{\varphi(x_i)}{\abs{g'(x_i)}} .
+\]
+Summing over $i$ (Step~1) gives $\int_I\rho_\eps(g(x))\varphi(x)\dd x\to
+\sum_i\varphi(x_i)/\abs{g'(x_i)}$, which is the claim.
 \end{proof}
 
 \begin{definition}[$\delta(g(x))$]
@@ -502,10 +1012,16 @@ $\delta\circ g$, is the limit $\sum_i\delta_{x_i}/\abs{g'(x_i)}$.
 
 \begin{example}
 \label{operations:ex:delta-square}
-For $a>0$, $g(x)=x^2-a^2$ has the simple zeros $\pm a$ with
-$\abs{g'(\pm a)}=2a$, so $\delta(x^2-a^2)=\frac1{2a}(\delta_a+\delta_{-a})$.
-For $g(x)=2x-1$: $\delta(2x-1)=\frac12\delta_{1/2}$, as in
-\cref{operations:ex:dilation-delta}.
+For $a>0$, $g(x)=x^2-a^2$ has the zeros $\pm a$; $g'(x)=2x$, so
+$\abs{g'(\pm a)}=2a\ne0$ and both zeros are simple. Hence
+$\delta(x^2-a^2)=\frac1{2a}(\delta_a+\delta_{-a})$; for $a=1$,
+$\delta(x^2-1)=\frac12(\delta_1+\delta_{-1})$
+(\cref{operations:fig:delta-composition}).
+For $g(x)=2x-1$: the only zero is $x_1=\frac12$, with $g'=2$, so
+$\delta(2x-1)=\frac12\delta_{1/2}$, in agreement with
+\cref{operations:ex:dilation-delta}: for an invertible affine $g$ the new
+definition gives back the linear change of variables of
+\cref{operations:def:linear}.
 \end{example}
 
 \begin{figure}[ht]
@@ -535,6 +1051,16 @@ $\rho_\eps(0)$), so its area tends to $1/\abs{g'(\pm1)}=\frac12$, as in
 \cref{operations:ex:delta-square}.}
 \label{operations:fig:delta-composition}
 \end{figure}
+
+\begin{pitfall}[The zeros must be simple]
+If $g(x_i)=0$ and $g'(x_i)=0$, the formula would divide by zero, and
+indeed the limit does not exist. For $g(x)=x^2$ on $(-1,1)$, the set where
+$\rho_\eps(x^2)\ne0$ is $\abs x<\sqrt\eps$, of width $2\sqrt\eps$, much
+larger than the width of order $\eps$ near a simple zero, while the height
+is still $\rho_\eps(0)=\rho(0)/\eps$. So $\int\rho_\eps(x^2)\varphi(x)\dd
+x$ grows like $\eps^{-1/2}$ when $\varphi(0)\ne0$
+(\cref{operations:exr:delta-cos}): ``$\delta(x^2)$'' is not defined.
+\end{pitfall}
 
 \begin{remark}
 More generally, if $\Psi\colon U\to V$ is a $C^\infty$ diffeomorphism
@@ -571,7 +1097,11 @@ associativity:
   =0\star\pv\frac1x=0,
 \]
 since $x\delta=0$ (\cref{operations:ex:delta}) and $0\star S=0$ by
-bilinearity. But $\delta\ne0$.
+bilinearity. In detail: the first equality is the hypothesis with the
+smooth function $a=1$ ($\delta\star1=1\delta=\delta$); the second is
+$1=x\pv\frac1x=x\star\pv\frac1x$ (the hypothesis with $a=x$); the third is
+associativity; the fourth is the hypothesis again ($\delta\star x=
+x\delta$). But $\delta\ne0$, a contradiction.
 \end{proof}
 
 \begin{intuition}
@@ -582,6 +1112,23 @@ when one factor is smooth (this chapter), when the singularities are in
 different places (\cref{ch:support}), or for Sobolev functions of enough
 regularity (\cref{ch:sobolev}).
 \end{intuition}
+
+\begin{pitfall}[``$\delta^2$'' is not the limit of $\rho_\eps^2$]
+One could hope to define $\delta^2$ by regularising, as for
+$\delta(g(x))$. But the squares of the standard mollifier on $\R$ do not
+converge: since $\rho_\eps(x)^2=\eps^{-2}\rho(x/\eps)^2$, the substitution
+$x=\eps y$ gives, for a test function $\varphi$,
+\[
+  \int\rho_\eps(x)^2\varphi(x)\dd x=\frac1\eps\int_{-1}^1\rho(y)^2\,
+  \varphi(\eps y)\dd y,\qquad
+  \int_{-1}^1\rho(y)^2\varphi(\eps y)\dd y\xrightarrow[\eps\to0]{}
+  \varphi(0)\int_{-1}^1\rho^2
+\]
+(dominated convergence, with the dominating function
+$\rho^2\sup\abs\varphi$). Since $\int\rho^2>0$, the left-hand side is
+unbounded as $\eps\to0$ whenever $\varphi(0)\ne0$. The theorem says more:
+no other procedure can succeed in general either.
+\end{pitfall}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
