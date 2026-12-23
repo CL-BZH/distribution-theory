@@ -208,14 +208,23 @@ $\widehat{x^\alpha}=(2\pi)^n(\iu\partial)^\alpha\delta$.
 \begin{tight}
   \item \exr{tempered:exr:oscillating}: $\e^x\cos(\e^x)$ is tempered on
         $\R$, as the derivative of $\sin(\e^x)$ (\stars{2}).
-  \item \exr{tempered:exr:abs}: $\Four(\abs x)$ on $\R$ in terms of
-        $(\pv\frac1\xi)'$ (\stars{2}).
-  \item \exr{tempered:exr:trig}: the transforms of $x\cos x$, $\Heav(x)\cos
-        x$ and $\sin^2x$ in $\Spr(\R)$ (\stars{3}).
+  \item \exr{tempered:exr:abs}: in $\Spr(\R)$, $\Four(\abs x)=2(\pv\frac1
+        \xi)'$, that is, $-2$ times the finite part of $1/\xi^2$,
+        $\varphi\mapsto\lim_{\eps\to0^+}(\int_{\abs\xi\ge\eps}\frac{\varphi
+        (\xi)}{\xi^2}\dd\xi-\frac{2\varphi(0)}\eps)$ (\stars{2}).
+  \item \exr{tempered:exr:trig}: in $\Spr(\R)$, $\widehat{x\cos x}=\iu\pi
+        (\delta_1'+\delta_{-1}')$, $\widehat{\Heav\cos x}=\frac\pi2(\delta_1+
+        \delta_{-1})-\frac\iu2(\pv\frac1{\xi-1}+\pv\frac1{\xi+1})$, where
+        $\pv\frac1{\xi\mp1}$ is the translate of $\pv\frac1\xi$ by $\pm1$,
+        and $\widehat{\sin^2x}=\pi\delta-\frac\pi2(\delta_2+\delta_{-2})$
+        (\stars{3}).
   \item \exr{tempered:exr:coulomb}: $\abs\xi^2\Four(\frac1{4\pi\abs x})=1$
         in $\R^3$, so $-\Delta\frac1{4\pi\abs x}=\delta$ (\stars{2}).
-  \item \exr{tempered:exr:liouville}: all $u\in\Spr(\R^n)$ with $\Delta u=
-        \delta$ (\stars{2}).
+  \item \exr{tempered:exr:liouville}: for $n\ge2$, the $u\in\Spr(\R^n)$
+        with $\Delta u=\delta$ are $E_n+P$, with $E_n$ the fundamental
+        solution of \bk{fundamental-solutions:thm:laplace}
+        ($\frac1{2\pi}\ln\abs x$ for $n=2$) and $P$ a harmonic polynomial
+        (\stars{2}).
   \item \exr{tempered:exr:heat-uniqueness}: for every $f\in
         \Spr(\R^n)$, $(\Delta-1)u=f$ has a unique solution $u\in
         \Spr(\R^n)$, given by $\hat u=-\hat f/(1+\abs\xi^2)$ (\stars{2}).

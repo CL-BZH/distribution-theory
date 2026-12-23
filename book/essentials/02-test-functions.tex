@@ -132,6 +132,7 @@ $\chi\in\Cc^\infty(\Omega)$ with $0\le\chi\le1$ and $\chi=1$ on an open
 set containing $K$.
 \end{essthm}
 
+\Needspace{14\baselineskip}
 \begin{essproof}[3]{Mollify the indicator of a neighbourhood of $K$}{test-functions:prop:cutoff}
 Let $\Omega\subset\R^n$ be open, $K\subset\Omega$ compact and $(\rho_\eps)$
 the standard mollifier (\bk{test-functions:def:mollifier}). Let $d=\inf_{x\in
@@ -207,6 +208,7 @@ supported in $U$, so $(g*\rho_\eps)(x)=0$.
 $\Omega$ (\bk{test-functions:lem:exhaustion}).
 \end{essproof}
 
+\Needspace{15\baselineskip}
 \begin{essmethod}[3]{build a test function with given properties}
 \begin{steps}
   \item On $\R$: combine smooth steps $\sigma$
@@ -240,7 +242,11 @@ $\Omega$ (\bk{test-functions:lem:exhaustion}).
 \begin{essexercises}
 \begin{tight}
   \item \exr{test-functions:exr:leibniz}: Leibniz's formula in $\R^2$
-        for $\alpha=(2,1)$, term by term.
+        for $\alpha=(2,1)$ has six terms, $\partial_1^2\partial_2(fg)=
+        f\,\partial_1^2\partial_2g+2\,\partial_1f\,\partial_1\partial_2g+
+        \partial_1^2f\,\partial_2g+\partial_2f\,\partial_1^2g+2\,\partial_1
+        \partial_2f\,\partial_1g+\partial_1^2\partial_2f\,g$; for
+        $f(x)=x_1$ and $g(x)=x_1x_2$ both sides equal $2$.
   \item \exr{test-functions:exr:not-analytic}: an analytic test function
         on $\R$ is zero (\stars{2}).
   \item \exr{test-functions:exr:plateau}: for $a<b<c<d$, an explicit

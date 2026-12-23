@@ -60,6 +60,7 @@ every $v\in H^1_0(I)$. This $u$ is in $H^2(I)$ and $-u''+cu=f$ in $\Dpr
 classical solution with $u(a)=u(b)=0$.
 \end{essthm}
 
+\Needspace{12\baselineskip}
 \begin{essproof}[3]{Poincar\'e, then Riesz}{sobolev:thm:dirichlet}
 Let $I=(a,b)$ be bounded, $c\ge0$, $f\in L^2(I)$, and $H^1_0(I)$ the closure
 of $\Cc^\infty(I)$ in $H^1(I)$. $B(u,v)=\int_I(u'\overline{v'}+cu\bar v)$ is
@@ -133,6 +134,7 @@ u}\le C_{s,\alpha}\norm u_s$ with $C_{s,\alpha}
 =(2\pi)^{-n/2}(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2)^{-s}\dd\xi)^{1/2}$.
 \end{essthm}
 
+\Needspace{13\baselineskip}
 \begin{essproof}[3]{Cauchy--Schwarz makes $\xi^\alpha\hat u$ integrable}{sobolev:thm:embedding}
 Let $k\ge0$ be an integer, $s>k+\frac n2$, $\abs\alpha\le k$ and $u\in
 H^s(\R^n)$, with $\norm u_s^2=(2\pi)^{-n}\int(1+\abs\xi^2)^s\abs{\hat
@@ -185,19 +187,22 @@ H^2(\R^n)$, continuous and bounded if $n\le3$ (\bk{sobolev:ex:laplace}).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{sobolev:exr:indicator}: the $s$ with $\ind_{[-1,1]}\in H^s
-        (\R)$ (\stars{3}).
-  \item \exr{sobolev:exr:delta-prime}: the $s$ with $\delta'\in H^s(\R)$
-        and $\delta_{(0,0)}\in H^s(\R^2)$ (\stars{2}).
+  \item \exr{sobolev:exr:indicator}: $\ind_{[-1,1]}\in H^s(\R)$ exactly
+        when $s<\frac12$ (\stars{3}).
+  \item \exr{sobolev:exr:delta-prime}: $\delta'\in H^s(\R)$ exactly when
+        $s<-\frac32$, and $\delta_{(0,0)}\in H^s(\R^2)$ exactly when
+        $s<-1$ (\stars{2}).
   \item \exr{sobolev:exr:dirichlet-example}: the weak solution $u\in
-        H^1_0(0,1)$ of $-u''=1$ on $(0,1)$, $u(0)=u(1)=0$ (\stars{2}).
+        H^1_0(0,1)$ of $-u''=1$ on $(0,1)$, $u(0)=u(1)=0$, is
+        $u(x)=\frac12x(1-x)$ (\stars{2}).
   \item \exr{sobolev:exr:sharp-constant}: for $u\in H^1(\R)$, $\sup\abs
         u\le\frac1{\sqrt2}\norm u_{H^1}$, where $\norm u_{H^1}^2=\int
         (\abs{u'}^2+\abs u^2)$, with equality for $\e^{-\abs x}$
         (\stars{1}).
-  \item \exr{sobolev:exr:powers}: for $n\ge3$, $a>0$ and $\psi$ as above,
-        $\psi(x)\abs x^{-a}\in H^1(\R^n)$ if and only if $a<\frac n2-1$
-        (\stars{2}).
+  \item \exr{sobolev:exr:powers}: for $n\ge3$, $a>0$ and
+        $\psi\in\Cc^\infty(B(0,1))$ on $\R^n$ equal to $1$ on
+        $B(0,\frac12)$, $\psi(x)\abs x^{-a}\in H^1(\R^n)$ if and only if
+        $a<\frac n2-1$ (\stars{2}).
   \item \exr{sobolev:exr:second-derivatives}: $\norm{\partial_j\partial_k
         u}_2\le\norm{\Delta u}_2$ for $u\in H^2(\R^n)$ and all $j,k$
         (\stars{2}).

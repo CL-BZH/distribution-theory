@@ -256,8 +256,10 @@ $\mathbb P(\abs{k_D-\varphi(x-y)}\ge\eps)\le\frac1{D\eps ^2}$.
         inequality, and $\abs{f(x)-f(y)}\le\norm f\,d(x,y)$ for $f\in H$
         (\stars{1}).
   \item \exr{positive-definite:exr:matern}: for $n=1$, the kernel of
-        $H^2(\R)$ is $G_2(x)=\frac14(1+\abs x)\e^{-\abs x}$; the Mat\'ern kernel
-        with $\nu=\frac32$ (\stars{1}).
+        $H^2(\R)$ is $G_2(x-y)$ with $G_2(x)=\frac14(1+\abs x)\e^{-\abs
+        x}$, which is $\frac14$ times the Mat\'ern kernel with $\nu=\frac32$,
+        $(1+\sqrt3r/\ell)\e^{-\sqrt3r/\ell}$ at $r=\abs x$, for $\ell=\sqrt3$
+        (\stars{1}).
   \item \exr{positive-definite:exr:laplace-3d}: $\Four(\e^{-\abs x})=\frac
         {8\pi}{(1+\abs\xi^2)^2}$ on $\R^3$; so $\e^{-\abs{x-y}}$ is
         positive definite on $\R^3$ and $\frac1{8\pi}\e^{-\abs{x-y}}$ is

@@ -62,6 +62,7 @@ For $T=\ind_{[-1,1]}$ on $\R$, $\hat T(\zeta)=\frac{2\sin\zeta}\zeta$ ($2$ at
 $0$), with $\abs{\hat T(\zeta)}\le2\e^{\abs \eta}$.
 \end{essex}
 
+\Needspace{17\baselineskip}
 \esssection{The Paley--Wiener theorems}
 
 \begin{essthm}[3]{Paley--Wiener for test functions}{paley-wiener:thm:test}
@@ -141,6 +142,7 @@ $[-W,W]$ (\bk{paley-wiener:prop:band-converse}).
 \end{steps}
 \end{essmethod}
 
+\Needspace{17\baselineskip}
 \begin{esspitfall}
 \begin{tight}
   \item A Schwartz function on $\R$ may have a Fourier transform
@@ -159,12 +161,16 @@ $[-W,W]$ (\bk{paley-wiener:prop:band-converse}).
 
 \begin{essexercises}
 \begin{tight}
-  \item \exr{paley-wiener:exr:triangle}: on $\R$, $(2-\abs x)_+=
-        \ind_{[-1,1]}*\ind_{[-1,1]}$, its Fourier--Laplace transform on
-        $\C$ and the bound of \bk{paley-wiener:thm:growth} with $m=0$,
-        $R=2$ (\stars{2}).
+  \item \exr{paley-wiener:exr:triangle}: on $\R$, $\Lambda(x)=(2-\abs
+        x)_+$ is $\ind_{[-1,1]}*\ind_{[-1,1]}$; its Fourier--Laplace
+        transform is $\hat\Lambda(\zeta)=(\frac{2\sin\zeta}\zeta)^2$ for
+        $\zeta\in\C\setminus\{0\}$, $\hat\Lambda(0)=4$, and
+        $\abs{\hat\Lambda(\zeta)}\le4\e^{2\abs{\operatorname{Im}\zeta}}$,
+        the bound of \bk{paley-wiener:thm:growth} with $m=0$, $R=2$
+        (\stars{2}).
   \item \exr{paley-wiener:exr:derivative-delta}: the Fourier--Laplace
-        transform $\iu\zeta$ of $\delta'$ on $\R$ and the bound of
+        transform of $\delta'$ on $\R$ is $\iu\zeta$, and
+        $\abs{\iu\zeta}\le1+\abs\zeta$ is the bound of
         \bk{paley-wiener:thm:growth} with $m=1$, $R=0$ (\stars{1}).
   \item \exr{paley-wiener:exr:polynomial}: an entire function $F$ on
         $\C^n$ with $\abs{F(\zeta)}\le C(1+\abs\zeta)^N$ for all $\zeta$

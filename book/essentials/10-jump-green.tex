@@ -61,6 +61,7 @@ the distribution $T_f$ of $f$ in $\Dpr(\R^n)$,
 $\partial_jT_f=\{\partial_jf\}+[f]\,\nu_j\,\sigma$ for $j=1,\dots,n$.
 \end{essthm}
 
+\Needspace{16\baselineskip}
 \esssection{Bounded domains}
 
 \begin{essdef}[2]{$C^1$ boundary}{jump-green:def:c1-boundary}
@@ -129,6 +130,7 @@ $\Delta T_f=\{\Delta f\}+[\partial_\nu f]\,\sigma+D_{[f]}$, where
 $\pair{D_g}\varphi=-\int_\Sigma g\,\partial_\nu\varphi\dd\sigma$.
 \end{essthm}
 
+\Needspace{16\baselineskip}
 \begin{essthm}[3]{Green's representation formula}{jump-green:thm:representation}
 Let $n\ge2$, $\Omega\subset\R^n$ a bounded open set with $C^1$ boundary,
 outward normal $\nu$ and surface measure $\sigma$ on $\partial\Omega$,
@@ -196,6 +198,7 @@ $1$ is not.
 \end{steps}
 \end{essmethod}
 
+\Needspace{15\baselineskip}
 \begin{esspitfall}
 \begin{tight}
   \item The sign of the jump depends on the normal: for a bounded open
@@ -219,9 +222,12 @@ $1$ is not.
         and a constant $g$, the layers are $g\sigma=g\delta$ and
         $D_g=g\delta'$, and Green's formula is the jump formula for
         second derivatives (\stars{1}).
-  \item \exr{jump-green:exr:disc}: $\nabla\ind_\Omega$ for the region
-        $\Omega=\{x\in\R^2:x_2>x_1^2\}$ above a parabola, as an integral
-        over $x_1\in\R$ (\stars{2}).
+  \item \exr{jump-green:exr:disc}: for the region
+        $\Omega=\{x\in\R^2:x_2>x_1^2\}$ above a parabola and
+        $\varphi\in\Cc^\infty(\R^2)$, $\pair{\partial_1\ind_\Omega}\varphi=
+        -\int_\R2x_1\,\varphi(x_1,x_1^2)\dd x_1$ and
+        $\pair{\partial_2\ind_\Omega}\varphi=\int_\R\varphi(x_1,x_1^2)\dd
+        x_1$ (\stars{2}).
   \item \exr{jump-green:exr:burgers}: for Burgers' equation
         $\partial_tu+\partial_x(u^2/2)=0$, the shock equal to $1$ for
         $x<t/2$ and $0$ for $x>t/2$ is a weak solution; the same jump
