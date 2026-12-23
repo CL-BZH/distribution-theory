@@ -130,6 +130,19 @@ $\beta\le\alpha$ of $\prod_j\binom{\alpha_j}{\beta_j}\,\partial^\beta f\,
 \partial^{\alpha-\beta}g$, which is the formula.
 \end{proof}
 
+The two smallest cases show the pattern. In one variable with $\alpha=2$,
+the multi-indices $\beta\le\alpha$ are $0,1,2$, with coefficients
+$\binom20=1$, $\binom21=2$, $\binom22=1$, and the formula is
+$(fg)''=f\,g''+2f'g'+f''g$. In $\R^2$ with $\alpha=(1,1)$, the
+multi-indices $\beta\le\alpha$ are $(0,0),(1,0),(0,1),(1,1)$, every
+coefficient $\binom1{\beta_1}\binom1{\beta_2}$ equals $1$, and
+\[
+  \partial_1\partial_2(fg)=f\,\partial_1\partial_2g
+  +\partial_1f\,\partial_2g+\partial_2f\,\partial_1g
+  +\partial_1\partial_2f\,g .
+\]
+\Cref{test-functions:exr:leibniz} treats $\alpha=(2,1)$.
+
 \begin{proposition}[Taylor's formula with integral remainder]
 \label{test-functions:prop:taylor}
 Let $U\subset\R^n$ be open, $m\ge0$, $f\in C^{m+1}(U)$, and $a,h\in\R^n$
@@ -206,10 +219,60 @@ In the situation of \cref{test-functions:prop:taylor},
 \end{corollary}
 
 \begin{proof}
-Bound each remainder integral by
-$\int_0^1(1-t)^m\dd t\cdot\sup\abs{\partial^\alpha f(a+th)}$ and use
-$\int_0^1(1-t)^m\dd t=\frac1{m+1}$.
+By \cref{test-functions:prop:taylor}, the left-hand side is the absolute
+value of the sum of the remainder terms. For each $\alpha$ with
+$\abs\alpha=m+1$, put $S_\alpha=\sup_{0\le t\le1}\abs{\partial^\alpha
+f(a+th)}$, which is finite because $t\mapsto\partial^\alpha f(a+th)$ is
+continuous on $[0,1]$. Since $(1-t)^m\ge0$ on $[0,1]$ and
+$\int_0^1(1-t)^m\dd t=\bigl[-\frac{(1-t)^{m+1}}{m+1}\bigr]_0^1
+=\frac1{m+1}$,
+\[
+  \Bigl|\frac{m+1}{\alpha!}\,h^\alpha\int_0^1(1-t)^m\,
+  \partial^\alpha f(a+th)\dd t\Bigr|
+  \le\frac{m+1}{\alpha!}\,\abs{h^\alpha}\,S_\alpha\int_0^1(1-t)^m\dd t
+  =\frac{\abs{h^\alpha}}{\alpha!}\,S_\alpha .
+\]
+Summing over the multi-indices $\alpha$ with $\abs\alpha=m+1$ gives the
+estimate.
 \end{proof}
+
+\paragraph{The forms of the Taylor estimate used later.}
+For every multi-index $\alpha$ and $h\in\R^n$,
+$\abs{h^\alpha}=\abs{h_1}^{\alpha_1}\cdots\abs{h_n}^{\alpha_n}
+\le\abs h^{\alpha_1+\dots+\alpha_n}=\abs h^{\abs\alpha}$, because
+$\abs{h_j}\le\abs h$ for each $j$; and $\alpha!\ge1$. So
+\cref{test-functions:cor:taylor-estimate} implies
+\begin{equation}
+  \label{test-functions:eq:taylor-useful}
+  \Bigl|f(a+h)-\sum_{\abs\alpha\le m}\frac{\partial^\alpha f(a)}{\alpha!}
+  h^\alpha\Bigr|
+  \le\abs h^{m+1}\sum_{\abs\alpha=m+1}\
+  \sup_{0\le t\le1}\abs{\partial^\alpha f(a+th)} .
+\end{equation}
+The book uses this estimate in three ways.
+\begin{itemize}
+  \item \emph{Order $m=0$} (the mean value inequality): the multi-indices
+        of order $1$ are $e_1,\dots,e_n$, so
+        \[
+          \abs{f(a+h)-f(a)}\le\abs h\sum_{j=1}^n\
+          \sup_{0\le t\le1}\abs{\partial_jf(a+th)} .
+        \]
+  \item \emph{Order $m=1$}: the Taylor polynomial is
+        $f(a)+\sum_{j=1}^nh_j\,\partial_jf(a)$, and
+        \[
+          \Bigl|f(a+h)-f(a)-\sum_{j=1}^nh_j\,\partial_jf(a)\Bigr|
+          \le\abs h^2\sum_{\abs\alpha=2}\
+          \sup_{0\le t\le1}\abs{\partial^\alpha f(a+th)} .
+        \]
+  \item \emph{A function that is flat at $a$}: if
+        $\partial^\alpha f(a)=0$ for every $\abs\alpha\le m$, the Taylor
+        polynomial is $0$ and \eqref{test-functions:eq:taylor-useful}
+        reads $\abs{f(a+h)}\le C\abs h^{m+1}$, with $C$ the sum of the
+        suprema: $f$ is as small as $\abs h^{m+1}$ near $a$.
+\end{itemize}
+For example, in one variable with $f=\sin$, $a=0$ and $m=1$, the
+estimate is $\abs{\sin h-h}\le h^2\sup\abs{\sin''}=h^2$; for $h=0.1$,
+$\abs{\sin0.1-0.1}\approx1.67\times10^{-4}\le10^{-2}$.
 
 % =====================================================================
 \section{Support, compact subsets and exhaustions}
@@ -283,9 +346,23 @@ $\supp f$.
 
 For a set $A\subset\R^n$ and $x\in\R^n$, put
 $\operatorname{dist}(x,A)=\inf_{a\in A}\abs{x-a}$ (and
-$\operatorname{dist}(x,\emptyset)=+\infty$). It is $1$-Lipschitz in $x$:
-$\operatorname{dist}(x,A)\le\abs{x-y}+\operatorname{dist}(y,A)$ for all
-$x,y$, so it is continuous.
+$\operatorname{dist}(x,\emptyset)=+\infty$). For $A\neq\emptyset$ the
+function $x\mapsto\operatorname{dist}(x,A)$ is $1$-Lipschitz: for
+$x,y\in\R^n$ and every $a\in A$, the triangle inequality gives
+$\operatorname{dist}(x,A)\le\abs{x-a}\le\abs{x-y}+\abs{y-a}$, and taking
+the infimum over $a\in A$ on the right,
+\begin{equation}
+  \label{test-functions:eq:dist-lipschitz}
+  \operatorname{dist}(x,A)\le\abs{x-y}+\operatorname{dist}(y,A)
+  \qquad(x,y\in\R^n).
+\end{equation}
+Exchanging $x$ and $y$ gives
+$\abs{\operatorname{dist}(x,A)-\operatorname{dist}(y,A)}\le\abs{x-y}$,
+so $x\mapsto\operatorname{dist}(x,A)$ is continuous. The proofs below
+use \eqref{test-functions:eq:dist-lipschitz} in both directions: a point
+$x$ within $r$ of a point $y$ has
+$\operatorname{dist}(y,A)-r\le\operatorname{dist}(x,A)
+\le\operatorname{dist}(y,A)+r$.
 
 \begin{lemma}[Compact subsets keep away from the boundary]
 \label{test-functions:lem:distance}
@@ -295,6 +372,38 @@ $\Omega=\R^n$). For $0<r<d$, the set
 $K_r=\{x\in\R^n:\operatorname{dist}(x,K)\le r\}$ is a compact subset of
 $\Omega$.
 \end{lemma}
+
+\begin{figure}[!ht]
+\noindent
+\begin{minipage}[c]{0.47\textwidth}
+\begin{tikzpicture}[scale=0.74, baseline=(current bounding box.center)]
+  \draw[dashed, thick, bookpitfall, fill=bookpitfall!4, rounded corners=22pt]
+    (0,0) rectangle (8,4.2);
+  \draw[line width=2.072cm, line cap=round, bookaccent!22]
+    (2.5,2.3) -- (5.5,2.3);
+  \draw[line width=0.888cm, line cap=round, bookexample!55]
+    (2.5,2.3) -- (5.5,2.3);
+  \node[font=\small] at (3.3,2.3) {$K$};
+  \node[font=\small, bookaccent] at (2.0,3.3) {$K_r$};
+  \node[font=\small, bookpitfall] at (0.75,0.5) {$\Omega$};
+  \node[font=\small, bookpitfall, anchor=west] at (8.1,2.1)
+    {$\Omega^c$};
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (4.6,2.9) -- (4.6,4.2)
+    node[pos=0.62, right, font=\small] {$d$};
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (6.1,2.3) -- (6.9,2.3)
+    node[midway, below, font=\small] {$r$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\caption{\Cref{test-functions:lem:distance} in the plane. The open set
+$\Omega$ is the region inside the dashed red curve (the curve itself is
+not in $\Omega$); the compact set $K$ is orange. The distance $d$ from
+$K$ to the complement $\Omega^c$ is positive, and for $0<r<d$ the set
+$K_r$ of points within distance $r$ of $K$ (blue, together with $K$) is
+still a compact subset of $\Omega$.}
+\label{test-functions:fig:distance}
+\end{minipage}
+\end{figure}
 
 \begin{proof}
 If $\Omega=\R^n$ there is nothing to prove for $d$. Otherwise $\Omega^c$
@@ -309,8 +418,23 @@ bounded set $K$), hence compact. If $x\in K_r$, the continuous function
 $y\mapsto\abs{x-y}$ attains its minimum on the compact set $K$, so there
 is $y\in K$ with $\abs{x-y}=\operatorname{dist}(x,K)\le r$; then
 $\operatorname{dist}(x,\Omega^c)\ge\operatorname{dist}(y,\Omega^c)
--\abs{x-y}\ge d-r>0$, so $x\in\Omega$.
+-\abs{x-y}\ge d-r>0$ (by \eqref{test-functions:eq:dist-lipschitz} with
+$A=\Omega^c$), so $x\notin\Omega^c$, that is, $x\in\Omega$.
 \end{proof}
+
+\begin{pitfall}[Compactness of $K$ is needed]
+For a subset of $\Omega$ that is closed in $\Omega$ but not compact, the
+distance to $\Omega^c$ can be $0$. In $\Omega=(0,1)\subset\R$, the set
+$A=(0,\frac12]$ is closed in $\Omega$ (its complement
+$(\frac12,1)$ in $\Omega$ is open), and
+$\operatorname{dist}(x,\Omega^c)=x$ for $x\in A$, so
+$\inf_{x\in A}\operatorname{dist}(x,\Omega^c)=0$: the infimum is not
+attained, and no set $A_r$ with $r>0$ is contained in $\Omega$. The same
+happens for an unbounded closed set: in the plane, for
+$\Omega=\{(x,y):y>0\}$ and $A=\{(x,y):x\ge1,\ y\ge1/x\}$, which is
+closed in $\R^2$, $\operatorname{dist}((x,1/x),\Omega^c)=1/x\to0$ as
+$x\to\infty$.
+\end{pitfall}
 
 \begin{lemma}[Exhaustion by compact sets]
 \label{test-functions:lem:exhaustion}
@@ -333,6 +457,16 @@ for $j$ large. Finally, the open sets $V_{j+1}$ increase and cover
 $\Omega$, so a compact $K\subset\Omega$ is covered by finitely many of
 them, hence by one, $V_{j+1}\subset E_{j+1}$.
 \end{proof}
+
+For example, for $\Omega=(0,\infty)\subset\R$ we have
+$\Omega^c=(-\infty,0]$ and $\operatorname{dist}(x,\Omega^c)=x$ for
+$x>0$, so $E_j=\{x:x\le j,\ x\ge1/j\}=[1/j,j]$: the intervals
+$[1,1]\subset[\frac12,2]\subset[\frac13,3]\subset\cdots$ fill
+$(0,\infty)$, and a compact set $K\subset(0,\infty)$, which has a
+smallest element $\min K>0$ and a largest element $\max K$, lies in
+$E_j$ as soon as $1/j\le\min K$ and $j\ge\max K$. For
+$\Omega=\R^n$, $\operatorname{dist}(x,\emptyset)=+\infty$ and $E_j$ is
+the closed ball $\{\abs x\le j\}$.
 
 % =====================================================================
 \section{Smooth functions with compact support}
@@ -398,33 +532,6 @@ analytic, and this is exactly what makes them useful: they can be $0$ on
 one set and non-zero on another.
 \end{intuition}
 
-\begin{proposition}[Bumps and smooth steps]
-\label{test-functions:prop:bumps}
-\begin{enumerate}
-  \item The function $\rho_0(x)=h(1-\abs x^2)$ on $\R^n$ is in
-        $\Cc^\infty(\R^n)$, is $>0$ on the open ball $B(0,1)$ and $0$
-        outside it; its support is the closed ball $\cl{B(0,1)}$.
-  \item The function $\sigma(t)=\dfrac{h(t)}{h(t)+h(1-t)}$ on $\R$ is in
-        $C^\infty(\R)$, with $0\le\sigma\le1$, $\sigma=0$ on
-        $(-\infty,0]$ and $\sigma=1$ on $[1,\infty)$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-1. The map $x\mapsto1-\abs x^2=1-x_1^2-\dots-x_n^2$ is a polynomial, so
-$\rho_0$ is $C^\infty$ as a composition of $C^\infty$ maps. By
-\cref{test-functions:prop:h}, $\rho_0(x)>0$ if and only if $1-\abs x^2>0$,
-that is $\abs x<1$. So $\{\rho_0\neq0\}=B(0,1)$, whose closure
-$\cl{B(0,1)}$ is compact.
-
-2. The denominator $h(t)+h(1-t)$ is $>0$ for every $t$: if $t>0$ the first
-term is $>0$, and if $t\le0$ then $1-t\ge1>0$ and the second is $>0$. So
-$\sigma$ is a quotient of $C^\infty$ functions with non-vanishing
-denominator, hence $C^\infty$. Both terms are $\ge0$, so $0\le\sigma\le1$.
-For $t\le0$, $h(t)=0$ so $\sigma(t)=0$; for $t\ge1$, $h(1-t)=0$ so
-$\sigma(t)=h(t)/h(t)=1$.
-\end{proof}
-
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
@@ -462,6 +569,33 @@ $t\ge1$ (\cref{test-functions:prop:bumps}).}
 \label{test-functions:fig:bumps}
 \end{figure}
 
+\begin{proposition}[Bumps and smooth steps]
+\label{test-functions:prop:bumps}
+\begin{enumerate}
+  \item The function $\rho_0(x)=h(1-\abs x^2)$ on $\R^n$ is in
+        $\Cc^\infty(\R^n)$, is $>0$ on the open ball $B(0,1)$ and $0$
+        outside it; its support is the closed ball $\cl{B(0,1)}$.
+  \item The function $\sigma(t)=\dfrac{h(t)}{h(t)+h(1-t)}$ on $\R$ is in
+        $C^\infty(\R)$, with $0\le\sigma\le1$, $\sigma=0$ on
+        $(-\infty,0]$ and $\sigma=1$ on $[1,\infty)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. The map $x\mapsto1-\abs x^2=1-x_1^2-\dots-x_n^2$ is a polynomial, so
+$\rho_0$ is $C^\infty$ as a composition of $C^\infty$ maps. By
+\cref{test-functions:prop:h}, $\rho_0(x)>0$ if and only if $1-\abs x^2>0$,
+that is $\abs x<1$. So $\{\rho_0\neq0\}=B(0,1)$, whose closure
+$\cl{B(0,1)}$ is compact.
+
+2. The denominator $h(t)+h(1-t)$ is $>0$ for every $t$: if $t>0$ the first
+term is $>0$, and if $t\le0$ then $1-t\ge1>0$ and the second is $>0$. So
+$\sigma$ is a quotient of $C^\infty$ functions with non-vanishing
+denominator, hence $C^\infty$. Both terms are $\ge0$, so $0\le\sigma\le1$.
+For $t\le0$, $h(t)=0$ so $\sigma(t)=0$; for $t\ge1$, $h(1-t)=0$ so
+$\sigma(t)=h(t)/h(t)=1$.
+\end{proof}
+
 \begin{lemma}[The integral of the bump]
 \label{test-functions:lem:bump-integral}
 $0<\int_{\R^n}\rho_0(x)\dd x<\infty$.
@@ -484,6 +618,32 @@ $\eps>0$ put $\rho_\eps(x)=\eps^{-n}\rho(x/\eps)$. The family
 $(\rho_\eps)_{\eps>0}$ is the \emph{standard mollifier}.
 \end{definition}
 
+\input{figures/ch6-bump-constant}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9cm, height=5cm, axis lines=left, xmin=-1.3, xmax=1.3,
+  ymin=0, ymax=3.7, xtick={-1,-0.5,-0.25,0.25,0.5,1},
+  xticklabels={$-1$,$-\frac12$,$-\frac14$,$\frac14$,$\frac12$,$1$},
+  ytick={1,2,3}]
+  \addplot[thick, bookaccent!35, domain=-0.995:0.995, samples=150]
+    {\bumpconst*exp(-1/(1-x^2))};
+  \addplot[thick, bookaccent!65, domain=-0.4975:0.4975, samples=150]
+    {2*\bumpconst*exp(-1/(1-4*x^2))};
+  \addplot[thick, bookaccent, domain=-0.24875:0.24875, samples=150]
+    {4*\bumpconst*exp(-1/(1-16*x^2))};
+  \addplot[thick, bookaccent!35] coordinates {(-1.3,0) (-0.995,0)};
+  \addplot[thick, bookaccent!35] coordinates {(0.995,0) (1.3,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{The standard mollifier $\rho_\eps$ in dimension one, for
+$\eps=1$, $\frac12$, $\frac14$ (from the lightest curve to the darkest).
+Each $\rho_\eps$ is smooth, positive exactly on $(-\eps,\eps)$, and has
+integral $1$; its maximum $\rho_\eps(0)\approx0.8286/\eps$ is about
+$0.83$, $1.66$ and $3.31$.}
+\label{test-functions:fig:mollifier}
+\end{figure}
+
 The constant $c$ is defined by \cref{test-functions:lem:bump-integral}.
 The mollifier has the following properties:
 $\rho_\eps\in\Cc^\infty(\R^n)$, $\rho_\eps\ge0$,
@@ -496,7 +656,13 @@ change of variables $y=x/\eps$ (\cref{integration:thm:change}),
 \]
 In the language of \cref{why-distributions:def:approx-identity} (in
 dimension one, with $\eps=1/k$), $(\rho_{1/k})$ is the approximate identity
-built from $\rho$.
+built from $\rho$. In dimension one, a numerical integration (done by
+the script \texttt{tools/chapter2\_figures.py}) gives
+$\int_{-1}^1\e^{-1/(1-x^2)}\dd x\approx0.4440$, so $c\approx1/0.4440
+\approx2.2523$, and the maximum of $\rho_\eps$ is
+$\rho_\eps(0)=\eps^{-1}c\,\e^{-1}\approx0.8286/\eps$
+(\cref{test-functions:fig:mollifier}).
+
 
 % =====================================================================
 \section{Convolution}
@@ -545,8 +711,13 @@ $M_\alpha=\sup\abs{\partial^\alpha\varphi}$, finite for $\abs\alpha\le k$
 consider $x$ in the open ball $U=B(x_0,1)$. If $\partial^\alpha\varphi
 (x-y)\neq0$ then $x-y\in L$ (all derivatives of $\varphi$ vanish on the
 open set $\R^n\setminus L$, where $\varphi=0$),
-so $y\in x-L\subset L'=\{z:\operatorname{dist}
-(z,x_0-L)\le1\}$, a compact set.
+so $y\in x-L$: there is $l\in L$ with $y=x-l$, and the point $x_0-l$
+of $x_0-L=\{x_0-l':l'\in L\}$ satisfies
+$\abs{y-(x_0-l)}=\abs{x-x_0}<1$. Hence $y$ belongs to
+$L'=\{z:\operatorname{dist}(z,x_0-L)\le1\}$. The set $x_0-L$ is compact
+(the image of $L$ by the continuous map $l'\mapsto x_0-l'$), so by
+\cref{test-functions:lem:distance} (with $\Omega=\R^n$, $d=+\infty$ and
+$r=1$) the set $L'$ is compact; it depends on $x_0$ but not on $x\in U$.
 
 \emph{Step 2: a dominating function.}
 Fix a finite $m\le k$ and put $M=\max_{\abs\beta\le m}M_\beta$. For
@@ -723,9 +894,17 @@ Since $\int\rho_\eps=1$, for every $x$ (where the integrals exist)
 and $\rho_\eps(y)=0$ for $\abs y>\eps$.
 
 1. Let $K$ be compact, $0<\eps\le1$, and $K_1$ the set of points within
-distance $1$ of $K$, which is compact. The function $f$ is uniformly
-continuous on $K_1$, so $\omega(\eps)=\sup\{\abs{f(z)-f(x)}:x\in K,\
-\abs{z-x}\le\eps\}\to0$ as $\eps\to0$. For $x\in K$ and $\abs y\le\eps$,
+distance $1$ of $K$, which is compact
+(\cref{test-functions:lem:distance} with $\Omega=\R^n$). Put
+$\omega(\eps)=\sup\{\abs{f(z)-f(x)}:x\in K,\ \abs{z-x}\le\eps\}$. A
+continuous function on a compact set is uniformly continuous, so for
+every $\eta>0$ there is $\delta\in(0,1]$ such that
+$\abs{f(z)-f(x)}\le\eta$ whenever $x,z\in K_1$ and $\abs{z-x}\le\delta$.
+If $x\in K$ and $\abs{z-x}\le\eps\le\delta$, then $z\in K_1$ (as
+$\operatorname{dist}(z,K)\le\abs{z-x}\le1$), so
+$\abs{f(z)-f(x)}\le\eta$; hence $\omega(\eps)\le\eta$ for
+$0<\eps\le\delta$, that is, $\omega(\eps)\to0$ as $\eps\to0$. For
+$x\in K$ and $\abs y\le\eps$,
 $x-y\in K_1$ and $\abs{f(x-y)-f(x)}\le\omega(\eps)$; so by
 \eqref{test-functions:eq:mollify-diff}, $\abs{f_\eps(x)-f(x)}\le
 \omega(\eps)\int\rho_\eps=\omega(\eps)$, uniformly in $x\in K$.
@@ -774,6 +953,45 @@ uniformly on compact sets, in $L^p$, or with derivatives), and moving its
 support by at most $\eps$.
 \end{keyidea}
 
+\begin{pitfall}[What mollification cannot do]
+\emph{No uniform convergence at a jump.} For the Heaviside function of
+\cref{test-functions:fig:mollified-step},
+$(\Heav*\rho_\eps)(0)=\int_{-\infty}^0\rho_\eps(y)\dd y=\frac12$ for
+every $\eps>0$, because $\rho_\eps$ is even and has integral $1$. The
+function $\Heav*\rho_\eps$ is continuous, so
+$(\Heav*\rho_\eps)(x)\to\frac12$ as $x\to0^-$, while $\Heav(x)=0$ for
+$x<0$. Hence
+\[
+  \sup_{x\in\R}\abs{(\Heav*\rho_\eps)(x)-\Heav(x)}\ge\frac12
+  \qquad\text{for every }\eps>0 ,
+\]
+although $\Heav*\rho_\eps\to\Heav$ at every $x\ne0$ and in $L^1(\R)$.
+Part~1 of \cref{test-functions:thm:mollify} needs $f$ continuous: a
+uniform limit of continuous functions on a compact set is continuous.
+
+\emph{The exponent $p=\infty$ is excluded in part~2.} The same example
+shows it: $\Heav\in L^\infty(\R)$, and
+$\abs{\Heav*\rho_\eps-\Heav}>\frac14$ on a small interval $(-\eta,0)$,
+which has positive measure, so $\norm{\Heav*\rho_\eps-\Heav}_\infty\ge
+\frac14$ for every $\eps$.
+
+\emph{Uniform convergence on compact sets only.} In part~1 the
+convergence need not be uniform on $\R^n$. Take $f(x)=x^3$ on $\R$ and
+put $m_\eps=\int_{\R}y^2\rho_\eps(y)\dd y$, so that
+$0<m_\eps\le\eps^2\int\rho_\eps=\eps^2$ (as $\rho_\eps(y)=0$ for
+$\abs y>\eps$). Expanding $(x-y)^3=x^3-3x^2y+3xy^2-y^3$ and using
+$\int\rho_\eps=1$ and
+$\int y\rho_\eps(y)\dd y=\int y^3\rho_\eps(y)\dd y=0$ (odd integrands,
+since $\rho_\eps$ is even),
+\[
+  f_\eps(x)-f(x)=\int_{\R}\bigl((x-y)^3-x^3\bigr)\rho_\eps(y)\dd y
+  =3x\,m_\eps .
+\]
+On the compact set $[-R,R]$ this is at most $3R\eps^2\to0$, as part~1
+says; but $\sup_{x\in\R}\abs{f_\eps(x)-f(x)}=+\infty$ for every
+$\eps>0$.
+\end{pitfall}
+
 % =====================================================================
 \section{Cut-off functions and partitions of unity}
 \label{test-functions:sec:cutoff}
@@ -802,6 +1020,23 @@ $\operatorname{dist}(x-y,K)\le\operatorname{dist}(x,K)+\abs y<2\delta$, so
 $\ind_{K_{2\delta}}(x-y)=1$; as $\rho_\delta(y)=0$ for $\abs y>\delta$,
 $\chi(x)=\int\rho_\delta(y)\dd y=1$.
 \end{proof}
+
+The proof uses four nested sets,
+$K\subset V\subset K_{2\delta}\subset K_{3\delta}\subset\Omega$ (in
+\cref{test-functions:fig:distance}, take $r=\delta,2\delta,3\delta$ in
+turn): the indicator of $K_{2\delta}$ is averaged over balls of radius
+$\delta$; at a point of $V$ the whole ball lies in $K_{2\delta}$ and the
+average is $1$, and at a point outside $K_{3\delta}$ the whole ball lies
+outside $K_{2\delta}$ and the average is $0$. The margin $3\delta<d$
+keeps $K_{3\delta}$ inside $\Omega$.
+
+\begin{pitfall}[A cut-off needs a compact $K$]
+If $A\subset\Omega$ is not contained in a compact subset of $\Omega$,
+no $\chi\in\Cc^\infty(\Omega)$ equals $1$ on $A$: the set
+$\{\chi=1\}$ is contained in $\supp\chi$, which is a compact subset of
+$\Omega$. For instance no test function on $\Omega=(0,1)$ equals $1$ on
+$(0,\frac12]$, and no test function on $\R$ equals $1$ on $[0,\infty)$.
+\end{pitfall}
 
 \begin{figure}[ht]
 \centering
@@ -887,6 +1122,68 @@ in one $U_j$, which add up to $f$ near $K$. This is how local information
 in \cref{ch:support} to glue distributions.
 \end{intuition}
 
+\paragraph{A partition of unity on the line.}
+Take $K=[0,3]$, covered by $U_1=(-1,2)$ and $U_2=(1,4)$, and follow the
+proof with the compact pieces $L_1=[0,1.5]\subset U_1$ and
+$L_2=[1.5,3]\subset U_2$. With the smooth step $\sigma$ of
+\cref{test-functions:prop:bumps}, the functions
+\[
+  \psi_1(x)=\sigma\Bigl(\frac{x+0.9}{0.6}\Bigr)\,
+  \sigma\Bigl(\frac{1.9-x}{0.3}\Bigr),\qquad
+  \psi_2(x)=\sigma\Bigl(\frac{x-1.1}{0.3}\Bigr)\,
+  \sigma\Bigl(\frac{3.9-x}{0.6}\Bigr)
+\]
+are cut-offs: $\psi_1=1$ on $[-0.3,1.6]$ (there $\frac{x+0.9}{0.6}\ge1$
+and $\frac{1.9-x}{0.3}\ge1$) and $\psi_1=0$ outside $(-0.9,1.9)$;
+$\psi_2=1$ on $[1.4,3.3]$ and $\psi_2=0$ outside $(1.1,3.9)$. Step~3 of
+the proof gives $\chi_1=\psi_1$ and $\chi_2=\psi_2(1-\psi_1)$. The
+function $\chi_2$ vanishes on $[-0.3,1.6]$, where $\psi_1=1$, and
+equals $\psi_2$ for $x\ge1.9$, where $\psi_1=0$. The sum is
+$\chi_1+\chi_2=1-(1-\psi_1)(1-\psi_2)$, equal to $1$ wherever $\psi_1=1$
+or $\psi_2=1$, that is, on $[-0.3,3.3]$, which contains $K$
+(\cref{test-functions:fig:partition}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[declare function={
+  clampt(\t)=min(max(\t,0.005),0.995);
+  sig(\t)=exp(-1/clampt(\t))/(exp(-1/clampt(\t))+exp(-1/(1-clampt(\t))));
+  psione(\x)=sig((\x+0.9)/0.6)*sig((1.9-\x)/0.3);
+  psitwo(\x)=sig((\x-1.1)/0.3)*sig((3.9-\x)/0.6);}]
+\begin{axis}[width=11cm, height=4.6cm, axis lines=left, xmin=-1.4,
+  xmax=4.4, ymin=-0.9, ymax=1.4, xtick={-1,0,1,2,3,4},
+  axis x line=middle, axis y line=none, clip=false]
+  \draw[-{Stealth}] (axis cs:-1.4,0) -- (axis cs:-1.4,1.35);
+  \draw (axis cs:-1.44,1) -- (axis cs:-1.36,1);
+  \node[font=\small, anchor=east] at (axis cs:-1.46,1) {$1$};
+  \addplot[line width=3.5pt, black!22, domain=-1.4:4.4, samples=233]
+    {1-(1-psione(x))*(1-psitwo(x))};
+  \addplot[thick, bookaccent, domain=-1.4:4.4, samples=233] {psione(x)};
+  \addplot[thick, bookexample, domain=-1.4:4.4, samples=233]
+    {psitwo(x)*(1-psione(x))};
+  \node[bookaccent, font=\small] at (axis cs:0.6,0.8) {$\chi_1$};
+  \node[bookexample, font=\small] at (axis cs:2.6,0.8) {$\chi_2$};
+  \node[black!70, font=\small, anchor=south] at (axis cs:1.75,1.08)
+    {$\chi_1+\chi_2$};
+  \draw[line width=2pt, bookpitfall] (axis cs:0,-0.48) -- (axis cs:3,-0.48)
+    node[right, font=\small] {$K$};
+  \draw[thick, bookaccent] (axis cs:-1,-0.66) -- (axis cs:2,-0.66);
+  \node[bookaccent, font=\small, anchor=east] at (axis cs:-1.05,-0.66)
+    {$U_1$};
+  \draw[thick, bookexample] (axis cs:1,-0.84) -- (axis cs:4,-0.84);
+  \node[bookexample, font=\small, anchor=west] at (axis cs:4.05,-0.84)
+    {$U_2$};
+\end{axis}
+\end{tikzpicture}
+\caption{The partition of unity on the line described in the text:
+$K=[0,3]$ (red bar), $U_1=(-1,2)$ and $U_2=(1,4)$ (blue and orange
+segments under the axis, end points excluded). The function $\chi_1$ (blue) is supported in
+$U_1$, $\chi_2$ (orange) in $U_2$, and their sum (wide grey band
+behind the two curves) equals
+$1$ on $[-0.3,3.3]\supset K$ and lies in $[0,1]$ everywhere.}
+\label{test-functions:fig:partition}
+\end{figure}
+
 \begin{corollary}[Density of test functions]
 \label{test-functions:cor:density}
 Let $1\le p<\infty$. $\Cc^\infty(\Omega)$ is dense in $L^p(\Omega)$. Moreover,
@@ -915,6 +1212,21 @@ $\norm{f-g}_p<\eta$, and then
 $\norm{g*\rho_\eps-g}_p\le\sup\abs{g*\rho_\eps-g}\,\abs{L_r}^{1/p}<\eta$
 for $\eps$ small, so $\norm{f-g*\rho_\eps}_p<2\eta$.
 \end{proof}
+
+\begin{pitfall}[No density in $L^\infty$]
+The exponent $p=\infty$ is excluded: the constant function $1$ is in
+$L^\infty(\Omega)$, and for every $\varphi\in\Cc^\infty(\Omega)$ the set
+$\Omega\setminus\supp\varphi$ is open and non-empty. (Otherwise
+$\Omega=\supp\varphi$ would be a non-empty set that is both open and
+compact. This is impossible: on a non-empty compact set $C$ the
+continuous function $x\mapsto x_1$ attains its maximum at some point
+$b\in C$, and every ball centred at $b$ contains points
+$b+(t,0,\dots,0)$, $t>0$, with a larger first coordinate, which are not in $C$;
+so $C$ is not open.) A non-empty open set has
+positive measure, and $\abs{1-\varphi}=1$ on it, so
+$\norm{1-\varphi}_\infty\ge1$: test functions do not approximate $1$ in
+$L^\infty(\Omega)$.
+\end{pitfall}
 
 % =====================================================================
 \section{Convergence of test functions}
@@ -974,6 +1286,56 @@ Let $\varphi\in\Cc^\infty(\R)$ be non-zero with support in $[-1,1]$
         tends to $\infty$.
 \end{enumerate}
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a, width=5.2cm, height=4cm, axis lines=left,
+  xmin=-1.4, xmax=1.4, ymin=0, ymax=0.42, xtick={-1,0,1},
+  ytick={0.2,0.4}, title={$\varphi_j=\varphi/j$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent!35, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))};
+  \addplot[thick, bookaccent!65, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))/2};
+  \addplot[thick, bookaccent, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))/4};
+\end{axis}
+\begin{axis}[name=b, at={(a.east)}, anchor=west, xshift=0.75cm,
+  width=5.2cm, height=4cm, axis lines=left,
+  xmin=-0.4, xmax=5.4, ymin=0, ymax=0.42, xtick={0,1,2,3,4,5},
+  ytick={0.2,0.4}, title={$\psi_j(x)=\varphi(x-j)/j$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent!35, domain=0.005:1.995, samples=101]
+    {exp(-1/(1-(x-1)^2))};
+  \addplot[thick, bookaccent!65, domain=1.005:2.995, samples=101]
+    {exp(-1/(1-(x-2)^2))/2};
+  \addplot[thick, bookaccent, domain=3.005:4.995, samples=101]
+    {exp(-1/(1-(x-4)^2))/4};
+\end{axis}
+\begin{axis}[name=c, at={(b.east)}, anchor=west, xshift=0.75cm,
+  width=5.2cm, height=4cm, axis lines=left,
+  xmin=-1.4, xmax=1.4, ymin=0, ymax=0.42, xtick={-1,0,1},
+  ytick={0.2,0.4}, title={$\theta_j(x)=\varphi(jx)/j$},
+  title style={yshift=-3pt}]
+  \addplot[thick, bookaccent!35, domain=-0.995:0.995, samples=101]
+    {exp(-1/(1-x^2))};
+  \addplot[thick, bookaccent!65, domain=-0.4975:0.4975, samples=101]
+    {exp(-1/(1-4*x^2))/2};
+  \addplot[thick, bookaccent, domain=-0.24875:0.24875, samples=101]
+    {exp(-1/(1-16*x^2))/4};
+\end{axis}
+\end{tikzpicture}
+\caption{The three sequences of
+\cref{test-functions:ex:three-sequences} for the bump
+$\varphi=\rho_0$, drawn for $j=1,2,4$ (from the lightest curve to the
+darkest). Left: $\varphi_j$ shrinks in place and converges to $0$ in
+$\Dsp(\R)$. Middle: $\psi_j$ shrinks but its support $[j-1,j+1]$ moves
+away, so no compact set contains all the supports. Right: $\theta_j$
+shrinks inside $[-1,1]$, but its graph is squeezed horizontally as fast
+as it is lowered, so its slopes do not tend to $0$.}
+\label{test-functions:fig:three-sequences}
+\end{figure}
 
 In the second and third examples, a limit $\psi$ would have to be $0$
 (it is the uniform limit), and the conditions fail: for $\psi_j$, a point
@@ -1081,7 +1443,11 @@ Apply this to the compact sets $E_j$ of
 
 \begin{intuition}
 Smooth test functions are rich enough to tell locally integrable
-functions apart, up to sets of measure zero, which no average can see.
+functions apart, up to sets of measure zero, which no average can see:
+the function $f=\ind_{\{0\}}$ on $\R$ (equal to $1$ at $0$ and to $0$
+elsewhere) is not the zero function, yet $\int f\varphi\dd x=0$ for every
+$\varphi$, so ``almost everywhere'' cannot be removed from
+\cref{test-functions:lem:dubois}.
 This is what allows, in \cref{ch:distributions}, to regard a locally
 integrable function as a distribution without losing anything.
 \end{intuition}
