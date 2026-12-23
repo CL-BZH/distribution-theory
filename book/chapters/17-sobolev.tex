@@ -40,7 +40,18 @@ representation theorem (proved in \cref{positive-definite:thm:riesz}).}
 
 Recall from \cref{derivatives:def:weak} that $f\in\Lloc(\Omega)$ has a weak
 derivative $\partial^\alpha f=g\in\Lloc(\Omega)$ when $\partial^\alpha T_f=
-T_g$.
+T_g$, that is, when
+\[
+  \int_\Omega g\,\varphi=(-1)^{\abs\alpha}\int_\Omega f\,\partial^\alpha\varphi
+  \qquad\text{for every }\varphi\in\Cc^\infty(\Omega).
+\]
+Every locally integrable function has derivatives of all orders in
+$\Dpr(\Omega)$; having a \emph{weak} derivative means that the derivative
+is again a function. On $(-1,1)$, the function $\abs x$ has the weak
+derivative $\sgn x$, a bounded function; the Heaviside function has the
+derivative $\delta$, which is not a function, so $\Heav$ has no weak
+derivative. A Sobolev space collects the functions whose weak derivatives
+up to a given order exist and have a given integrability.
 
 \begin{definition}[Sobolev spaces $W^{k,p}$]
 \label{sobolev:def:wkp}
@@ -59,39 +70,132 @@ $\abs{\partial^\alpha u\,\overline{\partial^\alpha v}}\le\frac12(\abs
 {\partial^\alpha u}^2+\abs{\partial^\alpha v}^2)$.
 \end{definition}
 
+For $k=0$, $W^{0,p}=L^p$. For $k=1$ and $p=2$ the norm is
+$\norm u_{H^1}^2=\norm u_2^2+\sum_j\norm{\partial_ju}_2^2$. As for $L^p$, the
+elements of $W^{k,p}(\Omega)$ are classes of functions equal almost
+everywhere. Three examples on $\Omega=(-1,1)$, where $\int_{-1}^1\abs x^\lambda
+\dd x<\infty$ exactly when $\lambda>-1$:
+\begin{itemize}
+  \item $u(x)=\abs x$ is in $W^{1,p}(-1,1)$ for every $p$: $u'=\sgn x$ is
+        bounded. A corner is allowed.
+  \item $u=\Heav$ is in no $W^{1,p}(-1,1)$: $u'=\delta$. A jump is not
+        allowed.
+  \item $u(x)=\abs x^{a}$ with $0<a<1$ is continuous, with the weak
+        derivative $u'=a\abs x^{a-1}\sgn x$, a locally integrable function
+        (the verification is that of \cref{derivatives:exr:sqrt}, which
+        treats $a=\frac12$). Now $\abs{u'}^p=a^p\abs x^{(a-1)p}$
+        is integrable exactly when $(a-1)p>-1$. So $\sqrt{\abs x}$ is in
+        $W^{1,p}(-1,1)$ for $p<2$ but not in $H^1(-1,1)$, while
+        $\abs x^{0.6}$ is in $H^1(-1,1)$: a vertical tangent may or may not
+        be allowed, depending on $p$.
+\end{itemize}
+
 \begin{proposition}[Completeness]
 \label{sobolev:prop:complete}
 $W^{k,p}(\Omega)$ is a Banach space, and $H^k(\Omega)$ is a Hilbert space.
 \end{proposition}
 
 \begin{proof}
-The norm is a norm because it is the $\ell^p$ norm of the vector of
-$L^p$ norms: by Minkowski's inequality in $L^p(\Omega)$
+\emph{The norm.} Homogeneity is clear, and $\norm u_{W^{k,p}}=0$ forces
+$\norm u_p=0$, that is $u=0$. For the triangle inequality, the norm is the
+$\ell^p$ norm of the vector of the
+$L^p$ norms $\norm{\partial^\alpha u}_p$: by Minkowski's inequality in
+$L^p(\Omega)$
 (\cref{integration:thm:lp}), $\norm{\partial^\alpha(u+v)}_p\le\norm{\partial^
 \alpha u}_p+\norm{\partial^\alpha v}_p$ for each $\alpha$, and the $\ell^p$
-norm on $\C^N$ is increasing in each $\abs{a_i}$ and satisfies the triangle
-inequality (Minkowski's inequality for the step function $\sum_ia_i
+norm $(\sum_i\abs{a_i}^p)^{1/p}$ on $\C^N$ is increasing in each $\abs{a_i}$
+and satisfies the triangle
+inequality (this is Minkowski's inequality for the step functions $\sum_ia_i
 \ind_{(i-1,i)}$ on $(0,N)$, whose $L^p$ norm
-is $(\sum_i\abs{a_i}^p)^{1/p}$). Let $(u_j)$
-be Cauchy in $W^{k,p}$. For each $\abs\alpha\le k$, $(\partial^\alpha u_j)$ is
-Cauchy in $L^p$, so it converges in $L^p$ to some $g_\alpha$
-(\cref{integration:thm:lp}); put $u=g_0$. For a test function $\varphi$,
-convergence in $L^p$ implies convergence of $\int\cdot\,\varphi$ (Hölder), so
+is $(\sum_i\abs{a_i}^p)^{1/p}$).
+
+\emph{Completeness.} Let $(u_j)$
+be a Cauchy sequence in $W^{k,p}$. For each $\abs\alpha\le k$,
+$\norm{\partial^\alpha u_j-\partial^\alpha u_l}_p\le\norm{u_j-u_l}_{W^{k,p}}$,
+so $(\partial^\alpha u_j)_j$ is
+a Cauchy sequence in $L^p$; it converges in $L^p$ to some $g_\alpha$
+(\cref{integration:thm:lp}). Put $u=g_0$. We must show that $g_\alpha$ is the
+weak derivative $\partial^\alpha u$. Let $\varphi$ be a test function and $q$
+the conjugate exponent of $p$. By H\"older's inequality, $\abs{\int(h_j-h)
+\varphi}\le\norm{h_j-h}_p\norm\varphi_q$, so convergence in $L^p$ allows us
+to pass to the limit in integrals against $\varphi$ or
+$\partial^\alpha\varphi$:
 \[
   \int g_\alpha\varphi=\lim_j\int\partial^\alpha u_j\,\varphi
   =\lim_j(-1)^{\abs\alpha}\int u_j\,\partial^\alpha\varphi
-  =(-1)^{\abs\alpha}\int u\,\partial^\alpha\varphi .
+  =(-1)^{\abs\alpha}\int u\,\partial^\alpha\varphi ,
 \]
-So $g_\alpha$ is the weak derivative $\partial^\alpha u$, $u\in W^{k,p}$ and
-$u_j\to u$ in $W^{k,p}$. For $p=2$ the norm comes from the inner product.
+the middle equality being the definition of the weak derivative
+$\partial^\alpha u_j$.
+So $g_\alpha=\partial^\alpha u$; therefore $u\in W^{k,p}$, and
+\[
+  \norm{u_j-u}_{W^{k,p}}^p=\sum_{\abs\alpha\le k}\norm{\partial^\alpha u_j-
+  g_\alpha}_p^p\longrightarrow0 .
+\]
+For $p=2$ the norm comes from the inner product $\langle\cdot,\cdot
+\rangle_{H^k}$, so $H^k(\Omega)$ is a Hilbert space.
 \end{proof}
+
+\begin{intuition}[Why weak derivatives]
+The proof used one property of weak derivatives only: the identity $\int
+g\varphi=(-1)^{\abs\alpha}\int u\,\partial^\alpha\varphi$ survives limits in
+$L^p$. Classical derivatives do not have this stability. On $(-1,1)$ the
+smooth functions $u_j(x)=\sqrt{x^2+1/j^2}$ converge in $H^1$ to $\abs x$,
+which is not differentiable at $0$ (\cref{sobolev:fig:corner}): the space
+$C^1([-1,1])$ with the $H^1$ norm is not complete, and $H^1(-1,1)$ contains
+the missing limits.
+\end{intuition}
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.6cm, axis lines=left, xmin=-1.1,
+  xmax=1.15, ymin=0, ymax=1.25, xtick={-1,0,1}, ytick={0,1},
+  xlabel={$x$}, title={$u_j$ and $\abs x$},
+  title style={font=\small}]
+  \addplot[thick, bookexample!45, domain=-1:1, samples=101]
+    {sqrt(x^2+0.25)};
+  \addplot[thick, bookexample, domain=-1:1, samples=101]
+    {sqrt(x^2+0.01)};
+  \addplot[very thick, bookaccent, domain=-1:1, samples=3] {abs(x)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.6cm, axis lines=left, xmin=-1.1,
+  xmax=1.15, ymin=-1.25, ymax=1.25, xtick={-1,0,1}, ytick={-1,0,1},
+  xlabel={$x$}, title={$u_j'$ and $\sgn x$},
+  title style={font=\small}]
+  \addplot[thin, black!40, domain=-1.1:1.15, samples=2] {0};
+  \addplot[thick, bookexample!45, domain=-1:1, samples=101]
+    {x/sqrt(x^2+0.25)};
+  \addplot[thick, bookexample, domain=-1:1, samples=201]
+    {x/sqrt(x^2+0.01)};
+  \addplot[very thick, bookaccent, domain=-1:-0.001, samples=2] {-1};
+  \addplot[very thick, bookaccent, domain=0.001:1, samples=2] {1};
+\end{axis}
+\end{tikzpicture}
+\caption{A sequence of smooth functions that converges in $H^1(-1,1)$ to a
+function with a corner. Left: $u_j(x)=\sqrt{x^2+1/j^2}$ for $j=2$ (light
+orange) and $j=10$ (orange), and the limit $\abs x$ (blue); here
+$0\le u_j-\abs x\le1/j$. Right: the derivatives $u_j'(x)=x/\sqrt{x^2+1/j^2}$
+and the weak derivative $\sgn x$ of the limit (blue). The derivatives do not
+converge uniformly (each $u_j'$ vanishes at $0$), but they converge in
+$L^2$: $\abs{u_j'-\sgn}\le1$ and $u_j'(x)\to\sgn x$ for $x\ne0$, so
+$\norm{u_j'-\sgn}_2\to0$ by dominated convergence.}
+\label{sobolev:fig:corner}
+\end{figure}
 
 % =====================================================================
 \section{Dimension one}
 \label{sobolev:sec:one}
 % =====================================================================
 
-Let $I=(a,b)$, $-\infty\le a<b\le\infty$.
+Let $I=(a,b)$, $-\infty\le a<b\le\infty$. An element of $H^1(I)$ is a class
+of functions defined almost everywhere, so a priori its value at a point,
+and in particular at an end point of $I$, has no meaning. In dimension one
+it does: the fundamental theorem of calculus $u(y)-u(x)=\int_x^yu'$
+survives for weak derivatives, and gives a continuous representative.
 
 \begin{theorem}[Functions in $H^1(I)$ are continuous]
 \label{sobolev:thm:h1-continuous}
@@ -108,41 +212,115 @@ u}\le L^{-1/2}\norm u_2+L^{1/2}\norm{u'}_2$.
 \end{theorem}
 
 \begin{proof}
-Fix $x_0\in I$ and put $v(x)=\int_{x_0}^xu'(t)\dd t$ ($u'\in L^2(I)\subset
-\Lloc(I)$). By Cauchy--Schwarz, $\abs{v(y)-v(x)}=\abs{\int_x^yu'}\le
-\abs{y-x}^{1/2}\norm{u'}_2$, so $v$ is continuous. We show that $v'=u'$ in
-$\Dpr(I)$. Let $\varphi\in\Cc^\infty(I)$, and $[c,d]\subset I$ an interval
+\emph{Step 1: a primitive of $u'$.}
+Fix $x_0\in I$ and put $v(x)=\int_{x_0}^xu'(t)\dd t$ for $x\in I$; the
+integral exists because $u'\in L^2(I)\subset
+\Lloc(I)$. By the Cauchy--Schwarz inequality on the interval between $x$ and
+$y$,
+\[
+  \abs{v(y)-v(x)}=\Bigl|\int_x^yu'(t)\cdot1\dd t\Bigr|\le\Bigl(\int_x^y\abs{
+  u'}^2\Bigr)^{1/2}\abs{y-x}^{1/2}\le\abs{y-x}^{1/2}\norm{u'}_2 ,
+\]
+so $v$ is continuous.
+
+\emph{Step 2: $v'=u'$ in $\Dpr(I)$.}
+Let $\varphi\in\Cc^\infty(I)$, and $[c,d]\subset I$ an interval
 containing $\supp\varphi$ and $x_0$. The function $(x,t)\mapsto\varphi'(x)
 u'(t)$ is integrable on $[c,d]^2$ ($u'\in L^1(c,d)$), and the integrands
-below vanish outside $[c,d]^2$. By Fubini,
+below vanish outside $[c,d]^2$. By Fubini's theorem on the triangle
+$\{x_0<t<x\}$, and since $\int_{x>t}\varphi'(x)\dd x=-\varphi(t)$,
 \[
   \int_{x>x_0}\varphi'(x)\int_{x_0}^xu'(t)\dd t\dd x
   =\int_{t>x_0}u'(t)\int_{x>t}\varphi'(x)\dd x\dd t
   =-\int_{t>x_0}u'(t)\varphi(t)\dd t,
 \]
-and in the same way
+and in the same way, on the triangle $\{x<t<x_0\}$, with $\int_{x<t}
+\varphi'(x)\dd x=\varphi(t)$,
 \begin{align*}
   \int_{x<x_0}\varphi'(x)v(x)\dd x&=-\int_{x<x_0}\varphi'(x)\int_x^{x_0}
   u'(t)\dd t\dd x\\
   &=-\int_{t<x_0}u'(t)\int_{x<t}\varphi'(x)\dd x\dd t
   =-\int_{t<x_0}u'(t)\varphi(t)\dd t .
 \end{align*}
-So
-$\int v\varphi'=-\int u'\varphi$, that is $v'=u'$. Hence $(u-v)'=0$ in
-$\Dpr(I)$, and by \cref{derivatives:thm:gradient} ($I$ is connected),
-$u-v=c$ almost everywhere for a constant $c$. Put $\tilde u=v+c$.
+Adding the two,
+$\int v\varphi'=-\int u'\varphi$, that is, $v'=u'$ in $\Dpr(I)$.
 
-Uniqueness: two continuous functions on $I$ equal almost everywhere are
+\emph{Step 3: $u=v+{}$constant.} By Step~2, $(u-v)'=0$ in
+$\Dpr(I)$; therefore, by \cref{derivatives:thm:gradient} ($I$ is connected),
+$u-v=c$ almost everywhere for a constant $c$. Put $\tilde u=v+c$: it is
+continuous, equal to $u$ almost everywhere, and $\tilde u(y)-\tilde
+u(x)=v(y)-v(x)=\int_x^yu'$, with the estimate of Step~1.
+
+\emph{Uniqueness.} Two continuous functions on $I$ equal almost everywhere
+are
 equal, since the set where they differ is open and of measure zero, hence
 empty.
 
-If $I$ is bounded, $\tilde u$ is uniformly continuous (by the H\"older
-estimate), so it has limits at $a$ and $b$; $u'\in L^1(I)$ (Cauchy--Schwarz,
-$I$ being bounded), so letting $x\to a$, $y\to b$ in the formula gives it
-on $[a,b]$, by dominated convergence. For $x,y\in I$,
-$\abs{\tilde u(x)}\le\abs{\tilde u(y)}+L^{1/2}\norm{u'}_2$; averaging over
-$y\in I$ and using $\int_I\abs u\le L^{1/2}\norm u_2$ gives the bound.
+\emph{Bounded intervals.}
+Let $I$ be bounded. By the H\"older estimate, $\tilde u$ is uniformly
+continuous on $I$, so it has limits at $a$ and $b$, which define $\tilde
+u(a)$ and $\tilde u(b)$. Moreover $u'\in L^1(I)$, since $\int_I\abs{u'}\le
+L^{1/2}\norm{u'}_2$ by Cauchy--Schwarz; so, letting $x\to a$ or $y\to b$ in
+the formula, the integrals converge by dominated convergence, and the
+formula holds on $[a,b]$. For the last bound, let $x\in[a,b]$ and $y\in I$:
+$\abs{\tilde u(x)}\le\abs{\tilde u(y)}+L^{1/2}\norm{u'}_2$. Integrating in
+$y$ over $I$ and dividing by $L$,
+\[
+  \abs{\tilde u(x)}\le\frac1L\int_I\abs u+L^{1/2}\norm{u'}_2\le L^{-1/2}
+  \norm u_2+L^{1/2}\norm{u'}_2,
+\]
+because $\int_I\abs u\cdot1\le L^{1/2}\norm u_2$ (Cauchy--Schwarz).
 \end{proof}
+
+\begin{intuition}
+In dimension one, a square integrable derivative forces continuity, with a
+modulus $\abs{y-x}^{1/2}$ (H\"older continuity of exponent $\frac12$). The
+exponent cannot be improved: $x^{0.6}$ is in $H^1(0,1)$, since
+$\int_0^1(0.6\,x^{-0.4})^2\dd x=0.36\int_0^1x^{-0.8}\dd x=1.8<\infty$, and it
+is not Lipschitz at $0$. On the other side, $\sqrt x$ is continuous on
+$[0,1]$ but not in $H^1(0,1)$: on $(0,1)$ it is smooth, so its weak
+derivative is $\frac1{2\sqrt x}$, and $\int_0^1\frac{\dd x}{4x}=\infty$
+(\cref{sobolev:fig:h1-examples}). The theorem is special to dimension one:
+in $\R^2$ a function of $H^1$ need not even be bounded
+(\cref{sobolev:ex:loglog}).
+\end{intuition}
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm, height=4.2cm, axis lines=left, xmin=-1.1,
+  xmax=1.2, ymin=0, ymax=1.3, xtick={-1,0,1}, ytick={0,1},
+  title={$\abs x$: in $H^1(-1,1)$}, title style={font=\small}]
+  \addplot[very thick, bookaccent, domain=-1:1, samples=3] {abs(x)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm, height=4.2cm, axis lines=left, xmin=-1.1,
+  xmax=1.2, ymin=0, ymax=1.3, xtick={-1,0,1}, ytick={0,1},
+  title={$\sqrt{\abs x}$: not in $H^1(-1,1)$}, title style={font=\small}]
+  \addplot[very thick, bookexample, domain=-1:1, samples=401]
+    {sqrt(abs(x))};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm, height=4.2cm, axis lines=left, xmin=-1.1,
+  xmax=1.2, ymin=0, ymax=1.3, xtick={-1,0,1}, ytick={0,1},
+  title={$\Heav$: not in $H^1(-1,1)$}, title style={font=\small}]
+  \addplot[very thick, bookpitfall, domain=-1:0, samples=2] {0.012};
+  \addplot[very thick, bookpitfall, domain=0:1, samples=2] {1};
+\end{axis}
+\end{tikzpicture}
+\caption{Three functions on $(-1,1)$. Left: $\abs x$ has the bounded weak
+derivative $\sgn x$; it is in $H^1$. Middle: $\sqrt{\abs x}$ is continuous,
+but its weak derivative $\sgn x/(2\sqrt{\abs x})$ is not square integrable
+near $0$; it is in $W^{1,p}$ only for $p<2$. Right: the Heaviside function
+has a jump, its derivative is $\delta$, and it is in no $W^{1,p}$; it cannot
+be in $H^1$ by \cref{sobolev:thm:h1-continuous}, since it is not equal
+almost everywhere to a continuous function.}
+\label{sobolev:fig:h1-examples}
+\end{figure}
 
 From now on we identify $u\in H^1(I)$ with its continuous representative
 $\tilde u$. In particular $u(a)$ and $u(b)$ make sense when $I$ is bounded.
@@ -153,6 +331,11 @@ For a bounded interval $I$, $H^1_0(I)$ is the closure of $\Cc^\infty(I)$ in
 $H^1(I)$.
 \end{definition}
 
+So $u\in H^1_0(I)$ when there are test functions $\varphi_j\in\Cc^\infty(I)$
+with $\norm{\varphi_j-u}_{H^1}\to0$. As a closed subspace of the Hilbert
+space $H^1(I)$, $H^1_0(I)$ is itself a Hilbert space. The definition does not
+mention boundary values; the next theorem shows that it encodes them.
+
 \begin{theorem}[Boundary values]
 \label{sobolev:thm:h10}
 Let $I=(a,b)$ be bounded and $u\in H^1(I)$. Then $u\in H^1_0(I)$ if and only
@@ -160,22 +343,45 @@ if $u(a)=u(b)=0$.
 \end{theorem}
 
 \begin{proof}
-\emph{Only if.} Let $\varphi_j\in\Cc^\infty(I)$ with $\varphi_j\to u$ in
-$H^1$. By the bound of \cref{sobolev:thm:h1-continuous} applied to
-$u-\varphi_j$, $\sup_{[a,b]}\abs{u-\varphi_j}\to0$; since $\varphi_j(a)=
-\varphi_j(b)=0$, $u(a)=u(b)=0$.
+Let $L=b-a$.
 
-\emph{If.} Fix $\omega\in\Cc^\infty(I)$ with $\int\omega=1$. By
+\emph{Only if.} Let $\varphi_j\in\Cc^\infty(I)$ with $\varphi_j\to u$ in
+$H^1$. By the last bound of \cref{sobolev:thm:h1-continuous} applied to
+$u-\varphi_j$,
+\[
+  \sup_{[a,b]}\abs{u-\varphi_j}\le L^{-1/2}\norm{u-\varphi_j}_2+L^{1/2}
+  \norm{u'-\varphi_j'}_2\longrightarrow0 .
+\]
+Since $\varphi_j(a)=
+\varphi_j(b)=0$, we get $u(a)=\lim_j\varphi_j(a)=0$ and $u(b)=0$.
+
+\emph{If.} Let $u(a)=u(b)=0$. The idea is to approximate $u'$ in $L^2$ by
+test functions $g_j$ \emph{of integral zero}; their primitives are then
+test functions too, and they approximate $u$.
+
+Fix $\omega\in\Cc^\infty(I)$ with $\int\omega=1$. By
 \cref{test-functions:cor:density} there are $h_j\in\Cc^\infty(I)$ with
-$h_j\to u'$ in $L^2(I)$. Put $g_j=h_j-(\int h_j)\omega$ and $L=b-a$. Since
-$\int_I\abs{h_j-u'}\le L^{1/2}\norm{h_j-u'}_2\to0$, $\int h_j\to\int u'=
-u(b)-u(a)=0$, so $g_j\to u'$ in $L^2$, and $\int g_j=0$. Let
-$\varphi_j(x)=\int_a^xg_j$. It is smooth, vanishes to the left of $\supp g_j$
-and, because $\int g_j=0$, to the right of it: $\varphi_j\in\Cc^\infty(I)$.
-Then $\varphi_j'=g_j\to u'$ in $L^2$, and since $u(x)=\int_a^xu'$ (as
-$u(a)=0$), $\sup\abs{\varphi_j-u}\le L^{1/2}\norm{g_j-u'}_2\to0$, so
-$\varphi_j\to u$ in $L^2$. Hence $\varphi_j\to u$ in $H^1$.
+$h_j\to u'$ in $L^2(I)$. Since
+$\abs{\int_I(h_j-u')}\le L^{1/2}\norm{h_j-u'}_2\to0$, we have $\int h_j\to\int
+u'=
+u(b)-u(a)=0$. Put $g_j=h_j-(\int h_j)\omega$. Then $\int g_j=0$, and
+$\norm{g_j-u'}_2\le\norm{h_j-u'}_2+\abs{\int h_j}\norm\omega_2\to0$. Let
+$\varphi_j(x)=\int_a^xg_j$. It is smooth, it vanishes to the left of $\supp
+g_j$, and to the right of $\supp g_j$ it equals $\int_Ig_j=0$; so
+$\varphi_j\in\Cc^\infty(I)$.
+Then $\varphi_j'=g_j\to u'$ in $L^2$. Moreover $u(x)=\int_a^xu'$ (as
+$u(a)=0$), so for $x\in[a,b]$
+\[
+  \abs{\varphi_j(x)-u(x)}=\Bigl|\int_a^x(g_j-u')\Bigr|\le L^{1/2}
+  \norm{g_j-u'}_2 ,
+\]
+hence $\norm{\varphi_j-u}_2\le L^{1/2}\sup\abs{\varphi_j-u}\le L\norm{g_j-
+u'}_2\to0$. Therefore $\varphi_j\to u$ in $H^1$, and $u\in H^1_0(I)$.
 \end{proof}
+
+For example, on $(0,1)$ the function $x(1-x)$ is in $H^1_0$, and the
+constant function $1$ is in $H^1$ but not in $H^1_0$: test functions are not
+dense in $H^1(I)$.
 
 \begin{proposition}[Poincar\'e inequality]
 \label{sobolev:prop:poincare}
@@ -185,15 +391,39 @@ For $u\in H^1_0(a,b)$, $\norm u_2\le\frac{b-a}{\sqrt2}\norm{u'}_2$.
 \begin{proof}
 By \cref{sobolev:thm:h10}, $u(a)=0$, so $u(x)=\int_a^xu'$ for $x\in[a,b]$
 (\cref{sobolev:thm:h1-continuous}). By Cauchy--Schwarz on $(a,x)$,
-$\abs{u(x)}^2\le(x-a)\int_a^x\abs{u'}^2\le(x-a)\norm{u'}_2^2$, and
+\[
+  \abs{u(x)}^2\le(x-a)\int_a^x\abs{u'}^2\le(x-a)\norm{u'}_2^2 ,
+\]
+and
 integrating over $(a,b)$, $\norm u_2^2\le\norm{u'}_2^2\int_a^b(x-a)\dd x=
 \frac{(b-a)^2}2\norm{u'}_2^2$.
 \end{proof}
+
+The inequality says that on $H^1_0$ the function is controlled by its
+derivative alone. It fails on $H^1(a,b)$: the constant $u=1$ has $u'=0$ and
+$\norm u_2=\sqrt{b-a}$. The boundary condition is what excludes the
+constants. (The constant $\frac{b-a}{\sqrt2}$ is not the best one; we only
+need that some constant works.)
 
 % =====================================================================
 \section{The Dirichlet problem on an interval}
 \label{sobolev:sec:dirichlet}
 % =====================================================================
+
+Consider the boundary value problem $-u''+cu=f$ on $(a,b)$, $u(a)=u(b)=0$.
+Suppose first that $u\in C^2([a,b])$ is a solution and let $v\in\Cc^\infty(
+I)$. Multiplying the equation by $\bar v$ and integrating by parts once,
+with no boundary terms since $v(a)=v(b)=0$,
+\[
+  \int_If\,\bar v=\int_I(-u''+cu)\,\bar v=\int_I\bigl(u'\,\overline{v'}+c\,u\,
+  \bar v\bigr).
+\]
+The right side needs only one derivative of $u$ and of $v$, in $L^2$, and by
+density the identity extends to all $v\in H^1_0(I)$. This suggests looking
+for $u$ in $H^1_0(I)$, where the boundary condition is built into the space
+(\cref{sobolev:thm:h10}), and taking the identity for all $v\in H^1_0(I)$ as
+the equation. The left side of the identity below is then an inner product
+on $H^1_0(I)$, and the Riesz representation theorem produces the solution.
 
 \begin{theorem}[Weak solutions of the Dirichlet problem]
 \label{sobolev:thm:dirichlet}
@@ -212,43 +442,88 @@ Let $I=(a,b)$ be bounded, $c\ge0$ a constant and $f\in L^2(I)$.
 \end{theorem}
 
 \begin{proof}
-1. On $H^1_0(I)$ put $B(u,v)=\int(u'\overline{v'}+cu\bar v)$, an inner
-product. By \cref{sobolev:prop:poincare}, with $L=b-a$,
+1. On $H^1_0(I)$ put $B(u,v)=\int_I(u'\overline{v'}+cu\bar v)$. It is linear
+in $u$, conjugate-linear in $v$, $B(v,u)=\overline{B(u,v)}$, and
+$B(u,u)=\norm{u'}_2^2+c\norm u_2^2\ge0$. By \cref{sobolev:prop:poincare},
+with $L=b-a$, $\norm u_{H^1}^2=\norm u_2^2+\norm{u'}_2^2\le(\frac{L^2}2+1)
+\norm{u'}_2^2$, so
 \[
   \Bigl(1+\frac{L^2}2\Bigr)^{-1}\norm u_{H^1}^2\le\norm{u'}_2^2\le B(u,u)
-  \le(1+c)\norm u_{H^1}^2 ,
+  \le\norm{u'}_2^2+c\norm u_2^2\le(1+c)\norm u_{H^1}^2 .
 \]
-so $B$ defines a norm equivalent to the $H^1$ norm. $H^1_0(I)$ is closed in
-the complete space $H^1(I)$ (\cref{sobolev:prop:complete}), so it is a
-Hilbert space for $B$. The linear functional $\Lambda(v)=\int v\bar f$
-satisfies $\abs{\Lambda(v)}\le\norm f_2\norm v_2\le C\,B(v,v)^{1/2}$. By the
-Riesz representation theorem (\cref{positive-definite:thm:riesz}) there is
-exactly one $u\in H^1_0$ with $\Lambda(v)=B(v,u)$ for all $v$; taking complex
+In particular $B(u,u)=0$ only for $u=0$: $B$ is an inner product, and its
+norm $B(u,u)^{1/2}$ is equivalent to the $H^1$ norm. $H^1_0(I)$ is closed in
+the complete space $H^1(I)$ (\cref{sobolev:prop:complete}), so it is
+complete for the $H^1$ norm, hence for the equivalent norm of $B$: it is a
+Hilbert space for $B$. The linear functional $\Lambda(v)=\int_Iv\bar f$
+satisfies, by Cauchy--Schwarz and \cref{sobolev:prop:poincare},
+\[
+  \abs{\Lambda(v)}\le\norm f_2\norm v_2\le\norm f_2\frac L{\sqrt2}\norm{v'}_2
+  \le\frac L{\sqrt2}\norm f_2\,B(v,v)^{1/2} .
+\]
+Therefore, by the
+Riesz representation theorem (\cref{positive-definite:thm:riesz}), there is
+exactly one $u\in H^1_0$ with $\Lambda(v)=B(v,u)$ for all $v\in H^1_0$, that
+is, $\int v\bar f=\int(v'\overline{u'}+cv\bar u)$; taking complex
 conjugates, this is \eqref{sobolev:eq:weak}.
 
-2. Take $v=\bar\varphi$ with $\varphi\in\Cc^\infty(I)$: $\int u'\varphi'=
-\int(f-cu)\varphi$, that is $\pair{u''}\varphi=-\int u'\varphi'=\pair{cu-f}
-\varphi$. So $u''=cu-f\in L^2(I)$ in $\Dpr(I)$: $u'\in H^1(I)$ and $u\in
-H^2(I)$.
+2. Let $\varphi\in\Cc^\infty(I)$ and take $v=\bar\varphi$ in
+\eqref{sobolev:eq:weak}: $\int u'\varphi'+c\int u\varphi=\int f\varphi$,
+that is,
+\[
+  \pair{u''}\varphi=-\pair{u'}{\varphi'}=-\int u'\varphi'=\int(cu-f)\varphi .
+\]
+So $u''=cu-f$ in $\Dpr(I)$, and $cu-f\in L^2(I)$: the weak derivative of
+$u'$ exists and is in $L^2$. Hence $u'\in H^1(I)$, $u\in
+H^2(I)$, and $-u''+cu=f$ in $\Dpr(I)$.
 
-3. By \cref{sobolev:thm:h1-continuous} applied to $u'$, $u'$ has a continuous
-representative $w$ with $w(y)-w(x)=\int_x^y(cu-f)$; the integrand is
-continuous, so $w\in C^1([a,b])$ and $w'=cu-f$. And $u(y)-u(x)=\int_x^yu'=
-\int_x^yw$, so $u\in C^1([a,b])$ with $u'=w$. Hence $u\in C^2([a,b])$ and
-$-u''+cu=f$. The boundary values vanish by \cref{sobolev:thm:h10}.
+3. Let $f$ be continuous on $[a,b]$. By \cref{sobolev:thm:h1-continuous}
+applied to $u'\in H^1(I)$, $u'$ has a continuous
+representative $w$ on $[a,b]$ with $w(y)-w(x)=\int_x^y(cu-f)$. The integrand
+$cu-f$ is
+continuous on $[a,b]$, so by the fundamental theorem of calculus $w\in
+C^1([a,b])$ and $w'=cu-f$. By the same theorem applied to $u$,
+$u(y)-u(x)=\int_x^yu'=
+\int_x^yw$ with $w$ continuous, so $u\in C^1([a,b])$ with $u'=w$. Hence
+$u\in C^2([a,b])$, $u''=w'=cu-f$, that is,
+$-u''+cu=f$ at every point of $[a,b]$. The boundary values vanish by
+\cref{sobolev:thm:h10}.
 \end{proof}
+
+For $f=1$ and $c=0$ on $(0,1)$ the solution is $u(x)=\frac12x(1-x)$: it
+vanishes at $0$ and $1$ and $-u''=1$; \cref{sobolev:exr:dirichlet-example}
+checks \eqref{sobolev:eq:weak} directly.
 
 \begin{intuition}
 The weak formulation \eqref{sobolev:eq:weak} is what one gets by multiplying
 the equation by $\bar v$ and integrating by parts; the boundary terms vanish
 because $v(a)=v(b)=0$. The point of the method is that existence comes for
 free from the geometry of Hilbert space, and smoothness is proved afterwards.
+The three parts of the theorem are the three steps of the method: a weak
+solution exists and is unique (part~1); it has one more derivative than the
+space in which it was found (part~2); if the data are continuous it is a
+solution in the classical sense (part~3). Completeness is essential in
+part~1, which is why the problem is posed in $H^1_0$ and not in a space of
+$C^1$ functions (\cref{sobolev:fig:corner}).
 \end{intuition}
 
 % =====================================================================
 \section{The spaces \texorpdfstring{$H^s(\R^n)$}{H s}}
 \label{sobolev:sec:hs}
 % =====================================================================
+
+On the whole space the Fourier transform turns derivatives into powers of
+$\xi$, and Plancherel's theorem turns $L^2$ norms of derivatives into
+weighted $L^2$ norms of $\hat u$: for $u\in\Ssp(\R^n)$,
+\[
+  \norm{\partial^\alpha u}_2^2=(2\pi)^{-n}\int\abs{\xi^\alpha}^2\abs{\hat u(
+  \xi)}^2\dd\xi .
+\]
+So ``$u$ has $k$ derivatives in $L^2$'' means that $\abs\xi^k\hat u$ is
+square integrable: smoothness of $u$ is decay of $\hat u$. In this form
+nothing forces $k$ to be an integer, or to be positive. The weight
+$(1+\abs\xi^2)^{s/2}$ is used, rather than $\abs\xi^s$, because it is smooth
+and never vanishes; for large $\abs\xi$ the two are comparable.
 
 \begin{definition}[$H^s(\R^n)$]
 \label{sobolev:def:hs}
@@ -263,6 +538,19 @@ and, for $u,v\in H^s(\R^n)$, the inner product $\langle u,v\rangle_s=
 convergent integral since $\abs{\hat u\,\overline{\hat v}}\le\frac12(\abs
 {\hat u}^2+\abs{\hat v}^2)$.
 \end{definition}
+
+\begin{intuition}
+The number $s$ counts derivatives in $L^2$. For $s>0$, membership in $H^s$
+asks $\hat u$ to decay at infinity, in the mean, faster than
+$\abs\xi^{-s-n/2}$. For $s<0$, $\hat u$ is allowed to \emph{grow}, slower
+than $\abs\xi^{-s-n/2}$: $H^s$ then contains distributions that are not
+functions, such as $\delta$ (\cref{sobolev:ex:delta}). For an integer
+$k\ge0$, an element $u$ of $H^{-k}$ is a sum of derivatives of order at most
+$k$ of $L^2$ functions: the function $\hat g=(1+\abs\xi^2)^{-k}\hat u$
+defines $g\in H^{k}$, and $u=(1-\Delta)^kg$ is a combination of the
+$\partial^\alpha(\partial^\alpha g)$, $\abs\alpha\le k$, with $\partial^\alpha
+g\in L^2$ (\cref{sobolev:prop:hs} below, parts~2, 4 and~6).
+\end{intuition}
 
 \begin{proposition}[Basic properties]
 \label{sobolev:prop:hs}
@@ -286,51 +574,111 @@ convergent integral since $\abs{\hat u\,\overline{\hat v}}\le\frac12(\abs
 1. If $u\in L^2$, its transform is the $L^2$ transform (remark after
 \cref{tempered:def:fourier}), so $\hat u\in L^2$. Conversely, if $\hat u\in
 L^2$, let $f\in L^2$ with $\Four f=\hat u$
-(\cref{fourier-schwartz:thm:plancherel}); then $\Four T_f=T_{\hat u}=\Four u$,
+(\cref{fourier-schwartz:thm:plancherel}, part~2: $\Four$ is a bijection of
+$L^2$); then $\Four T_f=T_{\hat u}=\Four u$,
 so $u=T_f$ by injectivity of $\Four$ on $\Spr$. In both cases $\norm u_0=
-(2\pi)^{-n/2}\norm{\hat u}_2=\norm u_2$.
+(2\pi)^{-n/2}\norm{\hat u}_2=\norm u_2$ by Plancherel's theorem.
 
-2. Let $g$ be in the weighted space. It defines a tempered distribution: for
-$\varphi\in\Ssp$, by Cauchy--Schwarz,
-$\abs{\int g\varphi}\le(\int(1+\abs\xi^2)^s\abs g^2)^{1/2}(\int(1+\abs\xi^2
-)^{-s}\abs\varphi^2)^{1/2}$, and choosing $k$ with $2k-2\abs s>n$,
-$(1+\abs\xi^2)^{-s}\abs{\varphi(\xi)}^2\le(1+\abs\xi)^{2\abs s-2k}q_k
-(\varphi)^2$, which is integrable times $q_k(\varphi)^2$. So $u=\Four^{-1}T_g
-\in H^s$ with $\hat u=g$; the map is onto, and injective because $\Four$ is.
-The map $g\mapsto(2\pi)^{-n/2}(1+\abs\xi^2)^{s/2}g$ is an isometry of the
-weighted space onto $L^2(\R^n)$, which is complete (\cref{integration:thm:lp});
-so $H^s$ is complete.
+2. \emph{Onto.} Let $g$ be in the weighted space, and put $A=(\int(1+\abs
+\xi^2)^s\abs g^2)^{1/2}$. We show that $g$ defines a tempered distribution.
+For
+$\varphi\in\Ssp$, by Cauchy--Schwarz applied to $(1+\abs\xi^2)^{s/2}g$ and
+$(1+\abs\xi^2)^{-s/2}\varphi$,
+\[
+  \Bigl|\int g\varphi\Bigr|\le A\,\Bigl(\int(1+\abs\xi^2
+  )^{-s}\abs\varphi^2\Bigr)^{1/2} .
+\]
+Choose an integer $k$ with $2k-2\abs s>n$. Since $(1+\abs\xi^2)^{-s}\le(1+
+\abs\xi)^{2\abs s}$ and $\abs{\varphi(\xi)}\le q_k(\varphi)(1+\abs\xi)^{-k}$,
+\[
+  (1+\abs\xi^2)^{-s}\abs{\varphi(\xi)}^2\le(1+\abs\xi)^{2\abs s-2k}\,q_k
+  (\varphi)^2,
+\]
+and $(1+\abs\xi)^{2\abs s-2k}$ is integrable (\cref{integration:cor:powers}).
+So $\abs{\int g\varphi}\le C\,A\,q_k(\varphi)$: $T_g\in\Spr$. Then
+$u=\Four^{-1}T_g
+\in\Spr$ has $\hat u=g$, so $u\in H^s$. The map $u\mapsto\hat u$ is therefore
+onto the weighted space, and it is injective because $\Four$ is.
 
-3. $(1+\abs\xi^2)^s\le(1+\abs\xi^2)^t$.
+\emph{Hilbert space.} $\langle\cdot,\cdot\rangle_s$ is an inner product
+($\norm u_s=0$ forces $\hat u=0$ almost everywhere, hence $u=0$). The map
+$g\mapsto(2\pi)^{-n/2}(1+\abs\xi^2)^{s/2}g$ is a linear bijection of the
+weighted space onto $L^2(\R^n)$ (its inverse is multiplication by
+$(2\pi)^{n/2}(1+\abs\xi^2)^{-s/2}$). Composed with $u\mapsto\hat u$, it gives
+a linear bijection $u\mapsto(2\pi)^{-n/2}(1+\abs\xi^2)^{s/2}\hat u$ of $H^s$
+onto $L^2(\R^n)$ that preserves the norms. Since $L^2$ is complete
+(\cref{integration:thm:lp}),
+so is $H^s$.
+
+3. For $s\le t$, $(1+\abs\xi^2)^s\le(1+\abs\xi^2)^t$, because $1+\abs\xi^2\ge
+1$; integrate against $\abs{\hat u}^2$.
 
 4. $\widehat{\partial^\alpha u}=(\iu\xi)^\alpha\hat u$
-(\cref{tempered:thm:rules})
-and $\abs{\xi^\alpha}^2\le\abs\xi^{2\abs\alpha}\le(1+\abs\xi^2)^{\abs\alpha}$.
+(\cref{tempered:thm:rules}), a locally integrable function,
+and $\abs{\xi^\alpha}^2\le\abs\xi^{2\abs\alpha}\le(1+\abs\xi^2)^{\abs\alpha}$,
+so
+\[
+  (1+\abs\xi^2)^{s-\abs\alpha}\abs{(\iu\xi)^\alpha\hat u}^2\le(1+\abs\xi^2)^s
+  \abs{\hat u}^2 .
+\]
 
 5. Let $u\in H^s$ and $h=(1+\abs\xi^2)^{s/2}\hat u\in L^2$. By
-\cref{test-functions:cor:density} there are $h_j\in\Cc^\infty$ with $h_j\to h$
-in $L^2$. Then $u_j=\Four^{-1}((1+\abs\xi^2)^{-s/2}h_j)\in\Ssp$ and
-$\norm{u_j-u}_s=(2\pi)^{-n/2}\norm{h_j-h}_2\to0$.
+\cref{test-functions:cor:density} there are $h_j\in\Cc^\infty(\R^n)$ with
+$h_j\to h$
+in $L^2$. The function $(1+\abs\xi^2)^{-s/2}h_j$ is a test function, hence a
+Schwartz function, so $u_j=\Four^{-1}((1+\abs\xi^2)^{-s/2}h_j)\in\Ssp$
+(\cref{fourier-schwartz:cor:bijection}). Since $(1+\abs\xi^2)^{s/2}\hat u_j=
+h_j$,
+\[
+  \norm{u_j-u}_s=(2\pi)^{-n/2}\norm{h_j-h}_2\longrightarrow0 .
+\]
 
-6. By the multinomial formula, $(1+\abs\xi^2)^k=\sum_{\abs\alpha\le k}
-c_\alpha\xi^{2\alpha}$ with integer coefficients $c_\alpha\ge1$; let $C_k^2=
-\max c_\alpha$. If $u\in H^k$, then $(\iu\xi)^\alpha\hat u\in L^2$ for
-$\abs\alpha\le k$, so the distributions $\partial^\alpha u$ are $L^2$
+6. By the multinomial formula applied to $(1+\xi_1^2+\dots+\xi_n^2)^k$,
+\[
+  (1+\abs\xi^2)^k=\sum_{\abs\alpha\le k}
+  c_\alpha\,\xi^{2\alpha},\qquad c_\alpha=\frac{k!}{\alpha!\,(k-\abs\alpha)!},
+\]
+with integer coefficients $c_\alpha\ge1$; let $C_k^2=
+\max c_\alpha$. If $u\in H^k$ (in the sense of \cref{sobolev:def:hs}), then
+for $\abs\alpha\le k$ the function $(\iu\xi)^\alpha\hat u=\widehat{\partial^
+\alpha u}$ is in $L^2$, by part~4 and part~3; so the distributions
+$\partial^\alpha u$ are $L^2$
 functions (part~1): $u\in W^{k,2}$. Conversely, if $u\in W^{k,2}$, then
-$\hat u\in L^2$ and $\xi^\alpha\hat u\in L^2$, so $u\in H^k$. In both cases, by
-Plancherel, $\norm u_{W^{k,2}}^2=(2\pi)^{-n}\int\sum_{\abs\alpha\le k}
-\xi^{2\alpha}\abs{\hat u}^2$, which lies between $C_k^{-2}\norm u_k^2$ and
-$\norm u_k^2$.
+$\hat u\in L^2$ and $\xi^\alpha\hat u\in L^2$ for $\abs\alpha\le k$, so
+$(1+\abs\xi^2)^k\abs{\hat u}^2=\sum c_\alpha\abs{\xi^\alpha\hat u}^2$ is
+integrable: $u\in H^k$. In both cases, by
+Plancherel's theorem applied to each $\partial^\alpha u$,
+\[
+  \norm u_{W^{k,2}}^2=(2\pi)^{-n}\int\sum_{\abs\alpha\le k}
+  \xi^{2\alpha}\abs{\hat u}^2\dd\xi ,
+\]
+and $\sum_{\abs\alpha\le k}\xi^{2\alpha}\le\sum c_\alpha\xi^{2\alpha}=(1+
+\abs\xi^2)^k\le C_k^2\sum_{\abs\alpha\le k}\xi^{2\alpha}$; so $\norm
+u_{W^{k,2}}^2\le\norm u_k^2\le C_k^2\norm u_{W^{k,2}}^2$.
 \end{proof}
+
+For instance, for $n=1$ and $k=1$: $(1+\xi^2)^1=1+\xi^2$, both coefficients
+are $1$, and $\norm u_1^2=(2\pi)^{-1}\int(1+\xi^2)\abs{\hat u}^2=\norm u_2^2+
+\norm{u'}_2^2$ is exactly the $H^1$ norm of \cref{sobolev:def:wkp}.
 
 \begin{example}
 \label{sobolev:ex:delta}
 $\hat\delta=1$, so $\delta\in H^s(\R^n)$ exactly when $\int(1+\abs\xi^2)^s
-\dd\xi<\infty$, that is $s<-\frac n2$ (\cref{integration:cor:powers}). More
-generally, a compactly supported distribution of order $m$ has $\abs{\hat
-T(\xi)}\le C(1+\abs\xi)^m$ (\cref{tempered:prop:compact}), so it lies in
-$H^s$ for every $s<-m-\frac n2$: $\Epr\subset\bigcup_sH^s$.
+\dd\xi<\infty$. By \cref{integration:cor:powers}, $(1+\abs\xi^2)^{-\sigma/2}$
+is integrable if and only if $\sigma>n$; with $\sigma=-2s$ this is
+$s<-\frac n2$. So $\delta\in H^s(\R^n)$ if and only if $s<-\frac n2$: in
+dimension one, $\delta$ is ``half a derivative worse'' than an $L^2$
+function, plus a little. More
+generally, a compactly supported distribution $T$ of order $m$ has $\abs{\hat
+T(\xi)}\le C(1+\abs\xi)^m$ (\cref{tempered:prop:compact}), so
+$(1+\abs\xi^2)^s\abs{\hat T}^2\le C^2(1+\abs\xi)^{2s+2m}$ for $s\le0$, which
+is integrable when $2s+2m<-n$: $T$ lies in
+$H^s$ for every $s<-m-\frac n2$, and $\Epr\subset\bigcup_sH^s$.
 \end{example}
+
+The scale $H^s$ measures smoothness by integrals. The next theorem
+translates it into smoothness in the classical sense, at a fixed price of
+$\frac n2$ derivatives.
 
 \begin{theorem}[Sobolev embedding]
 \label{sobolev:thm:embedding}
@@ -346,26 +694,49 @@ tends to $0$ at infinity and
 \end{theorem}
 
 \begin{proof}
-For $\abs\alpha\le k$, by Cauchy--Schwarz,
+\emph{Step 1: $\xi^\alpha\hat u$ is integrable for $\abs\alpha\le k$.}
+Writing $\abs{\xi^\alpha\hat u}=\abs{\xi^\alpha}(1+\abs\xi^2)^{-s/2}\cdot(1+
+\abs\xi^2)^{s/2}\abs{\hat u}$ and applying the Cauchy--Schwarz inequality,
 \[
   \int\abs{\xi^\alpha\hat u}\le\Bigl(\int\abs\xi^{2\abs\alpha}(1+\abs\xi^2
-  )^{-s}\Bigr)^{1/2}\Bigl(\int(1+\abs\xi^2)^s\abs{\hat u}^2\Bigr)^{1/2},
+  )^{-s}\dd\xi\Bigr)^{1/2}\Bigl(\int(1+\abs\xi^2)^s\abs{\hat u}^2\dd\xi
+  \Bigr)^{1/2}=(2\pi)^n\,C_{s,\alpha}\norm u_s .
 \]
-and the first integral is finite because $\abs\xi^{2\abs\alpha}(1+\abs\xi^2
-)^{-s}\le(1+\abs\xi^2)^{\abs\alpha-s}$ with $2(s-\abs\alpha)>n$
-(\cref{integration:cor:powers}). So $\xi^\alpha\hat u\in L^1$ for
-$\abs\alpha\le k$. The function $g(x)=(2\pi)^{-n}\int\hat u\,\e^{\iu x\cdot
-\xi}\dd\xi$ is then $C^k$, with $\partial^\alpha g=(2\pi)^{-n}\int(\iu\xi)^
-\alpha\hat u\,\e^{\iu x\cdot\xi}\dd\xi$ (\cref{integration:cor:smooth},
-dominating function $\sum_{\abs\beta\le k}\abs{\xi^\beta\hat u}$, integrable
-by the above). It equals $u$ as a
-distribution: $\Four^{-1}$ of an integrable function is given by the
-integral (\cref{tempered:lem:inverse-l1}). The bound is
-$\abs{\partial^\alpha g}\le(2\pi)^{-n}\int\abs{\xi^\alpha\hat u}$ together
-with the Cauchy--Schwarz estimate. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
-\Four\bigl((\iu\xi)^\alpha\hat u\bigr)(-x)\to0$ by the Riemann--Lebesgue lemma
+The first integral is finite because $\abs\xi^{2\abs\alpha}(1+\abs\xi^2
+)^{-s}\le(1+\abs\xi^2)^{\abs\alpha-s}$ and $2(s-\abs\alpha)\ge2(s-k)>n$
+(\cref{integration:cor:powers}). This is the only place where the hypothesis
+$s>k+\frac n2$ is used.
+
+\emph{Step 2: the function.} By Step~1 with $\alpha=0$, $\hat u\in L^1$, so
+by \cref{tempered:lem:inverse-l1} $u=\Four^{-1}\hat u$ is the bounded
+continuous function $g(x)=(2\pi)^{-n}\int\hat u(\xi)\,\e^{\iu x\cdot
+\xi}\dd\xi$. The derivatives in $x$ of the integrand, $(\iu\xi)^\alpha\hat
+u(\xi)\e^{\iu x\cdot\xi}$ for $\abs\alpha\le k$, are dominated by the
+function $\sum_{\abs\beta\le k}\abs{\xi^\beta\hat u}$, integrable by Step~1.
+Hence, by \cref{integration:cor:smooth}, $g\in C^k(\R^n)$ and
+$\partial^\alpha g(x)=(2\pi)^{-n}\int(\iu\xi)^
+\alpha\hat u(\xi)\,\e^{\iu x\cdot\xi}\dd\xi$.
+
+\emph{Step 3: the bound and the limit.} By Step~2 and Step~1,
+$\abs{\partial^\alpha g(x)}\le(2\pi)^{-n}\int\abs{\xi^\alpha\hat u}\le
+C_{s,\alpha}\norm u_s$. Finally $\partial^\alpha g(x)=(2\pi)^{-n}
+\Four\bigl((\iu\xi)^\alpha\hat u\bigr)(-x)$, the Fourier transform of an
+integrable function evaluated at $-x$, which tends to $0$ as $\abs x\to
+\infty$ by the Riemann--Lebesgue lemma
 (\cref{fourier-schwartz:lem:riemann-lebesgue}).
 \end{proof}
+
+\begin{intuition}
+The passage from $L^2$ control to pointwise control costs $\frac n2$
+derivatives, and a little more: the hypothesis is a strict inequality. In
+dimension one the function $\e^{-\abs x}$ shows what the theorem can and
+cannot give. Its transform is $2/(1+\xi^2)$
+(\cref{fourier-schwartz:ex:three}), so $(1+\xi^2)^s\abs{\hat u}^2=4(1+\xi^2)^{
+s-2}$, which is integrable exactly when $s<\frac32$. With $k=0$ the theorem
+applies (some $s$ with $\frac12<s<\frac32$) and says that $\e^{-\abs x}$ is
+continuous; with $k=1$ it would need $s>\frac32$, and indeed $\e^{-\abs x}$
+is not $C^1$ (\cref{sobolev:fig:scale}).
+\end{intuition}
 
 \begin{figure}[ht]
 \centering
@@ -465,7 +836,21 @@ $u=v\ge\ln(1-\ln\rho)$, which tends to $\infty$ as $\rho\to0$. If $\abs u
 \le M$ almost everywhere, choose $\rho$ with $\ln(1-\ln\rho)>M$: then
 $\abs u>M$ on $B(0,\rho)\setminus\{0\}$, a set of positive measure, a
 contradiction.
+
+The singularity is very mild: $v=\ln(1-\ln r)$ equals $\ln(1+\ln10)\approx
+1.19$ at $r=10^{-1}$, $\ln(1+10\ln10)\approx3.18$ at $r=10^{-10}$ and
+$\ln(1+100\ln10)\approx5.44$ at $r=10^{-100}$. This is the borderline case
+$s=1=\frac n2$: a stronger singularity such as $\abs x^{-a}$, $a>0$, is not
+in $H^1(\R^2)$, since $\abs{\nabla\abs x^{-a}}^2=a^2\abs x^{-2a-2}$ is not
+integrable near $0$ in $\R^2$ (\cref{integration:cor:powers}); in dimension
+$n\ge3$ such powers are allowed (\cref{sobolev:exr:powers}).
 \end{example}
+
+The product of two elements of a Sobolev space is in general not in the
+same space. For $s=0$: on $\R$, $f(x)=x^{-1/4}\ind_{(0,1)}(x)$ is in $L^2=H^0$,
+since $\int_0^1x^{-1/2}\dd x=2$, but $f^2=x^{-1/2}\ind_{(0,1)}$ is not, since
+$\int_0^1x^{-1}\dd x=\infty$. Above the threshold $s=\frac n2$ of the
+embedding theorem this cannot happen.
 
 \begin{theorem}[$H^s$ is an algebra for $s>n/2$]
 \label{sobolev:thm:algebra}
@@ -475,59 +860,103 @@ u_s\norm v_s$.
 \end{theorem}
 
 \begin{proof}
+\emph{Idea.} The Fourier transform of a product is a convolution, $\widehat{
+uv}=(2\pi)^{-n}\hat u*\hat v$. In the convolution $\int\hat u(\xi-\eta)\hat
+v(\eta)\dd\eta$, the weight at $\xi$ is bounded by the sum of the weights
+at $\xi-\eta$ and at $\eta$, so it can be given to one of the two factors;
+the other factor is integrable because $s>\frac n2$.
+
+\emph{Two inequalities.}
 Write $\langle\xi\rangle=1+\abs\xi$. Since $1+\abs\xi^2\le\langle\xi\rangle^2
 \le2(1+\abs\xi^2)$, the quantity
 \[
   \nu(u)=(2\pi)^{-n/2}\norm{\langle\xi\rangle^s\hat u}_2
   \quad\text{satisfies}\quad\norm u_s\le\nu(u)\le2^{s/2}\norm u_s .
 \]
-The triangle inequality gives $\langle\xi\rangle\le\langle\xi-\eta\rangle+
-\langle\eta\rangle$, hence, since $(A+B)^s\le(2\max(A,B))^s$,
+The triangle inequality $\abs\xi\le\abs{\xi-\eta}+\abs\eta$ gives
+$\langle\xi\rangle\le\langle\xi-\eta\rangle+
+\langle\eta\rangle$. For $A,B\ge0$ and $s>0$, $(A+B)^s\le(2\max(A,B))^s=2^s
+\max(A^s,B^s)\le2^s(A^s+B^s)$; hence
 \[
   \langle\xi\rangle^s\le2^s\bigl(\langle\xi-\eta\rangle^s+\langle\eta
   \rangle^s\bigr).
 \]
 
-\emph{For Schwartz functions.} By \cref{fourier-schwartz:cor:bijection},
+\emph{For Schwartz functions.} Let $u,v\in\Ssp$. By
+\cref{fourier-schwartz:cor:bijection},
 $\widehat{uv}=(2\pi)^{-n}\hat u*\hat v$. With $U=\langle\cdot\rangle^s\abs{
 \hat u}$ and $V=\langle\cdot\rangle^s\abs{\hat v}$,
 \begin{align*}
   \langle\xi\rangle^s\abs{\widehat{uv}(\xi)}
+  &\le(2\pi)^{-n}\int\langle\xi\rangle^s\abs{\hat u(\xi-\eta)}\abs{\hat
+  v(\eta)}\dd\eta\\
   &\le(2\pi)^{-n}2^s\int\bigl(U(\xi-\eta)\abs{\hat v(\eta)}+\abs{\hat u(\xi
   -\eta)}V(\eta)\bigr)\dd\eta\\
   &=(2\pi)^{-n}2^s\bigl(U*\abs{\hat v}+\abs{\hat u}*V\bigr)(\xi).
 \end{align*}
 By Young's inequality (\cref{test-functions:prop:young}),
-$\norm{U*\abs{\hat v}}_2\le\norm U_2\norm{\hat v}_1$, and by Cauchy--Schwarz,
-$\norm{\hat v}_1\le\norm{\langle\cdot\rangle^{-s}}_2\norm V_2$, finite because
+$\norm{U*\abs{\hat v}}_2\le\norm U_2\norm{\hat v}_1$. By Cauchy--Schwarz,
+\[
+  \norm{\hat v}_1=\int\langle\eta\rangle^{-s}\,V(\eta)\dd\eta\le\norm{\langle
+  \cdot\rangle^{-s}}_2\norm V_2,
+\]
+and $\norm{\langle\cdot\rangle^{-s}}_2$ is finite because
 $2s>n$ (\cref{integration:cor:powers}). In the same way $\norm{\abs{\hat u}*V}_2
 \le\norm{\hat u}_1\norm V_2\le\norm{\langle\cdot\rangle^{-s}}_2\norm U_2\norm
 V_2$. Since $\norm U_2=(2\pi)^{n/2}\nu(u)$ and $\norm V_2=(2\pi)^{n/2}\nu(v)$,
 taking $L^2$ norms in the display gives
 \[
   \nu(uv)=(2\pi)^{-n/2}\norm{\langle\cdot\rangle^s\widehat{uv}}_2
-  \le2^{s+1}\norm{\langle\cdot\rangle^{-s}}_2\,\nu(u)\nu(v),
+  \le(2\pi)^{-n/2}(2\pi)^{-n}2^s\cdot2\,\norm{\langle\cdot\rangle^{-s}}_2
+  (2\pi)^n\nu(u)\nu(v),
 \]
-and therefore $\norm{uv}_s\le\nu(uv)\le2^{s+1}\norm{\langle\cdot\rangle^{-s}}_2
-\,2^s\norm u_s\norm v_s=C_s\norm u_s\norm v_s$.
+and therefore
+\[
+  \norm{uv}_s\le\nu(uv)\le C_s\norm u_s\norm v_s,\qquad
+  C_s=(2\pi)^{-n/2}\,2^{2s+1}\norm{\langle\cdot\rangle^{-s}}_2 .
+\]
 
-\emph{In general.} Let $u_j,v_j\in\Ssp$ with $u_j\to u$, $v_j\to v$ in $H^s$
-(\cref{sobolev:prop:hs}, part~5). By the estimate, $(u_jv_j)$ is Cauchy in
-$H^s$: $u_jv_j-u_kv_k=(u_j-u_k)v_j+u_k(v_j-v_k)$. So $u_jv_j\to w$ in $H^s$,
-hence in $\Spr$. Indeed, for $z\in H^s$ and $\varphi\in\Ssp$, part~1 of
+\emph{In general: a limit in $H^s$.} Let $u,v\in H^s$ and $u_j,v_j\in\Ssp$
+with $u_j\to u$, $v_j\to v$ in $H^s$
+(\cref{sobolev:prop:hs}, part~5). The norms $\norm{u_j}_s$, $\norm{v_j}_s$
+are bounded, and by the estimate for Schwartz functions,
+\[
+  \norm{u_jv_j-u_lv_l}_s\le\norm{(u_j-u_l)v_j}_s+\norm{u_l(v_j-v_l)}_s\le
+  C_s\bigl(\norm{u_j-u_l}_s\norm{v_j}_s+\norm{u_l}_s\norm{v_j-v_l}_s\bigr),
+\]
+so $(u_jv_j)$ is a Cauchy sequence in the complete space $H^s$: $u_jv_j\to
+w$ in $H^s$ for some $w$, and $\norm w_s=\lim\norm{u_jv_j}_s\le C_s\norm u_s
+\norm v_s$. It remains to show that $w=uv$.
+
+\emph{Convergence in $H^s$ implies convergence in $\Spr$.} Let $z\in H^s$
+and $\varphi\in\Ssp$. Part~1 of
 \cref{tempered:thm:rules} and \cref{tempered:def:fourier} give
 $\pair z\varphi=(2\pi)^{-n}\pair{\hat{\hat z}}{\check\varphi}=(2\pi)^{-n}
 \pair{\hat z}{\widehat{\check\varphi}}$, and $\widehat{\check\varphi}=
-\check{\hat\varphi}$; so $\abs{\pair{z}\varphi}=(2\pi)^{-n}
-\abs{\int\hat z\,\check{\hat\varphi}}\le C\norm z_s\,q_k(\hat\varphi)\le C'
-\norm z_s\,q_{2k+n+1}(\varphi)$ for large $k$, by the computation in part~2
-of \cref{sobolev:prop:hs} and the estimate in the statement of
-\cref{fourier-schwartz:thm:schwartz}. By
-\cref{sobolev:thm:embedding} with $k=0$, $u_j\to u$ and $v_j\to v$
-uniformly, and the sequences are uniformly bounded, so $u_jv_j\to uv$
-uniformly, hence in $\Spr$ (for bounded functions, $\abs{\int(f_j-f)\varphi}
-\le\sup\abs{f_j-f}\norm\varphi_1$). So $uv=w\in H^s$, and the estimate passes
-to the limit.
+\check{\hat\varphi}$. By the computation in part~2
+of \cref{sobolev:prop:hs} (with $g=\hat z$) and the estimate in the statement
+of
+\cref{fourier-schwartz:thm:schwartz}, for $k$ large,
+\[
+  \abs{\pair{z}\varphi}=(2\pi)^{-n}
+  \Bigl|\int\hat z\,\check{\hat\varphi}\Bigr|\le C\norm z_s\,q_k(\hat\varphi)
+  \le C'
+  \norm z_s\,q_{2k+n+1}(\varphi) .
+\]
+Applied to $z=u_jv_j-w$, this gives $\pair{u_jv_j}\varphi\to\pair w\varphi$.
+
+\emph{The limit is $uv$.} By
+\cref{sobolev:thm:embedding} with $k=0$, $\sup\abs{u_j-u}\le C_{s,0}\norm{
+u_j-u}_s\to0$ and likewise for $v_j$; the sequences are uniformly bounded,
+and
+\[
+  \sup\abs{u_jv_j-uv}\le\sup\abs{u_j-u}\sup\abs{v_j}+\sup\abs u\sup\abs{v_j-
+  v}\longrightarrow0 .
+\]
+Hence $\abs{\int(u_jv_j-uv)\varphi}
+\le\sup\abs{u_jv_j-uv}\norm\varphi_1\to0$ for $\varphi\in\Ssp$: $u_jv_j\to
+uv$ in $\Spr$. By uniqueness of limits in $\Spr$, $uv=w\in H^s$, and
+$\norm{uv}_s\le C_s\norm u_s\norm v_s$.
 \end{proof}
 
 This is the positive answer promised in \cref{ch:operations}: the product of
@@ -538,6 +967,12 @@ and it is continuous.
 \section{Elliptic regularity}
 \label{sobolev:sec:elliptic}
 % =====================================================================
+
+In \cref{ch:pde-fourier}, ellipticity gave smoothness of solutions
+(\cref{pde-fourier:thm:elliptic-regularity}). In the scale $H^s$ it gives a
+quantitative statement: the solution has exactly $m$ more derivatives than
+the right side, where $m$ is the order of the operator, and its norm is
+controlled.
 
 \begin{theorem}[Elliptic regularity in $H^s$]
 \label{sobolev:thm:elliptic}
@@ -553,17 +988,56 @@ with $C$ depending only on $P$, $s$ and $t$.
 \begin{proof}
 Let $p$ be the symbol and $c,R_0$ as in \cref{pde-fourier:lem:symbol}:
 $\abs{p(\xi)}\ge c\abs\xi^m$ for $\abs\xi\ge R_0\ge1$. The Fourier transform of
-$P(\partial)u$ is the function $p\hat u$. For $\abs\xi\ge R_0$,
-$1+\abs\xi^2\le2\abs\xi^2$, so
+$P(\partial)u$ is the function $p\hat u$. We compare the weights
+$(1+\abs\xi^2)^{s+m}\abs{\hat u}^2$ and $(1+\abs\xi^2)^s\abs{p\hat u}^2$
+separately at high and at low frequencies.
+
+\emph{High frequencies.} For $\abs\xi\ge R_0$ we have $\abs\xi\ge1$, so
+$1+\abs\xi^2\le2\abs\xi^2$ and $(1+\abs\xi^2)^m\le2^m\abs\xi^{2m}\le
+2^mc^{-2}\abs{p(\xi)}^2$. Hence
 \[
   (1+\abs\xi^2)^{s+m}\abs{\hat u}^2\le2^m(1+\abs\xi^2)^s\abs\xi^{2m}
   \abs{\hat u}^2\le\frac{2^m}{c^2}(1+\abs\xi^2)^s\abs{p\hat u}^2 .
 \]
-For $\abs\xi<R_0$, $(1+\abs\xi^2)^{s+m}\le C'(1+\abs\xi^2)^t$, with
-$C'=\max_{\abs\xi\le R_0}(1+\abs\xi^2)^{s+m-t}$. Integrating the two
-estimates over the two regions gives $\norm u_{s+m}^2\le\frac{2^m}{c^2}
-\norm{P(\partial)u}_s^2+C'\norm u_t^2$.
+
+\emph{Low frequencies.} For $\abs\xi<R_0$, $(1+\abs\xi^2)^{s+m}=(1+\abs\xi^2
+)^{s+m-t}(1+\abs\xi^2)^t\le C'(1+\abs\xi^2)^t$, with
+$C'=\max_{\abs\xi\le R_0}(1+\abs\xi^2)^{s+m-t}$.
+
+Integrating the first estimate over $\{\abs\xi\ge R_0\}$ and the second over
+$\{\abs\xi<R_0\}$, and multiplying by $(2\pi)^{-n}$,
+\[
+  \norm u_{s+m}^2\le\frac{2^m}{c^2}
+  \norm{P(\partial)u}_s^2+C'\norm u_t^2<\infty ,
+\]
+which gives $u\in H^{s+m}$ and the estimate, with $C=\max(2^{m/2}/c,
+\sqrt{C'})$.
 \end{proof}
+
+\begin{pitfall}[The two hypotheses]
+\emph{The term $\norm u_t$ cannot be dropped.} Ellipticity controls the
+symbol at high frequencies only. For $P(\partial)=\Delta$ and $s=-2$,
+$t=0$, an estimate $\norm u_0\le C\norm{\Delta u}_{-2}$ would imply $\norm
+u_{L^2}\le C\norm{\Delta u}_{L^2}$ on $\Ssp$ (as $\norm\cdot_{-2}\le\norm
+\cdot_0$, the $L^2$ norm).
+Take $u\ne0$ in $\Ssp$ and $u_\lambda(x)=u(x/\lambda)$: then $\norm{u_\lambda
+}_{L^2}=\lambda^{n/2}\norm u_{L^2}$ and $\norm{\Delta u_\lambda}_{L^2}=
+\lambda^{n/2-2}\norm{\Delta u}_{L^2}$, so the ratio $\norm{\Delta u_\lambda
+}_{L^2}/\norm{u_\lambda
+}_{L^2}=\lambda^{-2}\norm{\Delta u}_{L^2}/\norm u_{L^2}$ tends to $0$ as
+$\lambda\to\infty$: no such $C$ exists.
+
+\emph{Ellipticity cannot be dropped.} On $\R^2$ the operator $\partial_1$ is
+not elliptic ($P_1(\xi)=\xi_1$ vanishes at $(0,1)$). Let $\varphi\in
+\Cc^\infty(\R)$, $\varphi\ne0$, and $h=\ind_{[-1,1]}$, and $u(x)=\varphi(x_1)
+h(x_2)$. Then $u\in L^2(\R^2)$ and $\partial_1u=\varphi'(x_1)h(x_2)\in L^2(
+\R^2)$, but $u\notin H^1(\R^2)$: $\hat u(\xi)=\hat\varphi(\xi_1)\hat h(\xi_2)$
+and $\int(1+\abs\xi^2)\abs{\hat u}^2\ge\int\abs{\hat\varphi}^2\dd\xi_1\int
+\xi_2^2\abs{\hat h(\xi_2)}^2\dd\xi_2=\infty$, because $\xi_2^2\abs{\hat h(
+\xi_2)}^2=4\sin^2\xi_2$ (\cref{fourier-schwartz:ex:three}) is not
+integrable. A derivative in one direction says nothing
+about the other directions.
+\end{pitfall}
 
 \begin{corollary}
 \label{sobolev:cor:smooth}
@@ -573,7 +1047,11 @@ whose derivatives are bounded and tend to $0$ at infinity.
 \end{corollary}
 
 \begin{proof}
-$u\in H^s$ for every $s$; apply \cref{sobolev:thm:embedding} for every $k$.
+By \cref{sobolev:thm:elliptic}, $u\in H^{s+m}$ for every $s$, that is, $u\in
+H^s$ for every $s$. For each integer $k\ge0$ choose $s>k+\frac n2$:
+by \cref{sobolev:thm:embedding}, $u$ is a function of class $C^k$ whose
+derivatives of order at most $k$ are bounded and tend to $0$ at infinity.
+As $k$ is arbitrary, $u$ is smooth.
 \end{proof}
 
 \begin{example}
