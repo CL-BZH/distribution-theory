@@ -42,11 +42,169 @@ constant coefficients $a_\alpha\in\C$, as in
   \qquad\text{so that}\qquad
   \widehat{P(\partial)u}=p\,\hat u\quad(u\in\Spr(\R^n))
 \]
-by part~3 of \cref{tempered:thm:rules}. For example the symbol of $\Delta$
-is $-\abs\xi^2$. We say that a function $a\in C^\infty(\R^n)$ is
+by part~3 of \cref{tempered:thm:rules} and linearity. In words: the symbol
+is obtained by replacing each $\partial_j$ by $\iu\xi_j$. For example, for
+the Laplacian $\Delta=\sum_j\partial_j^2$,
+\[
+  p(\xi)=\sum_{j=1}^n(\iu\xi_j)^2=-\sum_{j=1}^n\xi_j^2=-\abs\xi^2 .
+\]
+The operators of this chapter and their symbols are listed below. For the
+heat, wave and Schr\"odinger operators the variables are $(t,x)\in\R\times
+\R^n$, and the dual variables are written $(\tau,\xi)$, so that $\partial_t$
+becomes $\iu\tau$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+operator & $P(\partial)$ & symbol $p$\\
+\midrule
+Laplace & $\Delta$ & $-\abs\xi^2$\\
+screened Poisson ($\mu>0$) & $\mu^2-\Delta$ & $\mu^2+\abs\xi^2$\\
+bi-Laplace & $\Delta^2$ & $\abs\xi^4$\\
+Cauchy--Riemann ($n=2$) & $\frac12(\partial_1+\iu\partial_2)$ &
+  $\frac\iu2(\xi_1+\iu\xi_2)$\\
+heat & $\partial_t-\Delta_x$ & $\iu\tau+\abs\xi^2$\\
+wave & $\partial_t^2-\Delta_x$ & $-\tau^2+\abs\xi^2$\\
+Schr\"odinger & $\iu\partial_t+\Delta_x$ & $-\tau-\abs\xi^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We say that a function $a\in C^\infty(\R^n)$ is
 \emph{slowly increasing} if each of its derivatives is polynomially bounded:
-$\abs{\partial^\alpha a(\xi)}\le C_\alpha(1+\abs\xi)^{N_\alpha}$. Then
+for every multi-index $\alpha$ there are $C_\alpha\ge0$ and an integer
+$N_\alpha\ge0$ with
+$\abs{\partial^\alpha a(\xi)}\le C_\alpha(1+\abs\xi)^{N_\alpha}$ for all
+$\xi\in\R^n$. Then
 $a\,T\in\Spr$ for $T\in\Spr$ (\cref{tempered:prop:examples}, part~6).
+Polynomials are slowly increasing, and so is every Schwartz function.
+
+% =====================================================================
+\section{The method}
+\label{pde-fourier:sec:method}
+% =====================================================================
+
+Two kinds of problems are solved in this chapter, by the same three steps:
+transform, solve an algebraic or an ordinary differential equation, transform
+back (\cref{pde-fourier:fig:method}).
+
+\emph{Stationary problems.} To solve $P(\partial)u=f$ with $u,f\in\Spr(\R^n)$,
+apply $\Four$: the equation becomes $p\,\hat u=\hat f$. If the function
+$1/p$ is slowly increasing, multiplying by $1/p$ gives $\hat u=\hat f/p$ and
+$u=\Four^{-1}(\hat f/p)$. The whole difficulty is the division: if $p$ has
+real zeros, $1/p$ is not a smooth function on $\R^n$, and, as for the
+equation $xT=S$ of \cref{ch:operations}, the solution is no longer unique.
+\Cref{pde-fourier:sec:elliptic} treats the operators for which the division
+works.
+
+\emph{Evolution problems.} For an equation in $(t,x)$ with initial data at
+$t=0$, apply $\Four$ in the variable $x$ only, for each fixed $t$. Writing
+$\hat u(t,\xi)$ for the transform of $u(t,\cdot)$, an $x$-derivative
+$\partial_{x_j}$ becomes the factor $\iu\xi_j$ while $\partial_t$ stays, and
+the partial differential equation becomes, for each fixed $\xi$, an ordinary
+differential equation in $t$ with constant coefficients:
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+equation & data at $t=0$ & equation for $\hat u(t,\xi)$ &
+  solution $\hat u(t,\xi)$\\
+\midrule
+heat, $\partial_tu=\Delta_xu$ & $u=T$ &
+  $\partial_t\hat u=-\abs\xi^2\hat u$ & $\e^{-t\abs\xi^2}\,\hat T(\xi)$\\
+wave, $\partial_t^2u=\Delta_xu$ & $u=0$, $\partial_tu=g$ &
+  $\partial_t^2\hat u=-\abs\xi^2\hat u$ &
+  $\dfrac{\sin(t\abs\xi)}{\abs\xi}\,\hat g(\xi)$\\
+Schr\"odinger, $\iu\partial_tu=-\Delta_xu$ & $u=u_0$ &
+  $\iu\partial_t\hat u=\abs\xi^2\hat u$ &
+  $\e^{-\iu t\abs\xi^2}\,\hat u_0(\xi)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each solution in the last column is checked by differentiating in $t$: for
+instance $\partial_t^2\frac{\sin(t\abs\xi)}{\abs\xi}=-\abs\xi^2\frac{\sin(
+t\abs\xi)}{\abs\xi}$, and at $t=0$ the function $\frac{\sin(t\abs\xi)}{\abs
+\xi}$ vanishes while its $t$-derivative $\cos(t\abs\xi)$ equals $1$. These
+computations are a guide, not yet a proof: they suppose that $u(t,\cdot)$ has
+a Fourier transform and that $\partial_t$ commutes with $\Four$.
+In \cref{pde-fourier:sec:heat,pde-fourier:sec:wave,pde-fourier:sec:schrodinger}
+we take the last column as the \emph{definition} of $u$ and prove that $u$
+solves the problem.
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+  \node (u) at (0,2) {$u$};
+  \node (f) at (4.2,2) {$f$};
+  \node (uh) at (0,0) {$\hat u$};
+  \node (fh) at (4.2,0) {$\hat f$};
+  \draw[->, thick, bookaccent] (u) -- node[above] {$P(\partial)$} (f);
+  \draw[->, thick, bookexample] (uh) --
+    node[below] {multiply by $p(\xi)$} (fh);
+  \draw[->] (u) -- node[left] {$\Four$} (uh);
+  \draw[->] (f) -- node[right] {$\Four$} (fh);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+  \node (u) at (0,2) {$u(0,\cdot)$};
+  \node (f) at (4.6,2) {$u(t,\cdot)$};
+  \node (uh) at (0,0) {$\hat u(0,\cdot)$};
+  \node (fh) at (4.6,0) {$\hat u(t,\cdot)$};
+  \draw[->, thick, bookaccent] (u) -- node[above] {evolution} (f);
+  \draw[->, thick, bookexample] (uh) --
+    node[below] {multiply by $\e^{-t\abs\xi^2}$} (fh);
+  \draw[->] (u) -- node[left] {$\Four$} (uh);
+  \draw[->] (f) -- node[right] {$\Four$} (fh);
+\end{tikzpicture}
+\caption{The method. Left: the Fourier transform (vertical arrows) turns the
+differential operator $P(\partial)$ (top, blue) into multiplication by the
+symbol $p$ (bottom, orange); solving $P(\partial)u=f$ amounts to dividing
+$\hat f$ by $p$. Right: for the heat equation, going from the initial datum
+to the solution at time $t$ (top, blue) is multiplication by $\e^{-t\abs
+\xi^2}$ on the Fourier side (bottom, orange); for the wave and Schr\"odinger
+equations the factor is $\sin(t\abs\xi)/\abs\xi$, respectively $\e^{-\iu
+t\abs\xi^2}$.}
+\label{pde-fourier:fig:method}
+\end{figure}
+
+The three factors behave very differently at high frequencies
+(\cref{pde-fourier:fig:multipliers}), and this decides the character of
+each equation. For $t>0$ the heat factor $\e^{-t\abs\xi^2}$ is a Schwartz
+function of $\xi$: it damps the high frequencies faster than any power of
+$1/\abs\xi$, and the solution is smooth whatever the initial datum
+(\cref{pde-fourier:thm:heat}). The wave factor satisfies only
+$\abs{\sin(t\abs\xi)/\abs\xi}\le1/\abs\xi$, and the Schr\"odinger factor has
+modulus $1$ at every frequency: neither is a Schwartz function, and for these
+two equations we take smooth, rapidly decreasing initial data.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm, height=5cm, axis lines=left,
+  xmin=0, xmax=6.4, ymin=-1.15, ymax=1.2, xtick={1,2,3,4,5,6},
+  ytick={-1,0,1}, xlabel={$\rho=\abs\xi$},
+  legend style={draw=none, font=\small, at={(1.03,0.5)}, anchor=west},
+  legend cell align=left]
+  \addplot[thin, black!45, domain=0:6.4, samples=2, forget plot] {0};
+  \addplot[very thick, bookexample, domain=0:6.3, samples=101]
+    {exp(-x^2)};
+  \addlegendentry{heat: $\e^{-\rho^2}$}
+  \addplot[very thick, bookaccent, domain=0.01:6.3, samples=101]
+    {sin(deg(x))/x};
+  \addlegendentry{wave: $\sin\rho/\rho$}
+  \addplot[thick, bookpitfall, densely dashed, domain=0:6.3, samples=401]
+    {cos(deg(x^2))};
+  \addlegendentry{Schr\"odinger: $\operatorname{Re}\e^{-\iu\rho^2}
+    =\cos\rho^2$}
+\end{axis}
+\end{tikzpicture}
+\caption{The three factors of the table at time $t=1$, as functions of
+$\rho=\abs\xi$. The heat factor (orange) is below $10^{-3}$ for $\rho\ge3$,
+since $\e^{-9}\approx1.2\cdot10^{-4}$. The wave factor (blue) oscillates
+between $\pm1/\rho$. The real part of the Schr\"odinger factor (red, dashed)
+oscillates between $-1$ and $1$ without any decay, faster and faster.}
+\label{pde-fourier:fig:multipliers}
+\end{figure}
 
 % =====================================================================
 \section{Two tools}
@@ -56,6 +214,13 @@ $a\,T\in\Spr$ for $T\in\Spr$ (\cref{tempered:prop:examples}, part~6).
 The first tool differentiates a tempered distribution applied to a
 Schwartz function depending on parameters; the second identifies
 $\Four^{-1}(\psi S)$ with a function when $\psi$ is a Schwartz function.
+Both are needed for the heat equation, where the factor $\e^{-t\abs\xi^2}$
+multiplies an arbitrary tempered distribution $\hat T$. Recall the norms
+$q_k(\varphi)=\sum_{\abs\gamma\le k}\sup_{\xi}(1+\abs\xi)^k\abs{
+\partial^\gamma\varphi(\xi)}$ of $\Ssp(\R^n)$
+(\cref{fourier-schwartz:def:schwartz}), that $q_k\le q_{k+1}$, and that a
+tempered distribution $S$ satisfies $\abs{\pair S\varphi}\le C\,q_k(\varphi)$
+for some $C$ and $k$ and all $\varphi\in\Ssp$ (\cref{tempered:def:tempered}).
 
 \begin{lemma}[Parameters under a tempered bracket]
 \label{pde-fourier:lem:parameter}
@@ -72,37 +237,85 @@ is in $C^\infty(U)$, and $\partial^\beta F(y)=\pair S{\partial_y^\beta
 \end{lemma}
 
 \begin{proof}
-The proof of \cref{convolution:thm:diff-bracket} applies with the seminorms
-$q_k$ in place of $p_k$ and with no support condition.
+The proof follows that of \cref{convolution:thm:diff-bracket}, with the
+norms $q_k$ of $\Ssp$ in place of the norms $p_k$ and with no support
+condition. Taking $M=\{y\}$ in the hypothesis shows that $\Psi(y,\cdot)\in
+\Ssp(\R^n)$ for every $y\in U$, so $F$ is defined. Fix $C$ and $k$ with
+$\abs{\pair S\varphi}\le C\,q_k(\varphi)$ for all $\varphi\in\Ssp$.
 
-\emph{Step 1: continuity.}
+\emph{Step 1: $F$ is continuous.}
 Fix $y_0\in U$ and
-$r>0$ with $M=\cl{B(y_0,2r)}\subset U$. By hypothesis, each $\Psi(y,\cdot)$
-is a Schwartz function. If $y_j\to y_0$ (with $y_j\in M$), the mean value
-inequality in $y$ (integrate the derivative along the segment from $y_0$ to
-$y_j$, which lies in $M$; this works for complex-valued functions) gives
-$(1+\abs\xi)^k\abs{\partial_\xi^\gamma(\Psi(y_j,\xi)-\Psi(y_0,\xi))}\le
-\abs{y_j-y_0}\sup_{M\times\R^n}(1+\abs\xi)^k\abs{\nabla_y\partial_\xi^\gamma
-\Psi}$, so $\Psi(y_j,\cdot)\to\Psi(y_0,\cdot)$ in $\Ssp$ and $F$ is
-continuous.
+$r>0$ with $M=\cl{B(y_0,2r)}\subset U$, and let $y\in B(y_0,r)$. The segment
+from $y_0$ to $y$ lies in $M$. Fix $\xi\in\R^n$ and a multi-index $\gamma$
+with $\abs\gamma\le k$. The function $s\mapsto\partial_\xi^\gamma\Psi(y_0+
+s(y-y_0),\xi)$ is $C^1$ on $[0,1]$, with derivative $\sum_{l=1}^p(y_l-
+y_{0,l})\,\partial_{y_l}\partial_\xi^\gamma\Psi(y_0+s(y-y_0),\xi)$, so (also
+for complex-valued functions)
+\[
+  \partial_\xi^\gamma\Psi(y,\xi)-\partial_\xi^\gamma\Psi(y_0,\xi)
+  =\int_0^1\sum_{l=1}^p(y_l-y_{0,l})\,\partial_{y_l}\partial_\xi^\gamma
+  \Psi(y_0+s(y-y_0),\xi)\dd s .
+\]
+Multiplying by $(1+\abs\xi)^k$ and using $\abs{y_l-y_{0,l}}\le\abs{y-y_0}$,
+\[
+  (1+\abs\xi)^k\abs{\partial_\xi^\gamma\Psi(y,\xi)-\partial_\xi^\gamma
+  \Psi(y_0,\xi)}\le\abs{y-y_0}\sum_{l=1}^p\ \sup_{M\times\R^n}(1+\abs\xi)^k
+  \abs{\partial_{y_l}\partial_\xi^\gamma\Psi} .
+\]
+The suprema are finite by hypothesis. Summing over $\abs\gamma\le k$ gives
+$q_k(\Psi(y,\cdot)-\Psi(y_0,\cdot))\le L\abs{y-y_0}$, where $L$ is the sum of
+these suprema over $l$ and $\abs\gamma\le k$. Therefore
+\[
+  \abs{F(y)-F(y_0)}=\abs{\pair S{\Psi(y,\cdot)-\Psi(y_0,\cdot)}}
+  \le C\,q_k(\Psi(y,\cdot)-\Psi(y_0,\cdot))\le C\,L\,\abs{y-y_0},
+\]
+which tends to $0$ as $y\to y_0$.
 
 \emph{Step 2: the first derivatives.}
-For a basis vector $e_l$ of $\R^p$ and $0<\abs h<r$, Taylor's
-formula with integral remainder in $y_l$ gives
+Let $e_l$ be a basis vector of $\R^p$ and $0<\abs h<r$. Fix $\xi$ and
+$\abs\gamma\le k$, and put $\theta(s)=\partial_\xi^\gamma\Psi(y_0+se_l,\xi)$
+for $\abs s\le\abs h$. Taylor's formula with integral remainder,
+$\theta(h)=\theta(0)+h\theta'(0)+\int_0^h(h-s)\theta''(s)\dd s$, gives
+$\abs{\theta(h)-\theta(0)-h\theta'(0)}\le\frac{h^2}2\sup\abs{\theta''}$,
+that is, after division by $\abs h$ and multiplication by $(1+\abs\xi)^k$,
 \[
   (1+\abs\xi)^k\Bigl|\partial_\xi^\gamma\Bigl(\frac{\Psi(y_0+he_l,\xi)-
-  \Psi(y_0,\xi)}h-\partial_{y_l}\Psi(y_0,\xi)\Bigr)\Bigr|\le\abs h
+  \Psi(y_0,\xi)}h-\partial_{y_l}\Psi(y_0,\xi)\Bigr)\Bigr|\le\frac{\abs h}2
   \sup_{M\times\R^n}(1+\abs\xi)^k\abs{\partial_{y_l}^2\partial_\xi^\gamma
-  \Psi},
+  \Psi}
 \]
-so the difference quotients converge in $\Ssp$ and $\partial_{y_l}F(y_0)=
-\pair S{\partial_{y_l}\Psi(y_0,\cdot)}$.
+(the derivatives in $y$ and in $\xi$ commute because $\Psi$ is smooth).
+Summing over $\abs\gamma\le k$: the difference quotient $D_h=
+\frac1h(\Psi(y_0+he_l,\cdot)-\Psi(y_0,\cdot))$ satisfies $q_k(D_h-
+\partial_{y_l}\Psi(y_0,\cdot))\le L'\abs h$ with $L'$ independent of $h$. By
+linearity of $S$,
+\[
+  \Bigl|\frac{F(y_0+he_l)-F(y_0)}h-\pair S{\partial_{y_l}\Psi(y_0,\cdot)}
+  \Bigr|=\abs{\pair S{D_h-\partial_{y_l}\Psi(y_0,\cdot)}}\le C\,L'\abs h
+  \longrightarrow0\quad(h\to0).
+\]
+So $\partial_{y_l}F(y_0)$ exists and equals $\pair S{\partial_{y_l}\Psi(y_0,
+\cdot)}$.
 
 \emph{Step 3: higher derivatives.}
-The function $\partial_{y_l}\Psi$
-satisfies the same hypothesis, and induction on $\abs\beta$ finishes the
-proof.
+The function $\Psi_l=\partial_{y_l}\Psi$ is smooth and satisfies the
+hypothesis of the lemma, because its derivatives are derivatives of $\Psi$.
+By Step~2, $\partial_{y_l}F(y)=\pair S{\Psi_l(y,\cdot)}$, and Step~1 applied
+to $\Psi_l$ shows that this function is continuous: $F\in C^1(U)$. Applying
+Steps~1 and~2 to $\Psi_l$, then to its first derivatives in $y$, and so on
+(induction on $\abs\beta$), $F$ has continuous partial derivatives of every
+order, given by $\partial^\beta F(y)=\pair S{\partial_y^\beta\Psi(y,\cdot)}$.
 \end{proof}
+
+\begin{intuition}
+In \cref{convolution:thm:diff-bracket} the functions $\varphi(\cdot,y)$ had
+to vanish outside one compact set while $y$ stays in a compact set. For a
+tempered distribution, compact support is replaced by rapid decrease: the
+functions $\Psi(y,\cdot)$ and their derivatives must be bounded by
+$C_k(1+\abs\xi)^{-k}$ with \emph{the same constant $C_k$ for all $y$ in a
+compact set}. The uniformity is what makes the difference quotients converge
+in $\Ssp$, not only pointwise.
+\end{intuition}
 
 \begin{lemma}[Riemann sums]
 \label{pde-fourier:lem:riemann}
@@ -115,20 +328,37 @@ $0<h\le1$,
 \]
 \end{lemma}
 
+The sum is finite: $F(hj)=0$ unless $hj\in[-A,A]^n$. The lemma says that
+the Riemann sum over the grid $h\Z^n$ approximates the integral with an
+error proportional to the mesh $h$.
+
 \begin{proof}
-The cubes $C_j=hj+[0,h)^n$ are disjoint and cover $\R^n$, so $\int F=\sum_j
-\int_{C_j}F$. For $x\in C_j$, writing
+The cubes $C_j=hj+[0,h)^n$, $j\in\Z^n$, are disjoint and cover $\R^n$, and
+each has volume $h^n$, so
+\[
+  \int_{\R^n}F-h^n\sum_{j}F(hj)=\sum_j\int_{C_j}\bigl(F(x)-F(hj)\bigr)\dd x .
+\]
+For $x\in C_j$, every coordinate of $x-hj$ lies in $[0,h)$, so
+$\abs{x-hj}\le\sqrt n\,h$. Writing
 \[
   F(x)-F(hj)=\int_0^1\nabla F(hj+s(x-hj))\cdot(x-hj)\dd s ,
 \]
 we get $\abs{F(x)-F(hj)}\le\abs{x-hj}\sup\abs{\nabla F}\le\sqrt n\,h
 \sup\abs{\nabla F}$, so
 \[
-  \Bigl|\int_{C_j}F-h^nF(hj)\Bigr|\le h^n\sqrt n\,h\sup\abs{\nabla F} .
-\] This difference is $0$ unless $C_j$ meets
-$[-A,A]^n$, in which case $C_j\subset[-A-1,A+1]^n$; such cubes are disjoint
-with volume $h^n$, so there are at most $(2A+2)^n/h^n\le(2A+3)^n/h^n$ of them.
-Summing gives the bound.
+  \Bigl|\int_{C_j}\bigl(F(x)-F(hj)\bigr)\dd x\Bigr|\le h^n\cdot\sqrt n\,h
+  \sup\abs{\nabla F} .
+\]
+If $C_j$ does not meet $[-A,A]^n$, then $F=0$ on $C_j$ (which contains
+$hj$), and the term of index $j$ is $0$. If $C_j$ meets $[-A,A]^n$, then
+$C_j\subset[-A-1,A+1]^n$, because the side $h$ of $C_j$ is at most $1$. The
+cubes of the second kind are disjoint, of volume $h^n$, and contained in a
+cube of volume $(2A+2)^n$; so their number $N_h$ satisfies $N_hh^n\le
+(2A+2)^n\le(2A+3)^n$. Summing over these cubes,
+\[
+  \Bigl|\int_{\R^n}F-h^n\sum_{j}F(hj)\Bigr|\le N_h\,h^n\cdot\sqrt n\,h
+  \sup\abs{\nabla F}\le\sqrt n\,(2A+3)^n\,h\,\sup\abs{\nabla F} . \qedhere
+\]
 \end{proof}
 
 \begin{proposition}[Schwartz multipliers give functions]
@@ -142,56 +372,157 @@ which is $C^\infty$ and polynomially bounded.
 \end{proposition}
 
 \begin{proof}
-\emph{$g$ is smooth and polynomially bounded.} The function
-$\Psi(x,\xi)=\psi(\xi)\e^{\iu x\cdot\xi}$ satisfies the hypothesis of
-\cref{pde-fourier:lem:parameter}: by Leibniz's formula,
-$\partial_x^\beta\partial_\xi^\gamma\Psi(x,\xi)$ is a sum of terms
-$c\,\xi^{\beta'}x^\delta\,\partial^{\gamma'}\psi(\xi)\,\e^{\iu x\cdot\xi}$ with
-$\abs{\beta'}\le\abs\beta$ and $\abs\delta,\abs{\gamma'}\le\abs\gamma$, and
-each is bounded by $C(1+\abs x)^{\abs\gamma}(1+\abs\xi)^{-k}$ for every $k$,
-since $\psi$ and its derivatives decrease rapidly. So $g$ is smooth.
-The same computation with $\beta=0$ gives $q_k(\Psi(x,\cdot))\le C(1+\abs
-x)^k$, and $\abs{g(x)}\le C'q_k(\Psi(x,\cdot))$ for the order $k$ of $S$.
-
-\emph{Identification.} $g$ defines a tempered distribution
-(\cref{tempered:prop:examples}, part~1), so by
-\cref{tempered:prop:inclusion} it suffices to test against
-$\varphi\in\Cc^\infty(\R^n)$. Since $\Four^{-1}\varphi(\xi)=(2\pi)^{-n}\int
-\varphi(x)\e^{\iu x\cdot\xi}\dd x$ and $\pair{\Four^{-1}U}\varphi=
-\pair U{\Four^{-1}\varphi}$ for $U\in\Spr$ (\cref{tempered:def:fourier}
-and part~1 of \cref{tempered:thm:rules}),
+\emph{Step 1: $g$ is smooth.} The function
+$\Psi(x,\xi)=\psi(\xi)\e^{\iu x\cdot\xi}$ is smooth on $\R^n\times\R^n$, and
+we check the hypothesis of \cref{pde-fourier:lem:parameter} (with $y=x$,
+$U=\R^n$). First $\partial_x^\beta\Psi(x,\xi)=(\iu\xi)^\beta\psi(\xi)\e^{\iu
+x\cdot\xi}$. Put $\psi_\beta(\xi)=(\iu\xi)^\beta\psi(\xi)$, a Schwartz
+function (\cref{fourier-schwartz:prop:schwartz-operations}, part~1). By
+Leibniz's formula, and since $\partial_\xi^\delta\e^{\iu x\cdot\xi}=(\iu x)^
+\delta\e^{\iu x\cdot\xi}$,
 \[
-  \pair{\Four^{-1}(\psi S)}\varphi=\pair S{\psi\,\Four^{-1}\varphi} .
+  \partial_x^\beta\partial_\xi^\gamma\Psi(x,\xi)=\sum_{\delta\le\gamma}
+  \binom\gamma\delta\,\partial^{\gamma-\delta}\psi_\beta(\xi)\,(\iu x)^\delta\,
+  \e^{\iu x\cdot\xi} .
 \]
+Let $k\ge\abs\gamma$. Then $\abs{\partial^{\gamma-\delta}\psi_\beta(\xi)}\le
+q_k(\psi_\beta)(1+\abs\xi)^{-k}$, $\abs{(\iu x)^\delta}\le(1+\abs x)^{
+\abs\gamma}$, $\abs{\e^{\iu x\cdot\xi}}=1$ and $\sum_{\delta\le\gamma}\binom
+\gamma\delta=2^{\abs\gamma}$, so
+\begin{equation}
+  \label{pde-fourier:eq:multiplier-bound}
+  (1+\abs\xi)^k\,\abs{\partial_x^\beta\partial_\xi^\gamma\Psi(x,\xi)}\le
+  2^{\abs\gamma}\,(1+\abs x)^{\abs\gamma}\,q_k(\psi_\beta)
+  \qquad(x,\xi\in\R^n,\ k\ge\abs\gamma).
+\end{equation}
+For $x$ in a compact set the right side is bounded; as $q_k\le q_{k'}$ for
+$k\le k'$, the hypothesis of \cref{pde-fourier:lem:parameter} holds for
+every $k$. Therefore, by \cref{pde-fourier:lem:parameter}, the function
+$x\mapsto\pair{S_\xi}{\Psi(x,\xi)}$ is smooth, and so is $g$.
+
+\emph{Step 2: $g$ is polynomially bounded.} Fix $C$ and $k$ with
+$\abs{\pair S\varphi}\le C\,q_k(\varphi)$ for $\varphi\in\Ssp$. By
+\eqref{pde-fourier:eq:multiplier-bound} with $\beta=0$ (so $\psi_\beta=
+\psi$) and $\abs\gamma\le k$, summed over the $N_k$ multi-indices $\gamma$
+with $\abs\gamma\le k$,
+\[
+  q_k(\Psi(x,\cdot))\le N_k\,2^k\,(1+\abs x)^k\,q_k(\psi),
+  \qquad\text{hence}\qquad
+  \abs{g(x)}\le(2\pi)^{-n}C\,N_k\,2^k\,q_k(\psi)\,(1+\abs x)^k .
+\]
+
+\emph{Step 3: what has to be proved.} By Step~2, $g$ defines a tempered
+distribution
+(\cref{tempered:prop:examples}, part~1), and a tempered distribution is
+determined by its values on test functions
+(\cref{tempered:prop:inclusion}). So it suffices to prove that
+$\pair{\Four^{-1}(\psi S)}\varphi=\int g\varphi$ for every
+$\varphi\in\Cc^\infty(\R^n)$. For $U\in\Spr$, part~1 of
+\cref{tempered:thm:rules} and \cref{tempered:def:fourier} give
+\[
+  \pair{\Four^{-1}U}\varphi=(2\pi)^{-n}\pair{\hat U}{\check\varphi}
+  =(2\pi)^{-n}\pair U{\Four\check\varphi}=\pair U{\Four^{-1}\varphi},
+\]
+because $(2\pi)^{-n}\Four\check\varphi(\xi)=(2\pi)^{-n}\int\varphi(-x)\e^{-\iu
+x\cdot\xi}\dd x=(2\pi)^{-n}\int\varphi(x)\e^{\iu x\cdot\xi}\dd x=
+\Four^{-1}\varphi(\xi)$. With $U=\psi S$,
+\[
+  \pair{\Four^{-1}(\psi S)}\varphi=\pair{\psi S}{\Four^{-1}\varphi}
+  =\pair S{\psi\,\Four^{-1}\varphi},
+  \qquad
+  \psi(\xi)\Four^{-1}\varphi(\xi)=(2\pi)^{-n}\int\varphi(x)\,\psi(\xi)
+  \e^{\iu x\cdot\xi}\dd x .
+\]
+The function $\psi\Four^{-1}\varphi$ is thus an integral over $x$ of the
+Schwartz functions $\Psi(x,\cdot)$, with weights $\varphi(x)$. If $S$ could
+be applied under the integral sign, we would get $(2\pi)^{-n}\int\varphi(x)
+\pair S{\Psi(x,\cdot)}\dd x=\int\varphi g$, which is the claim. A linear form
+can be applied term by term to a finite sum only, so we replace the integral
+by Riemann sums and pass to the limit with the estimate of $S$.
+
+\emph{Step 4: Riemann sums.}
 Let $\varphi$ vanish outside $[-A,A]^n$, with $A\ge1$. For $0<h\le1$ put
 \[
-  R_h(\xi)=(2\pi)^{-n}h^n\sum_j\varphi(hj)\psi(\xi)\e^{\iu hj\cdot\xi},
+  R_h(\xi)=(2\pi)^{-n}h^n\sum_{j\in\Z^n}\varphi(hj)\,\psi(\xi)\e^{\iu hj\cdot
+  \xi},
 \]
-a finite sum. Then $\pair S{R_h}=h^n\sum_j\varphi(hj)g(hj)$, which tends to
-$\int\varphi g$ as $h\to0$ by \cref{pde-fourier:lem:riemann} applied to the
-$C^1$ function $\varphi g$. We show $R_h\to\psi
-\Four^{-1}\varphi$ in $\Ssp$; then $\pair S{\psi\Four^{-1}\varphi}=\int
-\varphi g$, as required. By Leibniz's formula, $\partial_\xi^\gamma
-(R_h-\psi\Four^{-1}\varphi)$ is a sum of terms $\binom\gamma\delta
-\partial^{\gamma-\delta}\psi(\xi)\,(2\pi)^{-n}D_h^\delta(\xi)$, where
+a finite sum of Schwartz functions. By linearity of $S$ and the definition
+of $g$,
+$\pair S{R_h}=h^n\sum_j\varphi(hj)g(hj)$. The function $\varphi g$ is $C^1$
+and vanishes outside $[-A,A]^n$, so by \cref{pde-fourier:lem:riemann}
 \[
-  D_h^\delta(\xi)=h^n\sum_jF_\xi(hj)-\int F_\xi,\qquad
-  F_\xi(x)=\varphi(x)(\iu x)^\delta\e^{\iu x\cdot\xi} .
+  \Bigl|\pair S{R_h}-\int\varphi g\Bigr|\le\sqrt n\,(2A+3)^n\,h\,\sup
+  \abs{\nabla(\varphi g)}\longrightarrow0\qquad(h\to0).
 \]
-$F_\xi$ vanishes outside $[-A,A]^n$ and $\abs{\nabla F_\xi}\le C(1+\abs
-\xi)$, with $C$ depending on $\varphi$ and $\delta$ only. By
-\cref{pde-fourier:lem:riemann}, $\abs{D_h^\delta(\xi)}\le C'h(1+\abs\xi)$.
-Multiplying by $(1+\abs\xi)^k$ and summing over $\abs\gamma\le k$,
-$q_k(R_h-\psi\Four^{-1}\varphi)\le C''h\,q_{k+1}(\psi)$, which tends to $0$.
+
+\emph{Step 5: $R_h\to\psi\Four^{-1}\varphi$ in $\Ssp$.}
+We have $R_h(\xi)-\psi(\xi)\Four^{-1}\varphi(\xi)=(2\pi)^{-n}\psi(\xi)
+D_h^0(\xi)$, where, for a multi-index $\delta$,
+\[
+  D_h^\delta(\xi)=h^n\sum_jF_\xi^\delta(hj)-\int F_\xi^\delta(x)\dd x,
+  \qquad
+  F_\xi^\delta(x)=\varphi(x)(\iu x)^\delta\e^{\iu x\cdot\xi} .
+\]
+Differentiating $D_h^0$ in $\xi$ (term by term in the finite sum, and under
+the integral sign by \cref{integration:cor:smooth}, the derivatives of the
+integrand being dominated by the integrable functions $\abs{\varphi(x)}
+\abs x^{\abs\delta}$) gives
+$\partial_\xi^\delta D_h^0=D_h^\delta$. By Leibniz's formula,
+\[
+  \partial_\xi^\gamma\bigl(R_h-\psi\Four^{-1}\varphi\bigr)(\xi)=(2\pi)^{-n}
+  \sum_{\delta\le\gamma}\binom\gamma\delta\,\partial^{\gamma-\delta}\psi(\xi)
+  \,D_h^\delta(\xi) .
+\]
+The function $F_\xi^\delta$ is $C^1$, vanishes outside $[-A,A]^n$, and
+\[
+  \abs{\nabla_xF_\xi^\delta(x)}\le\abs{\nabla(\varphi\,x^\delta)(x)}+
+  \abs{\varphi(x)x^\delta}\,\abs\xi\le C_\delta(1+\abs\xi),
+  \qquad C_\delta=\sup\abs{\nabla(\varphi\,x^\delta)}+\sup\abs{\varphi\,
+  x^\delta} .
+\]
+By \cref{pde-fourier:lem:riemann}, $\abs{D_h^\delta(\xi)}\le\sqrt n\,(2A+
+3)^n\,h\,C_\delta(1+\abs\xi)$. Fix $k$. For $\abs\gamma\le k$ and
+$\delta\le\gamma$, $(1+\abs\xi)^{k+1}\abs{\partial^{\gamma-\delta}\psi(
+\xi)}\le q_{k+1}(\psi)$, so
+\[
+  (1+\abs\xi)^k\,\bigl|\partial_\xi^\gamma\bigl(R_h-\psi\Four^{-1}\varphi
+  \bigr)(\xi)\bigr|\le(2\pi)^{-n}\sum_{\delta\le\gamma}\binom\gamma\delta\,
+  \sqrt n\,(2A+3)^n\,C_\delta\;h\;q_{k+1}(\psi) .
+\]
+Summing over $\abs\gamma\le k$,
+$q_k(R_h-\psi\Four^{-1}\varphi)\le C''h\,q_{k+1}(\psi)$ with $C''$
+independent of $h$; this tends to $0$ as $h\to0$, for every $k$.
+
+\emph{Step 6: conclusion.} By Step~5 and the estimate of $S$,
+$\pair S{R_h}\to\pair S{\psi\Four^{-1}\varphi}$ as $h\to0$; by Step~4,
+$\pair S{R_h}\to\int\varphi g$. Hence, by Step~3,
+$\pair{\Four^{-1}(\psi S)}\varphi=\pair S{\psi\Four^{-1}\varphi}=\int\varphi
+g$ for every test function $\varphi$; therefore $\Four^{-1}(\psi S)$ is the
+function $g$.
 \end{proof}
+
+\begin{intuition}[Two checks, and a warning]
+For $S=1$ (the constant function), the formula reads $g(x)=(2\pi)^{-n}\int
+\psi(\xi)\e^{\iu x\cdot\xi}\dd\xi=\Four^{-1}\psi(x)$, as it must since
+$\psi S=\psi$. For $S=\delta_a$, it reads $g(x)=(2\pi)^{-n}\psi(a)\e^{\iu
+a\cdot x}$; indeed $\psi\delta_a=\psi(a)\delta_a$, and $\Four(\e^{\iu a\cdot
+x})=(2\pi)^n\delta_a$ (\cref{tempered:prop:basic}). The rapid decrease of
+$\psi$ cannot be dropped: for $\psi=1$ (not a Schwartz function) and $S=1$,
+$\Four^{-1}(\psi S)=\Four^{-1}1=\delta$ is not a function.
+\end{intuition}
 
 % =====================================================================
 \section{Radial functions in three dimensions}
 \label{pde-fourier:sec:radial}
 % =====================================================================
 
-We use the surface measure $\sigma$ on $S^{n-1}$ of
-\cref{integration:thm:polar}.
+In dimension three the Fourier transform of a radial function, and of the
+surface measure of a sphere, can be computed in closed form. This gives the
+Yukawa potential in \cref{pde-fourier:sec:elliptic} and Kirchhoff's formula
+in \cref{pde-fourier:sec:wave}. We use the surface measure $\sigma$ on the
+unit sphere $S^{n-1}$ of \cref{integration:thm:polar}; the only property of
+$\sigma$ that we know is the formula for polar coordinates of that theorem,
+so the two lemmas below are deduced from that formula.
 
 \begin{lemma}[Rotation invariance of $\sigma$]
 \label{pde-fourier:lem:rotation}
@@ -200,12 +531,24 @@ $\int g(A\omega)\dd\sigma(\omega)=\int g\dd\sigma$.
 \end{lemma}
 
 \begin{proof}
-Let $f(x)=g(x/\abs x)\e^{-\abs x^2}$ for $x\ne0$, bounded and integrable.
-Since $\abs{Ax}=\abs x$ and $\abs{\det A}=1$, the change of variables
-$y=Ax$ (\cref{integration:thm:change}) gives $\int f(Ax)\dd x=\int f(y)\dd
-y$. By \cref{integration:thm:polar}, the left side is $c\int g(A\omega)\dd
-\sigma$ and the right side $c\int g\dd\sigma$, with $c=\int_0^\infty
-\e^{-r^2}r^{n-1}\dd r>0$.
+Let $f(x)=g(x/\abs x)\e^{-\abs x^2}$ for $x\ne0$; $f$ is measurable and
+$\abs{f(x)}\le\sup\abs g\,\e^{-\abs x^2}$, so $f$ is integrable. For $r>0$ and
+$\omega\in S^{n-1}$, $f(r\omega)=g(\omega)\e^{-r^2}$, so
+\cref{integration:thm:polar} gives
+\[
+  \int_{\R^n}f(y)\dd y=\int_0^\infty\e^{-r^2}r^{n-1}\dd r\int_{S^{n-1}}g
+  \dd\sigma=c\int_{S^{n-1}}g\dd\sigma,
+  \qquad c=\int_0^\infty\e^{-r^2}r^{n-1}\dd r>0 .
+\]
+An orthogonal matrix preserves the norm, $\abs{Ax}=\abs x$, so for $r>0$ and
+$\omega\in S^{n-1}$ we have $\abs{A(r\omega)}=r$ and $A(r\omega)/r=A\omega\in
+S^{n-1}$; hence $f(A(r\omega))=g(A\omega)\e^{-r^2}$, and
+\cref{integration:thm:polar} applied to $f\circ A$ gives
+$\int f(Ax)\dd x=c\int g(A\omega)\dd\sigma(\omega)$. Finally
+$\abs{\det A}=1$, so the change of variables $y=Ax$
+(\cref{integration:thm:change}) gives $\int f(Ax)\dd x=\int f(y)\dd y$.
+Comparing the three equalities, $c\int g(A\omega)\dd\sigma(\omega)=c\int g
+\dd\sigma$; dividing by $c>0$ gives the result.
 \end{proof}
 
 \begin{lemma}[Archimedes]
@@ -216,27 +559,103 @@ Let $n=3$. For every continuous $h$ on $[-1,1]$,
 \]
 \end{lemma}
 
+For $h=1$ the lemma reads $\sigma(S^2)=2\pi\cdot2=4\pi$, the area of the unit
+sphere (\cref{integration:prop:sphere}). In general it says that, seen from
+the height $u=\omega_3$ alone, the surface measure of the sphere is $2\pi\dd
+u$: all heights between $-1$ and $1$ carry the same weight
+(\cref{pde-fourier:fig:archimedes}).
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[scale=1.55, every node/.style={font=\small}]
+  \begin{scope}
+    \clip (0,0) circle (1);
+    \fill[bookaccent!30] (-1,0.35) rectangle (1,0.65);
+    \fill[bookexample!35] (-1,-0.85) rectangle (1,-0.55);
+  \end{scope}
+  \draw[thick] (0,0) circle (1);
+  \draw[->] (0,-1.25) -- (0,1.4) node[above] {$\omega_3$};
+  \draw[densely dashed] (-1,0) arc (180:360:1 and 0.22);
+  \draw[bookaccent, thick] (-0.937,0.35) arc (180:360:0.937 and 0.2);
+  \draw[bookaccent, thick] (-0.760,0.65) arc (180:360:0.760 and 0.16);
+  \draw[bookexample, thick] (-0.527,-0.85) arc (180:360:0.527 and 0.11);
+  \draw[bookexample, thick] (-0.835,-0.55) arc (180:360:0.835 and 0.18);
+  \draw (1.2,0.35) -- (1.3,0.35) node[right] {$0.35$};
+  \draw (1.2,0.65) -- (1.3,0.65) node[right] {$0.65$};
+  \draw (1.2,-0.55) -- (1.3,-0.55) node[right] {$-0.55$};
+  \draw (1.2,-0.85) -- (1.3,-0.85) node[right] {$-0.85$};
+  \node at (0,-1.5) {sphere $S^2$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.55, every node/.style={font=\small}]
+  \fill[bookaccent!30] (-1,0.35) rectangle (1,0.65);
+  \fill[bookexample!35] (-1,-0.85) rectangle (1,-0.55);
+  \draw[thick] (-1,-1) -- (-1,1) (1,-1) -- (1,1);
+  \draw[thick] (0,1) ellipse (1 and 0.22);
+  \draw[thick] (-1,-1) arc (180:360:1 and 0.22);
+  \draw[->] (0,-1.25) -- (0,1.4) node[above] {$u$};
+  \draw[bookaccent, thick] (-1,0.35) arc (180:360:1 and 0.22);
+  \draw[bookaccent, thick] (-1,0.65) arc (180:360:1 and 0.22);
+  \draw[bookexample, thick] (-1,-0.85) arc (180:360:1 and 0.22);
+  \draw[bookexample, thick] (-1,-0.55) arc (180:360:1 and 0.22);
+  \draw (1.2,0.35) -- (1.3,0.35) node[right] {$0.35$};
+  \draw (1.2,0.65) -- (1.3,0.65) node[right] {$0.65$};
+  \draw (1.2,-0.55) -- (1.3,-0.55) node[right] {$-0.55$};
+  \draw (1.2,-0.85) -- (1.3,-0.85) node[right] {$-0.85$};
+  \node at (0,-1.5) {cylinder of radius $1$};
+\end{tikzpicture}
+\caption{\Cref{pde-fourier:lem:archimedes} in a picture. Left: two bands of
+the unit sphere, between the heights $\omega_3=0.35$ and $0.65$ (blue) and
+between $-0.85$ and $-0.55$ (orange). Right: the bands of the same heights on
+the cylinder of radius $1$ and axis $\omega_3$, each of area $2\pi\cdot0.3$.
+By the lemma, an integral over the sphere of a function of the height
+$\omega_3$ equals the integral of the same function of $u$ over the cylinder
+$\{(\cos\theta,\sin\theta,u)\}$, which is $2\pi\int_{-1}^1h(u)\dd u$: the
+band near the pole has a smaller radius but is more tilted, and the two
+effects cancel.}
+\label{pde-fourier:fig:archimedes}
+\end{figure}
+
 \begin{proof}
-Let $f(x)=h(x_3/\abs x)\e^{-\abs x^2}$ ($x\ne0$), bounded and integrable on
-$\R^3$. By \cref{integration:thm:polar}, $\int f=c\int_{S^2}h(\omega_3)\dd
-\sigma$ with $c=\int_0^\infty\e^{-r^2}r^2\dd r>0$. Now compute $\int f$ with
-Fubini, writing $x=(y,x_3)$, $y\in\R^2$. For fixed $x_3\ne0$, polar
-coordinates in $\R^2$ (with $\omega_1=2\pi$,
+Let $f(x)=h(x_3/\abs x)\e^{-\abs x^2}$ ($x\ne0$); $\abs f\le\sup\abs h\,
+\e^{-\abs x^2}$, so $f$ is integrable on
+$\R^3$. We compute $\int f$ in two ways.
+
+\emph{First way: polar coordinates in $\R^3$.} Since $f(r\omega)=h(\omega_3)
+\e^{-r^2}$, \cref{integration:thm:polar} gives
+\[
+  \int_{\R^3}f=c\int_{S^2}h(\omega_3)\dd\sigma(\omega),
+  \qquad c=\int_0^\infty\e^{-r^2}r^2\dd r>0 .
+\]
+
+\emph{Second way: slices of constant $x_3$.} Write $x=(y,x_3)$ with
+$y\in\R^2$; by Fubini's theorem,
+\[
+  \int_{\R^3}f=\int_\R\Bigl(\int_{\R^2}f(y,x_3)\dd y\Bigr)\dd x_3 .
+\]
+For fixed $x_3\ne0$, the function $y\mapsto f(y,x_3)$ depends on
+$s=\abs y$ only, so polar coordinates in $\R^2$ (with $\omega_1=2\pi$,
 \cref{integration:prop:sphere}) give
 \[
   \int_{\R^2}f(y,x_3)\dd y=2\pi\int_0^\infty h\Bigl(\frac{x_3}{\sqrt{s^2+
   x_3^2}}\Bigr)\e^{-s^2-x_3^2}s\dd s
   =2\pi\int_{\abs{x_3}}^\infty h\Bigl(\frac{x_3}r\Bigr)\e^{-r^2}r\dd r ,
 \]
-by the substitution $r=\sqrt{s^2+x_3^2}$, $r\dd r=s\dd s$. Integrating in
+by the substitution $r=\sqrt{s^2+x_3^2}$, for which $r\dd r=s\dd s$ and $r$
+runs from $\abs{x_3}$ to $\infty$. Integrating in
 $x_3$ and exchanging the order of integration over $\{(x_3,r):\abs{x_3}\le
-r\}$ (Fubini, the integrand being bounded by $\sup\abs h\,\e^{-r^2}r$),
+r\}$ (Fubini, the integrand being bounded by $\sup\abs h\,\e^{-r^2}r$, which
+is integrable over this set: $\int_0^\infty2r\cdot\e^{-r^2}r\dd r<\infty$),
 \[
-  \int f=2\pi\int_0^\infty\e^{-r^2}r\int_{-r}^rh\Bigl(\frac{x_3}r\Bigr)
-  \dd x_3\dd r=2\pi\int_0^\infty\e^{-r^2}r^2\dd r\int_{-1}^1h(u)\dd u ,
+  \int f=2\pi\int_0^\infty\e^{-r^2}r\Bigl(\int_{-r}^rh\Bigl(\frac{x_3}r
+  \Bigr)\dd x_3\Bigr)\dd r=2\pi\int_0^\infty\e^{-r^2}r^2\dd r\int_{-1}^1h(u)
+  \dd u=2\pi c\int_{-1}^1h(u)\dd u ,
 \]
-with $x_3=ru$. Comparing with the first expression gives the result.
+with the substitution $x_3=ru$, $\dd x_3=r\dd u$, in the inner integral.
+
+Comparing the two values of $\int f$ and dividing by $c>0$ gives the result.
 \end{proof}
+
 
 \begin{definition}[Spheres]
 \label{pde-fourier:def:sphere}
@@ -244,6 +663,11 @@ For $t>0$, $\sigma_t$ is the linear form $\pair{\sigma_t}\varphi=t^2\int_{S^2}
 \varphi(t\omega)\dd\sigma(\omega)$ on $\Cc^\infty(\R^3)$ (the surface measure
 of the sphere of radius $t$).
 \end{definition}
+
+The factor $t^2$ is the ratio of the areas: the sphere of radius $t$ has
+area $\pair{\sigma_t}1=4\pi t^2$. The point $t\omega$ runs over the sphere
+$\{\abs x=t\}$ when $\omega$ runs over $S^2$, so $\pair{\sigma_t}\varphi$
+depends only on the values of $\varphi$ on that sphere.
 
 \begin{proposition}[Fourier transforms of spheres and radial functions in
 $\R^3$]
@@ -263,25 +687,57 @@ Let $n=3$ and $\rho=\abs\xi$.
 \end{proposition}
 
 \begin{proof}
-1. Let $A$ be an orthogonal matrix with $A^{\top}\xi=\rho e_3$ (complete
-$\xi/\rho$ to an orthonormal basis and take it as the columns of $A$, the
-last being $\xi/\rho$). By \cref{pde-fourier:lem:rotation},
-$\int\e^{-\iu\omega\cdot\xi}\dd\sigma=\int\e^{-\iu A\omega\cdot\xi}\dd
-\sigma=\int\e^{-\iu\omega\cdot A^\top\xi}\dd\sigma=\int\e^{-\iu\rho\omega_3}
-\dd\sigma$, and by \cref{pde-fourier:lem:archimedes} this is
-$2\pi\int_{-1}^1\e^{-\iu\rho u}\dd u=4\pi\sin\rho/\rho$.
+1. For $\xi=0$ the integrand is $1$ and the integral is $\sigma(S^2)=4\pi$.
+Let $\xi\ne0$. The idea is to rotate the sphere so that $\xi$ points along
+the third axis; the integrand then depends on the height $\omega_3$ only.
+Complete the unit vector $a_3=\xi/\rho$ to an orthonormal basis $(a_1,a_2,
+a_3)$ of $\R^3$, and let $A$ be the matrix with columns $a_1,a_2,a_3$; $A$
+is orthogonal, and the coordinates of $A^\top\xi$ are $a_1\cdot\xi=0$,
+$a_2\cdot\xi=0$, $a_3\cdot\xi=\rho$, that is, $A^\top\xi=\rho e_3$. By
+\cref{pde-fourier:lem:rotation} applied to $g(\omega)=\e^{-\iu\omega\cdot
+\xi}$, and since $A\omega\cdot\xi=\omega\cdot A^\top\xi=\rho\,\omega_3$,
+\[
+  \int_{S^2}\e^{-\iu\omega\cdot\xi}\dd\sigma(\omega)
+  =\int_{S^2}\e^{-\iu A\omega\cdot\xi}\dd\sigma(\omega)
+  =\int_{S^2}\e^{-\iu\rho\,\omega_3}\dd\sigma(\omega) .
+\]
+By \cref{pde-fourier:lem:archimedes} with $h(u)=\e^{-\iu\rho u}$, this
+equals
+\[
+  2\pi\int_{-1}^1\e^{-\iu\rho u}\dd u=2\pi\Bigl[\frac{\e^{-\iu\rho u}}{-\iu
+  \rho}\Bigr]_{u=-1}^{u=1}=2\pi\,\frac{\e^{\iu\rho}-\e^{-\iu\rho}}{\iu\rho}
+  =4\pi\,\frac{\sin\rho}\rho .
+\]
 
-2. $\abs{\pair{\sigma_t}\varphi}\le4\pi t^2\sup\abs\varphi$, so $\sigma_t$
-is a distribution of order $0$, and it vanishes on test functions supported
-away from the sphere $\{\abs x=t\}$. By \cref{tempered:prop:compact},
-$\hat\sigma_t(\xi)=t^2\int_{S^2}\e^{-\iu t\omega\cdot\xi}\dd\sigma=t^2\cdot
-4\pi\sin(t\rho)/(t\rho)$, by part~1 with $t\xi$.
+2. Since $\sigma(S^2)=4\pi$, $\abs{\pair{\sigma_t}\varphi}\le4\pi t^2\sup
+\abs\varphi$, so $\sigma_t$
+is a distribution of order $0$. If $\supp\varphi$ does not meet the sphere
+$\{\abs x=t\}$, then $\varphi(t\omega)=0$ for every $\omega\in S^2$ and
+$\pair{\sigma_t}\varphi=0$; therefore $\supp\sigma_t\subset\{\abs x=t\}$,
+a compact set, and $\sigma_t\in\Epr(\R^3)$. By \cref{tempered:prop:compact},
+$\hat\sigma_t$ is the function
+\[
+  \hat\sigma_t(\xi)=\pair{(\sigma_t)_x}{\e^{-\iu x\cdot\xi}}
+  =t^2\int_{S^2}\e^{-\iu\omega\cdot(t\xi)}\dd\sigma(\omega)
+  =t^2\cdot4\pi\,\frac{\sin(t\rho)}{t\rho}=4\pi t\,\frac{\sin(t\rho)}\rho
+\]
+for $\xi\ne0$, by part~1 applied to the vector $t\xi$, of norm $t\rho$; for
+$\xi=0$ the value is $t^2\cdot4\pi$.
 
-3. By \cref{integration:thm:polar} applied to the integrable function
-$f(x)\e^{-\iu x\cdot\xi}$, and part~1 with $r\xi$,
-$\hat f(\xi)=\int_0^\infty\phi(r)r^2\int_{S^2}\e^{-\iu r\omega\cdot\xi}\dd
-\sigma\dd r=\int_0^\infty\phi(r)r^2\frac{4\pi\sin(r\rho)}{r\rho}\dd r$.
+3. The function $x\mapsto f(x)\e^{-\iu x\cdot\xi}$ is integrable, so
+\cref{integration:thm:polar} applies to it. With $f(r\omega)=\phi(r)$ and
+part~1 applied to the vector $r\xi$, of norm $r\rho$,
+\[
+  \hat f(\xi)=\int_0^\infty\phi(r)\Bigl(\int_{S^2}\e^{-\iu\omega\cdot(r\xi)}
+  \dd\sigma(\omega)\Bigr)r^2\dd r=\int_0^\infty\phi(r)\,\frac{4\pi\sin(r\rho)}
+  {r\rho}\,r^2\dd r ,
+\]
+which is $\frac{4\pi}\rho\int_0^\infty\phi(r)\,r\sin(r\rho)\dd r$.
 \end{proof}
+
+In particular the transform of a radial function is radial: $\hat f(\xi)$
+depends on $\rho=\abs\xi$ only. Part~3 reduces a Fourier transform in $\R^3$
+to one integral over $(0,\infty)$; \cref{pde-fourier:ex:yukawa} uses it.
 
 % =====================================================================
 \section{Elliptic equations}
@@ -295,11 +751,62 @@ $P_m(\partial)=\sum_{\abs\alpha=m}a_\alpha\partial^\alpha$ satisfies
 $P_m(\xi)\ne0$ for every $\xi\in\R^n\setminus\{0\}$.
 \end{definition}
 
+Here $P_m(\xi)=\sum_{\abs\alpha=m}a_\alpha\xi^\alpha$ is the polynomial of
+the principal part, evaluated at the real vector $\xi$ itself (not at
+$\iu\xi$). Since $(\iu\xi)^\alpha=\iu^m\xi^\alpha$ for $\abs\alpha=m$, the
+terms of degree $m$ of the symbol $p$ are $\iu^mP_m(\xi)$; so ellipticity
+says that the part of highest degree of the symbol vanishes at no real
+$\xi\ne0$.
+
 The Laplacian, $\Delta-\mu^2$, $\Delta^2$ and the Cauchy--Riemann operator
-are elliptic (their polynomials $P_m(\xi)$ are $\abs\xi^2$, $\abs\xi^2$,
-$\abs\xi^4$ and $\frac12(\xi_1+\iu\xi_2)$, which vanish for no real
-$\xi\ne0$); the heat and wave operators are not ($P_2(\tau,\xi)=-\abs
-\xi^2$, resp.\ $\tau^2-\abs\xi^2$, vanishes at $(1,0)$, resp.\ $(1,1,0,\dots)$).
+$\frac12(\partial_1+\iu\partial_2)$ are elliptic: their polynomials
+$P_m(\xi)$ are $\abs\xi^2$, $\abs\xi^2$,
+$\abs\xi^4$ and $\frac12(\xi_1+\iu\xi_2)$, and for real $\xi$ each of them
+vanishes only at $\xi=0$ (for the last one, $\xi_1+\iu\xi_2=0$ with
+$\xi_1,\xi_2$ real forces $\xi_1=\xi_2=0$). The heat and wave operators on
+$\R^{1+n}$, with variables $(t,x)$ and dual variables $(\tau,\xi)$, are not
+elliptic. The heat operator $\partial_t-\Delta_x$ has order $2$ and
+principal part $-\Delta_x$ (the term $\partial_t$ has order $1$), with
+$P_2(\tau,\xi)=-\abs\xi^2$, which vanishes at $(\tau,\xi)=(1,0)$. The wave
+operator $\partial_t^2-\Delta_x$ has $P_2(\tau,\xi)=\tau^2-\abs\xi^2$, which
+vanishes at $(\tau,\xi)=(1,e_1)$. \Cref{pde-fourier:fig:characteristic}
+shows the three zero sets for $n=1$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (-1.5,0) -- (1.6,0) node[right] {$\xi_1$};
+    \draw[->] (0,-1.5) -- (0,1.6) node[above] {$\xi_2$};
+    \fill[bookpitfall] (0,0) circle (2.2pt);
+    \node at (0.1,-2.1) {$\Delta$ on $\R^2$: $\xi_1^2+\xi_2^2=0$};
+  \end{scope}
+  \begin{scope}[xshift=5.3cm]
+    \draw[->] (-1.5,0) -- (1.6,0) node[right] {$\xi$};
+    \draw[->] (0,-1.5) -- (0,1.6) node[above] {$\tau$};
+    \draw[bookpitfall, very thick] (0,-1.4) -- (0,1.4);
+    \node at (0.1,-2.1) {heat: $-\xi^2=0$};
+  \end{scope}
+  \begin{scope}[xshift=10.6cm]
+    \draw[->] (-1.5,0) -- (1.6,0) node[right] {$\xi$};
+    \draw[->] (0,-1.5) -- (0,1.6) node[above] {$\tau$};
+    \draw[bookpitfall, very thick] (-1.3,-1.3) -- (1.3,1.3);
+    \draw[bookpitfall, very thick] (-1.3,1.3) -- (1.3,-1.3);
+    \node at (0.1,-2.1) {wave: $\tau^2-\xi^2=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The real zeros (red) of the polynomial $P_2$ of the principal part,
+for three operators in two variables. For the Laplacian the only zero is the
+origin: the operator is elliptic. For the heat operator $\partial_t-
+\partial_x^2$ the zero set is the whole $\tau$-axis, and for the wave
+operator $\partial_t^2-\partial_x^2$ it is the pair of lines $\tau=\pm\xi$:
+neither operator is elliptic.}
+\label{pde-fourier:fig:characteristic}
+\end{figure}
+
+The next lemma turns the definition into the estimates that are used: far
+from the origin, an elliptic symbol is as large as $\abs\xi^m$, and each
+derivative of $1/p$ gains one power of decay.
 
 \begin{lemma}[Symbol estimates]
 \label{pde-fourier:lem:symbol}
@@ -316,18 +823,49 @@ Let $P(\partial)$ be elliptic of order $m$ with symbol $p$.
 \end{lemma}
 
 \begin{proof}
-1. $p(\xi)=\iu^mP_m(\xi)+r(\xi)$ with $r$ of degree at most $m-1$, so
-$\abs{r(\xi)}\le C\abs\xi^{m-1}$ for $\abs\xi\ge1$. The continuous function
-$\abs{P_m}$ has a positive minimum $c_0$ on the compact unit sphere, and
-$P_m(\xi)=\abs\xi^mP_m(\xi/\abs\xi)$, so $\abs{P_m(\xi)}\ge c_0\abs\xi^m$.
-For $\abs\xi\ge R_0=\max(1,2C/c_0)$, $\abs{p(\xi)}\ge c_0\abs\xi^m-C
-\abs\xi^{m-1}\ge\frac{c_0}2\abs\xi^m$.
+1. Split the symbol into its terms of degree $m$ and the others:
+$p(\xi)=\iu^mP_m(\xi)+r(\xi)$ with $r(\xi)=\sum_{\abs\alpha<m}a_\alpha(\iu
+\xi)^\alpha$. For $\abs\xi\ge1$ and $\abs\alpha\le m-1$, $\abs{\xi^\alpha}\le
+\abs\xi^{\abs\alpha}\le\abs\xi^{m-1}$, so
+\[
+  \abs{r(\xi)}\le C\abs\xi^{m-1}\quad(\abs\xi\ge1),\qquad C=\sum_{\abs\alpha<m}
+  \abs{a_\alpha} .
+\]
+The continuous function
+$\abs{P_m}$ has a minimum $c_0$ on the compact unit sphere, and $c_0>0$
+because $P_m$ does not vanish there (ellipticity). The polynomial $P_m$ is
+homogeneous of degree $m$, so for $\xi\ne0$,
+$P_m(\xi)=\abs\xi^mP_m(\xi/\abs\xi)$ and $\abs{P_m(\xi)}\ge c_0\abs\xi^m$.
+Let $R_0=\max(1,2C/c_0)$. For $\abs\xi\ge R_0$ we have $C\abs\xi^{m-1}=
+\frac C{\abs\xi}\abs\xi^m\le\frac{c_0}2\abs\xi^m$, hence
+\[
+  \abs{p(\xi)}\ge\abs{P_m(\xi)}-\abs{r(\xi)}\ge c_0\abs\xi^m-\frac{c_0}2
+  \abs\xi^m=\frac{c_0}2\abs\xi^m ,
+\]
+which is the claim with $c=c_0/2$. In particular $p(\xi)\ne0$ for
+$\abs\xi\ge R_0$.
 
-2. By induction: $Q_0=1$, and $\partial_j(Q/p^{k+1})=(p\,\partial_jQ-(k+1)Q
-\,\partial_jp)/p^{k+2}$, whose numerator has degree at most $\deg Q+m-1$.
-For $\abs\xi\ge R_0$, $\abs{Q_\alpha(\xi)}\le C\abs\xi^{\abs\alpha(m-1)}$
-(since $\abs\xi\ge1$) and $\abs{p(\xi)}^{\abs\alpha+1}\ge c^{\abs\alpha+1}
-\abs\xi^{m(\abs\alpha+1)}$.
+2. The formula is proved by induction on $\abs\alpha$, with $Q_0=1$. If
+$\partial^\alpha(1/p)=Q/p^{k+1}$ with $k=\abs\alpha$ and $\deg Q\le k(m-1)$,
+then by the quotient rule
+\[
+  \partial_j\frac Q{p^{k+1}}=\frac{\partial_jQ}{p^{k+1}}-\frac{(k+1)\,Q\,
+  \partial_jp}{p^{k+2}}=\frac{p\,\partial_jQ-(k+1)\,Q\,\partial_jp}{p^{k+2}} .
+\]
+The numerator is a polynomial of degree at most $\deg Q+m-1\le(k+1)(m-1)$,
+because $\deg(p\,\partial_jQ)\le m+\deg Q-1$ and $\deg(Q\,\partial_jp)\le\deg
+Q+m-1$. This is the formula for $\alpha+e_j$.
+
+For the estimate, let $\abs\xi\ge R_0$. Since $\abs\xi\ge1$ and $Q_\alpha$
+has degree at most $\abs\alpha(m-1)$, $\abs{Q_\alpha(\xi)}\le C'\abs\xi^{
+\abs\alpha(m-1)}$, with $C'$ the sum of the moduli of the coefficients of
+$Q_\alpha$. By part~1, $\abs{p(\xi)}^{\abs\alpha+1}\ge c^{\abs\alpha+1}
+\abs\xi^{m(\abs\alpha+1)}$. Dividing,
+\[
+  \abs{\partial^\alpha(1/p)(\xi)}\le\frac{C'}{c^{\abs\alpha+1}}\,\abs\xi^{
+  \abs\alpha(m-1)-m(\abs\alpha+1)}=C_\alpha\abs\xi^{-m-\abs\alpha} .
+  \qedhere
+\]
 \end{proof}
 
 \begin{theorem}[Unique tempered solutions]
@@ -340,49 +878,159 @@ of $P(\partial)$, and $u=E*f$ for $f\in\Epr$.
 \end{theorem}
 
 \begin{proof}
-On the compact ball $\cl{B(0,R_0)}$, the continuous functions
-$\partial^\alpha(1/p)=Q_\alpha/p^{\abs\alpha+1}$ are bounded, since $p$ has no
-zeros there; outside, \cref{pde-fourier:lem:symbol} bounds them. So $1/p$ is
-slowly increasing (its derivatives are even bounded). If $u=\Four^{-1}(\hat
-f/p)$, then $\widehat{P(\partial)u}=p\cdot(\hat f/p)=\hat f$, so
-$P(\partial)u=f$. If $P(\partial)u=0$ with $u\in\Spr$, then $p\hat u=0$ and
-$\hat u=(1/p)(p\hat u)=0$. For $f\in\Epr$, $E*f$ is tempered with
-$\widehat{E*f}=\hat f/p$ (\cref{tempered:thm:convolution}).
+\emph{$1/p$ is slowly increasing.} Since $p$ has no real zeros, $1/p$ is
+smooth on $\R^n$, and $\partial^\alpha(1/p)=Q_\alpha/p^{\abs\alpha+1}$ on
+$\R^n$ (\cref{pde-fourier:lem:symbol}, part~2). On the compact ball
+$\cl{B(0,R_0)}$ this continuous function is bounded. For $\abs\xi\ge R_0$,
+\cref{pde-fourier:lem:symbol} gives $\abs{\partial^\alpha(1/p)(\xi)}\le
+C_\alpha\abs\xi^{-m-\abs\alpha}\le C_\alpha$, since $\abs\xi\ge1$. So every
+derivative of $1/p$ is bounded on $\R^n$; in particular $1/p$ is
+slowly increasing.
+
+\emph{Existence.} Let $f\in\Spr$. Then $\hat f\in\Spr$, the product
+$\hat f/p=(1/p)\hat f$ is a tempered distribution
+(\cref{tempered:prop:examples}, part~6), and we put $u=\Four^{-1}(\hat
+f/p)\in\Spr$. By the rule $\widehat{P(\partial)u}=p\,\hat u$,
+\[
+  \widehat{P(\partial)u}=p\cdot\Bigl(\frac1p\,\hat f\Bigr)=\Bigl(p\cdot
+  \frac1p\Bigr)\hat f=\hat f ;
+\]
+therefore, as $\Four$ is injective on $\Spr$ (\cref{tempered:thm:rules},
+part~1), $P(\partial)u=f$.
+
+\emph{Uniqueness.} Let $u_1,u_2\in\Spr$ with $P(\partial)u_1=P(\partial)u_2=
+f$, and $v=u_1-u_2$. Then $p\,\hat v=\widehat{P(\partial)v}=0$, hence
+$\hat v=(1/p)(p\,\hat v)=0$, and $v=0$ by injectivity of $\Four$.
+
+\emph{Fundamental solution.} For $f=\delta$ we have $\hat\delta=1$
+(\cref{tempered:prop:basic}), so the unique tempered solution of
+$P(\partial)E=\delta$ is $E=\Four^{-1}(1/p)$. For $f\in\Epr$, the convolution
+$E*f$ is tempered and $\widehat{E*f}=\hat f\,\hat E=\hat f/p$
+(\cref{tempered:thm:convolution}); this is the transform of $u$, so $u=E*f$.
 \end{proof}
 
-\begin{pitfall}
-Without the assumption on real zeros, uniqueness fails: $\Delta u=0$ has
-the tempered solutions $u=$ harmonic polynomials, and by
-\cref{tempered:cor:liouville} only those. The fundamental solutions $E$ of
-\cref{fundamental-solutions:thm:laplace} are tempered ($E=E\ind_{B(0,1)}+
-E\ind_{\{\abs x\ge1\}}$, where the first term is integrable and the second
-polynomially bounded, as $\abs{\ln\abs x}\le\abs x$ and $\abs x^{2-n}\le1$
-for $\abs x\ge1$; parts~1 and~2 of \cref{tempered:prop:examples}), and any
-harmonic polynomial can be added to them.
+\begin{intuition}
+For such an operator the programme of \cref{pde-fourier:sec:method} works
+without any restriction: divide $\hat f$ by the symbol and transform back.
+The two hypotheses have different roles. \emph{No real zeros} makes $1/p$ a
+smooth function on $\R^n$; \emph{ellipticity} controls $1/p$ and its
+derivatives at infinity, so that $1/p$ may multiply a tempered distribution.
+\end{intuition}
+
+\begin{pitfall}[Unique among tempered distributions only]
+The theorem says nothing about solutions that are not tempered. On $\R$,
+with $\mu>0$, the operator $\mu^2-\frac{\dd^2}{\dd x^2}$ is elliptic and its
+symbol $\mu^2+\xi^2$ has no real zeros; yet $v(x)=\e^{\mu x}$ satisfies
+$\mu^2v-v''=0$. There is no contradiction: $\e^{\mu x}$ is not tempered
+(\cref{tempered:ex:exp} treats $\e^x$). So the equation $\mu^2u-u''=f$ has
+exactly one tempered solution, and infinitely many solutions in $\Dpr(\R)$,
+obtained by adding $a\e^{\mu x}+b\e^{-\mu x}$.
+\end{pitfall}
+
+\begin{pitfall}[Real zeros of the symbol]
+Without the assumption on real zeros, uniqueness fails even among tempered
+distributions. The symbol $-\abs\xi^2$ of $\Delta$ vanishes at $\xi=0$, and
+$\Delta u=0$ has the tempered solutions $1$, $x_1$, $x_1x_2$,
+$x_1^2-x_2^2$, and more generally every harmonic polynomial; by
+\cref{tempered:cor:liouville} these are the only tempered solutions. The
+fundamental solutions $E$ of
+\cref{fundamental-solutions:thm:laplace} are tempered: write $E=E\ind_{B(0,1)}
++E\ind_{\{\abs x\ge1\}}$; the first term is integrable, and the second is
+polynomially bounded, because $\abs{\ln\abs x}\le\abs x$ and $\abs x^{2-n}
+\le1$ for $\abs x\ge1$ (parts~2 and~1 of \cref{tempered:prop:examples}).
+So $\Delta$ has infinitely many tempered fundamental solutions: any harmonic
+polynomial can be added to $E$.
+
+A second example: the symbol of $\Delta+1$ is $1-\abs\xi^2$, which vanishes
+on the whole unit sphere. For every $\omega\in\R^n$ with $\abs\omega=1$, the
+bounded (hence tempered) function $\e^{\iu\omega\cdot x}$ satisfies $\Delta
+\e^{\iu\omega\cdot x}=-\abs\omega^2\e^{\iu\omega\cdot x}=-\e^{\iu\omega\cdot
+x}$, that is, $(\Delta+1)\e^{\iu\omega\cdot x}=0$.
 \end{pitfall}
 
 \begin{example}[The screened Poisson equation and the Yukawa potential]
 \label{pde-fourier:ex:yukawa}
 Let $n=3$ and $\mu>0$. The symbol of $\mu^2-\Delta$ is $\mu^2+\abs\xi^2$, which
-has no real zeros. The function $Y_\mu(x)=\frac{\e^{-\mu\abs x}}{4\pi\abs x}$
-is integrable ($\int Y_\mu=\int_0^\infty\e^{-\mu r}r\dd r=\mu^{-2}$, by
-\cref{integration:thm:polar}). By part~3 of \cref{pde-fourier:prop:radial},
+has no real zeros, and $\mu^2-\Delta$ is elliptic. By
+\cref{pde-fourier:thm:unique} its only tempered fundamental solution is
+$\Four^{-1}\bigl(1/(\mu^2+\abs\xi^2)\bigr)$. This inverse transform cannot be
+computed as an integral: $1/(\mu^2+\abs\xi^2)$ decreases like $\abs\xi^{-2}$,
+which is not integrable at infinity in $\R^3$
+(\cref{integration:cor:powers}). We go the other way: we guess the answer and
+compute its transform.
+
+The function $Y_\mu(x)=\frac{\e^{-\mu\abs x}}{4\pi\abs x}$
+is integrable: by \cref{integration:thm:polar} with $\omega_2=4\pi$, and an
+integration by parts,
+\[
+  \int_{\R^3}Y_\mu=4\pi\int_0^\infty\frac{\e^{-\mu r}}{4\pi r}\,r^2\dd r
+  =\int_0^\infty r\,\e^{-\mu r}\dd r=\Bigl[-\frac r\mu\e^{-\mu r}\Bigr]_0^
+  \infty+\frac1\mu\int_0^\infty\e^{-\mu r}\dd r=\frac1{\mu^2} .
+\]
+By part~3 of \cref{pde-fourier:prop:radial} with $\phi(r)=\e^{-\mu r}/(4\pi
+r)$, and $\sin(r\rho)=\operatorname{Im}\e^{\iu\rho r}$,
 for $\xi\ne0$,
 \[
   \hat Y_\mu(\xi)=\frac{4\pi}\rho\int_0^\infty\frac{\e^{-\mu r}}{4\pi r}
   \,r\sin(r\rho)\dd r=\frac1\rho\operatorname{Im}\int_0^\infty
-  \e^{(-\mu+\iu\rho)r}\dd r=\frac1\rho\operatorname{Im}\frac1{\mu-\iu\rho}
-  =\frac1{\mu^2+\rho^2},
+  \e^{(-\mu+\iu\rho)r}\dd r=\frac1\rho\operatorname{Im}\frac1{\mu-\iu\rho},
 \]
-and $\hat Y_\mu(0)=\mu^{-2}$ too. So $Y_\mu$ is the tempered fundamental
+and $\frac1{\mu-\iu\rho}=\frac{\mu+\iu\rho}{\mu^2+\rho^2}$ has imaginary part
+$\frac\rho{\mu^2+\rho^2}$; so $\hat Y_\mu(\xi)=\frac1{\mu^2+\rho^2}$,
+and $\hat Y_\mu(0)=\int Y_\mu=\mu^{-2}$ too. So $\hat Y_\mu=1/(\mu^2+\abs
+\xi^2)$; therefore, by injectivity of $\Four$, $Y_\mu$ is the tempered
+fundamental
 solution $\Four^{-1}(1/(\mu^2+\abs\xi^2))$ of $\mu^2-\Delta$, and for every
 $f\in\Spr$ the unique tempered solution of $(\mu^2-\Delta)u=f$ is
-$\Four^{-1}(\hat f/(\mu^2+\abs\xi^2))$. As $\mu\to0^+$, $Y_\mu\to
+$\Four^{-1}(\hat f/(\mu^2+\abs\xi^2))$, equal to $Y_\mu*f$ when $f$ has
+compact support.
+
+For instance, with $\mu=2$: $\int Y_2=\frac14$, and $Y_2(x)=\e^{-2}/(4\pi)
+\approx0.0108$ at $\abs x=1$, against $1/(4\pi)\approx0.0796$ for
+$\frac1{4\pi\abs x}$: the exponential ``screens'' the potential at distances
+larger than $1/\mu$ (\cref{pde-fourier:fig:yukawa}).
+
+As $\mu\to0^+$, $Y_\mu\to
 \frac1{4\pi\abs x}$ in $\Lloc$ (dominated convergence on each ball, with the
 bound $\frac1{4\pi\abs x}$; \cref{integration:cor:dct-continuous}), and
 $\frac1{4\pi\abs x}$ is the fundamental solution $-E_3$ of $-\Delta$ found in
 \cref{fundamental-solutions:thm:laplace}.
 \end{example}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm, height=5cm, axis lines=left,
+  xmin=0, xmax=3.1, ymin=0, ymax=0.42, xtick={1,2,3},
+  ytick={0.1,0.2,0.3,0.4}, yticklabel style={/pgf/number format/fixed},
+  xlabel={$r=\abs x$},
+  legend style={draw=none, font=\small, at={(0.98,0.95)},
+  anchor=north east}, legend cell align=left]
+  \addplot[very thick, bookaccent, domain=0.19:3, samples=141]
+    {1/(4*pi*x)};
+  \addlegendentry{$\mu=0$: $\dfrac1{4\pi r}$}
+  \addplot[very thick, bookexample, domain=0.16:3, samples=141]
+    {exp(-x)/(4*pi*x)};
+  \addlegendentry{$\mu=1$}
+  \addplot[very thick, bookpitfall, densely dashed, domain=0.14:3,
+    samples=141] {exp(-2*x)/(4*pi*x)};
+  \addlegendentry{$\mu=2$}
+\end{axis}
+\end{tikzpicture}
+\caption{The Yukawa potential $Y_\mu=\e^{-\mu r}/(4\pi r)$ of
+\cref{pde-fourier:ex:yukawa} as a function of $r=\abs x$, for $\mu=1$
+(orange) and $\mu=2$ (red, dashed), and the Newtonian potential $1/(4\pi r)$
+(blue), which is the case $\mu=0$. All three behave like $1/(4\pi r)$ near
+$0$; for $\mu>0$ the potential decreases exponentially.}
+\label{pde-fourier:fig:yukawa}
+\end{figure}
+
+When the symbol of an elliptic operator has real zeros, $1/p$ is no longer
+smooth, but its singularities are confined to a ball
+(\cref{pde-fourier:lem:symbol}). Cutting them off gives a distribution
+$\widetilde E$ that is a fundamental solution up to a smooth error,
+called a \emph{parametrix}; this is enough to prove that solutions are
+smooth.
 
 \begin{theorem}[Elliptic operators are hypoelliptic]
 \label{pde-fourier:thm:elliptic-regularity}
@@ -399,56 +1047,123 @@ Let $P(\partial)$ be elliptic of order $m$.
 \end{theorem}
 
 \begin{proof}
-1. Let $R_0$ be as in \cref{pde-fourier:lem:symbol} and $\chi\in
+1. \emph{Construction.} Let $R_0$ be as in \cref{pde-fourier:lem:symbol} and
+$\chi\in
 \Cc^\infty(\R^n)$ equal to $1$ on a neighbourhood of $\cl{B(0,R_0)}$
-(\cref{test-functions:prop:cutoff}). The function $a=(1-\chi)/p$ is smooth
-(it vanishes near the zeros of $p$), and by Leibniz's formula and
-\cref{pde-fourier:lem:symbol},
+(\cref{test-functions:prop:cutoff}); choose $R_1>R_0$ with $\supp\chi\subset
+B(0,R_1)$. The function $a=(1-\chi)/p$, defined as $0$ where $\chi=1$, is
+smooth on $\R^n$: the zeros of $p$ lie in $\cl{B(0,R_0)}$, and $1-\chi$
+vanishes on a neighbourhood of that ball. We claim that
 \begin{equation}
   \label{pde-fourier:eq:parametrix-symbol}
   \abs{\partial^\alpha a(\xi)}\le C_\alpha(1+\abs\xi)^{-m-\abs\alpha}
-  \qquad(\xi\in\R^n)
+  \qquad(\xi\in\R^n).
 \end{equation}
-(the derivatives of $1-\chi$ vanish outside a compact set, and on that set
-all terms are bounded). So $a$ is slowly increasing and bounded; put
-$\widetilde E=\Four^{-1}a\in\Spr$. Then
-$\widehat{P(\partial)\widetilde E}=pa=1-\chi$, so
-$P(\partial)\widetilde E=\delta-\kappa$ with $\kappa=\Four^{-1}\chi\in\Ssp$.
+For $\abs\xi\ge R_1$, $a=1/p$, and \cref{pde-fourier:lem:symbol} gives
+$\abs{\partial^\alpha a(\xi)}\le C\abs\xi^{-m-\abs\alpha}\le C\,2^{m+\abs
+\alpha}(1+\abs\xi)^{-m-\abs\alpha}$, because $1+\abs\xi\le2\abs\xi$ when
+$\abs\xi\ge1$. On the compact ball $\cl{B(0,R_1)}$ the continuous function
+$\partial^\alpha a$ is bounded by some $C'$, and there $(1+\abs\xi)^{-m-
+\abs\alpha}\ge(1+R_1)^{-m-\abs\alpha}$, so $\abs{\partial^\alpha a(\xi)}\le
+C'(1+R_1)^{m+\abs\alpha}(1+\abs\xi)^{-m-\abs\alpha}$. This proves
+\eqref{pde-fourier:eq:parametrix-symbol}. In particular $a$ is bounded and
+slowly increasing, so it is a tempered distribution; put
+$\widetilde E=\Four^{-1}a\in\Spr$. Since $p\,a=1-\chi$ on $\R^n$,
+\[
+  \widehat{P(\partial)\widetilde E}=p\,a=1-\chi=\hat\delta-\chi ,
+  \qquad\text{so}\qquad
+  P(\partial)\widetilde E=\delta-\kappa\quad\text{with }\kappa=\Four^{-1}\chi .
+\]
+As $\chi\in\Cc^\infty\subset\Ssp$, $\kappa\in\Ssp$
+(\cref{fourier-schwartz:cor:bijection}).
 
-\emph{Smoothness away from $0$.} Fix $k\ge0$ and an integer $N$ with
-$2N>k+n-m$. For a multi-index $\gamma$ with $\abs\gamma=2N$, part~3 of
-\cref{tempered:thm:rules} gives $\Four(x^\gamma \widetilde
+\emph{Smoothness away from $0$: the idea.} Multiplying $\widetilde E$ by
+$x^\gamma$ differentiates $a$, and by \eqref{pde-fourier:eq:parametrix-symbol}
+each derivative of $a$ decreases one power faster. After enough derivatives
+the transform is integrable, even after multiplication by $\xi^\beta$; so
+$x^\gamma\widetilde E$ is a function with as many continuous derivatives as
+we want, provided $\abs\gamma$ is large. Dividing by a power of $\abs x$,
+which is allowed away from the origin, gives the regularity of $\widetilde
+E$ itself.
+
+\emph{Smoothness away from $0$: the proof.} Fix $k\ge0$ and an integer $N\ge
+0$ with $2N>k+n-m$. For a multi-index $\gamma$ with $\abs\gamma=2N$, part~3
+of \cref{tempered:thm:rules} gives $\Four(x^\gamma \widetilde
 E)=(\iu\partial)^\gamma a$,
 so $x^\gamma \widetilde E=\Four^{-1}b_\gamma$ with
 $b_\gamma=(\iu\partial)^\gamma a$. By
-\eqref{pde-fourier:eq:parametrix-symbol}, $\abs{\xi^\beta b_\gamma(\xi)}\le
-C(1+\abs\xi)^{\abs\beta-m-2N}$, integrable for $\abs\beta\le k$
-(\cref{integration:cor:powers}). Hence the function $(2\pi)^{-n}\int b_\gamma
-(\xi)\e^{\iu x\cdot\xi}\dd\xi$ is $C^k$ (\cref{integration:cor:smooth}), and
-it is $x^\gamma \widetilde E$ by \cref{tempered:lem:inverse-l1}. Summing,
-$\abs x^{2N}\widetilde
-E=\sum_{\abs\gamma=N}\frac{N!}{\gamma!}x^{2\gamma}\widetilde E$ is a $C^k$
-function $G_k$. On the open set $\R^n\setminus\{0\}$, $\abs x^{-2N}$ is
-smooth, so $\widetilde E=\abs x^{-2N}G_k$
-there: $\widetilde E$ is a $C^k$ function on
-$\R^n\setminus\{0\}$. Since $k$ is arbitrary (and two continuous functions
-equal as distributions are equal), $\widetilde E$
-is smooth on $\R^n\setminus\{0\}$.
-
-2. Let $x_0\in V$, $B(x_0,2r)\subset V$, $\chi_0\in\Cc^\infty(B(x_0,2r))$
-equal to $1$ on $B(x_0,r)$, and $g=P(\partial)(\chi_0u)\in\Epr(\R^n)$. As in
-the proof of \cref{fundamental-solutions:thm:hypoelliptic}, $g$ is smooth on
-$B(x_0,r)$. By \cref{convolution:thm:rules} (parts~3 and~4),
+\eqref{pde-fourier:eq:parametrix-symbol}, for $\abs\beta\le k$,
 \[
-  \widetilde E*g=(P(\partial)\widetilde E)*(\chi_0u)=\chi_0u-\kappa*(\chi_0u) .
+  \abs{\xi^\beta b_\gamma(\xi)}\le\abs\xi^{\abs\beta}\,C_\gamma(1+\abs\xi)^{
+  -m-2N}\le C_\gamma(1+\abs\xi)^{k-m-2N},
 \]
-The last term is smooth (\cref{convolution:lem:smooth-factor}, with
-$h=\kappa$). By
-\cref{fundamental-solutions:thm:singsupp},
-$\singsupp(\widetilde E*g)\subset\{0\}+
-\singsupp g$, which does not meet $B(x_0,r)$. So $\chi_0u=\widetilde E*g+\kappa*
-(\chi_0u)$ is smooth on $B(x_0,r)$, and so is $u$.
+which is integrable because $m+2N-k>n$ (\cref{integration:cor:powers}). In
+particular $b_\gamma\in L^1$, so by \cref{tempered:lem:inverse-l1}
+$x^\gamma\widetilde E=\Four^{-1}b_\gamma$ is the function
+\[
+  G_\gamma(x)=(2\pi)^{-n}\int b_\gamma(\xi)\e^{\iu x\cdot\xi}\dd\xi .
+\]
+The derivatives in $x$ of the integrand, $(\iu\xi)^\beta b_\gamma(\xi)\e^{\iu
+x\cdot\xi}$ for $\abs\beta\le k$, are dominated by the integrable function
+$C_\gamma(1+\abs\xi)^{k-m-2N}$; hence, by \cref{integration:cor:smooth},
+$G_\gamma\in C^k(\R^n)$. By the multinomial formula,
+$\abs x^{2N}=(x_1^2+\dots+x_n^2)^N=\sum_{\abs\nu=N}\frac{N!}{\nu!}x^{2\nu}$,
+so
+\[
+  \abs x^{2N}\widetilde E=\sum_{\abs\nu=N}\frac{N!}{\nu!}\,x^{2\nu}\widetilde
+  E=\sum_{\abs\nu=N}\frac{N!}{\nu!}\,G_{2\nu}=:G^{(k)}\in C^k(\R^n) .
+\]
+On the open set $\R^n\setminus\{0\}$ the function $\abs x^{-2N}$ is
+smooth, so there $\widetilde E=\abs x^{-2N}\bigl(\abs x^{2N}\widetilde E\bigr)
+=\abs x^{-2N}G^{(k)}$: the restriction of
+$\widetilde E$ to $\R^n\setminus\{0\}$ is the $C^k$ function $f_k=\abs x^{-2N}
+G^{(k)}$. This holds for every $k$ (with $N$ depending on $k$). Two
+continuous functions that define the same distribution are equal, so
+$f_k=f_0$ for every $k$. Therefore $f_0$ is of class $C^k$ for every $k$,
+that is, $\widetilde E$ is a smooth function on $\R^n\setminus\{0\}$.
+
+2. Let $x_0\in V$ and $r>0$ with $B(x_0,2r)\subset V$. Let $\chi_0\in
+\Cc^\infty(B(x_0,2r))$ be
+equal to $1$ on $B(x_0,r)$, and $g=P(\partial)(\chi_0u)$, where $\chi_0u$ is
+extended by $0$ to a distribution with compact support on $\R^n$
+(\cref{support:lem:extension-zero}); so
+$g\in\Epr(\R^n)$. On $B(x_0,r)$ we have $\chi_0u=u$, so $g=P(\partial)u$
+there, which is smooth by hypothesis: $\singsupp g$ does not meet $B(x_0,r)$.
+By \cref{convolution:thm:rules} (parts~4 and~3) and part~1,
+\[
+  \widetilde E*g=\widetilde E*P(\partial)(\chi_0u)
+  =(P(\partial)\widetilde E)*(\chi_0u)=(\delta-\kappa)*(\chi_0u)
+  =\chi_0u-\kappa*(\chi_0u) .
+\]
+The last term is a smooth function (\cref{convolution:lem:smooth-factor},
+with $h=\kappa$). By part~1, $\singsupp\widetilde E\subset\{0\}$, so by
+\cref{fundamental-solutions:thm:singsupp}
+\[
+  \singsupp(\widetilde E*g)\subset\{0\}+\singsupp g=\singsupp g ,
+\]
+which does not meet $B(x_0,r)$. Hence $\chi_0u=\widetilde E*g+\kappa*
+(\chi_0u)$ is smooth on $B(x_0,r)$, and $u=\chi_0u$ there. As $x_0\in V$ was
+arbitrary, $u$ is smooth on $V$.
 \end{proof}
+
+\begin{intuition}
+A fundamental solution that is smooth away from the origin makes an operator
+hypoelliptic (\cref{fundamental-solutions:thm:hypoelliptic}). The proof
+above shows that less is needed: the error $\kappa$ in $P(\partial)\widetilde
+E=\delta-\kappa$ is smooth, so it only adds the smooth term $\kappa*(\chi_0u)$
+and does not affect regularity. The parametrix is produced by the Fourier
+transform for every elliptic operator, without solving any equation.
+\end{intuition}
+
+\begin{pitfall}[Elliptic implies hypoelliptic, not conversely]
+The heat operator is hypoelliptic (\cref{fundamental-solutions:cor:weyl})
+but not elliptic. The wave operator is neither: on $\R^2$, $u(t,x)=
+\Heav(t-x)$ satisfies $(\partial_t^2-\partial_x^2)u=0$ and is not smooth
+(\cref{pde-fourier:exr:not-elliptic}). In
+\cref{pde-fourier:fig:characteristic}, the singularities of this $u$ lie on
+the line $t=x$, and the zero set of the wave polynomial contains the
+direction $(\tau,\xi)=(1,-1)$ normal to that line.
+\end{pitfall}
 
 \begin{corollary}
 \label{pde-fourier:cor:helmholtz}
@@ -458,18 +1173,38 @@ is smooth.
 \end{corollary}
 
 \begin{proof}
-$\Delta+c$ and $\Delta^2$ are elliptic (principal parts $\Delta$ and
-$\Delta^2$, with $P_m(\xi)=\abs\xi^2$ and $\abs\xi^4$).
+$\Delta+c$ and $\Delta^2$ are elliptic: their principal parts are $\Delta$
+and $\Delta^2$, with $P_2(\xi)=\abs\xi^2$ and $P_4(\xi)=\abs\xi^4$, which
+vanish only at $\xi=0$. Apply part~2 of
+\cref{pde-fourier:thm:elliptic-regularity} with $V=\Omega$: $P(\partial)u=0$
+is smooth, so $u$ is smooth.
 \end{proof}
+
+For $c=0$ this is Weyl's lemma again
+(\cref{fundamental-solutions:cor:weyl}). For $c=-\mu^2$ it applies to the
+screened Poisson operator of \cref{pde-fourier:ex:yukawa}, and for $c>0$ to
+the Helmholtz operator $\Delta+c$, whose symbol has real zeros.
 
 % =====================================================================
 \section{The heat equation}
 \label{pde-fourier:sec:heat}
 % =====================================================================
 
-Recall the heat kernel $G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$, and that
-$\hat G_t(\xi)=\e^{-t\abs\xi^2}$ (\cref{fourier-schwartz:prop:gaussian} with
-$a=1/(4t)$).
+Recall the heat kernel $G_t(x)=(4\pi t)^{-n/2}\e^{-\abs x^2/(4t)}$ ($t>0$),
+and that
+$\hat G_t(\xi)=\e^{-t\abs\xi^2}$: by \cref{fourier-schwartz:prop:gaussian}
+with $a=1/(4t)$, $\Four(\e^{-\abs x^2/(4t)})(\xi)=(4\pi t)^{n/2}\e^{-t
+\abs\xi^2}$.
+
+The table of \cref{pde-fourier:sec:method} suggests the solution of
+$\partial_tu=\Delta_xu$ with $u(0,\cdot)=T$: its transform should be
+$\hat u(t,\cdot)=\e^{-t\abs\xi^2}\hat T=\hat G_t\,\hat T$. A product of
+transforms is the transform of a convolution, so we expect
+$u(t,\cdot)=G_t*T$, that is, $u(t,x)=\pair{T_y}{G_t(x-y)}$ (for an
+integrable function $T=f$ this is $\int f(y)G_t(x-y)\dd y$). The theorem
+takes this formula as the definition of $u$, for an arbitrary tempered
+distribution $T$, and proves the three expected properties. The bracket makes
+sense because $y\mapsto G_t(x-y)$ is a Schwartz function.
 
 \begin{theorem}[The heat equation with tempered initial data]
 \label{pde-fourier:thm:heat}
@@ -486,44 +1221,132 @@ Let $T\in\Spr(\R^n)$ and, for $t>0$ and $x\in\R^n$,
 \end{theorem}
 
 \begin{proof}
-1. Apply \cref{pde-fourier:lem:parameter} with $U=(0,\infty)\times\R^n$
-and $\Psi((t,x),y)=G_t(x-y)$. Each derivative $\partial_t^j\partial_x^\beta
-\partial_y^\gamma\Psi$ is a polynomial in $x-y$ and $1/t$ times $t^{-n/2}
-\e^{-\abs{x-y}^2/(4t)}$. For $(t,x)$ in a compact set, $t\in[t_1,t_2]$ with
-$t_1>0$ and $\abs x\le A$; then $(1+\abs y)^k\le(1+A)^k(1+\abs{x-y})^k$, and
-$z\mapsto(1+\abs z)^k\abs{\text{polynomial}(z,1/t)}\e^{-\abs z^2/(4t_2)}$ is
-bounded. So the hypothesis holds, $u$ is smooth, and its derivatives are
-taken under the bracket. The function $(t,x)\mapsto G_t(x-y)$ satisfies the
-heat equation (proof of \cref{fundamental-solutions:thm:heat}), hence so
-does $u$.
+Throughout we use the inequality
+\begin{equation}
+  \label{pde-fourier:eq:peetre}
+  1+\abs y\le1+\abs x+\abs{x-y}\le(1+\abs x)(1+\abs{x-y})
+  \qquad(x,y\in\R^n).
+\end{equation}
 
-2. $\abs{u(t,x)}\le C\,q_k(G_t(x-\cdot))\le C_t(1+\abs x)^k$, by the same
-inequality $(1+\abs y)^k\le(1+\abs x)^k(1+\abs{x-y})^k$. For the transform,
-apply \cref{pde-fourier:prop:schwartz-multiplier} with $S=\hat T$ and
+1. Apply \cref{pde-fourier:lem:parameter} with $U=(0,\infty)\times\R^n$,
+the parameter $(t,x)$ in the role of $y$, the variable $y$ in the role of
+$\xi$, and $\Psi((t,x),y)=G_t(x-y)$. We check its hypothesis. Write
+$G_t(z)=(4\pi)^{-n/2}t^{-n/2}\e^{-\abs z^2/(4t)}$. Then
+\[
+  \partial_{z_j}G_t(z)=-\frac{z_j}{2t}\,G_t(z),\qquad
+  \partial_tG_t(z)=\Bigl(-\frac n{2t}+\frac{\abs z^2}{4t^2}\Bigr)G_t(z),
+\]
+so, by induction on the number of derivatives, every derivative of $G_t(z)$
+in $t$ and $z$ is $Q(z,1/t)\,G_t(z)$ for some polynomial $Q$; and the
+derivatives of $G_t(x-y)$ in $x$ or $y$ are, up to sign, derivatives in
+$z$ evaluated at $z=x-y$. Let $M\subset U$ be compact: there are
+$0<t_1<t_2$ and $A>0$ with $t\in[t_1,t_2]$ and $\abs x\le A$ for all
+$(t,x)\in M$. For such $t$, $1/t\le1/t_1$, so $\abs{Q(z,1/t)}\le C_Q(1+\abs
+z)^d$ with $d$ the degree of $Q$ in $z$; moreover $t^{-n/2}\le t_1^{-n/2}$
+and $\e^{-\abs z^2/(4t)}\le\e^{-\abs z^2/(4t_2)}$. With
+\eqref{pde-fourier:eq:peetre}, for $(t,x)\in M$, $y\in\R^n$ and $z=x-y$,
+\[
+  (1+\abs y)^k\,\abs{Q(z,1/t)\,G_t(z)}\le(1+A)^k(4\pi t_1)^{-n/2}\,C_Q\,
+  (1+\abs z)^{k+d}\,\e^{-\abs z^2/(4t_2)},
+\]
+and the right side is a bounded function of $z\in\R^n$. So the hypothesis
+holds; therefore, by \cref{pde-fourier:lem:parameter}, $u$ is smooth on
+$(0,\infty)\times\R^n$ and its derivatives are
+taken under the bracket. The function $(t,x)\mapsto G_t(x-y)$ satisfies the
+heat equation for $t>0$ (proof of \cref{fundamental-solutions:thm:heat}),
+hence
+\[
+  \partial_tu(t,x)-\Delta_xu(t,x)=\pair{T_y}{(\partial_t-\Delta_x)G_t(x-y)}=0 .
+\]
+
+2. Fix $C$ and $k$ with $\abs{\pair T\varphi}\le C\,q_k(\varphi)$ for all
+Schwartz functions $\varphi$. For $\abs\gamma\le k$ we have
+$\abs{\partial_y^\gamma(G_t(x-y))}=
+\abs{(\partial^\gamma G_t)(x-y)}$, so by \eqref{pde-fourier:eq:peetre}, with
+$z=x-y$,
+\begin{align*}
+  q_k(G_t(x-\cdot))&=\sum_{\abs\gamma\le k}\sup_y(1+\abs y)^k\abs{(\partial^
+  \gamma G_t)(x-y)}\\
+  &\le(1+\abs x)^k\sum_{\abs\gamma\le k}\sup_z(1+\abs z)^k
+  \abs{\partial^\gamma G_t(z)}=(1+\abs x)^k\,q_k(G_t) .
+\end{align*}
+Hence $\abs{u(t,x)}\le C\,q_k(G_t)\,(1+\abs x)^k$: $u(t,\cdot)$ is
+polynomially bounded.
+
+For the transform, we first compute the Fourier transform, in the variable
+$\xi$, of the Schwartz function $\xi\mapsto\e^{-t\abs\xi^2}\e^{\iu x\cdot
+\xi}$:
+\[
+  \Four\bigl(\e^{-t\abs\xi^2}\e^{\iu x\cdot\xi}\bigr)(y)=\int\e^{-t\abs\xi^2}
+  \e^{-\iu(y-x)\cdot\xi}\dd\xi=\Four\bigl(\e^{-t\abs\cdot^2}\bigr)(y-x)
+  =(2\pi)^nG_t(x-y) .
+\]
+Here $\Four(\e^{-t\abs\cdot^2})=\Four(\hat G_t)=\Four^2G_t=(2\pi)^n\check
+G_t=(2\pi)^nG_t$ by \cref{fourier-schwartz:cor:bijection}, because $G_t$ is
+even; for the same reason $G_t(y-x)=G_t(x-y)$. Now apply \cref{pde-fourier:prop:schwartz-multiplier} with $S=\hat T$
+and
 $\psi=\e^{-t\abs\xi^2}$: $\Four^{-1}(\e^{-t\abs\xi^2}\hat T)$ is the function
 \[
-  (2\pi)^{-n}\pair{\hat T_\xi}{\e^{-t\abs\xi^2}\e^{\iu x\cdot\xi}}
+  x\mapsto(2\pi)^{-n}\pair{\hat T_\xi}{\e^{-t\abs\xi^2}\e^{\iu x\cdot\xi}}
   =(2\pi)^{-n}\pair{T_y}{\Four\bigl(\e^{-t\abs\xi^2}\e^{\iu x\cdot\xi}
-  \bigr)(y)}=\pair{T_y}{G_t(x-y)}=u(t,x).
+  \bigr)(y)}=\pair{T_y}{G_t(x-y)}=u(t,x),
 \]
-Indeed, $\Four(\e^{-t\abs\xi^2}\e^{\iu x\cdot\xi})(y)=\int\e^{-t\abs\xi^2}
-\e^{-\iu(y-x)\cdot\xi}\dd\xi=\Four(\e^{-t\abs\cdot^2})(y-x)$, and
-$\Four(\e^{-t\abs\cdot^2})=\Four^2G_t=(2\pi)^n\check G_t=(2\pi)^nG_t$
-(\cref{fourier-schwartz:cor:bijection}; $G_t$ is even).
+where the first equality is the definition of $\hat T$
+(\cref{tempered:def:fourier}). So $u(t,\cdot)=\Four^{-1}(\e^{-t\abs\xi^2}\hat
+T)$, that is, $\widehat{u(t,\cdot)}=\e^{-t\abs\xi^2}\hat T$.
 
-3. For $\varphi\in\Ssp$, $\pair{\widehat{u(t,\cdot)}}\varphi=\pair{\hat T}
-{\e^{-t\abs\xi^2}\varphi}$. We show $\e^{-t\abs\xi^2}\varphi\to\varphi$ in
-$\Ssp$; then $\widehat{u(t,\cdot)}\to\hat T$ in $\Spr$, and $u(t,\cdot)\to T$
-by continuity of $\Four^{-1}$ (\cref{tempered:thm:rules}). For $0<t\le1$,
-$\partial^\beta\bigl((\e^{-t\abs\xi^2}-1)\varphi\bigr)$ is a sum of
-$(\e^{-t\abs\xi^2}-1)\partial^\beta\varphi$ and terms
-$\partial^\delta(\e^{-t\abs\xi^2})\,\partial^{\beta-\delta}\varphi$ with
-$\delta\ne0$. Now $\abs{\e^{-t\abs\xi^2}-1}\le t\abs\xi^2$, and for
-$\delta\ne0$, $\partial^\delta\e^{-t\abs\xi^2}$ is a sum of terms
-$t^j\xi^\kappa\e^{-t\abs\xi^2}$ with $j\ge1$ and $\abs\kappa\le\abs\delta$,
-bounded by $t(1+\abs\xi)^{\abs\delta}$. So $q_k((\e^{-t\abs\xi^2}-1)
-\varphi)\le Ct\,q_{2k+2}(\varphi)\to0$.
+3. For $\varphi\in\Ssp$, part~2 gives $\pair{\widehat{u(t,\cdot)}}\varphi=
+\pair{\hat T}
+{\e^{-t\abs\xi^2}\varphi}$. We show that $\e^{-t\abs\xi^2}\varphi\to\varphi$
+in
+$\Ssp$ as $t\to0^+$; then $\pair{\widehat{u(t,\cdot)}}\varphi\to\pair{\hat
+T}\varphi$ for every $\varphi$, that is, $\widehat{u(t,\cdot)}\to\hat T$ in
+$\Spr$, and $u(t,\cdot)\to T$
+by continuity of $\Four^{-1}$ (\cref{tempered:thm:rules}, parts~1 and~2).
+
+Let $0<t\le1$ and $\abs\beta\le k$. By Leibniz's formula,
+$\partial^\beta\bigl((\e^{-t\abs\xi^2}-1)\varphi\bigr)$ is the sum of
+$(\e^{-t\abs\xi^2}-1)\partial^\beta\varphi$ and of terms
+$\binom\beta\delta\partial^\delta(\e^{-t\abs\xi^2})\,\partial^{\beta-\delta}
+\varphi$ with
+$\delta\ne0$. For the first term, $0\le1-\e^{-s}\le s$ for $s\ge0$ gives
+$\abs{\e^{-t\abs\xi^2}-1}\le t\abs\xi^2\le t(1+\abs\xi)^2$. For the others:
+$\partial_j\e^{-t\abs\xi^2}=-2t\xi_j\e^{-t\abs\xi^2}$, and
+\[
+  \partial_j\bigl(t^i\xi^\kappa\e^{-t\abs\xi^2}\bigr)=t^i\kappa_j\xi^{\kappa-
+  e_j}\e^{-t\abs\xi^2}-2t^{i+1}\xi^{\kappa+e_j}\e^{-t\abs\xi^2},
+\]
+so by induction, for $\delta\ne0$, $\partial^\delta\e^{-t\abs\xi^2}$ is a
+sum of terms $c\,t^i\xi^\kappa\e^{-t\abs\xi^2}$ with $1\le i\le\abs\delta$
+and $\abs\kappa\le\abs\delta$, where the constants $c$ and the number of
+terms depend on $\delta$ only. As $0<t\le1$, each term is bounded by
+$\abs c\,t\,(1+\abs\xi)^{\abs\delta}$, so $\abs{\partial^\delta\e^{-t\abs
+\xi^2}}\le C_\delta\,t\,(1+\abs\xi)^k$. Multiplying by $(1+\abs\xi)^k$,
+\[
+  (1+\abs\xi)^k\bigl|\partial^\beta\bigl((\e^{-t\abs\xi^2}-1)\varphi\bigr)
+  \bigr|\le t\,(1+\abs\xi)^{k+2}\abs{\partial^\beta\varphi}+t
+  \sum_{0\ne\delta\le\beta}\binom\beta\delta C_\delta\,(1+\abs\xi)^{2k}\abs{
+  \partial^{\beta-\delta}\varphi} ,
+\]
+and every term on the right is at most a constant times $t\,q_{2k+2}(
+\varphi)$. Summing over $\abs\beta\le k$,
+$q_k((\e^{-t\abs\xi^2}-1)
+\varphi)\le Ct\,q_{2k+2}(\varphi)\to0$ as $t\to0^+$.
 \end{proof}
+
+Three examples show what the formula does. For $T=\delta$, $u(t,x)=G_t(x)$:
+the heat kernel is the solution that starts from a unit amount of heat
+concentrated at the origin. For $T=1$, $u(t,x)=\int G_t(x-y)\dd y=1$: a
+constant temperature stays constant. For $T=\e^{\iu a\cdot x}$ with
+$a\in\R^n$, $\hat T=(2\pi)^n\delta_a$ (\cref{tempered:prop:basic}) and
+$\e^{-t\abs\xi^2}\delta_a=\e^{-t\abs a^2}\delta_a$, so by part~2
+\[
+  u(t,x)=\e^{-t\abs a^2}\,\e^{\iu a\cdot x} .
+\]
+In words, an oscillation of frequency $a$ keeps its shape and is damped at the rate
+$\abs a^2$. At $t=1$ the amplitude is $\e^{-1}\approx0.37$ for $\abs a=1$ and
+$\e^{-9}\approx1.2\cdot10^{-4}$ for $\abs a=3$: the fine details of the
+initial datum disappear first.
 
 \begin{intuition}
 Every tempered distribution, however singular, becomes a smooth function
@@ -532,19 +1355,47 @@ frequencies faster than any polynomial. For $T=\delta$, $u(t,\cdot)=G_t$ is
 positive everywhere: heat propagates with infinite speed.
 \end{intuition}
 
+\begin{pitfall}[Only forwards in time]
+The formula $\hat u(t,\cdot)=\e^{-t\abs\xi^2}\hat T$ cannot be used for
+$t<0$: the factor $\e^{\abs t\abs\xi^2}$ grows faster than every polynomial,
+so it is not slowly increasing and may not multiply a tempered distribution.
+Already for $T=\delta$, $\hat T=1$, the function $\e^{\abs t\abs\xi^2}$ is
+not a tempered distribution (for $n=1$ it is larger than $\e^{\abs
+t\xi}$ for $\xi\ge1$, and the argument of \cref{tempered:ex:exp} applies).
+Smoothing cannot be undone: the heat equation is solved towards the future
+only.
+\end{pitfall}
+
 % =====================================================================
 \section{The wave equation}
 \label{pde-fourier:sec:wave}
 % =====================================================================
 
+We solve $\partial_t^2u=\Delta_xu$ with $u(0,\cdot)=0$ and $\partial_tu(0,
+\cdot)=g$ (the medium is at rest in its equilibrium position and receives an
+initial velocity $g$). By the table of \cref{pde-fourier:sec:method}, for
+each $\xi$ the transform $\hat u(t,\xi)$ should solve the equation of a
+harmonic oscillator of frequency $\abs\xi$,
+$\partial_t^2\hat u=-\abs\xi^2\hat u$, with $\hat u(0,\xi)=0$ and
+$\partial_t\hat u(0,\xi)=\hat g(\xi)$; the solution is $\hat u(t,\xi)=
+\frac{\sin(t\abs\xi)}{\abs\xi}\hat g(\xi)$.
+
 For $t\in\R$ let $m_t(\xi)=\frac{\sin(t\abs\xi)}{\abs\xi}$ for $\xi\ne0$
-and $m_t(0)=t$. From the power series of $\sin$,
+and $m_t(0)=t$. From the power series $\sin s=\sum_{k\ge0}(-1)^ks^{2k+1}/
+(2k+1)!$ with $s=t\abs\xi$,
 \[
-  m_t(\xi)=\sum_{k\ge0}\frac{(-1)^kt^{2k+1}\abs\xi^{2k}}{(2k+1)!};
+  m_t(\xi)=\sum_{k\ge0}\frac{(-1)^kt^{2k+1}\abs\xi^{2k}}{(2k+1)!}
 \]
-$m_t$ is continuous,
-$\abs{m_t}\le\abs t$, $\partial_tm_t(\xi)=\cos(t\abs\xi)$ and
-$\partial_t^2m_t=-\abs\xi^2m_t$.
+for every $\xi$ (also $\xi=0$). Only even powers of $\abs\xi$ occur, and
+$\abs\xi^{2k}=(\xi_1^2+\dots+\xi_n^2)^k$ is a polynomial; so, although
+$\abs\xi$ is not differentiable at $0$, $(t,\xi)\mapsto m_t(\xi)$ is a
+convergent power series in $(t,\xi)$ and is smooth on $\R^{1+n}$. Moreover
+$\abs{\sin s}\le\abs s$ gives $\abs{m_t(\xi)}\le\abs t$, and differentiating
+in $t$,
+\[
+  \partial_tm_t(\xi)=\cos(t\abs\xi),\qquad
+  \partial_t^2m_t(\xi)=-\abs\xi\sin(t\abs\xi)=-\abs\xi^2m_t(\xi) .
+\]
 
 \begin{theorem}[Solution of the wave equation]
 \label{pde-fourier:thm:wave}
@@ -563,33 +1414,72 @@ is independent of $t$ and equal to $\norm g_2^2$.
 \end{theorem}
 
 \begin{proof}
-Let $T_0>0$. For $\abs t<T_0$, every derivative $\partial_t^j
-\partial_x^\beta$ of the integrand is
+\emph{Smoothness.} Let $T_0>0$. For $\abs t<T_0$, the derivative
+$\partial_t^j\partial_x^\beta$ of the integrand is
 \[
-  (\iu\xi)^\beta\,\partial_t^jm_t(\xi)\,\hat g(\xi)\,\e^{\iu x\cdot\xi},
+  (\iu\xi)^\beta\,\partial_t^jm_t(\xi)\,\hat g(\xi)\,\e^{\iu x\cdot\xi} .
 \]
-and $\abs{\partial_t^jm_t(\xi)}\le\max(T_0,1)(1+\abs\xi)^j$, because
-$\partial_t^jm_t$ is $\pm m_t$ or $\pm\cos(t\abs\xi)$ times
-$\abs\xi^{2\lfloor j/2\rfloor}$. The dominating
-functions $\max(T_0,1)(1+\abs\xi)^{\abs\beta+j}\abs{\hat g(\xi)}$ are
-integrable, so by \cref{integration:cor:smooth} $u$ is smooth on
-$(-T_0,T_0)\times\R^n$, with derivatives under the integral. Then
-$\partial_t^2u-\Delta_xu$ has integrand $(-\abs\xi^2m_t+\abs\xi^2m_t)\hat g
-\e^{\iu x\cdot\xi}=0$; $u(0,\cdot)=0$ since $m_0=0$; and $\partial_tu(0,x)=
-(2\pi)^{-n}\int\hat g\e^{\iu x\cdot\xi}\dd\xi=g(x)$
+The $t$-derivatives of $m_t$ repeat with period four, up to powers of
+$\abs\xi^2$: $m_t$, $\cos(t\abs\xi)$, $-\abs\xi^2m_t$, $-\abs\xi^2\cos(t\abs
+\xi)$, $\abs\xi^4m_t$, and so on. So $\partial_t^jm_t$ is $\pm\abs\xi^jm_t$
+if $j$ is even and $\pm\abs\xi^{j-1}\cos(t\abs\xi)$ if $j$ is odd; with
+$\abs{m_t}\le\abs t<T_0$ and $\abs{\cos}\le1$,
+\[
+  \abs{\partial_t^jm_t(\xi)}\le\max(T_0,1)\,(1+\abs\xi)^j .
+\]
+The derivative of the integrand is therefore dominated by
+$\max(T_0,1)(1+\abs\xi)^{\abs\beta+j}\abs{\hat g(\xi)}$, which is
+integrable because $\hat g\in\Ssp$. By \cref{integration:cor:smooth} (for
+every $k$), $u$ is smooth on
+$(-T_0,T_0)\times\R^n$, with derivatives under the integral; as $T_0$ is
+arbitrary, $u\in C^\infty(\R^{1+n})$.
+
+\emph{Equation and initial data.}
+The integrand of $\partial_t^2u-\Delta_xu$ is $\bigl(\partial_t^2m_t-(\iu
+\xi)\cdot(\iu\xi)\,m_t\bigr)\hat g\e^{\iu x\cdot\xi}=(-\abs\xi^2m_t+\abs\xi^2
+m_t)\hat g
+\e^{\iu x\cdot\xi}=0$. Next $u(0,\cdot)=0$ since $m_0=0$. Finally
+$\partial_tm_t=\cos(t\abs\xi)$ equals $1$ at $t=0$, so $\partial_tu(0,x)=
+(2\pi)^{-n}\int\hat g(\xi)\e^{\iu x\cdot\xi}\dd\xi=g(x)$
 (\cref{fourier-schwartz:thm:inversion}).
 
-\emph{Energy.} $\partial_tu(t,\cdot)$ and $\partial_ju(t,\cdot)$ are the
+\emph{Energy.} By the first step, $\partial_tu(t,\cdot)$ and
+$\partial_{x_j}u(t,\cdot)$ are the
 inverse transforms of the functions $\cos(t\abs\xi)\hat g$ and $\iu\xi_jm_t
-\hat g$, which are in $L^1\cap L^2$. By \cref{fourier-schwartz:thm:plancherel}
-(for $\Four^{-1}=(2\pi)^{-n}\check{}\circ\Four$, $\norm{\Four^{-1}h}_2=
-(2\pi)^{-n/2}\norm h_2$),
+\hat g$, which are in $L^1\cap L^2$. For $h\in L^1\cap L^2$,
+$\Four^{-1}h(x)=(2\pi)^{-n}\hat h(-x)$, so by
+\cref{fourier-schwartz:thm:plancherel} $\norm{\Four^{-1}h}_2=(2\pi)^{-n}
+\norm{\hat h}_2=(2\pi)^{-n}(2\pi)^{n/2}\norm h_2=
+(2\pi)^{-n/2}\norm h_2$. Hence
 \[
-  \mathcal E(t)=(2\pi)^{-n}\int\Bigl(\cos^2(t\abs\xi)+\sum_j\xi_j^2
+  \mathcal E(t)=(2\pi)^{-n}\int\Bigl(\cos^2(t\abs\xi)+\sum_{j=1}^n\xi_j^2\,
   \frac{\sin^2(t\abs\xi)}{\abs\xi^2}\Bigr)\abs{\hat g(\xi)}^2\dd\xi
-  =(2\pi)^{-n}\norm{\hat g}_2^2=\norm g_2^2 . \qedhere
+  =(2\pi)^{-n}\norm{\hat g}_2^2=\norm g_2^2 ,
 \]
+because $\sum_j\xi_j^2=\abs\xi^2$ and $\cos^2+\sin^2=1$, and by Plancherel's
+theorem once more.
 \end{proof}
+
+\begin{intuition}
+At each frequency $\xi$ the solution oscillates in time like a pendulum,
+$\hat u(t,\xi)=\hat g(\xi)\sin(t\abs\xi)/\abs\xi$, and the energy of a
+pendulum is constant: $\abs{\partial_t\hat u}^2+\abs\xi^2\abs{\hat u}^2=
+\abs{\hat g}^2(\cos^2+\sin^2)=\abs{\hat g}^2$. Plancherel's theorem adds up
+these energies over all frequencies. Nothing is damped, in contrast with
+the heat equation. The problem with a non-zero initial position,
+$u(0,\cdot)=f$ and $\partial_tu(0,\cdot)=0$, is solved in the same way with
+the factor $\cos(t\abs\xi)=\partial_tm_t(\xi)$
+(\cref{pde-fourier:exr:position} for $n=3$).
+\end{intuition}
+
+The formula of \cref{pde-fourier:thm:wave} does not show where $u(t,\cdot)$
+vanishes. For that we write $u(t,\cdot)$ as a convolution $E_t*g$ and locate
+the support of $E_t$. No formula for $E_t$ is needed: by the
+Paley--Wiener--Schwartz theorem, the support of a distribution can be read
+off the growth of its Fourier transform in the complex domain. The
+transform of $E_t$ is $m_t$, which is a function of $\abs\xi^2=\xi\cdot\xi$;
+for complex $\zeta$ we must control $\sin(tw)/w$ where $w$ is a square root
+of $\zeta\cdot\zeta$, and this is what the next lemma prepares.
 
 \begin{lemma}[A square root estimate]
 \label{pde-fourier:lem:sqrt}
@@ -598,12 +1488,24 @@ Let $\zeta=\xi+\iu\eta\in\C^n$ and $w\in\C$ with $w^2=\zeta\cdot\zeta=
 \end{lemma}
 
 \begin{proof}
-Write $w=a+\iu b$. Then $w^2=a^2-b^2+2\iu ab$ and $\zeta\cdot\zeta=\abs\xi^2-
-\abs\eta^2+2\iu\,\xi\cdot\eta$, so $a^2-b^2=\abs\xi^2-\abs\eta^2$ and
-$ab=\xi\cdot\eta$. If $b^2>\abs\eta^2$, then $a^2=\abs\xi^2-\abs\eta^2+b^2>
-\abs\xi^2$, and $a^2b^2>\abs\xi^2\abs\eta^2\ge(\xi\cdot\eta)^2=a^2b^2$
-(Cauchy--Schwarz), a contradiction.
+Write $w=a+\iu b$ with $a,b$ real; we must show $b^2\le\abs\eta^2$. We have
+$w^2=a^2-b^2+2\iu ab$ and $\zeta\cdot\zeta=\sum_j(\xi_j+\iu\eta_j)^2=
+\abs\xi^2-
+\abs\eta^2+2\iu\,\xi\cdot\eta$. Comparing real and imaginary parts,
+\[
+  a^2-b^2=\abs\xi^2-\abs\eta^2,\qquad ab=\xi\cdot\eta .
+\]
+Suppose that $b^2>\abs\eta^2$. Then $a^2=\abs\xi^2+(b^2-\abs\eta^2)>
+\abs\xi^2\ge0$, and multiplying the two strict inequalities between
+non-negative numbers, $a^2b^2>\abs\xi^2\abs\eta^2$. But by the
+Cauchy--Schwarz inequality $a^2b^2=(\xi\cdot\eta)^2\le\abs\xi^2\abs\eta^2$,
+a contradiction.
 \end{proof}
+
+For real $\zeta=\xi$ the lemma says that the square roots $\pm\abs\xi$ of
+$\abs\xi^2$ are real. The inequality can be strict: for $\zeta=(\iu s,s)\in
+\C^2$ with $s>0$, $\zeta\cdot\zeta=-s^2+s^2=0$, so $w=0$, while
+$\abs{\operatorname{Im}\zeta}=s$.
 
 \begin{theorem}[Finite speed of propagation]
 \label{pde-fourier:thm:finite-speed}
@@ -626,39 +1528,70 @@ polynomial $\zeta\cdot\zeta$, so it is entire on $\C^n$, and $M_t=m_t$ on
 $\R^n$.
 
 \emph{Step 2: the growth of $M_t$.}
-Let $C(z)=\sum_k(-1)^kz^k/(2k)!$, so that $C(w^2)=\cos w$ for every
-$w\in\C$. Integrating the power series term by term (it converges
-uniformly for $s$ between $0$ and $t$, being dominated by
-$\sum_k\abs t^{2k}\abs{\zeta\cdot\zeta}^k/(2k)!$),
-$M_t(\zeta)=\int_0^tC(s^2\,\zeta\cdot\zeta)\dd s$. Choosing $w$ with
-$w^2=\zeta\cdot\zeta$, $C(s^2\zeta\cdot\zeta)=\cos(sw)$, and
-$\abs{\cos(sw)}=\frac12\abs{\e^{\iu sw}+\e^{-\iu sw}}\le\e^{\abs s\abs{
-\operatorname{Im}w}}\le\e^{\abs t\abs{\operatorname{Im}\zeta}}$ for $\abs s
-\le\abs t$, by \cref{pde-fourier:lem:sqrt}. So $\abs{M_t(\zeta)}\le\abs t
-\e^{\abs t\abs{\operatorname{Im}\zeta}}$.
+Let $C(z)=\sum_k(-1)^kz^k/(2k)!$ for $z\in\C$, so that
+\[
+  C(w^2)=\sum_{k\ge0}\frac{(-1)^kw^{2k}}{(2k)!}=\cos w
+  \qquad\text{for every }w\in\C .
+\] Fix $\zeta$ and put $z=\zeta\cdot\zeta$. For $s$ between $0$ and
+$t$, the series $C(s^2z)=\sum_k(-1)^ks^{2k}z^k/(2k)!$ is dominated term by
+term by the convergent series
+$\sum_k\abs t^{2k}\abs z^k/(2k)!$, so it converges uniformly in $s$ and may
+be integrated term by term:
+\[
+  \int_0^tC(s^2z)\dd s=\sum_{k\ge0}\frac{(-1)^kz^k}{(2k)!}\cdot\frac{t^{2k+1}}
+  {2k+1}=\sum_{k\ge0}\frac{(-1)^kt^{2k+1}z^k}{(2k+1)!}=M_t(\zeta) .
+\]
+Choose $w\in\C$ with
+$w^2=\zeta\cdot\zeta$ (every complex number has a square root). Then
+$C(s^2z)=C((sw)^2)=\cos(sw)$, and for $\abs s\le\abs t$,
+\[
+  \abs{\cos(sw)}=\tfrac12\abs{\e^{\iu sw}+\e^{-\iu sw}}\le\tfrac12\bigl(
+  \e^{-s\operatorname{Im}w}+\e^{s\operatorname{Im}w}\bigr)\le\e^{\abs s\abs{
+  \operatorname{Im}w}}\le\e^{\abs t\abs{\operatorname{Im}\zeta}},
+\]
+by \cref{pde-fourier:lem:sqrt}. Integrating over $s$ between $0$ and $t$,
+\[
+  \abs{M_t(\zeta)}\le\abs t\,\e^{\abs t\abs{\operatorname{Im}\zeta}}
+  \qquad(\zeta\in\C^n).
+\]
 
 \emph{Step 3: Paley--Wiener--Schwartz.}
-By \cref{paley-wiener:thm:pws} (with
-$N=0$, $R=\abs t$), $M_t=\hat E_t$ for some $E_t\in\Epr$ with $\supp E_t
-\subset\cl{B(0,\abs t)}$.
-
+The entire function $M_t$ satisfies the estimate of
+\cref{paley-wiener:thm:pws} with $C=\abs t$,
+$N=0$ and $R=\abs t$. Therefore, by that theorem, $M_t$ is the
+Fourier--Laplace transform of a distribution $E_t\in\Epr(\R^n)$ with $\supp
+E_t\subset\cl{B(0,\abs t)}$. Restricting to real $\zeta=\xi$, $\hat E_t=M_t
+|_{\R^n}=m_t$.
 
 \emph{Step 4: the solution as a convolution.}
-By \cref{tempered:thm:convolution}, $\widehat{E_t*g}=m_t\hat g$. The function
+By \cref{tempered:thm:convolution} (with $S=g$ and $T=E_t$),
+$\widehat{E_t*g}=\hat E_t\,\hat g=m_t\hat g$. The function
 $u(t,\cdot)$ is the inverse transform of the integrable function $m_t\hat g$
-(\cref{tempered:lem:inverse-l1}), so $u(t,\cdot)=E_t*g$ as tempered
+(\cref{tempered:lem:inverse-l1}), so $u(t,\cdot)$ and $E_t*g$ have the same
+Fourier transform and are equal as tempered
 distributions. Both are continuous functions ($E_t*g$ is the smooth function
-$x\mapsto\pair{E_t}{g(x-\cdot)}$, by
+$x\mapsto\pair{(E_t)_y}{g(x-y)}$, by
 \cref{convolution:lem:smooth-factor}),
-so they are equal. The support
-statement is part~5 of \cref{convolution:thm:rules}.
+so they are equal at every point. Finally, by part~5 of
+\cref{convolution:thm:rules},
+\[
+  \supp u(t,\cdot)=\supp(g*E_t)\subset\supp g+\supp E_t\subset\supp g+
+  \cl{B(0,\abs t)} . \qedhere
+\]
 \end{proof}
 
 \begin{intuition}
-A disturbance that starts in $\supp g$ reaches a point $x$ only after time
+The set $\supp g+\cl{B(0,\abs t)}$ is the set of points at distance at most
+$\abs t$ from $\supp g$. So a disturbance that starts in $\supp g$ reaches a
+point $x$ only after time
 $\operatorname{dist}(x,\supp g)$: the waves travel at speed at most $1$.
+Equivalently, $u(t,x)=\pair{(E_t)_y}{g(x-y)}$ depends only on the values of
+$g$ in the ball $\cl{B(x,\abs t)}$.
 This was obtained from the growth of $m_t$ in complex directions alone, with
-no formula for $E_t$.
+no formula for $E_t$. The same argument fails for the heat equation, as it
+must: for $\zeta=\iu\eta$ the heat factor $\e^{-t\zeta\cdot\zeta}=\e^{t\abs
+\eta^2}$ grows faster than every $\e^{R\abs\eta}$, and the heat kernel $G_t$
+has no compact support.
 \end{intuition}
 
 In dimensions one and three, $E_t$ can be written down.
@@ -679,16 +1612,41 @@ Let $t>0$.
 \end{proposition}
 
 \begin{proof}
-1. $\int_{-t}^t\frac12\e^{-\iu x\xi}\dd x=\frac{\sin(t\xi)}\xi$ for $\xi\ne0$,
-and $t$ for $\xi=0$: this is $m_t$. Since $\Four$ is injective,
-$E_t=\frac12\ind_{[-t,t]}$, and $(E_t*g)(x)=\frac12\int_{-t}^tg(x-y)\dd y$.
+1. The integrable function $\frac12\ind_{[-t,t]}$ has the transform
+\[
+  \int_{-t}^t\frac12\e^{-\iu x\xi}\dd x=\frac12\Bigl[\frac{\e^{-\iu x\xi}}{-\iu
+  \xi}\Bigr]_{x=-t}^{x=t}=\frac{\e^{\iu t\xi}-\e^{-\iu t\xi}}{2\iu\xi}
+  =\frac{\sin(t\xi)}\xi=\frac{\sin(t\abs\xi)}{\abs\xi}\qquad(\xi\ne0),
+\]
+and $t$ for $\xi=0$: this is $m_t=\hat E_t$. Since $\Four$ is injective on
+$\Spr$,
+$E_t=\frac12\ind_{[-t,t]}$, and with $z=x-y$,
+\[
+  u(t,x)=(E_t*g)(x)=\frac12\int_{-t}^tg(x-y)\dd y=\frac12\int_{x-t}^{x+t}g(z)
+  \dd z .
+\]
 
 2. By part~2 of \cref{pde-fourier:prop:radial}, $\Four(\frac1{4\pi t}\sigma_t)
-=m_t$, so $E_t=\frac1{4\pi t}\sigma_t$. Then $(E_t*g)(x)=\pair{E_t}{g(x-
-\cdot)}=\frac{t^2}{4\pi t}\int_{S^2}g(x-t\omega)\dd\sigma(\omega)$, and
-$\omega\mapsto-\omega$ preserves $\sigma$ (\cref{pde-fourier:lem:rotation}
-with $A=-I$).
+(\xi)=\frac1{4\pi t}\cdot4\pi t\,\frac{\sin(t\abs\xi)}{\abs\xi}=m_t(\xi)$
+(and $\frac{4\pi t^2}{4\pi t}=t=m_t(0)$ at $\xi=0$), so $E_t=\frac1{4\pi
+t}\sigma_t$ by injectivity of $\Four$. Then, by the definition of $\sigma_t$,
+\[
+  u(t,x)=(E_t*g)(x)=\pair{(E_t)_y}{g(x-y)}=\frac{t^2}{4\pi t}\int_{S^2}g(x-
+  t\omega)\dd\sigma(\omega)=\frac t{4\pi}\int_{S^2}g(x+t\omega)\dd\sigma(
+  \omega),
+\]
+because $\omega\mapsto-\omega$ preserves $\sigma$
+(\cref{pde-fourier:lem:rotation}
+with $A=-I$). Since $\sigma(S^2)=4\pi$, $\frac1{4\pi}\int_{S^2}g(x+t\omega)
+\dd\sigma(\omega)$ is the mean value of $g$ over the sphere of centre $x$
+and radius $t$.
 \end{proof}
+
+In dimension one, $E_t$ is a function that fills the whole interval
+$[-t,t]$; in dimension three, $E_t$ is carried by the sphere $\{\abs x=t\}$
+alone, the boundary of the ball $\cl{B(0,t)}$ of
+\cref{pde-fourier:thm:finite-speed}. This difference has a striking
+consequence (\cref{pde-fourier:cor:huygens}).
 
 For $t<0$, $m_t=-m_{-t}$, so $E_t=-E_{-t}$ by injectivity of $\Four$, that
 is $E_t=-\frac12\ind_{[t,-t]}$ ($n=1$) and $E_t=\frac1{4\pi t}\sigma_{\abs t}$
@@ -703,14 +1661,76 @@ solution satisfies $u(t,x)=0$ unless $t-R\le\abs x\le t+R$.
 
 \begin{proof}
 By Kirchhoff's formula $u(t,x)$ depends only on the values of $g$ on the
-sphere $\{y:\abs{y-x}=t\}$, which meets $\cl{B(0,R)}$ only if
-$t-R\le\abs x\le t+R$ (triangle inequality).
+sphere $\{y:\abs{y-x}=t\}$. If $u(t,x)\ne0$, this sphere contains a point
+$y$ with $g(y)\ne0$, hence with $\abs y\le R$, and the triangle inequality
+gives
+\[
+  \abs x\le\abs y+\abs{x-y}\le R+t,\qquad
+  \abs x\ge\abs{x-y}-\abs y\ge t-R . \qedhere
+\]
 \end{proof}
 
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}[scale=0.52, every node/.style={font=\small}]
+  \clip (-3.4,-4.4) rectangle (8.6,3.3);
+  \fill[bookaccent!25] (0,0) circle (1);
+  \draw[bookaccent, thick] (0,0) circle (1);
+  \node[bookaccent] at (-2.1,2.3) {$\cl{B(0,1)}$};
+  \draw[bookaccent, thin] (-1.8,1.9) -- (-0.75,0.75);
+  \draw[densely dashed] (1.5,0) circle (3);
+  \draw[very thick, bookexample] (3,0) circle (3);
+  \draw[densely dotted, thick] (5.4,0) circle (3);
+  \fill (1.5,0) circle (2.2pt) node[below] {$a$};
+  \fill[bookexample] (3,0) circle (2.2pt) node[below] {$b$};
+  \fill (5.4,0) circle (2.2pt) node[below] {$c$};
+  \node at (2.9,-3.9) {$n=3$, $R=1$, $t=3$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\small}]
+  \draw[->] (-3.4,0) -- (6.1,0) node[below] {$y$};
+  \draw[bookaccent, line width=3pt] (-1,0) -- (1,0);
+  \node[bookaccent, above] at (0,0.1) {$g\ne0$};
+  \draw (-1,0.12) -- (-1,-0.12) node[below] {$-1$};
+  \draw (1,0.12) -- (1,-0.12) node[below] {$1$};
+  \draw[very thick, bookexample] (-2,1.5) -- (4,1.5);
+  \draw[bookexample] (-2,1.35) -- (-2,1.65) (4,1.35) -- (4,1.65);
+  \fill[bookexample] (1,1.5) circle (2.2pt);
+  \node[bookexample, above] at (1,1.55) {$[a-t,a+t]$, $a=1$};
+  \draw[densely dotted, thick] (-0.5,2.9) -- (5.5,2.9);
+  \draw (-0.5,2.75) -- (-0.5,3.05) (5.5,2.75) -- (5.5,3.05);
+  \fill (2.5,2.9) circle (2.2pt);
+  \node[above] at (2.5,2.95) {$[b-t,b+t]$, $b=2.5$};
+  \node at (0.9,-2.2) {$n=1$, $R=1$, $t=3$};
+  \node at (0.9,-3.7) {};
+\end{tikzpicture}
+\caption{Which values of $g$ enter $u(t,x)$, for $g$ supported in
+$\cl{B(0,1)}$ (blue) and $t=3$. Left, $n=3$ (plane section): the spheres of
+radius $3$ centred at three points with $\abs a=1.5$ (dashed), $\abs b=3$
+(orange) and $\abs c=5.4$ (dotted). Only the sphere centred at $b$ meets the
+ball, so $u(3,b)$ can be non-zero while $u(3,a)=u(3,c)=0$: the sphere around
+$a$ surrounds the ball without touching it, since $\abs a<t-R=2$. Right,
+$n=1$: the interval of integration $[a-t,a+t]=[-2,4]$ for $a=1$ (orange)
+contains the whole support, so $u(3,1)=\frac12\int g$; for $b=2.5$ the
+interval $[-0.5,5.5]$ (dotted) contains only a part of the support.}
+\label{pde-fourier:fig:huygens-geometry}
+\end{figure}
+
+So an observer at $x$, with $\abs x>R$, perceives the signal only during the
+time interval $\abs x-R\le t\le\abs x+R$, of length $2R$: after the wave has
+passed, there is silence again
+(\cref{pde-fourier:fig:huygens-geometry}, left).
+
 In dimension one, by contrast, $u(t,x)=\frac12\int_{x-t}^{x+t}g$ equals
-$\frac12\int g$ for all $t>\abs x+R$: behind the wave front, the medium
-does not return to rest (\cref{pde-fourier:exr:no-huygens},
-\cref{pde-fourier:fig:huygens}).
+$\frac12\int g$ for all $t>\abs x+R$, because the interval $[x-t,x+t]$ then
+contains $[-R,R]$: behind the wave front, the medium
+does not return to rest unless $\int g=0$ (\cref{pde-fourier:exr:no-huygens};
+\cref{pde-fourier:fig:huygens-geometry}, right; \cref{pde-fourier:fig:huygens}).
+In dimension two there is no Huygens principle either: Strichartz (\S5.3)
+gives the formula $u(t,x)=\frac t{2\pi}\int_{\abs y<1}g(x+ty)(1-\abs y^2)^{
+-1/2}\dd y$, an integral over the whole disc of radius $t$ around $x$ and
+not only over its boundary; we quote it without proof.
+
 
 \begin{figure}[!ht]
 \centering
@@ -748,10 +1768,24 @@ as \cref{pde-fourier:cor:huygens} says.}
 \label{pde-fourier:sec:schrodinger}
 % =====================================================================
 
+The free Schr\"odinger equation $\iu\partial_tu=-\Delta_xu$ with $u(0,\cdot)
+=u_0$ becomes, by the table of \cref{pde-fourier:sec:method},
+$\iu\partial_t\hat u=\abs\xi^2\hat u$, with solution $\hat u(t,\xi)=\e^{-\iu
+t\abs\xi^2}\hat u_0(\xi)$. Formally this is the heat equation at the
+imaginary time $\iu t$: replacing $t$ by $\iu t$ in $\e^{-t\abs\xi^2}$ gives
+$\e^{-\iu t\abs\xi^2}$. Accordingly the kernel will be a Gaussian with an
+imaginary exponent, $\e^{\iu\abs x^2/(4t)}$, which has modulus $1$ and is
+not integrable; its Fourier transform is computed in $\Spr$, as a limit of
+the integrable Gaussians $\e^{-a\abs x^2}$ with $\operatorname{Re}a>0$.
+
 For $a\in\C$ with $\operatorname{Re}a>0$ we write $a^{-n/2}$ and $(\pi/a)^{
 n/2}$ for $\exp(-\frac n2\operatorname{Log}a)$ and $\exp(\frac n2
-\operatorname{Log}(\pi/a))$, with the principal logarithm $\operatorname{Log}$
-on $\C\setminus(-\infty,0]$.
+\operatorname{Log}(\pi/a))$, with the principal logarithm
+$\operatorname{Log}z=\ln\abs z+\iu\operatorname{Arg}z$, $\operatorname{Arg}z
+\in(-\pi,\pi)$, which is holomorphic
+on $\C\setminus(-\infty,0]$. For $a>0$ these are the usual powers, and
+$\abs{(\pi/a)^{n/2}}=(\pi/\abs a)^{n/2}$ since $\abs{\exp(\frac n2
+\operatorname{Log}z)}=\exp(\frac n2\ln\abs z)$.
 
 \begin{lemma}[Complex Gaussians]
 \label{pde-fourier:lem:complex-gaussian}
@@ -767,35 +1801,83 @@ on $\C\setminus(-\infty,0]$.
 \end{lemma}
 
 \begin{proof}
-1. Both sides are products over the coordinates of the one-dimensional
-expressions (Fubini, and $\exp(\frac n2L)=\exp(\frac12L)^n$), so let $n=1$.
-Fix $\xi$. On $H=\{\operatorname{Re}a>0\}$, $I(a)=\int\e^{-ax^2-\iu x\xi}\dd x$
-is holomorphic: on $\{\operatorname{Re}a>\alpha\}$ the integrand and its
-derivatives with respect to $\operatorname{Re}a$ and $\operatorname{Im}a$
-are dominated by $(1+x^2)\e^{-\alpha x^2}$, so (\cref{integration:cor:smooth}
-with $k=1$) $I$ is $C^1$ there with derivatives under the integral, hence on
-$H$ as $\alpha>0$ is arbitrary; and the integrand satisfies
-the Cauchy--Riemann equation in $a$. The right side is holomorphic on $H$.
-They agree for $a>0$ (\cref{fourier-schwartz:prop:gaussian}), hence on the
-connected open set $H$ by the identity theorem.
+1. \emph{Reduction to $n=1$.} The function $\e^{-a\abs x^2}$ is integrable,
+since $\abs{\e^{-a\abs x^2}}=\e^{-\operatorname{Re}a\,\abs x^2}$. As
+$\e^{-a\abs x^2-\iu x\cdot\xi}=\prod_j\e^{-ax_j^2-\iu x_j\xi_j}$, Fubini's
+theorem writes the left side as the product over $j$ of the one-dimensional
+integrals $\int\e^{-ax_j^2-\iu x_j\xi_j}\dd x_j$. The right side is the
+product of the one-dimensional expressions too: $\exp(\frac n2L)=\exp(\frac12
+L)^n$ and $\e^{-\abs\xi^2/(4a)}=\prod_j\e^{-\xi_j^2/(4a)}$. So let $n=1$.
 
-2. Let $a_\eps=\eps+\iu t$, $\eps>0$. For $\varphi\in\Ssp$,
-$\int\e^{-a_\eps\abs x^2}\varphi\to\int\e^{-\iu t\abs x^2}\varphi$ by dominated
-convergence (\cref{integration:cor:dct-continuous};
-$\abs{\e^{-a_\eps\abs x^2}}\le1$), so $\e^{-a_\eps\abs x^2}\to
-\e^{-\iu t\abs x^2}$ in $\Spr$, and their transforms converge in $\Spr$
-(\cref{tempered:thm:rules}). By part~1 these transforms are the functions
-$(\pi/a_\eps)^{n/2}\e^{-\abs\xi^2/(4a_\eps)}$, bounded by $(\pi/\abs t)^{n/2}$
-(the prefactor has modulus $(\pi/\abs{a_\eps})^{n/2}\le(\pi/\abs t)^{n/2}$,
-and the exponential has modulus $\le1$ since
-$\operatorname{Re}(1/a_\eps)>0$) and converging pointwise to
-$(\pi/(\iu t))^{n/2}\e^{-\abs\xi^2/(4\iu t)}$ ($\operatorname{Log}$ is
-continuous at $\pi/(\iu t)$, which is not on $(-\infty,0]$); by dominated
-convergence (\cref{integration:cor:dct-continuous}, against a Schwartz
-function) they converge in $\Spr$ to this function. Finally
+\emph{Both sides are holomorphic in $a$.}
+Fix $\xi\in\R$, and let $H=\{a\in\C:\operatorname{Re}a>0\}$ and $I(a)=\int
+\e^{-ax^2-\iu x\xi}\dd x$ for $a\in H$. Write $a=a_1+\iu a_2$. The integrand
+$h(a,x)=\e^{-ax^2-\iu x\xi}$ has the partial derivatives $\partial_{a_1}h=
+-x^2h$ and $\partial_{a_2}h=-\iu x^2h$. Let $c>0$. For $a_1>c$,
+$\abs h$, $\abs{\partial_{a_1}h}$ and $\abs{\partial_{a_2}h}$ are bounded by
+the integrable function $(1+x^2)\e^{-cx^2}$. Hence
+(\cref{integration:cor:smooth}
+with $k=1$) $I$ is $C^1$ on $\{a_1>c\}$, with derivatives under the
+integral, and
+\[
+  \partial_{a_2}I=\int-\iu x^2h\dd x=\iu\,\partial_{a_1}I .
+\]
+As $c>0$ is arbitrary, $I$ is $C^1$ on $H$ and satisfies the Cauchy--Riemann
+equation there, so $I$ is holomorphic on $H$. The right side
+$\exp(\frac12\operatorname{Log}(\pi/a))\,\e^{-\xi^2/(4a)}$ is holomorphic on
+$H$, as a composition of holomorphic functions ($\pi/a\in H$ when $a\in H$).
+
+\emph{Identity theorem.}
+The two holomorphic functions agree for real $a>0$
+(\cref{fourier-schwartz:prop:gaussian}). The set $(0,\infty)$ has limit
+points in the
+connected open set $H$; therefore, by the identity theorem, they agree on
+$H$.
+
+2. We let $a$ tend to the imaginary axis. Let $a_\eps=\eps+\iu t$, $\eps>0$.
+
+\emph{The functions converge in $\Spr$.} For $\varphi\in\Ssp$,
+$\int\e^{-a_\eps\abs x^2}\varphi\dd x\to\int\e^{-\iu t\abs x^2}\varphi\dd x$
+as $\eps\to0^+$, by dominated
+convergence (\cref{integration:cor:dct-continuous}): the integrands converge
+pointwise and
+$\abs{\e^{-a_\eps\abs x^2}\varphi(x)}\le\abs{\varphi(x)}$. So
+$\e^{-a_\eps\abs x^2}\to
+\e^{-\iu t\abs x^2}$ in $\Spr$; therefore, by continuity of $\Four$ on $\Spr$
+(\cref{tempered:thm:rules}, part~2), $\Four(\e^{-a_\eps\abs x^2})\to\Four(
+\e^{-\iu t\abs x^2})$ in $\Spr$.
+
+\emph{The transforms converge to an explicit function.} By part~1 the
+transforms are the functions
+$f_\eps(\xi)=(\pi/a_\eps)^{n/2}\e^{-\abs\xi^2/(4a_\eps)}$. The prefactor has
+modulus $(\pi/\abs{a_\eps})^{n/2}\le(\pi/\abs t)^{n/2}$, because $\abs{a_
+\eps}\ge\abs t$; the exponential has modulus $\e^{-\abs\xi^2\operatorname{Re}
+(1/a_\eps)/4}\le1$, because
+$\operatorname{Re}(1/a_\eps)=\eps/(\eps^2+t^2)>0$. So $\abs{f_\eps}\le(\pi/
+\abs t)^{n/2}$. As $\eps\to0^+$, $a_\eps\to\iu t$ and $\pi/a_\eps\to\pi/(\iu
+t)=-\iu\pi/t$, which is not on $(-\infty,0]$, where $\operatorname{Log}$ is
+continuous; hence
+\[
+  f_\eps(\xi)\longrightarrow f_0(\xi)=\Bigl(\frac\pi{\iu t}\Bigr)^{n/2}
+  \e^{-\abs\xi^2/(4\iu t)}\qquad\text{for every }\xi .
+\]
+For $\varphi\in\Ssp$, $\abs{f_\eps\varphi}\le(\pi/\abs t)^{n/2}\abs\varphi$,
+which is integrable, so by dominated
+convergence (\cref{integration:cor:dct-continuous}) $\int f_\eps\varphi\to
+\int f_0\varphi$: $f_\eps\to f_0$ in $\Spr$. By uniqueness of limits in
+$\Spr$, $\Four(\e^{-\iu t\abs x^2})=f_0$.
+
+\emph{The constants.} The number $-\iu\pi/t$ has modulus $\pi/\abs t$ and
+argument $-\frac\pi2\sgn t$, so
 $\operatorname{Log}(\pi/(\iu t))=\ln(\pi/\abs t)-\iu\frac\pi2\sgn t$ and
-$-1/(4\iu t)=\iu/(4t)$.
+$(\pi/(\iu t))^{n/2}=(\pi/\abs t)^{n/2}\e^{-\iu\pi n\sgn(t)/4}$; and
+$-1/(4\iu t)=\iu/(4t)$. This gives the formula.
 \end{proof}
+
+For $t>0$ and $n=1$ the lemma reads $\Four(\e^{-\iu tx^2})=\sqrt{\pi/t}\;
+\e^{-\iu\pi/4}\,\e^{\iu\xi^2/(4t)}$: the transform of a ``chirp'' is a chirp,
+and the constant factor is the limit of $(\pi/a)^{1/2}$ as $a\to\iu t$,
+which is why it carries the phase $\e^{-\iu\pi/4}$.
 
 \begin{theorem}[The free Schr\"odinger equation]
 \label{pde-fourier:thm:schrodinger}
@@ -815,36 +1897,87 @@ and for $t\ne0$
 \end{theorem}
 
 \begin{proof}
-Smoothness and the equation follow as in \cref{pde-fourier:thm:wave}: the
-derivatives of the integrand are $(-\iu\abs\xi^2)^j(\iu\xi)^\beta\e^{-\iu t
-\abs\xi^2}\hat u_0\e^{\iu x\cdot\xi}$, dominated by $(1+\abs\xi)^{2j+\abs
-\beta}\abs{\hat u_0}$; $\iu\partial_t$ gives the factor $\abs\xi^2$, as does
-$-\Delta_x$. $u(0,\cdot)=u_0$ by Fourier
-inversion. Finally $u(t,\cdot)$ is the inverse
-transform of $\e^{-\iu t\abs\xi^2}\hat u_0\in L^1\cap L^2$, so as in the proof
-of \cref{pde-fourier:thm:wave}, $\norm{u(t,\cdot)}_2=(2\pi)^{-n/2}\norm{\hat
+\emph{Smoothness and equation.} We argue as in the proof of
+\cref{pde-fourier:thm:wave}. The
+derivative $\partial_t^j\partial_x^\beta$ of the integrand is $(-\iu\abs
+\xi^2)^j(\iu\xi)^\beta\e^{-\iu t
+\abs\xi^2}\hat u_0(\xi)\e^{\iu x\cdot\xi}$, dominated by the integrable
+function $(1+\abs\xi)^{2j+\abs
+\beta}\abs{\hat u_0(\xi)}$, which does not depend on $(t,x)$. By
+\cref{integration:cor:smooth}, $u\in C^\infty(\R^{1+n})$ with derivatives
+under the integral. Applying $\iu\partial_t$ multiplies the integrand by
+$\iu\cdot(-\iu\abs\xi^2)=\abs\xi^2$, and applying $-\Delta_x$ multiplies it
+by $-(\iu\xi)\cdot(\iu\xi)=\abs\xi^2$ as well; so $\iu\partial_tu=-\Delta_xu$.
+At $t=0$ the factor $\e^{-\iu t\abs\xi^2}$ is $1$, so $u(0,\cdot)=u_0$ by
+Fourier
+inversion (\cref{fourier-schwartz:thm:inversion}).
+
+\emph{$L^2$ norm.} The function $u(t,\cdot)$ is the inverse
+transform of $h=\e^{-\iu t\abs\xi^2}\hat u_0\in L^1\cap L^2$, and
+$\abs h=\abs{\hat u_0}$. As in the proof
+of \cref{pde-fourier:thm:wave}, $\norm{u(t,\cdot)}_2=(2\pi)^{-n/2}\norm h_2
+=(2\pi)^{-n/2}\norm{\hat
 u_0}_2=\norm{u_0}_2$ (\cref{fourier-schwartz:thm:plancherel}).
 
-\emph{Kernel.} Fix $x$ and $t\ne0$. By part~2 of
-\cref{fourier-schwartz:prop:l1}, $\hat u_0(\xi)\e^{\iu x\cdot\xi}$ is the
-transform of $\psi=u_0(\cdot+x)\in\Ssp$. So, with the definition of $\Four$
-on $\Spr$ and \cref{pde-fourier:lem:complex-gaussian},
+\emph{Kernel.} Fix $x$ and $t\ne0$, and let $\psi=u_0(\cdot+x)\in\Ssp$. By
+part~2 of
+\cref{fourier-schwartz:prop:l1} (translation by $-x$), $\hat\psi(\xi)=\e^{
+\iu x\cdot\xi}\hat u_0(\xi)$. So $u(t,x)=(2\pi)^{-n}\int\e^{-\iu t\abs\xi^2}
+\hat\psi(\xi)\dd\xi$ is $(2\pi)^{-n}$ times the bracket of the bounded
+function $\e^{-\iu t\abs\xi^2}$, seen as a tempered distribution, with the
+Schwartz function $\hat\psi$. By the definition of $\Four$
+on $\Spr$ (\cref{tempered:def:fourier}) and part~2 of
+\cref{pde-fourier:lem:complex-gaussian},
 \begin{align*}
   u(t,x)&=(2\pi)^{-n}\pair{\e^{-\iu t\abs\xi^2}}{\hat\psi}
   =(2\pi)^{-n}\pair{\Four(\e^{-\iu t\abs\cdot^2})}\psi\\
   &=(2\pi)^{-n}\Bigl(\frac\pi{\abs t}\Bigr)^{n/2}\e^{-\iu\pi n\sgn(t)/4}
   \int\e^{\iu\abs y^2/(4t)}u_0(y+x)\dd y .
 \end{align*}
-Now $(2\pi)^{-n}\pi^{n/2}=(4\pi)^{-n/2}$, and the substitution $y\mapsto y-x$
-gives the formula. The bound follows from $\abs{\e^{\iu\abs{x-y}^2/(4t)}}=1$.
+Now $(2\pi)^{-n}\pi^{n/2}=2^{-n}\pi^{-n/2}=(4\pi)^{-n/2}$, and the
+substitution $y\mapsto y-x$, with $\abs{y-x}=\abs{x-y}$,
+gives the formula. The bound follows from $\abs{\e^{\iu\abs{x-y}^2/(4t)}}=1$:
+the integral is at most $\int\abs{u_0}=\norm{u_0}_1$ in modulus.
 \end{proof}
 
 \begin{intuition}
 The $L^2$ norm (total probability) is conserved, while the sup norm decays
-like $\abs t^{-n/2}$: the wave packet spreads out. Unlike the wave equation,
+like $\abs t^{-n/2}$: the wave packet spreads out, becoming wider and lower
+(\cref{pde-fourier:fig:packet}). Unlike the wave equation,
 the Schr\"odinger equation has infinite speed of propagation: the kernel has
-modulus $(4\pi\abs t)^{-n/2}$ everywhere.
+modulus $(4\pi\abs t)^{-n/2}$ everywhere. And unlike the heat equation, it
+can be solved backwards in time ($t<0$ is allowed) and does not smooth: the
+factor $\e^{-\iu t\abs\xi^2}$ has modulus $1$.
 \end{intuition}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=5cm, axis lines=left,
+  xmin=-6.2, xmax=6.2, ymin=0, ymax=1.12, xtick={-6,-4,-2,0,2,4,6},
+  ytick={0.5,1}, xlabel={$x$}, ylabel={$\abs{u(t,x)}$},
+  legend style={draw=none, font=\small, at={(1.0,1.0)}, anchor=north east},
+  legend cell align=left]
+  \addplot[very thick, bookaccent, domain=-6:6, samples=161]
+    {exp(-x^2/2)};
+  \addlegendentry{$t=0$}
+  \addplot[very thick, bookexample, domain=-6:6, samples=161]
+    {2^(-0.25)*exp(-x^2/4)};
+  \addlegendentry{$t=0.5$}
+  \addplot[very thick, bookpitfall, densely dashed, domain=-6:6,
+    samples=161] {10^(-0.25)*exp(-x^2/20)};
+  \addlegendentry{$t=1.5$}
+\end{axis}
+\end{tikzpicture}
+\caption{Dispersion of a Gaussian wave packet in dimension one. For
+$u_0(x)=\e^{-x^2/2}$ the solution of the Schr\"odinger equation has modulus
+$\abs{u(t,x)}=(1+4t^2)^{-1/4}\exp\bigl(-x^2/(2(1+4t^2))\bigr)$
+(\cref{pde-fourier:exr:gaussian-packet}), drawn for $t=0$ (blue), $t=0.5$
+(orange; height $2^{-1/4}\approx0.84$) and $t=1.5$ (red, dashed; height
+$10^{-1/4}\approx0.56$). The area under $\abs u^2$ is the same for the three
+curves.}
+\label{pde-fourier:fig:packet}
+\end{figure}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}

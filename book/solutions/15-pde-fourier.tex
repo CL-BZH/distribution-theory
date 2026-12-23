@@ -5,13 +5,16 @@ Results quoted by number are those of the book.
 
 % ---------------------------------------------------------------------
 \solution{pde-fourier:exr:yukawa-1d}
-The function $\e^{-\mu\abs x}$ is integrable, and
+The function $\e^{-\mu\abs x}$ is integrable. We split the integral at $0$,
+substitute $x\mapsto-x$ on $(-\infty,0)$, and use $\int_0^\infty\e^{-cx}\dd
+x=1/c$ for $\operatorname{Re}c>0$:
 \[
   \int_\R\e^{-\mu\abs x}\e^{-\iu x\xi}\dd x
   =\int_0^\infty\e^{-(\mu+\iu\xi)x}\dd x+\int_0^\infty\e^{-(\mu-\iu\xi)x}\dd x
   =\frac1{\mu+\iu\xi}+\frac1{\mu-\iu\xi}=\frac{2\mu}{\mu^2+\xi^2} .
 \]
-So $E=\frac1{2\mu}\e^{-\mu\abs x}$ has $\hat E=1/(\mu^2+\xi^2)$. The symbol of
+So the integrable function $E=\frac1{2\mu}\e^{-\mu\abs x}$ has
+$\hat E=1/(\mu^2+\xi^2)$, also as a tempered distribution. The symbol of
 $\mu^2-\frac{\dd^2}{\dd x^2}$ is $\mu^2-(\iu\xi)^2=\mu^2+\xi^2$; the operator
 is elliptic (principal part $-\frac{\dd^2}{\dd x^2}$, with $-(\xi)^2\ne0$ for
 $\xi\ne0$) and the symbol has no real zeros. By
