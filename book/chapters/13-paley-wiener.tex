@@ -463,8 +463,7 @@ $\varphi\in\Cc^\infty(\R^n)$ with $\supp\varphi\subset\cl{B(0,R)}$.
 \emph{$\hat\varphi=F$.} Since $g\in L^1$, \cref{tempered:lem:inverse-l1}
 (with $b=g$) says that $\Four^{-1}T_g=T_\varphi$; that is,
 $\Four T_\varphi=T_g$. On the other hand $\varphi$ is a test function, so
-$\Four T_\varphi=T_{\hat\varphi}$ (the remark after
-\cref{tempered:def:fourier}). Thus $T_{\hat\varphi}=T_g$, and by
+$\Four T_\varphi=T_{\hat\varphi}$ (consistency with the $L^1$ and $L^2$ transforms, p.~\pageref{tempered:par:consistency}). Thus $T_{\hat\varphi}=T_g$, and by
 \cref{distributions:prop:lloc}, $\hat\varphi=g$ almost everywhere on
 $\R^n$. Both functions are continuous, so the set where they differ is
 open and of measure zero, hence empty. Therefore the entire functions
@@ -620,7 +619,7 @@ Fourier--Laplace transform is $\hat h(\zeta)=\int h(\xi)\e^{-\iu\xi\zeta}
 $\abs{\e^{\iu z\xi}}=\e^{-y\xi}\le\e^{W\abs y}$ for $\abs\xi\le W$.
 On $\R$, by \cref{tempered:lem:inverse-l1},
 $T_{F|_\R}=\Four^{-1}T_h=\Four^{-1}T_{\hat f}$. And $\Four T_f=T_{\hat f}$
-(the remark after \cref{tempered:def:fourier}), so $T_{F|_\R}=T_f$ and
+(consistency with the $L^1$ and $L^2$ transforms, p.~\pageref{tempered:par:consistency}), so $T_{F|_\R}=T_f$ and
 $F|_\R=f$ almost everywhere (\cref{distributions:prop:lloc}).
 \end{proof}
 
@@ -637,7 +636,7 @@ By \cref{paley-wiener:thm:pws}, $F=\hat T$ with $T\in\Epr(\R)$ and $\supp
 T\subset[-W,W]$. On $\R$, $T_f=\Four T$, so by part~1 of
 \cref{tempered:thm:rules}, $\Four T_f=\Four^2T=2\pi\check T$, whose support
 is $-\supp T\subset[-W,W]$. Since $f\in L^2$, $\Four T_f=T_{\Four f}$
-(the remark after \cref{tempered:def:fourier}), so the $L^2$ function
+(consistency with the $L^1$ and $L^2$ transforms, p.~\pageref{tempered:par:consistency}), so the $L^2$ function
 $\Four f$ defines a distribution supported in $[-W,W]$. Then
 $\int\Four f\,\psi=0$ for every test function $\psi$ supported in
 $(W,\infty)$ or in $(-\infty,-W)$, and by
@@ -650,8 +649,7 @@ Wx}{\pi x}$ (and $f(0)=\frac W\pi$). By \cref{fourier-schwartz:ex:three},
 $\Four(\ind_{[-W,W]})(x)=\frac{2\sin Wx}x$; since $\ind_{[-W,W]}$ is even,
 the inverse transform is $\Four^{-1}(\ind_{[-W,W]})(x)=\frac1{2\pi}\cdot
 \frac{2\sin Wx}x=f(x)$ (\cref{tempered:lem:inverse-l1}; this function is
-also the inverse $L^2$ transform of $\ind_{[-W,W]}\in L^2$, by the remark
-after \cref{tempered:def:fourier}). So $f\in L^2(\R)$ and
+also the inverse $L^2$ transform of $\ind_{[-W,W]}\in L^2$, by consistency with the $L^1$ and $L^2$ transforms, p.~\pageref{tempered:par:consistency}). So $f\in L^2(\R)$ and
 $\Four f=\ind_{[-W,W]}$:
 $f$ is band-limited with band $[-W,W]$. The entire function of
 \cref{paley-wiener:prop:band-limited} is $F(z)=\frac{\sin Wz}{\pi z}$, and
