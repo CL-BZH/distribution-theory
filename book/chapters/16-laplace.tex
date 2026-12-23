@@ -42,8 +42,90 @@ $[-\frac12,\infty)$ and $\theta=0$ on $(-\infty,-1]$ (for instance
 $\theta(x)=\sigma_0(2x+2)$ with $\sigma_0$ the smooth step called $\sigma$
 in part~2 of \cref{test-functions:prop:bumps}, renamed here since $\sigma$
 will be $\operatorname{Re}s$), and
-put $\theta_\eps(x)=\theta(x/\eps)$ for $0<\eps\le1$. For $s\in\C$ we write
-$s=\sigma+\iu\tau$.
+put $\theta_\eps(x)=\theta(x/\eps)$ for $0<\eps\le1$; so $\theta_\eps=1$ on
+$[-\frac\eps2,\infty)$ and $\theta_\eps=0$ on $(-\infty,-\eps]$, and
+$\theta_1=\theta$. For $s\in\C$ we write
+$s=\sigma+\iu\tau$ with $\sigma=\operatorname{Re}s$ and
+$\tau=\operatorname{Im}s$.
+
+% =====================================================================
+\section{From functions to distributions}
+\label{laplace:sec:motivation}
+% =====================================================================
+
+The classical Laplace transform of a function $f$ on $[0,\infty)$ is
+\[
+  \Lap f(s)=\int_0^\infty f(x)\,\e^{-sx}\dd x .
+\]
+If $f$ is measurable with $\abs{f(x)}\le C\e^{ax}$, then $\abs{f(x)\e^{-sx}}
+\le C\e^{-(\sigma-a)x}$, and the integral converges absolutely for
+$\operatorname{Re}s>a$: the transform lives on a half-plane, to the right of
+the growth rate of $f$. Extending $f$ by $0$ to $(-\infty,0)$ and writing
+$s=\sigma+\iu\tau$,
+\[
+  \Lap f(\sigma+\iu\tau)=\int_\R\bigl(\e^{-\sigma x}f(x)\bigr)\,\e^{-\iu\tau x}
+  \dd x=\Four\bigl(\e^{-\sigma x}f\bigr)(\tau) .
+\]
+So on each vertical line $\operatorname{Re}s=\sigma$ the Laplace transform
+is the Fourier transform of the damped function $\e^{-\sigma x}f$. The
+damping is what makes the transform exist for functions that grow, such as
+$\e^{x}$, which have no Fourier transform.
+
+For a distribution $T\in\Dpr_+$ we would like to put $\Lap T(s)=\pair
+T{\e^{-sx}}$. This bracket has no meaning as it stands: $x\mapsto\e^{-sx}$
+is not a test function. Two repairs are needed, one for each end of the
+real line (\cref{laplace:fig:cutoff}).
+\begin{itemize}
+  \item \emph{On the right}, $\e^{-sx}$ decreases exponentially when
+        $\sigma>0$, but $T$ may grow. We ask that some damped distribution
+        $\e^{-ax}T$ be tempered, and we pair it with $\e^{-(s-a)x}$, which
+        still decreases when $\sigma>a$.
+  \item \emph{On the left}, $\e^{-(s-a)x}$ grows exponentially as $x\to-
+        \infty$, so it is not a Schwartz function. But $T$ vanishes on
+        $(-\infty,0)$, so the values of the function there should not
+        matter: we multiply it by the cut-off $\theta_\eps$, which is $1$
+        on a neighbourhood of $[0,\infty)$.
+\end{itemize}
+The first section makes this precise and proves that the result depends
+neither on $a$ nor on $\eps$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=5.6cm, axis lines=middle,
+  xmin=-1.9, xmax=3.4, ymin=0, ymax=3.7, xtick={-1,-0.5,1,2,3},
+  xticklabels={$-1$,$-\frac12$,$1$,$2$,$3$},
+  ytick={2,3}, xlabel={$x$}, xlabel style={anchor=west},
+  legend style={draw=none, font=\small, at={(0.99,0.98)}, anchor=north east},
+  legend cell align=left]
+  \addplot[thick, densely dashed, black!60, domain=-1.62:3.3, samples=101]
+    {exp(-0.8*x)};
+  \addlegendentry{$\e^{-cx}$, $c=0.8$}
+  \addplot[very thick, bookaccent, domain=-0.51:3.3, samples=61,
+    forget plot] {exp(-0.8*x)};
+  \addplot[very thick, bookaccent, domain=-0.99:-0.51, samples=81]
+    {exp(-0.8*x)/(1+exp(1/(2*x+2)-1/(-1-2*x)))};
+  \addlegendentry{$\theta(x)\,\e^{-cx}$}
+  \addplot[very thick, bookaccent, domain=-1.9:-0.99, samples=2,
+    forget plot] {0};
+  \addplot[thick, bookexample, domain=-0.396:-0.204, samples=81]
+    {exp(-0.8*x)/(1+exp(1/(5*x+2)-1/(-1-5*x)))};
+  \addlegendentry{$\theta_\eps(x)\,\e^{-cx}$, $\eps=0.4$}
+  \addplot[thick, bookexample, domain=-1.9:-0.396, samples=2,
+    forget plot] {0.012};
+  \addplot[line width=2.4pt, bookpitfall, domain=0:3.3, samples=2] {0.03};
+  \addlegendentry{$[0,\infty)\supset\supp T$}
+\end{axis}
+\end{tikzpicture}
+\caption{The cut-off on the left. The function $\e^{-cx}$ (dashed, here
+$c=0.8$) is unbounded as $x\to-\infty$. The products $\theta\,\e^{-cx}$
+(blue) and $\theta_\eps\,\e^{-cx}$ with $\eps=0.4$ (orange) coincide with
+$\e^{-cx}$ on $[-\frac12,\infty)$ and on $[-0.2,\infty)$ respectively, hence
+on a neighbourhood of the half-line $[0,\infty)$ that carries $T$ (red), and
+they vanish on $(-\infty,-1]$, respectively $(-\infty,-0.4]$: they are
+Schwartz functions.}
+\label{laplace:fig:cutoff}
+\end{figure}
 
 % =====================================================================
 \section{Laplace-transformable distributions}
@@ -56,12 +138,20 @@ Let $U\in\Spr(\R)$ and let $\psi\in\Ssp(\R)$ vanish on an open set containing
 $\supp U$. Then $\pair U\psi=0$.
 \end{lemma}
 
+For a test function $\psi$ this is part~4 of
+\cref{support:prop:properties}. The point of the lemma is that $\psi$ need
+not have compact support.
+
 \begin{proof}
+Let $W$ be an open set containing $\supp U$ on which $\psi=0$.
 Let $\kappa$ be a test function equal to $1$ on $B(0,1)$ and $\psi_j=
-\kappa(\cdot/j)\psi$. Each $\psi_j$ is a test function vanishing on a
-neighbourhood of $\supp U$, so $\pair U{\psi_j}=0$
-(\cref{support:prop:properties}). And $\psi_j\to\psi$ in $\Ssp$
-(\cref{fourier-schwartz:prop:schwartz-operations}, part~3).
+\kappa(\cdot/j)\psi$. Each $\psi_j$ is a test function that vanishes on $W$,
+so $\pair U{\psi_j}=0$
+(\cref{support:prop:properties}, part~4). Moreover $\psi_j\to\psi$ in $\Ssp$
+(\cref{fourier-schwartz:prop:schwartz-operations}, part~3), and $U$ is
+continuous along sequences that converge in $\Ssp$
+(\cref{tempered:prop:sequential}); therefore $\pair U\psi=\lim_j\pair
+U{\psi_j}=0$.
 \end{proof}
 
 \begin{lemma}[Exponential damping]
@@ -72,14 +162,44 @@ bounded, and $\e^{-(a+c)x}T=h_c\,(\e^{-ax}T)$; in particular
 $\e^{-bx}T\in\Spr$ for every $b\ge a$.
 \end{lemma}
 
+Here and below, ``$\e^{-ax}T\in\Spr(\R)$'' means that the distribution
+$\e^{-ax}T\in\Dpr(\R)$ satisfies an estimate $\abs{\pair{\e^{-ax}T}\varphi}
+\le C\,q_k(\varphi)$ on test functions, so that it extends in a unique way
+to a tempered distribution (\cref{tempered:prop:inclusion}); the extension
+is denoted by the same symbol.
+
 \begin{proof}
-On $[-1,\infty)$, $\abs{\partial^j(\theta\e^{-cx})}$ is bounded by a finite
-sum of $\sup\abs{\theta^{(i)}}\,c^{j-i}\e^{c}$; on $(-\infty,-1]$ it is $0$.
-The function $(1-\theta)\e^{-cx}$ vanishes on $(-\frac12,\infty)$, a
-neighbourhood of $\supp T$, so $(1-\theta)\e^{-cx}\e^{-ax}T=0$ and
-$\e^{-(a+c)x}T=\e^{-cx}\e^{-ax}T=h_c\,\e^{-ax}T$. Multiplication by $h_c$
-preserves $\Spr$ (\cref{tempered:prop:examples}, part~6).
+\emph{$h_c$ has bounded derivatives.} By Leibniz's formula,
+\[
+  h_c^{(j)}(x)=\sum_{i=0}^j\binom ji\theta^{(i)}(x)\,(-c)^{j-i}\,\e^{-cx} .
+\]
+On $(-\infty,-1]$ every term vanishes, because $\theta=0$ there. On
+$[-1,\infty)$, $\e^{-cx}\le\e^c$, so $\abs{h_c^{(j)}(x)}\le\sum_{i\le j}
+\binom ji\sup\abs{\theta^{(i)}}\,c^{j-i}\,\e^c$.
+
+\emph{The identity.} In $\Dpr(\R)$, $\e^{-(a+c)x}T=\e^{-cx}\,(\e^{-ax}T)$, and
+\[
+  \e^{-cx}\,(\e^{-ax}T)-h_c\,(\e^{-ax}T)=(1-\theta)\,\e^{-(a+c)x}\,T .
+\]
+The smooth function $(1-\theta)\e^{-(a+c)x}$ vanishes on
+$(-\frac12,\infty)$, an open set containing $\supp T$; so its product with
+$T$ is $0$ (\cref{support:prop:properties}, part~2: the support of the
+product is contained in $\supp((1-\theta)\e^{-(a+c)x})\cap\supp T=
+\emptyset$). Hence $\e^{-(a+c)x}T=h_c\,(\e^{-ax}T)$.
+
+\emph{Conclusion.} The product of the tempered distribution $\e^{-ax}T$ by
+$h_c$, a smooth function with bounded derivatives, is tempered
+(\cref{tempered:prop:examples}, part~6). Therefore $\e^{-(a+c)x}T\in\Spr$
+for every $c>0$; for $c=0$ there is nothing to prove.
 \end{proof}
+
+\begin{intuition}
+Damping more never hurts: if $\e^{-ax}T$ is tempered, so is $\e^{-bx}T$ for
+$b\ge a$. The factor $\e^{-cx}$ alone is not allowed as a multiplier of
+tempered distributions, since it is unbounded on the left; the lemma
+replaces it by $h_c=\theta\,\e^{-cx}$, which gives the same product because
+$T$ lives on $[0,\infty)$.
+\end{intuition}
 
 \begin{definition}[Laplace-transformable distribution]
 \label{laplace:def:transformable}
@@ -89,7 +209,34 @@ $a_T=\inf\{a:a\text{ admissible}\}\in[-\infty,\infty)$ is the
 \emph{abscissa} of $T$.
 \end{definition}
 
-By \cref{laplace:lem:damping}, every $a>a_T$ is admissible.
+By \cref{laplace:lem:damping}, every $a>a_T$ is admissible: there is an
+admissible $a'<a$, and $a=a'+c$ with $c>0$. So the set of admissible
+numbers is $(a_T,\infty)$ or $[a_T,\infty)$. For example:
+\begin{itemize}
+  \item $T=\Heav$ is bounded, hence tempered, so $0$ is admissible. For
+        $a<0$, $\e^{-ax}\Heav=\Heav\e^{\abs ax}$ is not tempered, by the
+        argument of \cref{tempered:ex:exp}. So $a_\Heav=0$, and $0$ is
+        admissible.
+  \item $T=\Heav\e^{x}$: $a$ is admissible if and only if $a\ge1$, by the
+        same argument applied to $\Heav\e^{(1-a)x}$; so $a_T=1$. More
+        generally, for $\lambda\in\C$ and $T=\Heav\e^{\lambda x}$, $a$ is
+        admissible if and only if $a\ge\operatorname{Re}\lambda$:
+        multiplying by $\e^{\mp\iu\operatorname{Im}\lambda\,x}$, which has
+        bounded derivatives, preserves $\Spr$ and reduces to a real
+        exponent. So $a_T=\operatorname{Re}\lambda$.
+  \item $T=\delta$: $\e^{-ax}\delta=\delta$ is tempered for every $a$, so
+        $a_\delta=-\infty$. The same holds for every $T\in\Dpr_+$ with
+        compact support (\cref{laplace:prop:examples}).
+  \item $T=\Heav(x)\e^{x+\sqrt x}$: for $a>1$ the function $\e^{-ax}T=\Heav
+        \e^{-(a-1)x+\sqrt x}$ is integrable, hence tempered; for $a=1$,
+        $\e^{-x}T=\Heav\e^{\sqrt x}$ is not tempered (with the functions
+        $\varphi_j$ of \cref{tempered:ex:exp}, $\int\Heav\e^{\sqrt x}
+        \varphi_j\ge\e^{\sqrt j}\int\chi$, which is not bounded by any
+        power of $j$). So $a_T=1$ and the abscissa is \emph{not}
+        admissible.
+  \item $T=\Heav(x)\e^{x^2}$ has no admissible $a$: it is not
+        Laplace-transformable (\cref{laplace:exr:not-transformable}).
+\end{itemize}
 
 \begin{lemma}[A well-defined pairing]
 \label{laplace:lem:well-defined}
@@ -103,22 +250,37 @@ depends neither on $\eps$ nor on the admissible $a<\operatorname{Re}s$.
 \end{lemma}
 
 \begin{proof}
-On $[-\eps,\infty)$ the derivatives of $\theta_\eps\e^{-(s-a)x}$ are sums of
-terms $\theta_\eps^{(i)}(x)(-(s-a))^{j-i}\e^{-(s-a)x}$, and
-$\abs{\e^{-(s-a)x}}=\e^{-\operatorname{Re}(s-a)x}$ decreases exponentially as
-$x\to\infty$; on $(-\infty,-\eps]$ they vanish. So the function is in
-$\Ssp$. Two values $\eps,\eps'$ give functions whose difference vanishes on
-$(-\frac12\min(\eps,\eps'),\infty)$, a neighbourhood
-of $\supp(\e^{-ax}T)\subset[0,\infty)$,
-so the pairings agree by \cref{laplace:lem:support}. If $a<a'<\operatorname
-{Re}s$ are admissible, then by \cref{laplace:lem:damping} (with $c=a'-a$),
+\emph{The function is in $\Ssp$.} Put $w=s-a$, so $\operatorname{Re}w>0$. By
+Leibniz's formula, the derivative of order $j$ of $\theta_\eps\e^{-wx}$ is
+$\sum_{i\le j}\binom ji\theta_\eps^{(i)}(x)(-w)^{j-i}\e^{-wx}$. On $(-\infty,
+-\eps]$ it vanishes. On $[-\eps,\infty)$, each $\theta_\eps^{(i)}$ is
+bounded and $\abs{\e^{-wx}}=\e^{-\operatorname{Re}w\,x}\le\e^{\operatorname{Re}
+w}\,\e^{-\operatorname{Re}w\abs x}$ (for $-\eps\le x\le0$ because $\abs x\le
+1$), so the derivative is bounded by a constant times $\e^{-\operatorname{Re}
+w\abs x}$, which decreases faster than every power of $1/\abs x$.
+
+\emph{Independence of $\eps$.} Let $0<\eps,\eps'\le1$. Both $\theta_\eps$ and
+$\theta_{\eps'}$ equal $1$ on $(-\frac12\min(\eps,\eps'),\infty)$, so the
+Schwartz function $(\theta_\eps-\theta_{\eps'})\e^{-(s-a)x}$ vanishes on this
+open set, which contains $\supp(\e^{-ax}T)\subset[0,\infty)$. Therefore, by
+\cref{laplace:lem:support}, the two pairings are equal.
+
+\emph{Independence of $a$.} Let $a<a'<\operatorname
+{Re}s$ be admissible and $c=a'-a$. By \cref{laplace:lem:damping},
+$\e^{-a'x}T=h_c\,(\e^{-ax}T)$ with $h_c=\theta\e^{-cx}$, so
 \[
   \pair{\e^{-a'x}T}{\theta_\eps\e^{-(s-a')x}}=\pair{\e^{-ax}T}{h_c\,
-  \theta_\eps\e^{-(s-a')x}}=\pair{\e^{-ax}T}{\theta\theta_\eps\e^{-(s-a)x}},
+  \theta_\eps\e^{-(s-a')x}}=\pair{\e^{-ax}T}{\theta\,\theta_\eps\e^{-(s-a)x}},
 \]
-and $\theta\theta_\eps-\theta_\eps$ vanishes on $(-\frac\eps2,\infty)$, so
-this is $\pair{\e^{-ax}T}{\theta_\eps\e^{-(s-a)x}}$ by
-\cref{laplace:lem:support}.
+because $\e^{-cx}\e^{-(s-a')x}=\e^{-(s-a'+c)x}=\e^{-(s-a)x}$. The difference
+of the functions $\theta\,\theta_\eps\e^{-(s-a)x}$ and $\theta_\eps\e^{-(s-
+a)x}$ is
+\[
+  (\theta-1)\,\theta_\eps\,\e^{-(s-a)x},
+\]
+which vanishes on $(-\frac12,\infty)$, where $\theta=1$. Hence, by
+\cref{laplace:lem:support} again, the last bracket equals
+$\pair{\e^{-ax}T}{\theta_\eps\e^{-(s-a)x}}$.
 \end{proof}
 
 \begin{definition}[Laplace transform]
@@ -132,6 +294,17 @@ for any admissible $a<\operatorname{Re}s$ and any $0<\eps\le1$
 (\cref{laplace:lem:well-defined}). We also write $\pair{T}{\e^{-sx}}$ for
 $\Lap T(s)$.
 \end{definition}
+
+The notation $\pair T{\e^{-sx}}$ is justified by the formal computation
+\[
+  \pair{\e^{-ax}T}{\e^{-(s-a)x}}=\pair T{\e^{-ax}\e^{-(s-a)x}}=\pair
+  T{\e^{-sx}},
+\]
+in which the cut-off $\theta_\eps$ is omitted. For a function the
+definition gives back the classical integral (part~1 of
+\cref{laplace:prop:examples} below). The transform is defined on the open
+half-plane $\{\operatorname{Re}s>a_T\}$, which is the whole of $\C$ when
+$a_T=-\infty$.
 
 \begin{lemma}[Linearity]
 \label{laplace:lem:linear}
@@ -165,26 +338,44 @@ for fixed $a$ and $\eps$.
 \end{proposition}
 
 \begin{proof}
-1. $\e^{-ax}f\in L^1$ is tempered (\cref{tempered:prop:examples}), and the
-pairing of an $L^1$ function with a Schwartz function is the integral; so
-$\Lap T_f(s)=\int\e^{-ax}f(x)\theta(x)\e^{-(s-a)x}\dd x=\int_0^\infty f
-\e^{-sx}\dd x$, since $\theta=1$ on $[0,\infty)$.
+1. $T_f\in\Dpr_+$ because $f=0$ on $(-\infty,0)$. The function $\e^{-ax}f\in
+L^1$ is tempered (\cref{tempered:prop:examples}, part~2), so $a$ is
+admissible, and the
+pairing of an $L^1$ function with a Schwartz function is the integral of
+the product. For $\operatorname{Re}s>a$, with $\eps=1$,
+\[
+  \Lap T_f(s)=\int_\R\e^{-ax}f(x)\,\theta(x)\e^{-(s-a)x}\dd x=\int_0^\infty
+  f(x)\,\e^{-sx}\dd x ,
+\]
+since $f=0$ on $(-\infty,0)$ and $\theta=1$ on $[0,\infty)$.
 
-2. $\e^{-ax}T$ has compact support, hence is tempered. Let $\chi$ be a
-cut-off equal to $1$ near $\supp T$. By \cref{laplace:lem:support}, the pairing
-of $\e^{-ax}T$ with a Schwartz function $\psi$ equals $\pair{\e^{-ax}T}{\chi
-\psi}$; so $\Lap T(s)=\pair{T}{\chi\theta\e^{-sx}}$,
-which is $\pair T{\e^{-sx}}$
-in the sense of \cref{support:def:compact} ($\chi\theta$ is another cut-off
-equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\cdot(-\iu s)}$.
+2. For every $a$, $\e^{-ax}T$ has compact support, hence is tempered
+(\cref{tempered:prop:examples}, part~4): every $a$ is admissible. Let
+$\chi$ be a
+test function equal to $1$ near $\supp T$. For a Schwartz function $\psi$,
+$\psi-\chi\psi$ vanishes on an open set containing $\supp T$, so by
+\cref{laplace:lem:support} $\pair{\e^{-ax}T}\psi=\pair{\e^{-ax}T}{\chi
+\psi}$. With $\psi=\theta\e^{-(s-a)x}$,
+\[
+  \Lap T(s)=\pair{\e^{-ax}T}{\chi\theta\e^{-(s-a)x}}=\pair{T}{\chi\theta
+  \e^{-sx}},
+\]
+which is the bracket $\pair T{\e^{-sx}}$ of $T\in\Epr$ with the smooth
+function $\e^{-sx}$,
+in the sense of \cref{support:def:compact} ($\chi\theta$ is a test function
+equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\zeta}$ with
+$\zeta=-\iu s$, so $\Lap T(s)=\pair{T_x}{\e^{-\iu x\zeta}}=\hat T(-\iu s)$.
 \end{proof}
 
 \begin{example}
 \label{laplace:ex:basic}
 \begin{enumerate}
   \item $\Lap\delta^{(m)}(s)=s^m$ and $\Lap\delta_c(s)=\e^{-cs}$ ($c\ge0$),
-        for all $s\in\C$: $\pair{\delta^{(m)}}{\e^{-sx}}=(-1)^m(\frac{\dd}
-        {\dd x})^m\e^{-sx}|_{x=0}=s^m$.
+        for all $s\in\C$. Indeed $\delta^{(m)}$ and $\delta_c$ have compact
+        support in $[0,\infty)$, so part~2 of \cref{laplace:prop:examples}
+        applies: $\pair{\delta^{(m)}}{\e^{-sx}}=(-1)^m(\frac{\dd}
+        {\dd x})^m\e^{-sx}|_{x=0}=(-1)^m(-s)^m=s^m$, and
+        $\pair{\delta_c}{\e^{-sx}}=\e^{-sc}$.
   \item For $\lambda\in\C$, $\Lap(\Heav\e^{\lambda x})(s)=\int_0^\infty
         \e^{-(s-\lambda)x}\dd x=\frac1{s-\lambda}$ for $\operatorname{Re}s>
         \operatorname{Re}\lambda$; in particular $\Lap\Heav(s)=1/s$.
@@ -208,6 +399,35 @@ equal to $1$ near $\supp T$). Finally $\e^{-sx}=\e^{-\iu x\cdot(-\iu s)}$.
 \end{enumerate}
 \end{example}
 
+The transforms of this chapter are collected here; the last four lines are
+proved later, where indicated.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$T$ & $\Lap T(s)$ & valid for & where\\
+\midrule
+$\delta$, $\delta^{(m)}$, $\delta_c$ ($c\ge0$) & $1$, $s^m$, $\e^{-cs}$ &
+  all $s\in\C$ & \cref{laplace:ex:basic}\\
+$\Heav$ & $1/s$ & $\operatorname{Re}s>0$ & \cref{laplace:ex:basic}\\
+$\Heav\e^{\lambda x}$ & $1/(s-\lambda)$ &
+  $\operatorname{Re}s>\operatorname{Re}\lambda$ & \cref{laplace:ex:basic}\\
+$\Heav x^{\lambda-1}$ ($\operatorname{Re}\lambda>0$) &
+  $\Gamma(\lambda)s^{-\lambda}$ & $\operatorname{Re}s>0$ &
+  \cref{laplace:ex:basic}\\
+$\Heav\cos\omega x$, $\Heav\sin\omega x$ &
+  $\dfrac s{s^2+\omega^2}$, $\dfrac\omega{s^2+\omega^2}$ &
+  $\operatorname{Re}s>0$ & \cref{laplace:exr:trig}\\
+$\sum_{k\ge0}\delta_k$ & $1/(1-\e^{-s})$ & $\operatorname{Re}s>0$ &
+  \cref{laplace:exr:comb}\\
+$T'$, $\tau_cT$, $\e^{\lambda x}T$ & $s\Lap T(s)$, $\e^{-cs}\Lap T(s)$,
+  $\Lap T(s-\lambda)$ & see the statement & \cref{laplace:cor:rules}\\
+$S*T$ & $\Lap S(s)\,\Lap T(s)$ & $\operatorname{Re}s>\max(a_S,a_T)$ &
+  \cref{laplace:thm:convolution}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 % =====================================================================
 \section{Holomorphy, growth and inversion}
 \label{laplace:sec:holomorphy}
@@ -225,35 +445,92 @@ every $b>a_T$ there are $C,k$ with
 
 \begin{proof}
 \emph{Holomorphy.} Fix an admissible $a$ and work on $U=\{\operatorname{Re}
-s>a\}$, regarded as an open subset of $\R^2$. The function $\Psi(s,x)=
-\theta(x)\e^{-(s-a)x}$ satisfies the hypothesis of
-\cref{pde-fourier:lem:parameter}: on a compact $M\subset U$,
-$\operatorname{Re}(s-a)\ge c>0$ and $\abs s\le C$, and each derivative
-$\partial_\sigma^{\beta_1}\partial_\tau^{\beta_2}\partial_x^\gamma\Psi$ is a
-sum of terms (derivative of $\theta$)$\times$(polynomial in $x$ and
-$s$)$\times\e^{-(s-a)x}$; for $x\ge0$, $\abs{\e^{-(s-a)x}}\le\e^{-cx}$, and
-for $-1\le x\le0$, $\abs{\e^{-(s-a)x}}\le\e^{C+\abs a}$, so each term is
-bounded on $M\times[-1,\infty)$ by $C'(1+\abs x)^{\abs\beta+\abs\gamma}
-\e^{-c\max(x,0)}$, and it is zero for $x<-1$. So
-$\Lap T(s)=\pair{\e^{-ax}T}{\Psi(s,\cdot)}$ is $C^\infty$ on $U$
-with derivatives under the bracket. Since $s\mapsto\e^{-(s-a)x}$ is
-holomorphic, $(\partial_\sigma+\iu\partial_\tau)\Psi=0$, hence
-$(\partial_\sigma+\iu\partial_\tau)\Lap T=0$: $\Lap T$ is holomorphic, and
-its complex derivative is $\partial_\sigma\Lap T=\pair{\e^{-ax}T}{-x\Psi}=
-\pair{\e^{-ax}(-xT)}{\Psi}=\Lap(-xT)(s)$ ($-xT$ is Laplace-transformable
-with the same admissible $a$, since multiplication by $-x$ preserves
-$\Spr$). As $a>a_T$ is arbitrary, this holds on $\{\operatorname{Re}s>a_T\}$.
+s>a\}$, regarded as an open subset of $\R^2$ with coordinates
+$(\sigma,\tau)$. By \cref{laplace:def:laplace} with $\eps=1$, $\Lap T(s)=
+\pair{\e^{-ax}T}{\Psi(s,\cdot)}$ with $\Psi(s,x)=
+\theta(x)\e^{-(s-a)x}$, a smooth function on $U\times\R$. We check the
+hypothesis of
+\cref{pde-fourier:lem:parameter} (with $y=(\sigma,\tau)$ and $\xi=x$). Since
+$\partial_\sigma\e^{-(s-a)x}=-x\e^{-(s-a)x}$ and $\partial_\tau\e^{-(s-a)x}=
+-\iu x\e^{-(s-a)x}$,
+\[
+  \partial_\sigma^{\beta_1}\partial_\tau^{\beta_2}\Psi(s,x)=(-x)^{\beta_1}
+  (-\iu x)^{\beta_2}\,\theta(x)\,\e^{-(s-a)x},
+\]
+and by Leibniz's formula $\partial_x^\gamma$ of this function is a finite
+sum of terms
+\[
+  c\,x^l\,\theta^{(i)}(x)\,(s-a)^r\,\e^{-(s-a)x},\qquad l\le\beta_1+\beta_2,\
+  i+r\le\gamma .
+\]
+Let $M\subset U$ be compact: there are $c_0>0$ and $C_0$ with
+$\operatorname{Re}(s-a)\ge c_0$ and $\abs{s-a}\le C_0$ for $s\in M$. Each term
+vanishes for $x\le-1$. For $-1\le x\le0$, $\abs{\e^{-(s-a)x}}=\e^{-
+\operatorname{Re}(s-a)x}\le\e^{C_0}$; for $x\ge0$, $\abs{\e^{-(s-a)x}}\le
+\e^{-c_0x}$. So each term is bounded on $M\times\R$ by
+$C'(1+\abs x)^l\e^{-c_0\max(x,0)}\ind_{[-1,\infty)}(x)$, and for every $k$
+the function $(1+\abs x)^{k+l}\e^{-c_0\max(x,0)}\ind_{[-1,\infty)}(x)$ is
+bounded. The hypothesis holds; therefore, by
+\cref{pde-fourier:lem:parameter}, $\Lap T$ is $C^\infty$ on $U$ as a
+function of $(\sigma,\tau)$,
+with derivatives under the bracket.
 
-\emph{Growth.} Choose an admissible $a<b$, let $k,C_0$ be the constants of
+By the two formulas above, $(\partial_\sigma+\iu\partial_\tau)\Psi=
+(-x+\iu(-\iu x))\Psi=(-x+x)\Psi=0$, hence
+$(\partial_\sigma+\iu\partial_\tau)\Lap T=\pair{\e^{-ax}T}{(\partial_\sigma+
+\iu\partial_\tau)\Psi}=0$. This is the Cauchy--Riemann equation: $\Lap T$ is
+holomorphic on $U$, and
+its complex derivative is
+\[
+  (\Lap T)'(s)=\partial_\sigma\Lap T(s)=\pair{\e^{-ax}T}{-x\Psi(s,\cdot)}=
+  \pair{\e^{-ax}(-xT)}{\Psi(s,\cdot)}=\Lap(-xT)(s) .
+\]
+Here $-xT\in\Dpr_+$ is Laplace-transformable
+with the same admissible $a$, since $\e^{-ax}(-xT)=-x\,(\e^{-ax}T)$ and
+multiplication by $-x$ preserves
+$\Spr$. As the admissible $a$ is arbitrary, all this holds on
+$\{\operatorname{Re}s>a_T\}$.
+
+\emph{Growth: the idea.} We must bound $q_k$ of the function
+$\theta_\eps\e^{-(s-a)x}$ by a power of $\abs s$. On the right, $x\ge0$, the
+exponential is harmless. On the left, in the strip $-\eps\le x\le0$ where
+the cut-off acts, $\abs{\e^{-(s-a)x}}$ can be as large as
+$\e^{\eps\abs{s-a}}$, which is exponential in $\abs s$ for a fixed $\eps$.
+But the definition allows any $\eps$: taking $\eps=1/(1+\abs s)$ keeps
+$\eps\abs{s-a}$ bounded. The price is that the derivatives of $\theta_\eps$
+are of size $\eps^{-i}=(1+\abs s)^i$, which is only polynomial.
+
+\emph{Growth: the proof.} Choose an admissible $a<b$, let $k,C_0$ be the
+constants of
 the estimate $\abs{\pair{\e^{-ax}T}\psi}\le C_0q_k(\psi)$, and for
-$\operatorname{Re}s\ge b$ take $\eps=1/(1+\abs s)$. The derivatives of
-$\psi=\theta_\eps\e^{-(s-a)x}$ of order $j\le k$ are sums of terms
-$\eps^{-i}\theta^{(i)}(x/\eps)(-(s-a))^{j-i}\e^{-(s-a)x}$, of modulus at most
-$C(1+\abs s)^{i}(1+\abs s+\abs a)^{j-i}\abs{\e^{-(s-a)x}}$. On the support,
-$x\ge-\eps$. For $-\eps\le x\le0$, $\abs{\e^{-(s-a)x}}\le\e^{\eps\abs{s-a}}
-\le\e^{1+\abs a}$; for $x\ge0$, $\abs{\e^{-(s-a)x}}\le\e^{-(b-a)x}$, and
-$(1+\abs x)^k\e^{-(b-a)x}$ is bounded. So $q_k(\psi)\le C'(1+\abs s)^k$.
+$\operatorname{Re}s\ge b$ take $\eps=1/(1+\abs s)$ and $\psi=\theta_\eps
+\e^{-(s-a)x}$, so that $\Lap T(s)=\pair{\e^{-ax}T}\psi$. By Leibniz's
+formula, for $j\le k$,
+\[
+  \psi^{(j)}(x)=\sum_{i=0}^j\binom ji\,\eps^{-i}\theta^{(i)}(x/\eps)\,
+  (-(s-a))^{j-i}\,\e^{-(s-a)x} .
+\]
+Since $\eps^{-i}=(1+\abs s)^i$ and $\abs{s-a}\le(1+\abs a)(1+\abs s)$, each
+term has modulus at most
+\[
+  \binom ji\sup\abs{\theta^{(i)}}\,(1+\abs a)^{j-i}\,(1+\abs s)^j\,
+  \abs{\e^{-(s-a)x}}\,\ind_{[-\eps,\infty)}(x) .
+\]
+For $-\eps\le x\le0$, $\abs{\e^{-(s-a)x}}\le\e^{\eps\abs{s-a}}
+\le\e^{1+\abs a}$ and $(1+\abs x)^k\le2^k$. For $x\ge0$,
+$\operatorname{Re}(s-a)\ge b-a>0$, so $\abs{\e^{-(s-a)x}}\le\e^{-(b-a)x}$,
+and
+$(1+\abs x)^k\e^{-(b-a)x}$ is bounded by a constant depending on $k$ and
+$b-a$ only. Summing over $i\le j\le k$, $q_k(\psi)\le C'(1+\abs s)^k$ with
+$C'$ independent of $s$, and $\abs{\Lap T(s)}\le C_0C'(1+\abs s)^k$.
 \end{proof}
+
+For example $\Lap\delta^{(m)}(s)=s^m$ grows like $\abs s^m$, and no faster
+growth than a power is possible: $\e^{s^2}$ is not a Laplace transform
+(\cref{laplace:exr:growth}). The formula $(\Lap T)'=\Lap(-xT)$ is useful for
+computing: from $\Lap(\Heav\e^{\lambda x})=1/(s-\lambda)$ it gives
+$\Lap(\Heav x\e^{\lambda x})(s)=-\frac{\dd}{\dd s}\frac1{s-\lambda}=
+\frac1{(s-\lambda)^2}$.
 
 \begin{proposition}[Fourier transform on a vertical line]
 \label{laplace:prop:fourier}
@@ -262,14 +539,29 @@ Let $T$ be Laplace-transformable and $\sigma>a_T$. Then $\e^{-\sigma x}T\in
 \iu\tau)$.
 \end{proposition}
 
+This is the rigorous form of the identity $\Lap f(\sigma+\iu\tau)=\Four(
+\e^{-\sigma x}f)(\tau)$ of \cref{laplace:sec:motivation}.
+
 \begin{proof}
-Choose an admissible $a<\sigma$ and put $V=\e^{-ax}T$, $g=\theta\e^{-(\sigma-
-a)x}\in\Ssp$. By \cref{laplace:lem:damping}, $\e^{-\sigma x}T=gV$. By
-\cref{pde-fourier:prop:schwartz-multiplier}, $\Four^{-1}(gV)$ is the function
-$x\mapsto(2\pi)^{-1}\pair{V_y}{g(y)\e^{\iu xy}}$. Since $\Four U=2\pi\,
-(\Four^{-1}U)\check{}$ (part~1 of \cref{tempered:thm:rules}),
-$\Four(gV)$ is the function $\tau\mapsto\pair{V_y}{g(y)\e^{-\iu\tau y}}=
-\pair{\e^{-ay}T}{\theta(y)\e^{-(\sigma+\iu\tau-a)y}}=\Lap T(\sigma+\iu\tau)$.
+Choose an admissible $a<\sigma$ and put $V=\e^{-ax}T\in\Spr$ and
+$g=\theta\e^{-(\sigma-
+a)x}$, which is in $\Ssp$ (\cref{laplace:lem:well-defined} with
+$s=\sigma$). By \cref{laplace:lem:damping} with $c=\sigma-a$, $\e^{-\sigma
+x}T=gV$. By
+\cref{pde-fourier:prop:schwartz-multiplier} (with $S=V$, $\psi=g$, $n=1$),
+$\Four^{-1}(gV)$ is the function
+\[
+  G(x)=(2\pi)^{-1}\pair{V_y}{g(y)\e^{\iu xy}} .
+\]
+By part~1 of \cref{tempered:thm:rules}, $\Four^{-1}U=(2\pi)^{-1}(\Four
+U)\check{}$, that is, $\Four U=2\pi\,(\Four^{-1}U)\check{}$ for $U\in\Spr$.
+Hence
+$\Four(gV)$ is the function $\tau\mapsto2\pi\,G(-\tau)$, and
+\[
+  2\pi\,G(-\tau)=\pair{V_y}{g(y)\e^{-\iu\tau y}}=
+  \pair{\e^{-ay}T}{\theta(y)\e^{-(\sigma+\iu\tau-a)y}}=\Lap T(\sigma+\iu\tau),
+\]
+by \cref{laplace:def:laplace} with $s=\sigma+\iu\tau$ and $\eps=1$.
 \end{proof}
 
 \begin{corollary}[Uniqueness and inversion]
@@ -284,20 +576,79 @@ distributions whose transforms agree on a half-plane are equal.
 \end{corollary}
 
 \begin{proof}
-By \cref{laplace:prop:fourier} and the injectivity of $\Four$ on $\Spr$,
-$\e^{-\sigma x}T=\Four^{-1}[\Lap T(\sigma+\iu\cdot)]$; multiply by the smooth
-function $\e^{\sigma x}$.
+By \cref{laplace:prop:fourier}, $\Four(\e^{-\sigma x}T)=\Lap T(\sigma+
+\iu\cdot)$, so
+$\e^{-\sigma x}T=\Four^{-1}[\Lap T(\sigma+\iu\cdot)]$; multiplying by the
+smooth
+function $\e^{\sigma x}$ gives the formula. If $\Lap T$ vanishes on the line
+$\operatorname{Re}s=\sigma$, the formula gives $T=\e^{\sigma x}\Four^{-1}[0]
+=0$. If $\Lap S=\Lap T$ on a half-plane $\{\operatorname{Re}s>c\}$, then
+$S-T$ is Laplace-transformable and $\Lap(S-T)=\Lap S-\Lap T=0$ on the line
+$\operatorname{Re}s=\sigma$ for any $\sigma>\max(c,a_S,a_T)$
+(\cref{laplace:lem:linear}); hence $S=T$.
 \end{proof}
 
-When $\Lap T(\sigma+\iu\tau)$ is integrable in $\tau$, $T$ is a continuous
+Two checks. For $T=\delta$, $\Lap T=1$ on every line, $\Four^{-1}1=\delta$,
+and $\e^{\sigma x}\delta=\delta$. For $T=\Heav\e^{\lambda x}$ and
+$\sigma>\operatorname{Re}\lambda$, the formula says that the Fourier
+transform of the integrable function $\Heav(x)\e^{-(\sigma-\lambda)x}$ is
+$\tau\mapsto1/(\sigma+\iu\tau-\lambda)$, which is the direct computation
+$\int_0^\infty\e^{-(\sigma-\lambda+\iu\tau)x}\dd x$.
+
+When $\Lap T(\sigma+\iu\tau)$ is integrable in $\tau$, $\e^{-\sigma x}T$ is a
+continuous
 function (\cref{tempered:lem:inverse-l1}) and the formula becomes
 the classical \emph{Bromwich integral} $T(x)=\frac1{2\pi}\int_\R\Lap T(\sigma
-+\iu\tau)\e^{(\sigma+\iu\tau)x}\dd\tau$.
++\iu\tau)\e^{(\sigma+\iu\tau)x}\dd\tau$, an integral along the vertical line
+$\operatorname{Re}s=\sigma$ (\cref{laplace:fig:half-plane}). For
+$T=\Heav$ the transform $1/s$ is not integrable on the line, in agreement
+with the fact that $\Heav$ is not continuous. In practice a transform is
+rarely inverted by this integral: one recognises it in a table, after
+decomposing it into simple pieces, and concludes by uniqueness
+(\cref{laplace:ex:oscillator}).
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\small}]
+  \fill[bookaccent!12] (1,-2.1) rectangle (5.2,2.1);
+  \draw[->] (-2.6,0) -- (5.5,0) node[right] {$\sigma=\operatorname{Re}s$};
+  \draw[->] (0,-2.3) -- (0,2.5) node[above] {$\tau=\operatorname{Im}s$};
+  \draw[bookpitfall, very thick, dashed] (1,-2.1) -- (1,2.1);
+  \node[bookpitfall, below left] at (1,-0.02) {$a_T$};
+  \draw[bookexample, very thick, ->] (2.6,-2.1) -- (2.6,1.2);
+  \draw[bookexample, very thick] (2.6,1.2) -- (2.6,2.1);
+  \node[bookexample, below right] at (2.6,-0.02) {$\sigma$};
+  \node[bookexample, right] at (2.65,1.45) {$\operatorname{Re}s=\sigma$};
+  \fill (1,0.9) circle (2pt) node[left] {$\lambda$};
+  \node[bookaccent] at (4.1,-1.5) {$\Lap T$ holomorphic};
+\end{tikzpicture}
+\caption{The Laplace transform in the complex plane of $s=\sigma+\iu\tau$.
+It is defined and holomorphic on the open half-plane to the right of the
+abscissa $a_T$ (shaded; the dashed red line is $\operatorname{Re}s=a_T$).
+On each vertical line $\operatorname{Re}s=\sigma$ in this half-plane
+(orange) it is the Fourier transform of $\e^{-\sigma x}T$, and the values
+on one such line determine $T$. For $T=\Heav\e^{\lambda x}$ the abscissa is
+$\operatorname{Re}\lambda$, and $1/(s-\lambda)$ has its pole at the point
+$\lambda$ of the dashed line.}
+\label{laplace:fig:half-plane}
+\end{figure}
 
 % =====================================================================
 \section{Convolution}
 \label{laplace:sec:convolution}
 % =====================================================================
+
+The aim of this section is the rule $\Lap(S*T)=\Lap S\cdot\Lap T$. By
+\cref{laplace:prop:fourier} it is a statement about Fourier transforms on a
+vertical line: with $A=\e^{-\sigma x}S$ and $B=\e^{-\sigma x}T$, it says
+$\widehat{A*B}=\hat A\,\hat B$. The convolution theorem of
+\cref{ch:tempered} (\cref{tempered:thm:convolution}) proves this when one
+factor has compact support, which is not the case here. The strategy is to
+truncate: replace $A$, $B$ by $\chi_RA$, $\chi_RB$ with a cut-off $\chi_R$
+equal to $1$ on $[0,R]$, apply the known theorem, and let $R\to\infty$. To
+pass to the limit we need estimates that do not depend on $R$, and these
+come from a little extra damping: $A$ and $B$ are not only tempered, but
+remain tempered after multiplication by $\e^{\eta x}$ for a small $\eta>0$.
 
 For $\varphi\in C^\infty(\R)$ with bounded derivatives and $k\ge0$ put
 \[
@@ -305,11 +656,38 @@ For $\varphi\in C^\infty(\R)$ with bounded derivatives and $k\ge0$ put
   M_k(\varphi)=\sum_{j\le
   k}\ \sup_{x\in\R}\abs{\varphi^{(j)}(x)}\le q_k(\varphi).
 \]
+Unlike $q_k$, these quantities carry no weight $(1+\abs x)^k$, and $N_k$
+looks at the half-line $[-1,\infty)$ only; clearly $N_k\le M_k$.
 We also fix truncations $\chi_R(x)=\theta(x)\theta(R-x)$ for $R\ge1$: they are
 test functions, equal to $1$ on $[-\frac12,R+\frac12]$, vanishing outside
 $[-1,R+1]$, with $\sup\abs{\chi_R^{(j)}}\le c_j$ independent of $R$
 (Leibniz's formula: the derivatives of $x\mapsto\theta(R-x)$ have the same
-suprema as those of $\theta$).
+suprema as those of $\theta$); see \cref{laplace:fig:truncation}.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=3.6cm, axis lines=middle,
+  xmin=-1.8, xmax=5.9, ymin=0, ymax=1.45, xtick={-1,-0.5,3,3.5,4},
+  xticklabels={$-1$,$-\frac12$,$R$,,$R+1$}, ytick={1},
+  yticklabel style={anchor=south west},
+  xlabel={$x$}, xlabel style={anchor=west}]
+  \addplot[very thick, bookaccent, domain=-1.8:-0.99, samples=2] {0};
+  \addplot[very thick, bookaccent, domain=-0.99:-0.51, samples=81]
+    {1/(1+exp(1/(2*x+2)-1/(-1-2*x)))};
+  \addplot[very thick, bookaccent, domain=-0.51:3.51, samples=2] {1};
+  \addplot[very thick, bookaccent, domain=3.51:3.99, samples=81]
+    {1/(1+exp(1/(8-2*x)-1/(2*x-7)))};
+  \addplot[very thick, bookaccent, domain=3.99:5.8, samples=2] {0};
+  \node[bookaccent] at (axis cs:1.5,1.22) {$\chi_R$};
+\end{axis}
+\end{tikzpicture}
+\caption{The truncation $\chi_R(x)=\theta(x)\theta(R-x)$, drawn for $R=3$:
+it equals $1$ on $[-\frac12,R+\frac12]$ and $0$ outside $[-1,R+1]$. The two
+transition zones have the same shape for every $R$, which is why the
+derivatives of $\chi_R$ are bounded independently of $R$.}
+\label{laplace:fig:truncation}
+\end{figure}
 
 \begin{lemma}[Damped distributions]
 \label{laplace:lem:damped}
@@ -320,22 +698,54 @@ and $\abs{\pair{\chi_RA}\varphi}\le C'N_k(\varphi)$ with $C'$ independent of
 $R$.
 \end{lemma}
 
+In words: a distribution on the half-line that stays tempered after
+multiplication by a growing exponential is controlled by the plain suprema
+of the derivatives of $\varphi$ on $[-1,\infty)$, without weights. For
+instance $A=\Heav\e^{-x}$ qualifies (with $\eta=1$, $\e^{x}A=\Heav$), and
+indeed $\abs{\int_0^\infty\e^{-x}\varphi}\le\sup_{x\ge0}\abs\varphi$.
+
 \begin{proof}
-By \cref{laplace:lem:damping} (with $a=-\eta$ and $c=\eta$), $A=h_\eta\,
-(\e^{\eta x}A)\in\Spr$, so $\pair A\varphi=\pair{\e^{\eta x}A}{h_\eta\varphi}$.
-With $C_0,k$ the constants of $\e^{\eta x}A$, $\abs{\pair A\varphi}\le C_0
-q_k(h_\eta\varphi)$. Since $h_\eta\varphi$ vanishes on $(-\infty,-1]$ and
-$(1+\abs x)^k\abs{h_\eta^{(i)}(x)}$ is bounded on $[-1,\infty)$ (exponential
-decay), Leibniz's formula gives $q_k(h_\eta\varphi)\le C_1N_k(\varphi)$. For
-the truncations, $\pair{\chi_RA}\varphi=\pair A{\chi_R\varphi}$ and
-$N_k(\chi_R\varphi)\le c\,N_k(\varphi)$ by Leibniz. Finally
+\emph{$A$ is tempered, and the estimate.}
+By \cref{laplace:lem:damping} (applied to $T=A$ with $a=-\eta$ and
+$c=\eta$), $A=h_\eta\,
+(\e^{\eta x}A)\in\Spr$ with $h_\eta=\theta\e^{-\eta x}$, so
+$\pair A\varphi=\pair{\e^{\eta x}A}{h_\eta\varphi}$ for $\varphi\in\Ssp$.
+Let $C_0,k$ be constants with $\abs{\pair{\e^{\eta x}A}\psi}\le C_0q_k(\psi)$;
+then $\abs{\pair A\varphi}\le C_0
+q_k(h_\eta\varphi)$. The function $h_\eta\varphi$ vanishes on
+$(-\infty,-1]$, and for $x\ge-1$ and $j\le k$, by Leibniz's formula,
+\[
+  (1+\abs x)^k\abs{(h_\eta\varphi)^{(j)}(x)}\le\sum_{i\le j}\binom ji
+  (1+\abs x)^k\abs{h_\eta^{(i)}(x)}\,\abs{\varphi^{(j-i)}(x)}\le
+  c\sum_{i\le j}\binom ji\sup_{y\ge-1}\abs{\varphi^{(j-i)}(y)} ,
+\]
+where $c$ bounds the functions $(1+\abs x)^k\abs{h_\eta^{(i)}(x)}$, $i\le
+k$, on $[-1,\infty)$; they are bounded because $h_\eta^{(i)}$ is a
+combination of the bounded functions $\theta^{(l)}$ times $\e^{-\eta x}$,
+which decreases exponentially. Summing over $j\le k$ gives
+$q_k(h_\eta\varphi)\le C_1N_k(\varphi)$, hence $\abs{\pair A\varphi}\le
+C_0C_1N_k(\varphi)$.
+
+\emph{The truncations, uniformly in $R$.}
+We have $\pair{\chi_RA}\varphi=\pair A{\chi_R\varphi}$, and by Leibniz's
+formula and the bounds $\sup\abs{\chi_R^{(i)}}\le c_i$,
+$N_k(\chi_R\varphi)\le c'N_k(\varphi)$ with $c'$ independent of $R$. So
+$\abs{\pair{\chi_RA}\varphi}\le C_0C_1c'N_k(\varphi)$.
+
+\emph{Convergence.} Finally
 $\pair{A-\chi_RA}\varphi=\pair A{(1-\chi_R)\varphi}$, and $1-\chi_R=
 (1-\theta)+\theta\,(1-\theta(R-\cdot))$. The function $(1-\theta)\varphi$ is
 a Schwartz function vanishing on $(-\frac12,\infty)$, an open set containing
 $\supp A$, so $\pair A{(1-\theta)\varphi}=0$ (\cref{laplace:lem:support}).
-The function $\theta\,(1-\theta(R-\cdot))\varphi$ vanishes outside
-$[R+\frac12,\infty)$, so its $N_k$ is at most $c\sum_{j\le k}\sup_{x\ge R}
-\abs{\varphi^{(j)}(x)}$, which tends to $0$ because $\varphi\in\Ssp$.
+The function $\varphi_R=\theta\,(1-\theta(R-\cdot))\varphi$ vanishes outside
+$[R+\frac12,\infty)$, because $\theta(R-x)=1$ for $R-x\ge-\frac12$. By the
+estimate of the first step and Leibniz's formula,
+\[
+  \abs{\pair A{\varphi_R}}\le C_0C_1N_k(\varphi_R)\le c''\sum_{j\le k}\
+  \sup_{x\ge R}\abs{\varphi^{(j)}(x)},
+\]
+which tends to $0$ as $R\to\infty$ because $\varphi\in\Ssp$. Hence
+$\pair{\chi_RA}\varphi\to\pair A\varphi$ for every $\varphi\in\Ssp$.
 \end{proof}
 
 \begin{proposition}[Convolution of damped distributions]
@@ -346,60 +756,106 @@ polynomially bounded continuous functions, and $\widehat{A*B}=\hat A\hat B$.
 \end{proposition}
 
 \begin{proof}
-\emph{An estimate.} Let $A_R=\chi_RA$, $B_R=\chi_RB$, compactly supported.
-For a test function $\varphi$, by \cref{convolution:def:two},
+Let $A_R=\chi_RA$ and $B_R=\chi_RB$; they have compact support. Let $C'$ and
+$k$ be the constants of \cref{laplace:lem:damped}, the same for $A$ and
+$B$ (take the larger of the two for each).
+
+\emph{Step 1: an estimate of $A_R*B_R$, uniform in $R$.}
+Let $\varphi$ be a test function. By \cref{convolution:def:two},
 $\pair{A_R*B_R}\varphi=\pair{A_R}{g_R}$ with $g_R(x)=\pair{(B_R)_y}
 {\varphi(x+y)}$, a test function whose derivatives are $g_R^{(j)}(x)=\pair
-{(B_R)_y}{\varphi^{(j)}(x+y)}$ (\cref{convolution:thm:diff-bracket}). By
-\cref{laplace:lem:damped}, $\abs{g_R^{(j)}(x)}\le C'N_k(\varphi^{(j)}(x+
-\cdot))\le C'M_{k+j}(\varphi)$, and then $\abs{\pair{A_R}{g_R}}\le C'N_k(g_R)
-\le C''M_{2k}(\varphi)$, with constants independent of $R$ (we use the same
-$k$ for $A$ and $B$, the larger of the two). So
+{(B_R)_y}{\varphi^{(j)}(x+y)}$ (\cref{convolution:thm:diff-bracket}). For
+fixed $x$, the function $y\mapsto\varphi^{(j)}(x+y)$ is a test function,
+and its derivatives of order $i\le k$ are bounded on $\R$ by the suprema of
+$\abs{\varphi^{(j+i)}}$. By \cref{laplace:lem:damped} for $B$,
+\[
+  \abs{g_R^{(j)}(x)}\le C'N_k\bigl(\varphi^{(j)}(x+\cdot)\bigr)\le
+  C'M_{k+j}(\varphi)\qquad(x\in\R).
+\]
+Then, by \cref{laplace:lem:damped} for $A$,
+\[
+  \abs{\pair{A_R}{g_R}}\le C'N_k(g_R)\le C'\sum_{j\le k}\sup\abs{g_R^{(j)}}
+  \le(k+1)\,C'^2\,M_{2k}(\varphi) .
+\]
+With $C''=(k+1)C'^2$ and $M_{2k}\le q_{2k}$,
 \begin{equation}
   \label{laplace:eq:uniform}
   \abs{\pair{A_R*B_R}\varphi}\le C''q_{2k}(\varphi)
 \end{equation}
-for every test function, uniformly in $R$.
+for every test function $\varphi$ and every $R\ge1$.
 
-\emph{$A*B$ is tempered.} If $\varphi$ is supported in $(-\infty,R_0]$ and
-$R\ge R_0$, then $\chi_R$, which equals $1$ on $[-\frac12,R+\frac12]$, is an
+\emph{Step 2: $A*B$ is tempered.} Let $\varphi$ be a test function
+supported in $(-\infty,R_0]$ and
+$R\ge R_0$. Then $\chi_R$, which equals $1$ on $[-\frac12,R+\frac12]$, is an
 admissible cut-off for $R_0$ in the sense of
 \cref{convolution:prop:half-line}, so $\pair{A*B}\varphi=\pair{A_R*B_R}
-\varphi$ by \eqref{convolution:eq:truncate-both}. So
-$\abs{\pair{A*B}\varphi}\le C''q_{2k}(\varphi)$, and $A*B\in\Spr$ by
-\cref{tempered:prop:inclusion}. By density of test functions in $\Ssp$, the
-estimate \eqref{laplace:eq:uniform} extends to $\varphi\in\Ssp$, and then
-$A_R*B_R\to A*B$ in $\Spr$: given $\varphi\in\Ssp$ and a test function
-$\psi$ with $q_{2k}(\varphi-\psi)$ small, $\pair{A_R*B_R-A*B}\psi=0$ for
-large $R$, and the remaining terms are at most $2C''q_{2k}(\varphi-\psi)$.
+\varphi$ by \eqref{convolution:eq:truncate-both}. By
+\eqref{laplace:eq:uniform},
+$\abs{\pair{A*B}\varphi}\le C''q_{2k}(\varphi)$ for every test function;
+therefore, by
+\cref{tempered:prop:inclusion}, $A*B\in\Spr$.
 
-\emph{Transforms.} For $\tau\in\R$ let $e_\tau(x)=\e^{-\iu\tau x}$. Since
-$A_R$ has compact support, $\hat A_R(\tau)=\pair A{\chi_Re_\tau}$
-(\cref{tempered:prop:compact}; $\chi_Re_\tau$ is a test function), so
-$\abs{\hat A_R(\tau)}\le C'N_k(\chi_Re_\tau)\le C'''(1+\abs\tau)^k$ by
-\cref{laplace:lem:damped}, uniformly in $R$. By the identity
+\emph{Step 3: $A_R*B_R\to A*B$ in $\Spr$.} Test functions are dense in
+$\Ssp$ (\cref{fourier-schwartz:prop:schwartz-operations}, part~3), and both
+sides of \eqref{laplace:eq:uniform} are continuous on $\Ssp$; so
+\eqref{laplace:eq:uniform} holds for $\varphi\in\Ssp$, and so does the same
+bound for $A*B$. Let $\varphi\in\Ssp$ and $\delta_0>0$. Choose a test
+function $\psi$ with $q_{2k}(\varphi-\psi)\le\delta_0$. For $R$ large,
+$\pair{A_R*B_R}\psi=\pair{A*B}\psi$ by Step~2, so
+\[
+  \abs{\pair{A_R*B_R-A*B}\varphi}\le\abs{\pair{A_R*B_R}{\varphi-\psi}}+
+  \abs{\pair{A*B}{\varphi-\psi}}\le2C''\delta_0 .
+\]
+As $\delta_0$ is arbitrary, $\pair{A_R*B_R}\varphi\to\pair{A*B}\varphi$.
+
+\emph{Step 4: $\hat A$ is a function, the pointwise limit of $\hat A_R$.}
+For $\tau\in\R$ let $e_\tau(x)=\e^{-\iu\tau x}$. Since
+$A_R$ has compact support, $\hat A_R(\tau)=\pair{A_R}{e_\tau}=\pair
+A{\chi_Re_\tau}$
+(\cref{tempered:prop:compact}; $\chi_Re_\tau$ is a test function). The
+derivative of order $j$ of $e_\tau$ has modulus $\abs\tau^j$, so by
+Leibniz's formula $N_k(\chi_Re_\tau)\le c(1+\abs\tau)^k$ with $c$
+independent of $R$, and by \cref{laplace:lem:damped}
+\[
+  \abs{\hat A_R(\tau)}\le C'N_k(\chi_Re_\tau)\le C'''(1+\abs\tau)^k
+  \qquad(\tau\in\R,\ R\ge1).
+\]
+Put $a(\tau)=\pair{\e^{\eta x}A}{h_\eta e_\tau}$; the function $h_\eta
+e_\tau=\theta\e^{-(\eta+\iu\tau)x}$ is in $\Ssp$
+(\cref{laplace:lem:well-defined}). By the identity
 $\pair A\varphi=\pair{\e^{\eta x}A}{h_\eta\varphi}$ of the proof of
 \cref{laplace:lem:damped},
 \[
-  \hat A_R(\tau)-\pair{\e^{\eta x}A}{h_\eta e_\tau}
+  \hat A_R(\tau)-a(\tau)
   =-\pair{\e^{\eta x}A}{h_\eta(1-\chi_R)e_\tau} .
 \]
-On $[-1,-\frac12]$, $1-\chi_R=1-\theta$ does not depend on $R$, and this part
-of $h_\eta(1-\chi_R)e_\tau$ is a Schwartz function vanishing on
+As in that proof, $1-\chi_R=(1-\theta)+\theta(1-\theta(R-\cdot))$. The part
+$h_\eta(1-\theta)e_\tau$ is a Schwartz function vanishing on
 $(-\frac12,\infty)$, so it contributes $0$ (\cref{laplace:lem:support}).
-The rest is supported in $[R+\frac12,\infty)$, where $h_\eta=\e^{-\eta x}$;
-its $q_k$-seminorms are at most $C(1+\abs\tau)^k\sup_{x\ge R}(1+x)^k
-\e^{-\eta x}\to0$. Hence $\hat A_R(\tau)\to a(\tau)=\pair{\e^{\eta x}A}
-{h_\eta e_\tau}$ for every $\tau$, with a uniform polynomial bound, so
-$\hat A_R\to a$ in $\Spr$ by dominated convergence. Since $A_R\to A$ in
-$\Spr$ (\cref{laplace:lem:damped}) and $\Four$ is continuous on $\Spr$,
+The rest, $h_\eta\,\theta(1-\theta(R-\cdot))e_\tau$, vanishes outside
+$[R+\frac12,\infty)$, where $h_\eta=\e^{-\eta x}$;
+its norm $q_k$ is at most $C(1+\abs\tau)^k\sup_{x\ge R}(1+x)^k
+\e^{-\eta x}$, which tends to $0$ as $R\to\infty$. Hence $\hat
+A_R(\tau)\to a(\tau)$ for every $\tau$, and $\abs{a(\tau)}\le C'''(1+
+\abs\tau)^k$. For $\varphi\in\Ssp$, the functions $\hat A_R\varphi$ converge
+pointwise to $a\varphi$ and are dominated by the integrable function
+$C'''(1+\abs\tau)^k\abs\varphi$; so $\int\hat A_R\varphi\to\int a\varphi$ by
+dominated convergence, that is, $\hat A_R\to a$ in $\Spr$. On the other
+hand $A_R\to A$ in
+$\Spr$ (\cref{laplace:lem:damped}) and $\Four$ is continuous on $\Spr$, so
+$\hat A_R\to\hat A$. By uniqueness of limits,
 $\hat A=a$. The function $a$ is continuous (even smooth) by
 \cref{pde-fourier:lem:parameter} applied to $\Psi(\tau,x)=h_\eta(x)
-\e^{-\iu\tau x}$, and $\abs{a(\tau)}\le C'''(1+\abs\tau)^k$. The same holds for
-$B$. Finally, $\widehat{A_R*B_R}=\hat A_R\hat B_R$
-(\cref{tempered:thm:convolution}); the left side tends to $\widehat{A*B}$ in
-$\Spr$, and the right side tends to $\hat A\hat B$ pointwise with a uniform
-polynomial bound, hence in $\Spr$.
+\e^{-\iu\tau x}$. The same holds for
+$B$, with a function $b=\hat B$.
+
+\emph{Step 5: the product formula.} By \cref{tempered:thm:convolution},
+$\widehat{A_R*B_R}=\hat A_R\hat B_R$. By Step~3 and the continuity of
+$\Four$, the left side tends to $\widehat{A*B}$ in
+$\Spr$. By Step~4 the right side tends to $\hat A\hat B$ pointwise, with
+the bound $\abs{\hat A_R\hat B_R}\le C'''^2(1+\abs\tau)^{2k}$; so, by
+dominated convergence as in Step~4, it tends to $\hat A\hat B$ in $\Spr$.
+Therefore $\widehat{A*B}=\hat A\hat B$.
 \end{proof}
 
 \begin{lemma}[Exponentials and convolution]
@@ -407,24 +863,36 @@ polynomial bound, hence in $\Spr$.
 For $S,T\in\Dpr_+$ and $c\in\C$, $\e^{cx}(S*T)=(\e^{cx}S)*(\e^{cx}T)$.
 \end{lemma}
 
+For functions this is the identity $\e^{cx}=\e^{c(x-y)}\e^{cy}$ under the
+integral:
+\[
+  \e^{cx}\int f(x-y)g(y)\dd y=\int\e^{c(x-y)}f(x-y)\;\e^{cy}g(y)\dd y .
+\]
+
 \begin{proof}
 If $T$ has compact support, \cref{convolution:def:two} and the extension of
 \cref{support:def:compact} give
 \begin{align*}
-  \pair{\e^{cx}(S*T)}\varphi
+  \pair{\e^{cx}(S*T)}\varphi=\pair{S*T}{\e^{cx}\varphi}
   &=\bigl\langle S_x,\pair{T_y}{\e^{c(x+y)}\varphi(x+y)}\bigr\rangle\\
+  &=\bigl\langle S_x,\e^{cx}\pair{T_y}{\e^{cy}\varphi(x+y)}\bigr\rangle\\
   &=\bigl\langle(\e^{cx}S)_x,\pair{(\e^{cy}T)_y}{\varphi(x+y)}\bigr\rangle
   =\pair{(\e^{cx}S)*(\e^{cx}T)}\varphi .
 \end{align*}
-In general, for $\varphi$ supported in $(-\infty,R]$, the truncation
+In general, let $\varphi$ be supported in $(-\infty,R]$. The truncation
 $\chi_R$ is an admissible cut-off for $R$ in the sense of
 \cref{convolution:prop:half-line} (it equals $1$ on $[-\frac12,R+
-\frac12]$), and so is $\chi_R$ for the distributions $\e^{cx}S,\e^{cx}T\in
-\Dpr_+$. By \eqref{convolution:eq:truncate-both}, replacing $S,T$ by
-$\chi_RS,\chi_RT$ changes neither $\pair{S*T}{\e^{cx}\varphi}$ (note that
-$\e^{cx}\varphi$ is supported in $(-\infty,R]$) nor $\pair{(\e^{cx}S)*
-(\e^{cx}T)}\varphi$, since $\chi_R\e^{cx}S=\e^{cx}\chi_RS$; and the
-compactly supported case applies to $\chi_RS,\chi_RT$.
+\frac12]$). By \eqref{convolution:eq:truncate-both}, applied once to $S,T$
+and the test function $\e^{cx}\varphi$ (also supported in $(-\infty,R]$),
+and once to $\e^{cx}S,\e^{cx}T\in\Dpr_+$ and $\varphi$,
+\[
+  \pair{S*T}{\e^{cx}\varphi}=\pair{(\chi_RS)*(\chi_RT)}{\e^{cx}\varphi},
+  \qquad
+  \pair{(\e^{cx}S)*(\e^{cx}T)}\varphi=\pair{(\e^{cx}\chi_RS)*(\e^{cx}\chi_RT)}
+  \varphi .
+\]
+The two right sides are equal by the compactly supported case applied to
+$\chi_RS$ and $\chi_RT$.
 \end{proof}
 
 \begin{theorem}[Laplace transform of a convolution]
@@ -437,20 +905,41 @@ $S*T$ is Laplace-transformable, $a$ is admissible for it, and
 \end{theorem}
 
 \begin{proof}
+\emph{$a$ is admissible.}
 Choose $a'$ with $\max(a_S,a_T)<a'<a$; it is admissible for $S$ and $T$. Let
-$\eta=a-a'$, $A=\e^{-ax}S$, $B=\e^{-ax}T$. Then $\e^{\eta x}A=\e^{-a'x}S\in
-\Spr$ and similarly for $B$. By \cref{laplace:lem:exp-convolution},
+$\eta=a-a'>0$, $A=\e^{-ax}S$, $B=\e^{-ax}T$. Then $\e^{\eta x}A=\e^{-a'x}S\in
+\Spr$ and similarly $\e^{\eta x}B=\e^{-a'x}T\in\Spr$. By
+\cref{laplace:lem:exp-convolution} with $c=-a$,
 $\e^{-ax}(S*T)=A*B$, which is tempered by
 \cref{laplace:prop:damped-convolution}; so $a$ is admissible for $S*T$.
-Now let $\sigma>a$. The same argument with $\sigma$ in place of $a$ gives
+
+\emph{The product formula.}
+Let $\sigma>a$. The same argument with $\sigma$ in place of $a$ gives
 $\e^{-\sigma x}(S*T)=A_\sigma*B_\sigma$, with $A_\sigma=\e^{-\sigma x}S$,
-$B_\sigma=\e^{-\sigma x}T$, and $\widehat{A_\sigma*B_\sigma}=\hat A_\sigma
+$B_\sigma=\e^{-\sigma x}T$, and, by
+\cref{laplace:prop:damped-convolution}, $\widehat{A_\sigma*B_\sigma}=\hat
+A_\sigma
 \hat B_\sigma$. By \cref{laplace:prop:fourier}, applied to $S*T$, $S$ and
-$T$, these three functions are $\Lap(S*T)(\sigma+\iu\tau)$, $\Lap S(\sigma+
-\iu\tau)$ and $\Lap T(\sigma+\iu\tau)$. Two continuous functions equal as
-distributions are equal, so the identity holds on the line
-$\operatorname{Re}s=\sigma$, for every $\sigma>a$.
+$T$, the three transforms are the functions $\tau\mapsto\Lap(S*T)(\sigma+
+\iu\tau)$, $\Lap S(\sigma+
+\iu\tau)$ and $\Lap T(\sigma+\iu\tau)$. So $\Lap(S*T)(\sigma+\iu\tau)$ and
+$\Lap S(\sigma+\iu\tau)\Lap T(\sigma+\iu\tau)$ are two continuous functions
+of $\tau$ that define the same distribution; hence they are equal for every
+$\tau$. This holds for every $\sigma>a$, that is, on
+$\{\operatorname{Re}s>a\}$.
 \end{proof}
+
+For two functions $f,g$ of exponential growth the theorem is a computation
+with Fubini's theorem, which shows where the product comes from: with
+$x=u+y$,
+\[
+  \int_0^\infty\Bigl(\int_0^xf(x-y)g(y)\dd y\Bigr)\e^{-sx}\dd x
+  =\int_0^\infty\!\!\int_0^\infty f(u)\,g(y)\,\e^{-s(u+y)}\dd u\dd y
+  =\Lap f(s)\,\Lap g(s) .
+\]
+The theorem extends this to all Laplace-transformable distributions, in
+particular to $\delta^{(m)}$, which turns differentiation into
+multiplication by $s^m$.
 
 \begin{corollary}[Operational rules]
 \label{laplace:cor:rules}
@@ -473,37 +962,97 @@ Let $T$ be Laplace-transformable.
 \end{corollary}
 
 \begin{proof}
-1. $T^{(m)}=\delta^{(m)}*T$ (\cref{convolution:prop:half-line}) and $\delta^{
-(m)}$ has compact support, so every $a$ is admissible for it; apply
-\cref{laplace:thm:convolution} and \cref{laplace:ex:basic}. 2. The same with
-$\Heav$, $\Lap\Heav=1/s$. 3. $\tau_cT=\delta_c*T$ (part~3 of
+1. $T^{(m)}=\delta^{(m)}*T$ (\cref{convolution:prop:half-line}: $\delta$ is
+a unit and $(S*T)'=S'*T$). The distribution $\delta^{(m)}$ has compact
+support, so every $a$ is admissible for it and $a_{\delta^{(m)}}=-\infty$.
+Therefore, by \cref{laplace:thm:convolution} and \cref{laplace:ex:basic},
+$\Lap(T^{(m)})(s)=\Lap\delta^{(m)}(s)\,\Lap T(s)=s^m\Lap T(s)$ for
+$\operatorname{Re}s>a$, for every $a>a_T$.
+
+2. $\Heav$ is Laplace-transformable with $a_\Heav=0$ and $\Lap\Heav(s)=1/s$
+(\cref{laplace:ex:basic}). By \cref{laplace:thm:convolution},
+$\Lap(\Heav*T)(s)=\Lap T(s)/s$ for $\operatorname{Re}s>a$, for every
+$a>\max(a_T,0)$.
+
+3. $\tau_cT=\delta_c*T$ (part~3 of
 \cref{convolution:thm:rules}, and \cref{convolution:prop:half-line} for
 the agreement with the convolution in $\Dpr_+$; $\delta_c\in\Dpr_+$ since
-$c\ge0$), and $\Lap\delta_c=\e^{-cs}$.
-For $\e^{\lambda x}T$: with $a$ admissible for $T$
-and $a'=a+\operatorname{Re}\lambda<\operatorname{Re}s$,
+$c\ge0$), and $\Lap\delta_c(s)=\e^{-cs}$ for all $s$; apply
+\cref{laplace:thm:convolution} as in part~1.
+
+For $\e^{\lambda x}T$: let $\operatorname{Re}s>a_T+\operatorname{Re}\lambda$,
+choose $a$ admissible for $T$ with $a+\operatorname{Re}\lambda<
+\operatorname{Re}s$, and put
+$a'=a+\operatorname{Re}\lambda$. Then
 $\e^{-a'x}\e^{\lambda x}T=
-\e^{\iu\operatorname{Im}\lambda\,x}\e^{-ax}T\in\Spr$, and $\pair{\e^{-a'x}
-\e^{\lambda x}T}{\theta\e^{-(s-a')x}}=\pair{\e^{-ax}T}{\theta
-\e^{-(s-\lambda-a)x}}$, which is $\Lap T(s-\lambda)$.
+\e^{\iu\operatorname{Im}\lambda\,x}\,(\e^{-ax}T)\in\Spr$, because
+$\e^{\iu\operatorname{Im}\lambda\,x}$ has bounded derivatives; so $a'$ is
+admissible for $\e^{\lambda x}T$. Moving the factor
+$\e^{\iu\operatorname{Im}\lambda\,x}$ to the other side of the bracket, and
+using $\iu\operatorname{Im}\lambda-(s-a')=-(s-\lambda-a)$,
+\[
+  \Lap(\e^{\lambda x}T)(s)=\pair{\e^{-a'x}
+  \e^{\lambda x}T}{\theta\e^{-(s-a')x}}=\pair{\e^{-ax}T}{\theta
+  \e^{-(s-\lambda-a)x}}=\Lap T(s-\lambda),
+\]
+where $\operatorname{Re}(s-\lambda)>a$.
+
 4. Extend $y$ to a $C^m$ function on $\R$ (for instance by the Taylor
-polynomial of order $m$ at $0$ for $x<0$). The jump formula
-(\cref{derivatives:thm:jump}) applied repeatedly gives
-$(\Heav y)^{(m)}=\Heav y^{(m)}+\sum_{j=0}^{m-1}y^{(j)}(0)\,\delta^{(m-1-j)}$.
-The term $\Heav y^{(m)}$ is Laplace-transformable, as a difference of two
+polynomial of order $m$ at $0$ for $x<0$). The function $\Heav y$ is
+piecewise $C^1$ with a single jump, at $0$, of height $y(0)$, so the jump
+formula
+(\cref{derivatives:thm:jump}) gives $(\Heav y)'=\Heav y'+y(0)\delta$.
+Applying the formula to $\Heav y'$, then to $\Heav y''$, and so on,
+\begin{align*}
+  (\Heav y)''&=\Heav y''+y'(0)\,\delta+y(0)\,\delta',\\
+  (\Heav y)^{(m)}&=\Heav y^{(m)}+\sum_{j=0}^{m-1}y^{(j)}(0)\,\delta^{(m-1-j)} .
+\end{align*}
+By part~1, $(\Heav y)^{(m)}$ is Laplace-transformable; the derivatives of
+$\delta$ are too. So
+$\Heav y^{(m)}$ is Laplace-transformable, as a difference of
 Laplace-transformable distributions, and taking Laplace transforms
 (\cref{laplace:lem:linear}) with part~1 and $\Lap\delta^{(i)}=s^i$ gives
-the formula.
+\[
+  s^m\Lap Y(s)=\Lap(\Heav y^{(m)})(s)+\sum_{j=0}^{m-1}y^{(j)}(0)\,s^{m-1-j} .
+  \qedhere
+\]
 \end{proof}
+
+The cases $m=1$ and $m=2$ of part~4 are the rules used in every
+computation:
+\[
+  \Lap(\Heav y')(s)=s\,\Lap Y(s)-y(0),\qquad
+  \Lap(\Heav y'')(s)=s^2\Lap Y(s)-s\,y(0)-y'(0) .
+\]
+
+\begin{pitfall}[Two derivatives]
+Parts~1 and~4 do not contradict each other. Part~1 is about the derivative
+of the distribution $Y=\Heav y$, which contains the jump of $\Heav y$ at
+$0$: $Y'=\Heav y'+y(0)\delta$. Part~4 is about the function $y'$ on
+$[0,\infty)$, cut off at $0$. The initial values appear in part~4 precisely
+because $\Heav y'=Y'-y(0)\delta$. For $y=1$: $Y=\Heav$, $Y'=\delta$ has
+transform $s\cdot\frac1s=1$, while $\Heav y'=0$ has transform
+$s\cdot\frac1s-1=0$.
+\end{pitfall}
 
 % =====================================================================
 \section{Initial value problems}
 \label{laplace:sec:ode}
 % =====================================================================
 
-Let $P(D)=D^m+c_{m-1}D^{m-1}+\dots+c_0$, $D=\frac{\dd}{\dd x}$, with roots
-$\lambda_1,\dots,\lambda_m$, and let $E=\Heav g$ be the causal fundamental
-solution of \cref{fundamental-solutions:thm:ode}.
+Let $P(D)=D^m+c_{m-1}D^{m-1}+\dots+c_0$, $D=\frac{\dd}{\dd x}$, with
+$c_j\in\C$; let $\lambda_1,\dots,\lambda_m$ be the roots of the polynomial
+$p(s)=s^m+c_{m-1}s^{m-1}+\dots+c_0$, so that $P(D)=(D-\lambda_1)\cdots(D-
+\lambda_m)$, and let $E=\Heav g$ be the causal fundamental
+solution of \cref{fundamental-solutions:thm:ode}: $g\in C^\infty(\R)$,
+$P(D)g=0$, $g(0)=\dots=g^{(m-2)}(0)=0$ and $g^{(m-1)}(0)=1$.
+
+The plan for the problem $P(D)y=f$ on $[0,\infty)$ with given $y^{(j)}(0)$
+is the one of \cref{pde-fourier:sec:method}, with $\Lap$ in place of
+$\Four$: transform the equation, using part~4 of \cref{laplace:cor:rules}
+for the derivatives; solve the resulting algebraic equation for $\Lap(\Heav
+y)$; transform back. The initial values enter the algebraic equation by
+themselves.
 
 \begin{proposition}[Transform of the causal fundamental solution]
 \label{laplace:prop:fundamental}
@@ -512,11 +1061,23 @@ and $\Lap E(s)=1/p(s)$, where $p(s)=s^m+c_{m-1}s^{m-1}+\dots+c_0$.
 \end{proposition}
 
 \begin{proof}
-$E=E_{\lambda_1}*\dots*E_{\lambda_m}$ with $E_\lambda=\Heav\e^{\lambda x}$,
+$E=E_{\lambda_1}*\dots*E_{\lambda_m}$ with $E_\lambda=\Heav\e^{\lambda x}$
+(\cref{fundamental-solutions:thm:ode}),
 and $\Lap E_\lambda(s)=1/(s-\lambda)$ for $\operatorname{Re}s>
-\operatorname{Re}\lambda$ (\cref{laplace:ex:basic}). By
-\cref{laplace:thm:convolution}, $\Lap E(s)=\prod_j(s-\lambda_j)^{-1}=1/p(s)$.
+\operatorname{Re}\lambda$ (\cref{laplace:ex:basic}), with
+$a_{E_\lambda}\le\operatorname{Re}\lambda$. By
+\cref{laplace:thm:convolution} applied $m-1$ times, every $a>\max_j
+\operatorname{Re}\lambda_j$ is admissible for $E$, and for
+$\operatorname{Re}s>a$,
+\[
+  \Lap E(s)=\prod_{j=1}^m\frac1{s-\lambda_j}=\frac1{p(s)},
+\]
+since $p(s)=\prod_j(s-\lambda_j)$.
 \end{proof}
+
+This is the Laplace form of $P(D)E=\delta$: by part~1 of
+\cref{laplace:cor:rules} and linearity, $\Lap(P(D)E)=p(s)\Lap E(s)$, and
+$\Lap\delta=1$.
 
 \begin{theorem}[Initial value problems and Duhamel's principle]
 \label{laplace:thm:ivp}
@@ -536,53 +1097,92 @@ where $q(s)=\sum_{k=1}^{m}c_k\sum_{j=0}^{k-1}s^{k-1-j}y_j$ (with $c_m=1$).
 \end{theorem}
 
 \begin{proof}
-\emph{The particular solution.} Put $w(x)=\int_0^xg(x-t)f(t)\dd t$. Recall
-$g\in C^\infty(\R)$, $P(D)g=0$, $g^{(i)}(0)=0$ for $i\le m-2$ and
-$g^{(m-1)}(0)=1$. Differentiating under the integral with a variable upper
-limit ($\frac{\dd}{\dd x}\int_0^xG(x,t)\dd t=G(x,x)+\int_0^x\partial_xG(x,t)
-\dd t$ for continuous $G$ and $\partial_xG$ on $\R\times[0,\infty)$; here
-$G(x,t)=g^{(i)}(x-t)f(t)$), we get by induction
-$w^{(i)}(x)=\int_0^xg^{(i)}(x-t)f(t)\dd t$ for $i\le m-1$ (the boundary terms
-$g^{(i-1)}(0)f(x)$ vanish), and
-$w^{(m)}(x)=g^{(m-1)}(0)f(x)+\int_0^xg^{(m)}(x-t)f(t)\dd t$.
-(The rule: $\Phi(x,u)=\int_0^uG(x,t)\dd t$ has the
-continuous partial derivatives $\partial_u\Phi=G(x,u)$, by the fundamental
+\emph{A rule of differentiation.} Let $G$ and $\partial_xG$ be continuous
+on $\R\times[0,\infty)$. Then $x\mapsto\int_0^xG(x,t)\dd t$ is $C^1$ on
+$[0,\infty)$ (with a one-sided derivative at $0$), and
+\begin{equation}
+  \label{laplace:eq:leibniz-rule}
+  \frac{\dd}{\dd x}\int_0^xG(x,t)\dd t=G(x,x)+\int_0^x\partial_xG(x,t)\dd t .
+\end{equation}
+Indeed, $\Phi(x,u)=\int_0^uG(x,t)\dd t$ has the
+partial derivatives $\partial_u\Phi=G(x,u)$, by the fundamental
 theorem of calculus, and $\partial_x\Phi=\int_0^u\partial_xG(x,t)\dd t$, by
-\cref{integration:cor:smooth} on bounded sets. Both are jointly continuous:
-$\abs{\partial_x\Phi(x,u)-\partial_x\Phi(x_0,u_0)}\le\abs{u-u_0}\sup
-\abs{\partial_xG}+\int_0^{u_0}\abs{\partial_xG(x,t)-\partial_xG(x_0,t)}\dd
-t$, with the supremum over a compact neighbourhood, on which $\partial_xG$
-is uniformly continuous. So $\Phi$ is $C^1$ and the chain rule applies to
-$x\mapsto\Phi(x,x)$, with a one-sided derivative at $x=0$.) Hence $w\in
-C^m([0,\infty))$, $w^{(i)}(0)=0$ for $i\le m-1$, and $P(D)w=f+\int_0^x
-(P(D)g)(x-t)f(t)\dd t=f$.
+\cref{integration:cor:smooth} on bounded sets. The first is continuous. So
+is the second:
+\[
+  \abs{\partial_x\Phi(x,u)-\partial_x\Phi(x_0,u_0)}\le\abs{u-u_0}\sup
+  \abs{\partial_xG}+\int_0^{u_0}\abs{\partial_xG(x,t)-\partial_xG(x_0,t)}\dd
+  t ,
+\]
+with the supremum over a compact neighbourhood of $(x_0,u_0)$, on which
+$\partial_xG$
+is uniformly continuous; both terms tend to $0$ as $(x,u)\to(x_0,u_0)$. So
+$\Phi$ is $C^1$, and the chain rule applied to
+$x\mapsto\Phi(x,x)$ gives \eqref{laplace:eq:leibniz-rule}.
 
-\emph{Existence.} The functions $g,g',\dots,g^{(m-1)}$ solve $P(D)z=0$, and
-the matrix $(g^{(i+k)}(0))_{0\le i,k\le m-1}$ has zeros above the
-anti-diagonal ($i+k\le m-2$) and ones on it, so it is invertible; hence
-each $z_j$ exists, as a combination of $g,\dots,g^{(m-1)}$.
-Then $y=w+\sum_jy_jz_j$ is a $C^m$ solution with the
-required initial values.
+\emph{The particular solution.} Put $w(x)=\int_0^xg(x-t)f(t)\dd t$. Apply
+\eqref{laplace:eq:leibniz-rule} to $G(x,t)=g^{(i)}(x-t)f(t)$, for which
+$G(x,x)=g^{(i)}(0)f(x)$. For $i=0,\dots,m-2$ the boundary term
+$g^{(i)}(0)f(x)$ vanishes, so by induction
+\[
+  w^{(i)}(x)=\int_0^xg^{(i)}(x-t)f(t)\dd t\qquad(0\le i\le m-1),
+\]
+and one more differentiation, with $g^{(m-1)}(0)=1$, gives
+\[
+  w^{(m)}(x)=f(x)+\int_0^xg^{(m)}(x-t)f(t)\dd t .
+\]
+Hence $w\in
+C^m([0,\infty))$, $w^{(i)}(0)=0$ for $i\le m-1$ (integrals over $[0,0]$),
+and, multiplying $w^{(i)}$ by $c_i$ and adding,
+\[
+  P(D)w(x)=f(x)+\int_0^x(P(D)g)(x-t)f(t)\dd t=f(x) .
+\]
 
-\emph{Uniqueness.} Let $v\in C^m([0,\infty))$ solve $P(D)v=0$ with
-$v^{(j)}(0)=0$ for $j\le m-1$, extended to a $C^m$ function on $\R$ as in
-part~4 of \cref{laplace:cor:rules}. By the jump formula (applied repeatedly;
-all jumps vanish), $(\Heav v)^{(k)}=\Heav v^{(k)}$ for $k\le m$, so
-$P(D)(\Heav v)=\Heav\,P(D)v=0$ in $\Dpr_+$. Then $\Heav v=E*P(D)(\Heav v)=0$
-(\cref{convolution:prop:half-line}: $E*P(D)V=(P(D)E)*V=V$ for $V\in\Dpr_+$),
-so $v=0$ on $(0,\infty)$, and on $[0,\infty)$ by continuity.
+\emph{Existence.} The functions $g,g',\dots,g^{(m-1)}$ solve $P(D)z=0$
+(differentiate $P(D)g=0$). We look for $z_j=\sum_{k=0}^{m-1}b_kg^{(k)}$; the
+conditions $z_j^{(i)}(0)=\delta_{ij}$ form a linear system with
+the matrix $(g^{(i+k)}(0))_{0\le i,k\le m-1}$. This matrix has zeros above
+the
+anti-diagonal ($i+k\le m-2$) and ones on it ($i+k=m-1$), so its determinant
+is $\pm1$ and the system has a solution: each $z_j$ exists.
+Then $y=w+\sum_jy_jz_j$ is in $C^m([0,\infty))$, satisfies $P(D)y=f+0$, and
+$y^{(i)}(0)=0+\sum_jy_j\delta_{ij}=y_i$.
 
-\emph{Transform.} $\Heav w=E*\Heav f$
-(\cref{convolution:prop:half-line-functions}), so by
-\cref{laplace:prop:examples},
-\cref{laplace:prop:fundamental} and \cref{laplace:thm:convolution}, $\Heav w$
-is Laplace-transformable; so are the $\Heav z_j$, combinations of the
-$\Heav g^{(k)}=E^{(k)}$, $k\le m-1$ (jump formula: $g^{(i)}(0)=0$ for
-$i\le m-2$), by part~1 of \cref{laplace:cor:rules}; hence
-$Y=\Heav y$ (\cref{laplace:lem:linear}). By part~4 of \cref{laplace:cor:rules},
-$\Lap(\Heav y^{(k)})=s^k\Lap Y-\sum_{j<k}s^{k-1-j}y_j$. Multiplying by $c_k$
-and summing over $k$ ($c_m=1$; \cref{laplace:lem:linear}),
-$\Lap(\Heav f)=\Lap(\Heav P(D)y)=p(s)\Lap Y-q(s)$.
+\emph{Uniqueness.} The difference $v$ of two solutions is in
+$C^m([0,\infty))$ and solves $P(D)v=0$ with
+$v^{(j)}(0)=0$ for $j\le m-1$. Extend $v$ to a $C^m$ function on $\R$ as in
+part~4 of \cref{laplace:cor:rules}. By the jump formula applied repeatedly
+(all jumps vanish, as in the proof of that part), $(\Heav v)^{(k)}=\Heav
+v^{(k)}$ for $k\le m$, so
+$P(D)(\Heav v)=\Heav\,P(D)v=0$ in $\Dpr_+$. By
+\cref{convolution:prop:half-line}, $E*P(D)V=(P(D)E)*V=\delta*V=V$ for every
+$V\in\Dpr_+$; with $V=\Heav v$ this gives $\Heav v=E*0=0$. So $v=0$ almost
+everywhere on $(0,\infty)$, hence everywhere on $[0,\infty)$ by continuity.
+
+\emph{Transform.} By \cref{convolution:prop:half-line-functions}, $\Heav
+w=E*\Heav f$. Here $\Heav f$ is Laplace-transformable with $b$ admissible
+(\cref{laplace:prop:examples}, part~1) and $E$ is Laplace-transformable
+(\cref{laplace:prop:fundamental}), so by \cref{laplace:thm:convolution}
+$\Heav w$
+is Laplace-transformable. So are the $\Heav z_j$: they are combinations of
+the
+$\Heav g^{(k)}$, $k\le m-1$, and $\Heav g^{(k)}=E^{(k)}$ by the jump formula
+(the jumps $g^{(i)}(0)$, $i\le m-2$, vanish), which is Laplace-transformable
+by part~1 of \cref{laplace:cor:rules}. Hence
+$Y=\Heav y$ is Laplace-transformable (\cref{laplace:lem:linear}), and all
+the transforms are defined for $\operatorname{Re}s>\max(b,\max_j
+\operatorname{Re}\lambda_j)$. By part~4 of \cref{laplace:cor:rules},
+\[
+  \Lap(\Heav y^{(k)})(s)=s^k\Lap Y(s)-\sum_{j=0}^{k-1}s^{k-1-j}y_j
+  \qquad(0\le k\le m).
+\]
+Multiplying by $c_k$
+and summing over $k$ (with $c_m=1$; \cref{laplace:lem:linear}),
+\[
+  \Lap(\Heav f)(s)=\Lap(\Heav P(D)y)(s)=p(s)\Lap Y(s)-q(s),
+\]
+and dividing by $p(s)$, which does not vanish for $\operatorname{Re}s>
+\max_j\operatorname{Re}\lambda_j$, gives the formula.
 \end{proof}
 
 \begin{intuition}[Duhamel's principle]
@@ -605,6 +1205,26 @@ $y''+y=f$ and $y(0)=y'(0)=0$. For $y=\frac x2\sin x$: $y'=\frac12\sin x+
 \frac x2\cos x$, $y''=\cos x-\frac x2\sin x$, so $y''+y=\cos x$. For $y=
 \frac13(\cos x-\cos2x)$: $y'=\frac13(-\sin x+2\sin2x)$, $y''=\frac13(-\cos x
 +4\cos2x)$, so $y''+y=\cos2x$. Both vanish with their derivatives at $0$.
+
+These two solutions can also be \emph{found} with the Laplace transform, by
+the three steps announced above. Here $p(s)=s^2+1$ and $q=0$, and
+$\Lap(\Heav\cos\omega x)=s/(s^2+\omega^2)$ (\cref{laplace:exr:trig}).
+For $f=\cos2x$, \cref{laplace:thm:ivp} and a decomposition into partial
+fractions give
+\[
+  \Lap(\Heav y)(s)=\frac s{(s^2+4)(s^2+1)}=\frac13\Bigl(\frac s{s^2+1}-
+  \frac s{s^2+4}\Bigr)=\Lap\bigl(\tfrac13\Heav(\cos x-\cos2x)\bigr)(s),
+\]
+because $\frac1{s^2+1}-\frac1{s^2+4}=\frac3{(s^2+1)(s^2+4)}$; by uniqueness
+(\cref{laplace:cor:inversion}), $y=\frac13(\cos x-\cos2x)$. For $f=\cos x$
+the two factors of the denominator coincide:
+\[
+  \Lap(\Heav y)(s)=\frac s{(s^2+1)^2}=-\frac12\,\frac{\dd}{\dd s}\,\frac1{
+  s^2+1}=\Lap\bigl(\tfrac12\Heav\,x\sin x\bigr)(s),
+\]
+by the rule $(\Lap T)'=\Lap(-xT)$ of \cref{laplace:thm:holomorphic} applied
+to $T=\Heav\sin x$, whose transform is $1/(s^2+1)$. So $y=\frac x2\sin x$.
+The double pole of the transform at $s=\pm\iu$ is the mark of resonance.
 \end{example}
 
 \begin{figure}[ht]
@@ -657,24 +1277,48 @@ is $y(x)=f(x)+\lambda\int_0^x\e^{\lambda(x-t)}f(t)\dd t$.
 \end{proposition}
 
 \begin{proof}
-With $Y=\Heav y$, $F=\Heav f$, the equation is $(\delta-\lambda\Heav)*Y=F$
-in $\Dpr_+$. Its transform is $(1-\lambda/s)\Lap Y=\Lap F$, and
-$\frac1{1-\lambda/s}=\frac s{s-\lambda}=1+\frac\lambda{s-\lambda}$, the
-transform of $\delta+\lambda\Heav\e^{\lambda x}$. This suggests
-$K^{-1}=\delta+\lambda\Heav\e^{\lambda x}$, and one checks directly that
-$(\delta-\lambda\Heav)*(\delta+\lambda\Heav\e^{\lambda x})=\delta+\lambda
-\Heav\e^{\lambda x}-\lambda\Heav-\lambda^2\Heav*\Heav\e^{\lambda x}=\delta$,
-since $\Heav*\Heav\e^{\lambda x}=\Heav\,(\e^{\lambda x}-1)/\lambda$ for
-$\lambda\ne0$ (\cref{convolution:prop:half-line-functions}; the case
-$\lambda=0$ is trivial). So $Y=F+\lambda\Heav\e^{\lambda x}*F$, which is the
-formula (\cref{convolution:prop:half-line-functions} again). Existence: the
-displayed $y$ is continuous on $[0,\infty)$, and the identity
-$(\delta-\lambda\Heav)*Y=F$ is an equality of distributions given by
-functions continuous on $(0,\infty)$, hence holds at every $x>0$, and at
-$0$ by continuity. Uniqueness: two continuous solutions give the same
-$\Heav y$ in $\Dpr_+$, so they agree a.e.\ on $(0,\infty)$, hence everywhere
-on $[0,\infty)$.
+\emph{The equation in $\Dpr_+$.} Let $y$ be continuous on $[0,\infty)$,
+$Y=\Heav y$, $F=\Heav f$. By \cref{convolution:prop:half-line-functions},
+$\Heav*Y$ is the function $x\mapsto\int_0^xy(t)\dd t$ on $(0,\infty)$ (and
+$0$ on $(-\infty,0)$). So $y$ solves the integral equation on $[0,\infty)$
+if and only if $(\delta-\lambda\Heav)*Y=F$ in $\Dpr_+$: both sides of the
+integral equation are continuous on $[0,\infty)$, and two continuous
+functions on $[0,\infty)$ that define the same distribution on $(0,\infty)$
+are equal on $(0,\infty)$, hence on $[0,\infty)$.
+
+\emph{Guessing the inverse.} The transform of the equation is $(1-\lambda/s)
+\Lap Y=\Lap F$, and
+\[
+  \frac1{1-\lambda/s}=\frac s{s-\lambda}=1+\frac\lambda{s-\lambda},
+\]
+which is the
+transform of $\delta+\lambda\Heav\e^{\lambda x}$ (\cref{laplace:ex:basic}).
+This suggests
+$K^{-1}=\delta+\lambda\Heav\e^{\lambda x}$ for $K=\delta-\lambda\Heav$.
+
+\emph{Checking it.} For $\lambda\ne0$,
+\cref{convolution:prop:half-line-functions} gives $(\Heav*\Heav\e^{\lambda
+x})(x)=\int_0^x\e^{\lambda t}\dd t=(\e^{\lambda x}-1)/\lambda$ for $x>0$, so
+\[
+  (\delta-\lambda\Heav)*(\delta+\lambda\Heav\e^{\lambda x})=\delta+\lambda
+  \Heav\e^{\lambda x}-\lambda\Heav-\lambda\Heav\,(\e^{\lambda x}-1)=\delta .
+\]
+For $\lambda=0$ there is nothing to check.
+
+\emph{Conclusion.} By the remark that opens this section, the equation
+$K*Y=F$ has exactly one solution in $\Dpr_+$, namely
+$Y=K^{-1}*F=F+\lambda\Heav\e^{\lambda x}*F$, which by
+\cref{convolution:prop:half-line-functions} is $\Heav y$ with $y$ the
+function of the statement. This $y$ is continuous on $[0,\infty)$, so by the
+first step it solves the integral equation; and any continuous solution
+$\tilde y$ gives $\Heav\tilde y=Y$, so $\tilde y=y$ on $(0,\infty)$ and, by
+continuity, on $[0,\infty)$.
 \end{proof}
+
+For instance, with $f=1$: $y(x)=1+\lambda\int_0^x\e^{\lambda(x-t)}\dd t=1+
+(\e^{\lambda x}-1)=\e^{\lambda x}$, and indeed $\e^{\lambda x}-\lambda\int_0^x
+\e^{\lambda t}\dd t=1$. The equation with $f=1$ is the integrated form of
+$y'=\lambda y$, $y(0)=1$.
 
 \begin{theorem}[Abel's integral equation]
 \label{laplace:thm:abel}
@@ -692,19 +1336,66 @@ reads $\int_0^x\frac{y(t)}{\sqrt{x-t}}\dd t=f(x)$ for almost every $x>0$
 (\cref{convolution:prop:half-line-functions}).
 \end{theorem}
 
+The equation is of the \emph{first kind}: the unknown appears only under
+the integral, and the kernel $1/\sqrt{x-t}$ is unbounded. The key is that
+$K$ is, up to the factor $\sqrt\pi$, a convolution square root of $\Heav$:
+its transform is a constant times $s^{-1/2}$, and $s^{-1/2}\cdot s^{-1/2}=
+s^{-1}=\Lap\Heav$. Convolution with $\Heav$ is integration, so convolution
+with $K/\sqrt\pi$ is ``half an integration'', and the equation is solved by
+half an integration followed by one differentiation.
+
 \begin{proof}
+\emph{$K$ is Laplace-transformable.}
 $K$ is locally integrable and $K=K\ind_{[0,1]}+K\ind_{(1,\infty)}$ is the sum
 of an $L^1$ function and a bounded one, so $K$ is tempered and $0$ is
-admissible. By \cref{laplace:ex:basic} with $\lambda=\frac12$, $\Lap K(s)=
-\Gamma(\frac12)s^{-1/2}=\sqrt\pi\,s^{-1/2}$ ($\Gamma(\frac12)=\sqrt\pi$,
-\cref{integration:lem:gamma}). By \cref{laplace:thm:convolution},
-$\Lap(K*K)(s)=\pi s^{-1}=\Lap(\pi\Heav)(s)$ for $\operatorname{Re}s>0$, so
-$K*K=\pi\Heav$ by \cref{laplace:cor:inversion}. Then
-$K*\frac1\pi K'=\frac1\pi(K*K)'=\Heav'=\delta$. Uniqueness and the formula
-follow as in the introduction to this section, with $K^{-1}*F=\frac1\pi
-K'*F=\frac1\pi(K*F)'$, and $K*F$ is the function of the statement by
-\cref{convolution:prop:half-line-functions}.
+admissible. By part~3 of \cref{laplace:ex:basic} with $\lambda=\frac12$,
+$\Lap K(s)=
+\Gamma(\frac12)s^{-1/2}=\sqrt\pi\,s^{-1/2}$ for $\operatorname{Re}s>0$
+($\Gamma(\frac12)=\sqrt\pi$,
+\cref{integration:lem:gamma}).
+
+\emph{$K*K=\pi\Heav$.} By \cref{laplace:thm:convolution}, for
+$\operatorname{Re}s>0$,
+\[
+  \Lap(K*K)(s)=\bigl(\sqrt\pi\,s^{-1/2}\bigr)^2=\pi\exp(-\operatorname{Log}s)
+  =\frac\pi s=\Lap(\pi\Heav)(s) ;
+\]
+therefore, by \cref{laplace:cor:inversion}, $K*K=\pi\Heav$.
+
+\emph{The inverse.} By the derivative rule of
+\cref{convolution:prop:half-line},
+$K*\frac1\pi K'=\frac1\pi(K*K)'=\Heav'=\delta$: $K$ is invertible in
+$\Dpr_+$ with $K^{-1}=\frac1\pi K'$. By the remark that opens this section,
+for every $F\in\Dpr_+$ the equation $K*Y=F$ has the unique solution
+$Y=K^{-1}*F=\frac1\pi
+K'*F=\frac1\pi(K*F)'$. If $F=\Heav f$, then $K*F$ is the function
+$x\mapsto\int_0^x(x-t)^{-1/2}f(t)\dd t$ of the statement, by
+\cref{convolution:prop:half-line-functions}; the same proposition gives the
+last assertion.
 \end{proof}
+
+Two worked cases. For $f=1$, $F=\Heav$, and by the derivative rule
+$Y=\frac1\pi(K*\Heav)'=\frac1\pi K*\Heav'=\frac1\pi K*\delta=\frac1\pi K$:
+the solution is the function $y(x)=\frac1{\pi\sqrt x}$. Check: with $t=xu$,
+\[
+  \int_0^x\frac{\dd t}{\pi\sqrt t\sqrt{x-t}}=\frac1\pi\int_0^1u^{-1/2}(1-u)^{
+  -1/2}\dd u=\frac1\pi\cdot\frac{\Gamma(\frac12)^2}{\Gamma(1)}=1
+\]
+(\cref{laplace:exr:gamma-convolution}). For $f(x)=x$, $F=\Heav x=\Heav*
+\Heav$ (\cref{convolution:ex:heaviside}), so $Y=\frac1\pi(K*\Heav*\Heav)'=
+\frac1\pi K*\Heav$, which is the function
+\[
+  y(x)=\frac1\pi\int_0^xt^{-1/2}\dd t=\frac2\pi\sqrt x\qquad(x>0).
+\]
+In both cases the solution is found without any guess.
+
+\begin{pitfall}[The inverse of $K$ is not a function]
+$K^{-1}=\frac1\pi K'$ is the derivative, in the sense of distributions, of
+the locally integrable function $\Heav(x)x^{-1/2}$; it is not the function
+$-\frac1{2\pi}\Heav(x)x^{-3/2}$, which is not locally integrable at $0$.
+This is why the solution formula differentiates \emph{after} integrating:
+$\frac1\pi(K*F)'$, and not $K^{-1}$ ``integrated against'' $f$.
+\end{pitfall}
 
 Abel met this equation in the \emph{tautochrone problem} (N.~H.~Abel,
 ``Aufl\"osung einer mechanischen Aufgabe'', \emph{J. reine angew. Math.}~1
