@@ -87,6 +87,21 @@ $-\int f\partial_n\varphi\dd x_n=\int\partial_nf\,\varphi\dd x_n+[f](x')
 formulas.
 \end{proof}
 
+In words: a derivative \emph{along} the hyperplane ($j<n$) does not see the
+jump, and the derivative \emph{across} it ($j=n$) produces a layer on
+$\Sigma_0$ whose density is the jump $[f]$, exactly as a jump produces a
+multiple of $\delta$ in dimension one (\cref{derivatives:thm:jump}).
+
+\emph{Examples.} For $f(x)=\Heav(x_n)$, the indicator of the upper
+half-space: $f_+=1$, $f_-=0$, the pointwise derivatives are $0$ and
+$[f]=1$, so $\partial_n\Heav(x_n)=\sigma_0$ and $\partial_j\Heav(x_n)=0$ for
+$j<n$. For $f(x)=\abs{x_n}$: $f_\pm=\pm x_n$ agree on $\Sigma_0$, so
+$[f]=0$ and $\partial_n\abs{x_n}=\sgn(x_n)$ with no layer; this function
+jumps by $2$, so $\partial_n^2\abs{x_n}=2\sigma_0$. For
+$f(x)=\Heav(x_n)\cos(x_1)$ in $\R^2$: $[f](x_1)=\cos x_1$, so
+$\partial_2f=\cos(x_1)\,\sigma_0$, a layer with a variable density, and
+$\partial_1f=-\Heav(x_2)\sin(x_1)$.
+
 % =====================================================================
 \section{Graphs: surface measure, normal, divergence theorem}
 \label{jump-green:sec:graph}
@@ -94,7 +109,59 @@ formulas.
 
 Let $h\in C^1(\R^{n-1})$ be real-valued, $\Sigma=\{(x',h(x')):x'\in
 \R^{n-1}\}$ its graph, and $\Omega_\pm=\{x:\pm(x_n-h(x'))>0\}$ the regions
-above and below it.
+above and below it (\cref{jump-green:fig:graph}, left). To extend the jump
+formula from a hyperplane to $\Sigma$ we need two objects that were
+invisible for the hyperplane: a measure of area on $\Sigma$ (for
+$\Sigma_0$ it was $\dd x'$) and a unit normal (for $\Sigma_0$ it was
+$e_n$).
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\noindent
+\begin{tikzpicture}[scale=1.0]
+  \fill[bookaccent!10] plot[domain=-0.3:6.3, samples=60]
+    (\x,{1.5+0.55*sin(\x*60)+0.12*\x}) -- (6.3,3.6) -- (-0.3,3.6) -- cycle;
+  \draw[thick, bookaccent] plot[domain=-0.3:6.3, samples=60]
+    (\x,{1.5+0.55*sin(\x*60)+0.12*\x});
+  \draw[->] (-0.4,0) -- (6.4,0) node[right] {$x'$};
+  \draw[->] (0,-0.3) -- (0,3.8) node[left] {$x_n$};
+  \node[bookaccent, font=\small] at (5.0,1.2) {$\Sigma\colon x_n=h(x')$};
+  \node[font=\small] at (1.3,3.1) {$\Omega_+$};
+  \node[font=\small] at (1.6,0.55) {$\Omega_-$};
+  % point p at x=3: h=1.86, slope = 0.55*(pi/3)*cos(180)+0.12 = -0.456
+  \fill (3,1.86) circle (1.4pt) node[below left, font=\small] {$p$};
+  \draw[-{Stealth[length=5pt]}, thick, bookpitfall] (3,1.86) --
+    ++(0.415,0.910) node[right, font=\small] {$\nu$};
+  \draw[-{Stealth[length=5pt]}, thick, bookexample] (3,1.86) --
+    ++(0.910,-0.415);
+  \draw[densely dotted] (3,0) node[below, font=\small] {$x'$} -- (3,1.86);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=1.0]
+  \path (0,-0.3) -- (0,3.8);
+  \begin{scope}[yshift=1.5cm]
+  \fill[bookaccent!10] (-0.3,0) rectangle (6.3,2.1);
+  \draw[->] (0,-1.8) -- (0,2.3) node[left] {$y_n$};
+  \draw[thick, bookaccent, ->] (-0.4,0) -- (6.4,0)
+    node[right, black] {$y'$};
+  \node[bookaccent, font=\small] at (5.0,-0.35) {$\Sigma_0\colon y_n=0$};
+  \node[font=\small] at (1.3,1.6) {$\R^n_+$};
+  \node[font=\small] at (1.6,-0.95) {$\R^n_-$};
+  \fill (3,0) circle (1.4pt) node[below left, font=\small] {$\Psi(p)$};
+  \draw[-{Stealth[length=5pt]}, thick, bookpitfall] (3,0) -- ++(0,1)
+    node[right, font=\small] {$e_n$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Left: the graph $\Sigma$ of $h$ (blue curve), the
+region $\Omega_+$ above it (shaded) and $\Omega_-$ below it; at a point
+$p=(x',h(x'))$, a tangent vector $(1,h'(x'))$ (orange, drawn for $n=2$)
+and the unit normal $\nu$ pointing into $\Omega_+$ (red). Right: the map
+$\Psi(x',x_n)=(x',x_n-h(x'))$ of \cref{jump-green:lem:flatten} slides each
+vertical line so that $\Sigma$ becomes the hyperplane $\Sigma_0$ and
+$\Omega_\pm$ become the half-spaces $\R^n_\pm$; the point $p$ goes to
+$\Psi(p)=(x',0)$, and the normal there is $e_n$ (red).}
+\label{jump-green:fig:graph}
+\end{minipage}
+\end{center}
 
 \begin{definition}[Surface measure and normal of a graph]
 \label{jump-green:def:graph}
@@ -132,6 +199,14 @@ integral is $0$.
 
 For a continuous $g$ on $\Sigma$, $g\sigma$ denotes the distribution of
 \cref{jump-green:lem:density}.
+
+\emph{With numbers.} In $\R^2$ take $h(x_1)=x_1$: $\Sigma$ is the diagonal,
+$\sqrt{1+h'^2}=\sqrt2$ and $\nu=(-1,1)/\sqrt2$. For $g=\ind_{\{0\le
+x_1\le1\}}$ (not continuous, but the formula still makes sense) the
+integral is $\int_0^1\sqrt2\dd x_1=\sqrt2$, the length of the segment from
+$(0,0)$ to $(1,1)$. For the parabola $h(x_1)=x_1^2/2$, the density is
+$\sqrt{1+x_1^2}$ and $\nu(x_1,h(x_1))=(-x_1,1)/\sqrt{1+x_1^2}$: the normal
+tilts away from the vertical as the graph gets steeper.
 
 The factor $\sqrt{1+\abs{\nabla h}^2}$ is the ratio between the area of a
 small piece of $\Sigma$ and the area of its projection on $\R^{n-1}$ (for
@@ -265,6 +340,42 @@ rotation of the coordinates, $\Omega\cap W=\{x\in W:x_n>h(x')\}$ for some
 $h\in C^1(\R^{n-1})$.
 \end{definition}
 
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \path[fill=bookaccent!12, draw=bookaccent, thick]
+    plot[smooth cycle, tension=0.8] coordinates
+    {(0,0.1) (1.8,-0.5) (3.6,0.2) (3.9,1.7) (2.4,2.6) (0.6,2.2) (-0.4,1.2)};
+  \node[font=\small] at (1.7,1.1) {$\Omega$};
+  \node[font=\small] at (1.7,0.55) {$f=f_{\mathrm{in}}$};
+  \node[font=\small] at (6.7,2.5) {$\Omega'=\R^n\setminus\cl\Omega$};
+  \node[font=\small] at (6.7,2.0) {$f=f_{\mathrm{out}}$};
+  \node[bookaccent, font=\small] at (-0.75,0.35) {$\partial\Omega$};
+  % outward normals
+  \draw[-{Stealth[length=5pt]}, thick, bookpitfall] (3.9,1.7) --
+    ++(0.80,0.42) node[right, font=\small] {$\nu$};
+  \draw[-{Stealth[length=5pt]}, thick, bookpitfall] (0.6,2.2) --
+    ++(-0.40,0.80) node[above, font=\small] {$\nu$};
+  \draw[-{Stealth[length=5pt]}, thick, bookpitfall] (1.8,-0.5) --
+    ++(0.03,-0.9) node[right, font=\small] {$\nu$};
+  % chart neighbourhood
+  \draw[dashed] (3.15,-0.45) rectangle (4.45,0.85);
+  \node[font=\small, anchor=west] at (4.5,0.2) {$W$};
+  \fill (3.6,0.2) circle (1.3pt) node[above left, font=\small] {$a$};
+\end{tikzpicture}
+\captionof{figure}{A bounded open set $\Omega$ with $C^1$ boundary
+(\cref{jump-green:def:c1-boundary}), its exterior $\Omega'$ and the
+outward unit normal $\nu$ (red arrows, pointing from $\Omega$ into
+$\Omega'$). In a neighbourhood $W$ (dashed square) of a boundary point
+$a$, after a rotation of the coordinates, $\Omega\cap W$ is the part of
+$W$ above the graph of a $C^1$ function. In \cref{jump-green:cor:jump} the
+jump is $[f]=f_{\mathrm{out}}-f_{\mathrm{in}}$: the value on the side
+towards which $\nu$ points, minus the value on the other side.}
+\label{jump-green:fig:domain}
+\end{minipage}
+\end{center}
+
 Such a set has a surface measure $\sigma$ on
 $\partial\Omega$ and an outward unit normal $\nu$, continuous on
 $\partial\Omega$, which in each such neighbourhood are those of
@@ -369,10 +480,20 @@ f_{\mathrm{out}}\varphi\nu_j\dd\sigma$.
 
 \begin{example}[The gradient of an indicator]
 \label{jump-green:ex:indicator}
-For $f=\ind_\Omega$: $f_{\mathrm{in}}=1$, $f_{\mathrm{out}}=0$, so $[f]=-1$
-and $\nabla\ind_\Omega=-\nu\,\sigma$. The gradient of the indicator of a
-region is the surface measure of its boundary, times the inward normal.
-Testing with a vector field shows again the divergence theorem.
+For $f=\ind_\Omega$: $f_{\mathrm{in}}=1$, $f_{\mathrm{out}}=0$, the pointwise
+derivatives vanish and $[f]=0-1=-1$, so $\partial_j\ind_\Omega=-\nu_j\sigma$
+for each $j$, that is, $\nabla\ind_\Omega=-\nu\,\sigma$. The gradient of the
+indicator of a region is the surface measure of its boundary, times the
+inward normal $-\nu$ (the indicator increases when one enters $\Omega$).
+Written on a test function, $\pair{\partial_j\ind_\Omega}\varphi=
+-\int_\Omega\partial_j\varphi\dd x$ and $\pair{-\nu_j\sigma}\varphi=
+-\int_{\partial\Omega}\varphi\,\nu_j\dd\sigma$: the formula is the
+divergence theorem for $\varphi$, read as an identity between
+distributions. With numbers: for the unit disc $\Omega=B(0,1)\subset\R^2$,
+$\nu(x)=x$ on the circle and $\nabla\ind_{B(0,1)}=-x\,\sigma$, where
+$\sigma$ is arc length on the circle; in dimension one, for
+$\Omega=(a,b)$, this is $\ind_{(a,b)}'=\delta_a-\delta_b$
+(\cref{jump-green:fig:domain}).
 \end{example}
 
 % =====================================================================
@@ -395,6 +516,18 @@ with density $g$ is $D_g=\sum_{j=1}^n\partial_j(g\nu_j\sigma)$, that is
   \partial_\nu\varphi=\nu\cdot\nabla\varphi .
 \]
 \end{definition}
+
+The two expressions for $D_g$ agree: by the definition of the derivative
+of a distribution, for a test function $\varphi$,
+\[
+  \Bigl\langle\sum_{j=1}^n\partial_j(g\nu_j\sigma),\varphi\Bigr\rangle
+  =-\sum_{j=1}^n\pair{g\nu_j\sigma}{\partial_j\varphi}
+  =-\int_\Sigma g\sum_{j=1}^n\nu_j\,\partial_j\varphi\dd\sigma
+  =-\int_\Sigma g\,\partial_\nu\varphi\dd\sigma .
+\]
+A single layer evaluates $\varphi$ on the surface, as $\delta$ evaluates
+$\varphi$ at a point; a double layer evaluates the normal derivative of
+$\varphi$ on the surface, as $\delta'$ evaluates $-\varphi'$ at a point.
 
 Both are distributions supported in $\Sigma$ (\cref{jump-green:lem:density}
 for graphs, and the paragraph on surface densities in
@@ -428,6 +561,18 @@ Summing over $j$, $\Delta T_f=\{\Delta f\}+\sum_j[\partial_jf]\nu_j\sigma+
 [\partial_\nu f]$ ($\nu$ is the same on both sides), and the last is
 $D_{[f]}$ by definition.
 \end{proof}
+
+In dimension one this is the second-order jump formula of
+\cref{derivatives:cor:jump-second}: for a piecewise $C^2$ function with a
+single break point at $0$, $f''=\{f''\}+[f']\,\delta+[f]\,\delta'$. The
+jump of the function produces a dipole ($\delta'$, a double layer) and
+the jump of the normal derivative produces a charge ($\delta$, a single
+layer). Two special cases are worth remembering. If $f$ is continuous
+across $\Sigma$ ($[f]=0$), only the single layer remains; this is how the
+kink of $\abs{x_n}$ gives $\Delta\abs{x_n}=2\sigma_0$. If $f$ is $C^1$
+across $\Sigma$, both layers vanish and $\Delta T_f=\{\Delta f\}$: a
+function that is $C^1$ and piecewise $C^2$ has no singular part in its
+Laplacian.
 
 \begin{lemma}[Convolving a layer with the fundamental solution]
 \label{jump-green:lem:layer-potential}

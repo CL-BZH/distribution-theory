@@ -45,6 +45,19 @@ A \emph{linear differential operator with constant coefficients} on $\R^n$
 is $P(\partial)=\sum_{\abs\alpha\le m}a_\alpha\partial^\alpha$ with
 $a_\alpha\in\C$. It acts on distributions.
 
+The idea of this chapter comes from physics. To solve $P(\partial)u=f$ for
+a general source $f$, first find the response $E$ to the simplest source,
+a unit point source at the origin: $P(\partial)E=\delta$. Because the
+coefficients are constant, the response to a point source at $y$ is the
+translate $E(\cdot-y)$. A general source is a superposition of point
+sources, $f=\int f(y)\delta_y\dd y$, and the equation is linear, so the
+response to $f$ should be the same superposition of responses:
+\[
+  u(x)=\int E(x-y)f(y)\dd y=(E*f)(x).
+\]
+\cref{ch:why-distributions} used this heuristic for $-u''=f$. With the
+convolution of \cref{ch:convolution} it becomes a one-line proof.
+
 \begin{definition}[Fundamental solution]
 \label{fundamental-solutions:def:fundamental}
 A \emph{fundamental solution} of $P(\partial)$ is a distribution
@@ -63,13 +76,35 @@ Let $E$ be a fundamental solution of $P(\partial)$.
 \end{proposition}
 
 \begin{proof}
-1. By \cref{convolution:thm:rules} (part~4, applied to each term and summed),
-$P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f$.
+1. The convolution $E*f$ is defined because $f$ has compact support
+(\cref{convolution:def:two}). By part~4 of \cref{convolution:thm:rules},
+$\partial^\alpha(E*f)=(\partial^\alpha E)*f$ for each $\alpha$; multiplying
+by $a_\alpha$ and summing over $\alpha$,
+\[
+  P(\partial)(E*f)=(P(\partial)E)*f=\delta*f=f ,
+\]
+the last step by part~3 of the same theorem.
 
-2. If $u$ has compact support, then $u=u*\delta=u*P(\partial)E=
-(P(\partial)u)*E=f*E$, by the same rules (all convolutions have a
-compactly supported factor).
+2. Let $u\in\Epr(\R^n)$ with $P(\partial)u=f$; then $f\in\Epr(\R^n)$ too
+(part~2 of \cref{support:prop:properties}). All the convolutions below
+have a compactly supported factor ($u$ or $f$). By parts~3 and~4 of
+\cref{convolution:thm:rules}, this time putting the derivatives on $u$,
+\[
+  u=u*\delta=u*\bigl(P(\partial)E\bigr)=P(\partial)(u*E)
+  =\bigl(P(\partial)u\bigr)*E=f*E=E*f .
+\]
+So a compactly supported solution, if there is one, is $E*f$.
 \end{proof}
+
+\begin{pitfall}[$E*f$ need not have compact support]
+Part~2 does not say that $E*f$ has compact support, and usually it does
+not. For $P(\partial)=\frac{\dd}{\dd x}$ on $\R$ and $E=\Heav$
+($\Heav'=\delta$), $E*f$ is the primitive $x\mapsto\int_{-\infty}^xf$ of a
+test function $f$, which equals the constant $\int f$ to the right of
+$\supp f$. So $u'=f$ has a compactly supported solution only if
+$\int f=0$; when $\int f\ne0$, part~2 says that there is none (see also
+\cref{support:exr:total-mass}).
+\end{pitfall}
 
 The uniqueness in part~2 holds only among compactly supported solutions:
 $\Delta u=0$ has the non-zero solutions $u=$ constant, which are not
@@ -103,14 +138,25 @@ $y(0)=\dots=y^{(m-2)}(0)=0$ and $y^{(m-1)}(0)=1$.
 \emph{First order.} By the jump formula, $E_\lambda'=\lambda\Heav\e^{\lambda
 x}+\delta$, so $(D-\lambda)E_\lambda=\delta$.
 
-\emph{Product.} In $\Dpr_+$, $(D-\lambda)(S*T)=((D-\lambda)S)*T$, by the
-derivative rule of \cref{convolution:prop:half-line} and bilinearity. Hence
+\emph{Product.} In $\Dpr_+$, $(D-\lambda)(S*T)=((D-\lambda)S)*T=
+S*((D-\lambda)T)$, by the derivative rule of
+\cref{convolution:prop:half-line} and bilinearity. For $m=2$ this gives,
+since $\delta$ is the unit of $\Dpr_+$,
+\begin{align*}
+  (D-\lambda_1)(D-\lambda_2)(E_{\lambda_1}*E_{\lambda_2})
+  &=(D-\lambda_1)\bigl(E_{\lambda_1}*(D-\lambda_2)E_{\lambda_2}\bigr)
+  =(D-\lambda_1)(E_{\lambda_1}*\delta)\\
+  &=(D-\lambda_1)E_{\lambda_1}=\delta .
+\end{align*}
+In general, applying the factors $D-\lambda_m,\dots,D-\lambda_1$ one after
+the other, each to ``its'' factor $E_{\lambda_j}$ of the convolution,
 \[
   P(D)E=\bigl((D-\lambda_1)E_{\lambda_1}\bigr)*\cdots*\bigl((D-\lambda_m)
   E_{\lambda_m}\bigr)=\delta*\cdots*\delta=\delta,
 \]
-using commutativity to bring each factor $D-\lambda_j$ next to
-$E_{\lambda_j}$.
+using commutativity and associativity in $\Dpr_+$ to bring each factor
+$D-\lambda_j$ next to $E_{\lambda_j}$. The support of $E$ is in
+$[0,\infty)$ because $E\in\Dpr_+$.
 
 \emph{Form of $E$.} We show by induction on $m$ that $E=\Heav y$ with
 $y\in C^\infty(\R)$, $P(D)y=0$ on $\R$, $y^{(k)}(0)=0$ for $k\le m-2$ and
@@ -135,14 +181,34 @@ $y^{(m-1)}(0)=\lambda_m\cdot0+z^{(m-2)}(0)=1$.
 
 \begin{example}
 \label{fundamental-solutions:ex:oscillator}
-For $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$: the function
-$y=\sin(\omega x)/\omega$ satisfies $y''+\omega^2y=0$, $y(0)=0$, $y'(0)=1$,
-and $E=\Heav(x)\sin(\omega x)/\omega$ is a fundamental solution, by the
-jump formula \cref{derivatives:thm:jump}: $E$ is continuous, so
-$E'=\Heav\cos(\omega x)$, which jumps by $1$ at $0$, so $E''=-\omega
-\Heav\sin(\omega x)+\delta$ and $E''+\omega^2E=\delta$. This is
-the motion of an oscillator at rest that receives a unit impulse at time
-$0$; for $\omega=1$ it is \cref{derivatives:exr:hsin}.
+Let $P(D)=D^2+\omega^2=(D-\iu\omega)(D+\iu\omega)$, $\omega>0$, so
+$\lambda_1=\iu\omega$, $\lambda_2=-\iu\omega$.
+
+\emph{By the theorem.} By \cref{convolution:prop:half-line-functions}, for
+$x>0$,
+\[
+  (E_{\iu\omega}*E_{-\iu\omega})(x)=\int_0^x\e^{\iu\omega s}\,
+  \e^{-\iu\omega(x-s)}\dd s=\e^{-\iu\omega x}\,\frac{\e^{2\iu\omega x}-1}
+  {2\iu\omega}=\frac{\e^{\iu\omega x}-\e^{-\iu\omega x}}{2\iu\omega}
+  =\frac{\sin(\omega x)}\omega ,
+\]
+so $E=\Heav(x)\sin(\omega x)/\omega$. The function
+$y=\sin(\omega x)/\omega$ indeed satisfies $y''+\omega^2y=0$, $y(0)=0$,
+$y'(0)=1$.
+
+\emph{Check by the jump formula} (\cref{derivatives:thm:jump}). $E$ is
+continuous, so $E'=\Heav\cos(\omega x)$, with no $\delta$. This function
+jumps by $1$ at $0$, so $E''=-\omega\Heav\sin(\omega x)+\delta$, and
+$E''+\omega^2E=\delta$ (\cref{fundamental-solutions:fig:oscillator}).
+
+This is the motion of an oscillator at rest that receives a unit impulse
+at time $0$: the impulse changes the velocity instantly from $0$ to $1$
+and leaves the position continuous. For $\omega=1$ it is
+\cref{derivatives:exr:hsin}. The other fundamental solutions are
+$E+a\cos(\omega x)+b\sin(\omega x)$, $a,b\in\C$
+(\cref{operations:thm:constant-coefficients}); $E$ is the only one that
+vanishes for $x<0$, which is why it is called \emph{causal}: nothing
+happens before the impulse.
 \end{example}
 
 \begin{figure}[ht]
@@ -269,6 +335,54 @@ For $n=3$, $\omega_2=4\pi$ (\cref{integration:prop:sphere}) and
 $(n-2)\omega_{n-1}=4\pi$.
 \end{proof}
 
+\begin{figure}[ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.5cm, height=3.6cm, axis lines=middle,
+  xmin=-2.6, xmax=2.6, ymin=0, ymax=4.4, xtick={-2,-1,1,2},
+  ytick={2,4}, yticklabel style={anchor=east, xshift=-9pt}, samples=201, domain=-2.6:2.6,
+  title={$u_\eps=(\abs x^2+\eps^2)^{-1/2}$}]
+  \addplot[thin, black!60, dashed, domain=0.22:2.6] {1/x};
+  \addplot[thin, black!60, dashed, domain=-2.6:-0.22] {-1/x};
+  \addplot[thick, bookaccent!40] {(x^2+1)^(-0.5)};
+  \addplot[thick, bookaccent!70] {(x^2+0.25)^(-0.5)};
+  \addplot[thick, bookaccent] {(x^2+0.0625)^(-0.5)};
+  \node[black!70, anchor=west, font=\small] at (axis cs:0.42,3.3)
+    {$1/\abs x$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[scale only axis, width=6.5cm, height=3.6cm, axis lines=middle,
+  xmin=-2.6, xmax=2.6, ymin=0, ymax=26, xtick={-2,-1,1,2},
+  ytick={3,12,24}, samples=301, domain=-2.6:2.6,
+  title={$-\Delta u_\eps=3\eps^2(\abs x^2+\eps^2)^{-5/2}$}]
+  \addplot[thick, bookexample!40] {3*(x^2+1)^(-2.5)};
+  \addplot[thick, bookexample!70] {3*0.49*(x^2+0.49)^(-2.5)};
+  \addplot[thick, bookexample] {3*0.25*(x^2+0.25)^(-2.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{The proof of \cref{fundamental-solutions:thm:laplace} for $n=3$,
+along a line through the origin. Left: the smooth functions $u_\eps$ for
+$\eps=1,\frac12,\frac14$ (from the lightest curve to the darkest) increase
+to $1/\abs x$ (dashed). Right: $-\Delta u_\eps$ for $\eps=1,0.7,0.5$ (from
+the lightest to the darkest), with heights $3/\eps^3\approx3,\ 8.7,\ 24$
+at the origin. These bumps concentrate at $0$ and each has the same
+integral $\omega_2=4\pi$ over $\R^3$: they converge to $4\pi\delta$.}
+\label{fundamental-solutions:fig:laplace}
+\end{figure}
+
+\begin{pitfall}[The pointwise Laplacian misses everything]
+For $x\ne0$ the classical computation gives $\Delta\abs x^{2-n}=0$ (put
+$\eps=0$ in the formulas of the proof), and $\{0\}$ has measure zero. So
+the pointwise Laplacian is $0$ almost everywhere, while the distributional
+Laplacian is a non-zero multiple of $\delta$. This is the same phenomenon
+as $\Heav'=\delta$ although $\Heav'(x)=0$ for $x\ne0$: a distributional
+derivative cannot be computed pointwise almost everywhere when the
+function is singular. Here $\abs x^{2-n}$ is not $C^2$ (not even bounded)
+near $0$, and the regularisation $u_\eps$ is what keeps track of the mass
+that the second derivatives concentrate at the origin.
+\end{pitfall}
+
 \begin{intuition}
 Away from $0$, $\abs x^{2-n}$ and $\ln\abs x$ are harmonic (the computation
 with $\eps=0$ gives $\Delta=0$ there). All of their Laplacian is
@@ -346,6 +460,18 @@ Finally, $\abs{\int G_\eps(x)(\varphi(\eps,x)-\varphi(0,x))\dd x}\le
 $\int G_\eps(x)\varphi(0,x)\dd x\to\varphi(0,0)$ by
 \cref{convergence:ex:heat}. So the limit is $\varphi(0,0)$.
 \end{proof}
+
+\begin{intuition}
+$E(t,\cdot)=G_t$ is the temperature at time $t>0$ in a medium that was at
+temperature $0$ and received one unit of heat at the origin at time $0$:
+a Gaussian of total heat $1$ and width of order $\sqrt t$, which spreads
+and flattens (\cref{convergence:fig:kernels}, left). In the proof, the
+equation $(\partial_t-\Delta_x)G=0$ for $t>0$ kills the interior term, and
+the whole of $\delta$ comes from the boundary term at $t=\eps$: it is the
+jump of $E$ across $t=0$, from $0$ to $G_\eps\approx\delta$ in the variable
+$x$. Compare with $E_\lambda=\Heav(t)\e^{\lambda t}$, whose jump across
+$t=0$ produces the $\delta$ of $(D-\lambda)E_\lambda=\delta$.
+\end{intuition}
 
 % =====================================================================
 \section{The wave operator in dimension one}
