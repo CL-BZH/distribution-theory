@@ -86,3 +86,26 @@ $\hat u=a\cdot(1+\abs\xi^2)\hat u=0$, so $u=0$. For $f\in\Spr$, the tempered
 distribution $u=\Four^{-1}(-a\hat f)$ satisfies
 $\widehat{(\Delta-1)u}=-(1+\abs\xi^2)(-a\hat f)=\hat f$, so it is a solution,
 and it is unique by the first part.
+
+% ---------------------------------------------------------------------
+\solution{tempered:exr:exp-harmonic}
+Let $\chi\ge0$ be a non-zero test function on $\R$ supported in $[0,1]$,
+and $\chi_0\ge0$ a non-zero test function on $\R$ supported in $[-1,1]$.
+For $j\ge1$ put $\varphi_j(x,y)=\chi(x-j)\chi_0(y)$, a test function on
+$\R^2$ supported in $[j,j+1]\times[-1,1]$. By Fubini's theorem and the
+substitution $x=s+j$,
+\[
+  \iint\e^x\cos y\,\varphi_j(x,y)\dd x\dd y=\e^j\int\e^s\chi(s)\dd s\int
+  \cos y\,\chi_0(y)\dd y=c\,\e^j ,
+\]
+with $c>0$: the first integral is positive, and so is the second, because
+$\cos y\ge\cos1>0$ on $[-1,1]$. On the support of $\varphi_j$,
+$\abs{(x,y)}\le\abs x+\abs y\le j+2$, so $(1+\abs{(x,y)})^k\le(3+j)^k$; and
+the derivatives of $\varphi_j$ are those of $\varphi_0(x,y)=\chi(x)\chi_0(y)$
+translated, so their suprema do not depend on $j$. Hence
+$q_k(\varphi_j)\le(3+j)^kq_k(\varphi_0)$. If $u$ were tempered, there would
+be $C,k$ with $c\,\e^j\le C(3+j)^kq_k(\varphi_0)$ for every $j$, which is
+impossible since $(3+j)^k\e^{-j}\to0$
+(Lemma~\ref*{book-test-functions:lem:exp-powers}). So $u$ is not tempered;
+this is why Corollary~\ref*{book-tempered:cor:liouville} does not apply to
+it.
