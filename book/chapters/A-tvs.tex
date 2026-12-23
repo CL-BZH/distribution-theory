@@ -36,6 +36,13 @@ spaces.}
 \label{tvs:sec:seminorms}
 % =====================================================================
 
+On $\R^n$ one norm describes convergence. On a space of smooth functions
+no single norm does: $\varphi_j\to\varphi$ in $C^\infty_K(\Omega)$ means
+that $\sup\abs{\partial^\alpha(\varphi_j-\varphi)}\to0$ for \emph{every}
+$\alpha$, infinitely many conditions, none of which implies the others. The
+right tool is a family of ``norms'', each of which controls one aspect of
+the function and may vanish on non-zero functions.
+
 \begin{definition}[Seminorm; open sets for a family of seminorms]
 \label{tvs:def:seminorm}
 A \emph{seminorm} on a complex vector space $E$ is a map $p\colon E\to
@@ -48,10 +55,22 @@ $\eps>0$ with
 \]
 \end{definition}
 
+A seminorm differs from a norm in one point only: $p(x)=0$ does not force
+$x=0$. Examples: on $C^\infty(\Omega)$, $p_{K,m}(f)=\sum_{\abs\alpha\le
+m}\sup_K\abs{\partial^\alpha f}$ for a compact $K\subset\Omega$ (it vanishes
+on every function that is $0$ near $K$); on $C^1([0,1])$, $p(f)=\sup\abs{f'}$
+(it vanishes on constants). The families used in the book are the norms
+$p_m(\varphi)=\sum_{\abs\alpha\le m}\sup\abs{\partial^\alpha\varphi}$ on
+$C^\infty_K(\Omega)$ and the norms $q_k$ on $\Ssp(\R^n)$
+(\cref{fourier-schwartz:def:schwartz}).
+
 These sets form a topology: unions of open sets are open, and for a finite
 intersection one takes all the seminorms involved and the smallest $\eps$.
-Each set $\{y:p_i(y-x)<\eps,\ i\le N\}$ is itself open (by the triangle
-inequality) and contains $x$; we call it a \emph{basic neighbourhood} of $x$.
+Each set $V=\{y:p_i(y-x)<\eps,\ i\le N\}$ contains $x$ and is itself open:
+if $z\in V$, put $\eta=\eps-\max_ip_i(z-x)>0$; for $p_i(y-z)<\eta$ the
+triangle inequality gives $p_i(y-x)\le p_i(y-z)+p_i(z-x)<\eps$, so $V$
+contains the set $\{y:p_i(y-z)<\eta,\ i\le N\}$. We call $V$ a \emph{basic
+neighbourhood} of $x$.
 A sequence converges, $x_j\to x$, if and only if $p(x_j-x)\to0$ for every
 $p\in\mathcal P$: every open set containing $x$ contains a basic
 neighbourhood, and $x_j$ eventually lies in a basic neighbourhood as soon as
@@ -68,17 +87,31 @@ if there are $C\ge0$ and $p_1,\dots,p_N\in\mathcal P$ with
 \end{proposition}
 
 \begin{proof}
-\emph{If.} At a point $x$: $\abs{\Lambda(y)-\Lambda(x)}=\abs{\Lambda(y-x)}\le
-C\max_ip_i(y-x)$, which is less than $\eps'$ on the basic neighbourhood with
-$\eps=\eps'/(C+1)$.
+\emph{If.} Let $x\in E$ and $\eps'>0$. For $y$ in the basic neighbourhood
+$\{y:p_i(y-x)<\eps,\ i\le N\}$ with $\eps=\eps'/(C+1)$,
+\[
+  \abs{\Lambda(y)-\Lambda(x)}=\abs{\Lambda(y-x)}\le
+  C\max_ip_i(y-x)\le C\eps<\eps' .
+\]
+So $\Lambda$ is continuous at $x$.
 
-\emph{Only if.} The set $\{y:\abs{\Lambda(y)}<1\}$ is open and contains $0$,
-so it contains a basic neighbourhood $\{y:\max_ip_i(y)<\delta\}$. Let $y\in
-E$. If $\max_ip_i(y)=0$, then $ty$ lies in that neighbourhood for every
-$t>0$, so $t\abs{\Lambda(y)}<1$ for all $t$, and $\Lambda(y)=0$. Otherwise
-$z=\frac\delta2\,y/\max_ip_i(y)$ lies in it, so $\abs{\Lambda(z)}<1$, that is
-$\abs{\Lambda(y)}<\frac2\delta\max_ip_i(y)$.
+\emph{Only if.} The set $\{y:\abs{\Lambda(y)}<1\}$ is open (the preimage of
+an open disc) and contains $0$,
+so it contains a basic neighbourhood $\{y:\max_ip_i(y)<\delta\}$ of $0$. Let
+$y\in
+E$. If $\max_ip_i(y)=0$, then $p_i(ty)=tp_i(y)=0$, so $ty$ lies in that
+neighbourhood for every
+$t>0$; hence $t\abs{\Lambda(y)}=\abs{\Lambda(ty)}<1$ for all $t>0$, and
+$\Lambda(y)=0$. Otherwise
+$z=\frac\delta2\,y/\max_ip_i(y)$ satisfies $\max_ip_i(z)=\frac\delta2<
+\delta$, so $\abs{\Lambda(z)}<1$, that is,
+$\abs{\Lambda(y)}<\frac2\delta\max_ip_i(y)$. In both cases the estimate
+holds with $C=2/\delta$.
 \end{proof}
+
+This proposition is the reason why distributions were \emph{defined} by
+estimates: for a linear functional, an estimate by finitely many seminorms
+is the same thing as continuity.
 
 If the family is increasing, $p_1\le p_2\le\cdots$, the maximum of finitely
 many is the last one, and the estimate reads $\abs{\Lambda(x)}\le C\,p_m(x)$.
@@ -109,6 +142,11 @@ $\eps\le1$. If $d(x,y)<2^{-M}\eps$, then $2^{-M}\min(1,p_M(y-x))<2^{-M}\eps$,
 so $p_M(y-x)<\eps$.
 \end{proof}
 
+The metric $d$ is a convenient device, not a norm: $d(\lambda x,0)$ is not
+$\abs\lambda d(x,0)$ (the terms are cut at $1$, so $d\le1$ everywhere). What
+matters is the topology, that is, the seminorms; the particular formula for
+$d$ is never used again.
+
 For $d$, a sequence is Cauchy if and only if it is Cauchy for every $p_m$:
 since $d(x,y)$ depends only on $x-y$, this follows from the two inclusions in
 the proof above, applied at $x=0$.
@@ -135,12 +173,26 @@ $f\in C^1(U)$ and $\partial_if=g_i$.
 \end{lemma}
 
 \begin{proof}
-For $x\in U$ and $t$ small, $f_j(x+te_i)-f_j(x)=\int_0^t\partial_if_j(x+se_i)
-\dd s$. Letting $j\to\infty$ (uniform convergence), $f(x+te_i)-f(x)=
-\int_0^tg_i(x+se_i)\dd s$; dividing by $t$ and letting $t\to0$ gives
-$\partial_if(x)=g_i(x)$ by continuity of $g_i$. The partial derivatives are
-continuous, so $f\in C^1$.
+Let $x\in U$ and $r>0$ with $B(x,r)\subset U$. For $\abs t<r$, the
+fundamental theorem of calculus gives $f_j(x+te_i)-f_j(x)=\int_0^t\partial_i
+f_j(x+se_i)
+\dd s$. Let $j\to\infty$: the left side tends to $f(x+te_i)-f(x)$, and the
+integral tends to $\int_0^tg_i(x+se_i)\dd s$ because $\abs{\int_0^t(
+\partial_if_j-g_i)(x+se_i)\dd s}\le\abs t\sup_U\abs{\partial_if_j-g_i}\to0$.
+So
+\[
+  \frac{f(x+te_i)-f(x)}t=\frac1t\int_0^tg_i(x+se_i)\dd s\longrightarrow g_i(x)
+  \qquad(t\to0),
+\]
+by continuity of $g_i$ at $x$. Thus $\partial_if(x)$ exists and equals
+$g_i(x)$. The partial derivatives are
+continuous, so $f\in C^1(U)$.
 \end{proof}
+
+The hypothesis on the derivatives cannot be dropped: $f_j(x)=\sqrt{x^2+1/
+j^2}$ converges uniformly on $\R$ to $\abs x$, which is not differentiable
+at $0$ (\cref{sobolev:fig:corner}); the derivatives $f_j'$ converge at each
+point, but not uniformly.
 
 \begin{theorem}[$C^\infty_K(\Omega)$ and $\Ssp(\R^n)$ are Fr\'echet spaces]
 \label{tvs:thm:frechet}
@@ -186,6 +238,42 @@ linear functional on that Fr\'echet space.
 $\Cc^\infty(\Omega)$ is the union of the spaces $C^\infty_K(\Omega)$. We
 give it a topology for which each inclusion $C^\infty_K(\Omega)\to
 \Cc^\infty(\Omega)$ is continuous, defined by convex neighbourhoods of $0$.
+
+\begin{pitfall}[Why the norms $p_m$ alone are not enough]
+One could try to use on all of $\Cc^\infty(\R)$ the topology of the norms
+$p_m(\varphi)=\sum_{k\le m}\sup\abs{\varphi^{(k)}}$. It has too many
+convergent sequences. Let $\varphi$ be a test function supported in
+$(-\frac12,\frac12)$ with $\varphi(0)=1$, and $\varphi_j(x)=\frac1j\varphi(x-
+j)$. Then $p_m(\varphi_j)=\frac1jp_m(\varphi)\to0$ for every $m$, although
+the supports $[j-\frac12,j+\frac12]$ escape to infinity
+(\cref{tvs:fig:escaping}). The distribution $T=\sum_{i\ge1}i\,\delta_i$ (a
+locally finite sum) gives $\pair T{\varphi_j}=j\cdot\frac1j\varphi(0)=1$ for
+every $j$, which does not tend to $\pair T0=0$: $T$ would not be continuous.
+The topology of $\Dsp$ must therefore be finer: it must forbid convergence
+with escaping supports, which is exactly the condition ``all supports in
+one compact set'' of \cref{test-functions:def:convergence}.
+\end{pitfall}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=3.8cm, axis lines=left, xmin=0, xmax=5.9,
+  ymin=0, ymax=1.15, xtick={1,2,3,4,5}, ytick={0,0.5,1}, xlabel={$x$}]
+  \foreach \j/\c in {1/bookaccent, 2/bookexample, 3/bookpitfall,
+      4/bookdef, 5/bookkey} {
+    \edef\temp{\noexpand\addplot[very thick, \c, domain=\j-0.495:\j+0.495,
+      samples=81] {exp(1)/\j*exp(-1/(1-4*(x-\j)^2))};}
+    \temp
+  }
+\end{axis}
+\end{tikzpicture}
+\caption{The functions $\varphi_j(x)=\frac1j\varphi(x-j)$, $j=1,\dots,5$, for
+the bump $\varphi(x)=\e\cdot\exp\bigl(-1/(1-4x^2)\bigr)$ on
+$(-\frac12,\frac12)$, which has $\varphi(0)=1$. Their heights $1/j$ tend to
+$0$, and so does every $p_m(\varphi_j)$, but their supports leave every
+compact set: the sequence does not converge in $\Dsp(\R)$.}
+\label{tvs:fig:escaping}
+\end{figure}
 
 \begin{definition}[Admissible sets; open sets of $\Dsp(\Omega)$]
 \label{tvs:def:d}
@@ -350,21 +438,38 @@ sequences.
 \label{tvs:sec:banach-steinhaus}
 % =====================================================================
 
+The last result of the appendix is of a different kind: it turns
+information at each point (a family of functionals is bounded at every
+$x$) into uniform information (one estimate for the whole family). The
+tool is a theorem about complete metric spaces.
+
 \begin{theorem}[Baire]
 \label{tvs:thm:baire}
 Let $(M,d)$ be a non-empty complete metric space and $A_1,A_2,\dots$ closed
 subsets with $\bigcup_NA_N=M$. Then some $A_N$ contains an open ball.
 \end{theorem}
 
+In words: a complete metric space is not a countable union of closed sets
+that are all ``thin'' (without interior). For instance the plane is not a
+countable union of lines. Completeness is essential: $\Q=\bigcup_{q\in\Q}
+\{q\}$ is a countable union of closed sets, none of which contains a ball
+of $\Q$.
+
 \begin{proof}
-Suppose no $A_N$ contains a ball. Then $A_1\ne M$; pick a ball $B_1=
+Suppose no $A_N$ contains a ball. We construct a decreasing sequence of
+balls, the $N$-th of which avoids $A_N$; their centres will converge to a
+point outside every $A_N$. First $A_1\ne M$; pick a ball $B_1=
 B(x_1,r_1)$ with $\cl{B_1}\cap A_1=\emptyset$ and $r_1<1$ (possible since
-$M\setminus A_1$ is open and non-empty). Inductively, $B_{N-1}$ is not
+$M\setminus A_1$ is open and non-empty: take a ball $B(x_1,2r_1)\subset
+M\setminus A_1$). Inductively, $B_{N-1}$ is not
 contained in $A_N$, so $B_{N-1}\setminus A_N$ is a non-empty open set; pick a
 ball $B_N=B(x_N,r_N)$ with $\cl{B_N}\subset B_{N-1}\setminus A_N$ and
-$r_N<1/N$. The centres satisfy $x_l\in B_N$ for $l\ge N$, so $d(x_l,x_N)<1/N$:
-$(x_N)$ is Cauchy and converges to some $x$. For each $N$, $x\in\cl{B_N}$,
-which does not meet $A_N$. So $x$ lies in no $A_N$, a contradiction.
+$r_N<1/N$. For $l\ge N$, $x_l\in B_l\subset B_N$, so $d(x_l,x_N)<1/N$:
+$(x_N)$ is a Cauchy sequence, and it converges to some $x$ because $M$ is
+complete. For each $N$, the points $x_l$, $l\ge N$, lie in $B_N$, so their
+limit $x$ lies in $\cl{B_N}$,
+which does not meet $A_N$. So $x$ lies in no $A_N$, contradicting
+$\bigcup_NA_N=M$.
 \end{proof}
 
 \begin{theorem}[Banach--Steinhaus]
@@ -378,15 +483,35 @@ $\Lambda\in\mathcal F$ and every $x\in E$.
 
 \begin{proof}
 The sets $A_N=\{x:\abs{\Lambda(x)}\le N\text{ for all }\Lambda\in\mathcal F\}$
-are closed (intersections of the closed sets $\{\abs\Lambda\le N\}$) and cover
-$E$. By \cref{tvs:thm:baire}, some $A_N$ contains a ball $B_d(x_0,r)$. By the
+are closed (intersections of the closed sets $\{x:\abs{\Lambda(x)}\le N\}$,
+$\Lambda$ being continuous), and they cover
+$E$: by hypothesis every $x$ lies in $A_N$ for $N\ge\sup_\Lambda\abs{
+\Lambda(x)}$. By \cref{tvs:thm:baire}, some $A_N$ contains a ball
+$B_d(x_0,r)$. By the
 proof of \cref{tvs:prop:metric} there are $m$ and $\eps>0$ with
-$\{y:p_m(y)<\eps\}\subset B_d(0,r)$. If $p_m(y)<\eps$, then $x_0+y\in A_N$ and
-$x_0\in A_N$, so $\abs{\Lambda(y)}\le\abs{\Lambda(x_0+y)}+\abs{\Lambda(x_0)}
-\le2N$ for every $\Lambda\in\mathcal F$. As in the proof of
-\cref{tvs:prop:continuous}, scaling gives $\abs{\Lambda(y)}\le\frac{4N}\eps
-p_m(y)$ for every $y$.
+$\{y:p_m(y)<\eps\}\subset B_d(0,r)$. Let $p_m(y)<\eps$. Then $d(x_0+y,x_0)=
+d(y,0)<r$ by translation invariance, so $x_0+y\in A_N$; also $x_0\in A_N$.
+Hence, for every $\Lambda\in\mathcal F$,
+\[
+  \abs{\Lambda(y)}=\abs{\Lambda(x_0+y)-\Lambda(x_0)}\le\abs{\Lambda(x_0+y)}+
+  \abs{\Lambda(x_0)}\le2N .
+\]
+The scaling argument of the proof of
+\cref{tvs:prop:continuous} (with the single seminorm $p_m$, $\delta=\eps$,
+and the bound $2N$ in place of $1$) then gives $\abs{\Lambda(y)}\le
+\frac{4N}\eps
+p_m(y)$ for every $y\in E$ and every $\Lambda\in\mathcal F$.
 \end{proof}
+
+\begin{intuition}
+Each functional $\Lambda\in\mathcal F$ has its own constant and its own
+seminorm in the estimate of \cref{tvs:prop:continuous}. The theorem says
+that if the family is bounded at each point, then one constant and one
+seminorm serve for all of them. Applied to a sequence of distributions that
+converges at each test function, it shows that the limit satisfies the same
+estimate, and so is a distribution: this is how
+\cref{convergence:thm:banach-steinhaus} is obtained below.
+\end{intuition}
 
 \begin{theorem}[Banach--Steinhaus for distributions]
 \label{tvs:thm:banach-steinhaus-distributions}

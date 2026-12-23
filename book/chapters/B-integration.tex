@@ -61,6 +61,52 @@ follows by applying the real case to the real and imaginary parts, which
 are dominated by $g$ too, and from $\abs{f_k-f}\le\abs{\operatorname{Re}
 (f_k-f)}+\abs{\operatorname{Im}(f_k-f)}$.
 
+\begin{pitfall}[Pointwise convergence alone is not enough]
+On $\R$, the functions $f_k=k\,\ind_{(0,1/k)}$ tend to $0$ at every point,
+and so do the functions $g_k=\ind_{(k,k+1)}$; yet $\int f_k=\int g_k=1$ for
+every $k$, which does not tend to $\int0=0$
+(\cref{integration:fig:escaping-mass}). In the first case the mass
+concentrates at a point, in the second it escapes to infinity. Neither
+sequence is dominated by an integrable function: any $g\ge f_k$ for all $k$
+satisfies $g\ge k$ on $[\frac1{k+1},\frac1k)$, so $\int g\ge\sum_kk(\frac1k-
+\frac1{k+1})=\sum_k\frac1{k+1}=\infty$; and any $g\ge g_k$ for all $k$
+satisfies $g\ge1$ on $(1,\infty)$ outside the integers. Neither sequence is
+increasing, so the monotone convergence theorem does not apply either.
+These two sequences are the models of what the hypothesis of domination
+excludes; in the language of \cref{ch:convergence}, $f_k\to\delta$ in
+$\Dpr(\R)$.
+\end{pitfall}
+
+\begin{figure}[!ht]
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.4cm, axis lines=left, xmin=0, xmax=1.15,
+  ymin=0, ymax=4.6, xtick={0,0.25,0.5,1}, xticklabels={$0$,$\frac14$,
+  $\frac12$,$1$}, ytick={1,2,4}, title={$f_k=k\,\ind_{(0,1/k)}$},
+  title style={font=\small}]
+  \addplot[very thick, bookaccent] coordinates {(0,1) (1,1) (1,0)};
+  \addplot[very thick, bookexample] coordinates {(0,2) (0.5,2) (0.5,0)};
+  \addplot[very thick, bookpitfall] coordinates {(0,4) (0.25,4) (0.25,0)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.4cm, axis lines=left, xmin=0, xmax=5.6,
+  ymin=0, ymax=1.6, xtick={1,2,3,4,5}, ytick={1},
+  title={$g_k=\ind_{(k,k+1)}$}, title style={font=\small}]
+  \addplot[very thick, bookaccent] coordinates {(1,0) (1,1) (2,1) (2,0)};
+  \addplot[very thick, bookexample] coordinates {(2,0) (2,1) (3,1) (3,0)};
+  \addplot[very thick, bookpitfall] coordinates {(4,0) (4,1) (5,1) (5,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Two sequences that tend to $0$ at every point while their integrals
+stay equal to $1$. Left: $f_k=k\,\ind_{(0,1/k)}$ for $k=1$ (blue), $2$
+(orange) and $4$ (red): the mass concentrates at $0$. Right:
+$g_k=\ind_{(k,k+1)}$ for $k=1$ (blue), $2$ (orange) and $4$ (red): the mass
+escapes to infinity.}
+\label{integration:fig:escaping-mass}
+\end{figure}
+
 \begin{corollary}[Limits along a continuous parameter]
 \label{integration:cor:dct-continuous}
 Let $(X,\mu)$ be a measure space, $T$ a subset of a metric space, $t_0$ a
@@ -208,6 +254,18 @@ $\partial^{\alpha+e_j}\Phi$. (Multi-indices are defined in
 entry increased by $1$.)
 \end{proof}
 
+In practice the dominating function $g$ must not depend on the parameter
+$x$, and this often fails on the whole of $U$ while it holds on smaller
+sets. Continuity and differentiability are local properties, so it is
+enough to find, for each point $x_0\in U$, a ball $B(x_0,r)\subset U$ and a
+dominating function for $x\in B(x_0,r)$; the theorems are then applied with
+$B(x_0,r)$ in place of $U$. For example, $\Phi(x)=\int_0^\infty\e^{-xy}\dd
+y=\frac1x$ on $U=(0,\infty)$: the derivative $-y\e^{-xy}$ of the integrand
+is not dominated by an integrable function for all $x>0$ at once (its
+supremum over $x>0$ is $y$), but for $x>c>0$ it is dominated by $y\e^{-cy}$,
+which is integrable. So $\Phi'(x)=-\int_0^\infty y\e^{-xy}\dd y=-\frac1{x^2}$
+on every $(c,\infty)$, hence on $(0,\infty)$.
+
 % =====================================================================
 \section{Fubini--Tonelli and changes of variables}
 \label{integration:sec:fubini}
@@ -245,6 +303,22 @@ measurable functions on $\R^n$ split into two groups of variables ([MT],
 Chapter~8, Corollary \emph{Fubini--Tonelli for Lebesgue measurable
 functions}). For complex $F$, apply the real statements to $\operatorname{Re}
 F$ and $\operatorname{Im}F$, both bounded by $\abs F$.
+
+\begin{pitfall}[The order of integration can matter]
+Without the integrability condition of part~2, the two iterated integrals
+may both exist and differ. On $(0,1)\times(0,1)$ let $F(x,y)=\frac{x^2-y^2}{
+(x^2+y^2)^2}=\partial_y\bigl(\frac y{x^2+y^2}\bigr)$. For fixed $x>0$,
+\[
+  \int_0^1F(x,y)\dd y=\Bigl[\frac y{x^2+y^2}\Bigr]_{y=0}^{y=1}=\frac1{1+x^2},
+  \qquad
+  \int_0^1\Bigl(\int_0^1F(x,y)\dd y\Bigr)\dd x=\arctan1=\frac\pi4 .
+\]
+Since $F(y,x)=-F(x,y)$, integrating first in $x$ gives $-\frac\pi4$. There
+is no contradiction with the theorem: $\abs F$ is not integrable on the
+square (near the origin it is of size $1/(x^2+y^2)$ on a sector, and
+$\abs x^{-2}$ is not integrable near $0$ in $\R^2$,
+\cref{integration:cor:powers}).
+\end{pitfall}
 
 \begin{theorem}[Change of variables]
 \label{integration:thm:change}
@@ -341,6 +415,14 @@ $\abs x^2\le1+\abs x^2\le2\abs x^2$, so both lie between $2^{-\abs s}\abs
 x^{-s}$ and $2^{\abs s}\abs x^{-s}$, which is integrable on $\{\abs x\ge1\}$
 if and only if $s>n$.
 \end{proof}
+
+The threshold is the dimension, on both sides. For instance $1/\abs x$ is
+integrable near the origin in $\R^2$ and $\R^3$ but not in $\R$; $1/\abs
+x^2$ is integrable near the origin in $\R^3$ only, and integrable at
+infinity in $\R$ only. No power $\abs x^\lambda$ is integrable on the whole
+of $\R^n$: the two conditions $\lambda>-n$ and $\lambda<-n$ exclude each
+other. This is why weights of the form $(1+\abs x)^{-s}$, which are bounded
+near $0$, are used for integrability at infinity.
 
 % =====================================================================
 \section{The Gaussian integral and the area of the sphere}
@@ -482,6 +564,19 @@ inequalities follow from the real ones applied to $\abs f$ and $\abs g$
 (using $\abs{f+g}\le\abs f+\abs g$), and a sequence is Cauchy, or convergent,
 in complex $L^p$ if and only if its real and imaginary parts are, in real
 $L^p$.
+
+For $p=q=2$, H\"older's inequality is the Cauchy--Schwarz inequality
+$\abs{\int f\bar g}\le\norm f_2\norm g_2$. The form of H\"older's inequality
+used most often in the book is obtained with $g=\ind_K$, for a set $K\subset
+\Omega$ of finite measure:
+\[
+  \int_K\abs f\dd x\le\abs K^{1/q}\,\norm f_p\qquad(f\in L^p(\Omega)).
+\]
+So on a set of finite measure $L^p\subset L^1$, and in general
+$L^p(\Omega)\subset\Lloc(\Omega)$. On a set of infinite measure there is no
+inclusion between the spaces $L^p$: on $\R$, $(1+\abs x)^{-1}$ is in $L^2$
+but not in $L^1$, and $\abs x^{-1/2}\ind_{(0,1)}$ is in $L^1$ but not in
+$L^2$.
 
 \begin{theorem}[Density of continuous functions with compact support]
 \label{integration:thm:density}
