@@ -58,12 +58,62 @@ $l\in\Z^n$.
 For $g\in\Lloc$ periodic, $T_g$ is periodic, since $\tau_aT_g=T_{g(\cdot-a)}$.
 Derivatives of periodic distributions are periodic, because
 $\partial^\alpha$ commutes with translations. By the definition of $\tau_a$,
-a periodic $T$ satisfies
+$\pair{\tau_aT}\varphi=\pair T{\tau_{-a}\varphi}$; with $a=-2\pi l$, a
+periodic $T$ therefore satisfies
 \begin{equation}
   \label{periodic:eq:invariance}
   \pair T\varphi=\pair T{\tau_{2\pi l}\varphi}
   \qquad(\varphi\in\Cc^\infty(\R^n),\ l\in\Z^n).
 \end{equation}
+In words: a periodic distribution gives the same value to a test function
+and to each of its translates by a vector of the lattice $2\pi\Z^n$.
+
+The Fourier coefficients of a periodic function $g$ are the integrals
+$(2\pi)^{-n}\int_Qg(x)\e^{-\iu k\cdot x}\dd x$ over one period. For a
+periodic distribution $T$ this formula has no meaning as it stands:
+$\ind_Q\,\e^{-\iu k\cdot x}$ is not a test function, so $T$ cannot be
+applied to it. The remedy is to replace the indicator $\ind_Q$ by a smooth
+function $\theta$ with compact support that ``counts each period exactly
+once'': its translates by the lattice add up to $1$, as those of $\ind_Q$
+do almost everywhere (\cref{periodic:fig:partition}). The next lemmas
+construct such functions and show that the result does not depend on the
+choice.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=4.4cm, axis lines=left,
+  xmin=-10.2, xmax=10.2, ymin=0, ymax=1.38,
+  xtick={-9.4248,-3.1416,3.1416,9.4248},
+  xticklabels={$-3\pi$,$-\pi$,$\pi$,$3\pi$}, ytick={0,1}, clip=false]
+  \addplot[thick, bookexample!55, domain=-10.2:10.2, samples=400]
+    {abs(x+6.2832)<2.1416 ? 1 : (abs(x+6.2832)>4.1416 ? 0 :
+      1-(3*((abs(x+6.2832)-2.1416)/2)^2-2*((abs(x+6.2832)-2.1416)/2)^3))};
+  \addplot[thick, bookexample!55, domain=-10.2:10.2, samples=400]
+    {abs(x-6.2832)<2.1416 ? 1 : (abs(x-6.2832)>4.1416 ? 0 :
+      1-(3*((abs(x-6.2832)-2.1416)/2)^2-2*((abs(x-6.2832)-2.1416)/2)^3))};
+  \addplot[very thick, bookaccent, domain=-10.2:10.2, samples=400]
+    {abs(x)<2.1416 ? 1 : (abs(x)>4.1416 ? 0 :
+      1-(3*((abs(x)-2.1416)/2)^2-2*((abs(x)-2.1416)/2)^3))};
+  \addplot[thick, dashed, black!70, domain=-10.2:10.2, samples=2] {1.12};
+  \node[bookaccent, font=\footnotesize] at (axis cs:0,0.6) {$\theta(x)$};
+  \node[bookexample, font=\footnotesize] at (axis cs:6.2832,0.6)
+    {$\theta(x-2\pi)$};
+  \node[bookexample, font=\footnotesize] at (axis cs:-6.2832,0.6)
+    {$\theta(x+2\pi)$};
+  \node[black!70, font=\footnotesize, anchor=south] at (axis cs:0,1.13)
+    {sum of all translates $=1$ (drawn slightly above $1$)};
+\end{axis}
+\end{tikzpicture}
+\caption{A periodic partition of unity on $\R$ (schematic). The function
+$\theta$ (blue) is smooth, equal to $1$ on most of the period $[-\pi,\pi]$
+and $0$ outside a slightly larger interval. Its translates $\theta(x\mp
+2\pi)$ (orange) overlap $\theta$ only near the points $\pm\pi$, and there
+the overlapping functions add up to $1$. The sum of all translates is the
+constant $1$ (dashed line, drawn slightly above the value $1$ so as not to
+hide the plateaus).}
+\label{periodic:fig:partition}
+\end{figure}
 
 \begin{lemma}[Periodic partitions of unity]
 \label{periodic:lem:partition}
@@ -77,18 +127,25 @@ non-zero somewhere on $K$.
 \end{lemma}
 
 \begin{proof}
-By \cref{test-functions:prop:cutoff} (with $\Omega=\R^n$) there is a test
-function $\psi$ with $0\le\psi\le1$ and $\psi=1$ on $Q$; let
-$\supp\psi\subset\cl{B(0,r)}$. If $K\subset\cl{B(0,s)}$, the term
-$\psi(x-2\pi l)$ can be non-zero for some $x\in K$ only if $2\pi\abs l\le
-r+s$, which holds for finitely many $l$. So $\Psi(x)=\sum_l\psi(x-2\pi l)$
-is, near every point, a finite sum of smooth functions; it is smooth and
-periodic. Every $x$ lies in some $2\pi l+Q$, so $\Psi(x)\ge\psi(x-2\pi l)=1$.
-Put $\theta=\psi/\Psi$, smooth with compact support. Then $\sum_l\theta(x-
-2\pi l)=\sum_l\psi(x-2\pi l)/\Psi(x-2\pi l)=\Psi(x)/\Psi(x)=1$, using
-the periodicity of $\Psi$. The count made for $\psi$, with $r$ replaced by
-the radius of a ball containing $\supp\theta$, gives the finiteness
-statement for any $\theta\in\Cc^\infty(\R^n)$.
+\emph{Finiteness.} Let $\theta\in\Cc^\infty(\R^n)$ with
+$\supp\theta\subset\cl{B(0,r)}$, and $K\subset\cl{B(0,s)}$. If
+$\theta(x-2\pi l)\ne0$ for some $x\in K$, then $\abs{x-2\pi l}\le r$ and
+$\abs x\le s$, so $2\pi\abs l\le r+s$; this holds for finitely many
+$l\in\Z^n$ only.
+
+\emph{Construction.} By \cref{test-functions:prop:cutoff} (with
+$\Omega=\R^n$) there is a test function $\psi$ with $0\le\psi\le1$ and
+$\psi=1$ on $Q$. Put $\Psi(x)=\sum_l\psi(x-2\pi l)$. By the finiteness
+statement for $\psi$ (with $K$ a closed ball), $\Psi$ is, near every point,
+a finite sum of smooth functions; hence $\Psi$ is smooth. It is periodic,
+because replacing $x$ by $x+2\pi l'$ only renumbers the terms. Every $x$
+lies in some cube $2\pi l+Q$, that is $x-2\pi l\in Q$; so $\Psi(x)\ge
+\psi(x-2\pi l)=1$. Put $\theta=\psi/\Psi$: it is smooth, non-negative, and
+has the compact support of $\psi$. By the periodicity of $\Psi$,
+\[
+  \sum_l\theta(x-2\pi l)=\sum_l\frac{\psi(x-2\pi l)}{\Psi(x-2\pi l)}
+  =\frac1{\Psi(x)}\sum_l\psi(x-2\pi l)=\frac{\Psi(x)}{\Psi(x)}=1 .\qedhere
+\]
 \end{proof}
 
 \begin{definition}[Periodic partition of unity]
@@ -132,17 +189,29 @@ two periodic partitions of unity. Then $\pair T{\theta\Phi}=\pair T{\theta'
 \end{lemma}
 
 \begin{proof}
-Only finitely many $l$ have $\theta\cdot\tau_{2\pi l}\theta'\ne0$, and
-$\theta=\theta\sum_l\tau_{2\pi l}\theta'$. So, using
-\eqref{periodic:eq:invariance} with $-l$ and the periodicity of $\Phi$,
+Recall that $(\tau_{2\pi l}\theta')(x)=\theta'(x-2\pi l)$. Since $\theta'$
+is a periodic partition of unity, $\theta=\theta\sum_l\tau_{2\pi l}\theta'$,
+and by \cref{periodic:lem:partition} (with $K=\supp\theta$) only finitely
+many terms $\theta\cdot\tau_{2\pi l}\theta'$ are not identically $0$. By
+linearity,
 \[
-  \pair T{\theta\Phi}=\sum_l\pair T{\theta\,(\tau_{2\pi l}\theta')\,\Phi}
-  =\sum_l\pair T{(\tau_{-2\pi l}\theta)\,\theta'\,\Phi}
-  =\Bigl\langle T,\theta'\Phi\sum_l\tau_{-2\pi l}\theta\Bigr\rangle
-  =\pair T{\theta'\Phi} .
+  \pair T{\theta\Phi}=\sum_l\pair T{\theta\,(\tau_{2\pi l}\theta')\,\Phi} .
 \]
-The middle sums are finite: $(\tau_{-2\pi l}\theta)\theta'=\tau_{-2\pi l}
-\bigl(\theta\,\tau_{2\pi l}\theta'\bigr)$ vanishes for the same $l$.
+Apply \eqref{periodic:eq:invariance}, with $-l$ in place of $l$, to the test
+function $\theta\,(\tau_{2\pi l}\theta')\,\Phi$. Translating a product
+translates each factor, $\tau_{-2\pi l}\tau_{2\pi l}\theta'=\theta'$, and
+$\tau_{-2\pi l}\Phi=\Phi$ because $\Phi$ is periodic; hence
+\[
+  \pair T{\theta\,(\tau_{2\pi l}\theta')\,\Phi}
+  =\pair T{(\tau_{-2\pi l}\theta)\,\theta'\,\Phi} .
+\]
+Summing over the same finitely many $l$, and using that $\theta$ is a
+periodic partition of unity, $\sum_l\tau_{-2\pi l}\theta=1$,
+\[
+  \pair T{\theta\Phi}
+  =\Bigl\langle T,\theta'\Phi\sum_l\tau_{-2\pi l}\theta\Bigr\rangle
+  =\pair T{\theta'\Phi} .\qedhere
+\]
 \end{proof}
 
 \begin{definition}[Periodic pairing, Fourier coefficients]
@@ -158,8 +227,13 @@ coefficients} of $T$ are
 \end{definition}
 
 For $T=T_g$ with $g\in\Lloc$ periodic, \cref{periodic:lem:period-integral}
-gives $\pair{T_g}\Phi_{\mathrm{per}}=\int_Qg\Phi$ and $c_k(T_g)=(2\pi)^{-n}
-\int_Qg(x)\e^{-\iu k\cdot x}\dd x$: the classical Fourier coefficients.
+applied to the periodic function $g\Phi$ gives
+$\pair{T_g}\Phi_{\mathrm{per}}=\int\theta g\Phi=\int_Qg\Phi$; so
+$c_k(T_g)=(2\pi)^{-n}\int_Qg(x)\e^{-\iu k\cdot x}\dd x$: the classical
+Fourier coefficients. For instance, for $g=e_j$, $c_k(e_j)=(2\pi)^{-n}
+\int_Qe_{j-k}$ is $1$ if $k=j$ and $0$ otherwise
+(\cref{periodic:lem:period-integral}); in particular the constant $1=e_0$
+has $c_0=1$ and all other coefficients $0$.
 
 \begin{example}[The Dirac comb]
 \label{periodic:ex:comb}
@@ -226,7 +300,13 @@ $\partial^\gamma(\theta e_{-k})$ is a sum of terms $\binom\gamma\alpha
 \partial^\alpha\theta\,(-\iu k)^{\gamma-\alpha}e_{-k}$, so $p_m(\theta
 e_{-k})\le C'(1+\abs k)^m$ and $\abs{c_k(T)}\le(2\pi)^{-n}C_0C'(1+\abs k)^m$.
 
-2. Choose an integer $M$ with $2M>N+n$. For $k\in\Z^n$, $(1-\Delta)^Me_k=
+2. The idea is to divide the coefficients by a power of $1+\abs k^2$, large
+enough for the new series to converge uniformly, and to recover the
+original series by applying the differential operator $(1-\Delta)^M$,
+which multiplies $e_k$ by this power.
+
+Choose an integer $M$ with $2M>N+n$. For $k\in\Z^n$, $\Delta e_k=-\abs k^2
+e_k$, so $(1-\Delta)^Me_k=
 (1+\abs k^2)^Me_k$. The series $F=\sum_ka_k(1+\abs k^2)^{-M}e_k$ converges
 absolutely and uniformly on $\R^n$, because $\abs{a_k}(1+\abs k^2)^{-M}\le
 C(1+\abs k)^{N}(1+\abs k)^{-2M}\cdot2^M$ (since $(1+\abs k)^2\le2(1+\abs k^2)$)
@@ -272,6 +352,16 @@ since by \cref{periodic:lem:period-integral}, $\int\theta e_{k-j}=\int_Q
 e_{k-j}$ is $(2\pi)^n$ for $k=j$ and $0$ otherwise.
 \end{proof}
 
+The polynomial bound in part~2 cannot be relaxed: \emph{if a series
+$\sum_ka_ke_k$ converges in $\Dpr(\R^n)$, then $(a_k)$ is polynomially
+bounded.} Indeed, let $T$ be the limit of the partial sums $S_R$. Each
+$S_R$ is periodic, so $\pair T\varphi=\lim\pair{S_R}\varphi=\lim\pair{S_R}{
+\tau_{2\pi l}\varphi}=\pair T{\tau_{2\pi l}\varphi}$: $T$ is periodic. The
+computation of the coefficients at the end of the proof used only the
+convergence of $S_R$ in $\Dpr$; hence $c_j(T)=a_j$, and part~1 gives the
+bound. For example $\sum_k\e^{\abs k}\e^{\iu k\cdot x}$ does not converge
+in $\Dpr$.
+
 \begin{intuition}
 For $n=1$, $\sum_{k\ne0}k^{-2}e_k$ converges uniformly; differentiating twice
 in the sense of distributions gives $-\sum_{k\ne0}e_k$, which converges
@@ -286,37 +376,37 @@ This is the argument of \cref{convergence:prop:fourier-series}.
 \label{periodic:sec:fejer}
 % =====================================================================
 
-\begin{lemma}[The Fej\'er kernel]
-\label{periodic:lem:fejer-kernel}
-For $N\ge0$ and $t\in\R$ put $\Phi_N(t)=\sum_{\abs m\le N}\bigl(1-\frac{
-\abs m}{N+1}\bigr)\e^{\iu mt}$. Then
-\begin{enumerate}
-  \item $\Phi_N(t)=\dfrac1{N+1}\Bigl(\dfrac{\sin((N+1)t/2)}{\sin(t/2)}
-        \Bigr)^2$ for $t\notin2\pi\Z$; in particular $\Phi_N\ge0$;
-  \item $\frac1{2\pi}\int_{-\pi}^\pi\Phi_N(t)\dd t=1$;
-  \item for $0<\delta\le\abs t\le\pi$, $\Phi_N(t)\le\dfrac1{(N+1)
-        \sin^2(\delta/2)}$.
-\end{enumerate}
-\end{lemma}
+Part~3 of \cref{periodic:thm:series} still has to be proved: a periodic
+distribution \emph{is} the sum of its Fourier series. What is missing is
+uniqueness: a periodic distribution whose coefficients all vanish is $0$.
+We first prove this for continuous functions, by Fej\'er's theorem.
 
-\begin{proof}
-1. $\bigl|\sum_{j=0}^N\e^{\iu jt}\bigr|^2=\sum_{j,l=0}^N\e^{\iu(j-l)t}$, and
-the number of pairs $(j,l)$ with $j-l=m$ is $N+1-\abs m$ for $\abs m\le N$.
-So $(N+1)\Phi_N(t)=\bigl|\sum_{j=0}^N\e^{\iu jt}\bigr|^2=\Bigl|\frac{\e^{\iu
-(N+1)t}-1}{\e^{\iu t}-1}\Bigr|^2$, and $\abs{\e^{\iu s}-1}=\abs{\e^{\iu s/2}
--\e^{-\iu s/2}}=2\abs{\sin(s/2)}$. 2. Integrate term by term: only $m=0$
-contributes (\cref{periodic:lem:period-integral}). 3. The numerator is at most
-$1$, and $\abs{\sin(t/2)}\ge\sin(\delta/2)$ for $\delta\le\abs t\le\pi$.
-\end{proof}
+For a continuous periodic function $g$ on $\R$ with coefficients $b_m$, the
+partial sums $s_j=\sum_{\abs m\le j}b_me_m$ need not converge to $g$ at
+every point (the example quoted in the introduction). Fej\'er's idea is to
+average them. In the mean $\frac1{N+1}(s_0+s_1+\dots+s_N)$ the term
+$b_me_m$ occurs in $s_j$ for $\abs m\le j\le N$, that is, $N+1-\abs m$
+times; so
+\[
+  \frac{s_0+s_1+\dots+s_N}{N+1}=\sum_{\abs m\le N}\Bigl(1-\frac{\abs m}{N+1}
+  \Bigr)b_me_m .
+\]
+The weights $1-\frac{\abs m}{N+1}$ taper the high frequencies instead of
+cutting them off sharply at $\abs m=N$. The effect is that the averaged
+sums are convolutions of $g$ with a \emph{non-negative} kernel $\Phi_N$,
+concentrated near $0$ (\cref{periodic:fig:fejer}), for which the argument
+of approximate identities works; the partial sums themselves are
+convolutions with a kernel that changes sign.
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm, height=5.4cm, axis lines=middle,
-  xmin=-3.3, xmax=3.3, ymin=-4.5, ymax=18.5, xtick={-3.1416,3.1416},
-  xticklabels={$-\pi$,$\pi$}, ytick={5,10,15}, legend style={draw=none,
+\begin{axis}[width=11cm, height=5.4cm, axis lines=left,
+  xmin=-3.3, xmax=3.3, ymin=-4.5, ymax=18.5, xtick={-3.1416,0,3.1416},
+  xticklabels={$-\pi$,$0$,$\pi$}, ytick={0,5,10,15}, legend style={draw=none,
   font=\small, at={(0.99,0.98)}, anchor=north east},
   legend cell align=left]
+  \addplot[black!35, domain=-3.3:3.3, samples=2, forget plot] {0};
   \addplot[thick, bookexample, domain=-3.1416:3.1416, samples=400]
     {x==0 ? 17 : sin(deg(8.5*x))/sin(deg(x/2))};
   \addplot[thick, bookaccent, domain=-3.1416:3.1416, samples=400]
@@ -337,6 +427,48 @@ non-negative and small away from $0$, which is what makes $\sigma_Ng\to g$
 uniformly.}
 \label{periodic:fig:fejer}
 \end{figure}
+
+\begin{lemma}[The Fej\'er kernel]
+\label{periodic:lem:fejer-kernel}
+For $N\ge0$ and $t\in\R$ put $\Phi_N(t)=\sum_{\abs m\le N}\bigl(1-\frac{
+\abs m}{N+1}\bigr)\e^{\iu mt}$. Then
+\begin{enumerate}
+  \item $\Phi_N(t)=\dfrac1{N+1}\Bigl(\dfrac{\sin((N+1)t/2)}{\sin(t/2)}
+        \Bigr)^2$ for $t\notin2\pi\Z$; in particular $\Phi_N\ge0$;
+  \item $\frac1{2\pi}\int_{-\pi}^\pi\Phi_N(t)\dd t=1$;
+  \item for $0<\delta\le\abs t\le\pi$, $\Phi_N(t)\le\dfrac1{(N+1)
+        \sin^2(\delta/2)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. Since $\abs z^2=z\bar z$,
+$\bigl|\sum_{j=0}^N\e^{\iu jt}\bigr|^2=\sum_{j,l=0}^N\e^{\iu(j-l)t}$, and
+the number of pairs $(j,l)$ with $0\le j,l\le N$ and $j-l=m$ is
+$N+1-\abs m$ for $\abs m\le N$. Therefore
+\[
+  \Bigl|\sum_{j=0}^N\e^{\iu jt}\Bigr|^2=\sum_{\abs m\le N}(N+1-\abs m)
+  \e^{\iu mt}=(N+1)\Phi_N(t) .
+\]
+For $t\notin2\pi\Z$ the sum on the left is geometric,
+$\sum_{j=0}^N\e^{\iu jt}=\frac{\e^{\iu(N+1)t}-1}{\e^{\iu t}-1}$, and for
+real $s$, $\abs{\e^{\iu s}-1}=\abs{\e^{\iu s/2}}\,\abs{\e^{\iu s/2}
+-\e^{-\iu s/2}}=2\abs{\sin(s/2)}$. With $s=(N+1)t$ and $s=t$,
+\[
+  (N+1)\Phi_N(t)=\Bigl|\frac{\e^{\iu(N+1)t}-1}{\e^{\iu t}-1}\Bigr|^2
+  =\Bigl(\frac{\sin((N+1)t/2)}{\sin(t/2)}\Bigr)^2 .
+\]
+For $t\in2\pi\Z$, $\Phi_N(t)=\frac1{N+1}\abs{N+1}^2=N+1\ge0$.
+
+2. Integrate the definition of $\Phi_N$ term by term:
+$\int_{-\pi}^\pi\e^{\iu mt}\dd t$ is $2\pi$ for $m=0$ and $0$ otherwise
+(\cref{periodic:lem:period-integral}), and the term $m=0$ has the
+weight $1$.
+
+3. In the formula of part~1 the numerator $\sin^2((N+1)t/2)$ is at most
+$1$; and for $\delta\le\abs t\le\pi$, $\abs t/2$ lies in $[\delta/2,
+\pi/2]$, where the sine increases, so $\abs{\sin(t/2)}\ge\sin(\delta/2)$.
+\end{proof}
 
 \begin{theorem}[Fej\'er]
 \label{periodic:thm:fejer}
@@ -417,11 +549,20 @@ So $\Psi_R=\sum_{\abs k\le R}b_ke_k\to\Phi$ uniformly with all derivatives.
 
 \emph{Step 2: $\pair U{\theta\Phi}=0$ for smooth periodic $\Phi$.} By
 Leibniz's formula, $\theta\Psi_R\to\theta\Phi$ in $\Dsp$ (all supports lie in
-$\supp\theta$). So $\pair U{\theta\Phi}=\lim_R\sum_{\abs k\le R}b_k
-\pair U{\theta e_k}=\lim_R\sum_{\abs k\le R}b_k(2\pi)^nc_{-k}(U)=0$.
+$\supp\theta$, and each derivative of $\theta(\Psi_R-\Phi)$ is a finite sum
+of products of a derivative of $\theta$ and a derivative of $\Psi_R-\Phi$,
+which tends to $0$ uniformly). By the definition of the coefficients,
+$\pair U{\theta e_k}=(2\pi)^nc_{-k}(U)=0$. Therefore
+\[
+  \pair U{\theta\Phi}=\lim_{R\to\infty}\pair U{\theta\Psi_R}
+  =\lim_{R\to\infty}\sum_{\abs k\le R}b_k\pair U{\theta e_k}=0 .
+\]
 
 \emph{Step 3: $U=0$.} Let $\varphi$ be a test function and $\Phi(x)=\sum_l
-\varphi(x+2\pi l)$, a locally finite sum: $\Phi$ is smooth and periodic. Then
+\varphi(x+2\pi l)$, the \emph{periodisation} of $\varphi$. Near every point
+only finitely many terms are non-zero (\cref{periodic:lem:partition}), so
+$\Phi$ is smooth; it is periodic, because a translation by $2\pi l'$ only
+renumbers the terms. Then
 $\varphi=\varphi\sum_l\tau_{2\pi l}\theta$, a finite sum, so by
 \eqref{periodic:eq:invariance},
 \[
@@ -469,8 +610,23 @@ $\int_{-\pi}^\pi\e^{-\iu k_jx_j}\dd x_j=0$ for a $j$ with $k_j\ne0$).
 coefficients of $T$, whose limit is $T$ by part~3 and
 \cref{tempered:prop:inclusion}). $\Four$ is continuous on $\Spr$
 (\cref{tempered:thm:rules}) and $\hat e_k=(2\pi)^n\delta_k$
-(\cref{tempered:prop:basic}).
+(\cref{tempered:prop:basic}); therefore $\hat T=\lim_R\hat S_R=\lim_R
+(2\pi)^n\sum_{\abs k\le R}c_k\delta_k$ in $\Spr$.
 \end{proof}
+
+Part~3 says that a periodic distribution has a \emph{line spectrum}: its
+Fourier transform is carried by the lattice $\Z^n$ of integer frequencies,
+with the mass $(2\pi)^nc_k$ at the frequency $k$. Part~2 is the periodic
+form of the principle ``smoothness of $T$ is decay of $\hat T$''. On $\R$,
+the three standard examples show the scale. The comb $\Sha$ is a measure
+and its coefficients $\frac1{2\pi}$ do not decay at all
+(\cref{periodic:ex:comb}). The sawtooth function $f(x)=x$ on $(-\pi,\pi)$,
+which has jumps, has coefficients $c_k=\iu(-1)^k/k$, of size $1/\abs k$
+(\cref{periodic:exr:sawtooth}); they are not summable, in agreement with
+the fact that the sum of an absolutely convergent Fourier series is
+continuous. Each derivative multiplies $c_k$ by $\iu k$ and so loses one
+power of decay: $f'=1-2\pi\sum_m\delta_{(2m+1)\pi}$ has coefficients of
+constant size $1$ for $k\ne0$, like a comb.
 
 % =====================================================================
 \section{Square-integrable periodic functions}
@@ -510,6 +666,35 @@ hence $\norm{g-P}_{L^2(Q)}<
 $\norm{h-P_Rh}\to0$. Then $\sum_k\abs{\langle h,u_k\rangle}^2=\norm h^2$,
 which is the stated identity since $\langle h,u_k\rangle=(2\pi)^{n/2}b_k$.
 \end{proof}
+
+The identity $\int_Q\abs h^2=(2\pi)^n\sum_k\abs{b_k}^2$ is \emph{Parseval's
+identity}. Conversely, every sequence with $\sum_k\abs{a_k}^2<\infty$ is
+the sequence of coefficients of a function $h\in L^2(Q)$: by orthogonality,
+$\norm{\sum_{R<\abs k\le R'}a_ke_k}_{L^2(Q)}^2=(2\pi)^n\sum_{R<\abs k\le
+R'}\abs{a_k}^2$, so the partial sums form a Cauchy sequence in $L^2(Q)$;
+they converge to some $h$ (\cref{integration:thm:lp}), and $b_k(h)=a_k$
+because $h\mapsto\int_Qh\,e_{-k}$ is continuous on $L^2(Q)$.
+
+\noindent\begin{minipage}{\linewidth}
+We now have
+three descriptions of classes of periodic objects by the size of their
+Fourier coefficients:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Periodic object & Coefficients & Reference \\
+\midrule
+smooth function & $\abs{c_k}\le C_s(1+\abs k)^{-s}$ for every $s$ &
+  \cref{periodic:cor:derivatives} \\
+function in $L^2(Q)$ & $\sum_k\abs{c_k}^2<\infty$ &
+  \cref{periodic:thm:l2} \\
+distribution & $\abs{c_k}\le C(1+\abs k)^N$ for some $N$ &
+  \cref{periodic:thm:series} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
 
 % =====================================================================
 \section{The Poisson summation formula}
@@ -556,7 +741,20 @@ $\hat\psi(k)=(2\pi/a)^n\hat\varphi(2\pi k/a)$.
 
 For $n=1$ the first identity says that the symmetric partial sums of
 $\sum_k\e^{\iu kx}$ converge in $\Dpr(\R)$ to $2\pi\sum_m\delta_{2\pi m}$,
-which identifies the limit found in \cref{convergence:prop:fourier-series}.
+which identifies the limit found in \cref{convergence:prop:fourier-series}
+(\cref{periodic:fig:fejer} shows the partial sum with $\abs k\le8$: a tall
+peak at $0$ and oscillations that average out against a test function).
+
+Taking Fourier transforms in the first identity, with
+$\hat e_k=(2\pi)^n\delta_k$ and the continuity of $\Four$ on $\Spr$, gives
+\[
+  \hat\Sha=(2\pi)^{-n}\sum_k\hat e_k=\sum_{k\in\Z^n}\delta_k :
+\]
+the transform of the comb with spacing $2\pi$ is the comb with spacing
+$1$. Pairing with $\varphi\in\Ssp$, $\pair{\hat\Sha}\varphi=\pair\Sha{
+\hat\varphi}$ reads $\sum_k\varphi(k)=\sum_m\hat\varphi(2\pi m)$, which is
+the last formula of the theorem with $a=1$. The Poisson summation formula
+is evaluated on a Gaussian in \cref{periodic:exr:jacobi}.
 
 \begin{corollary}[Sampling and periodisation]
 \label{periodic:cor:aliasing}
@@ -586,6 +784,73 @@ $\e^{\iu(\omega+2\pi/h)x}$ have the same values at all points $mh$. This is
 \emph{aliasing}; the frequency $\pi/h$ is the \emph{Nyquist frequency} of
 the sampling step $h$.
 \end{intuition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=4.2cm, axis lines=left,
+  xmin=-0.3, xmax=10.5, ymin=-1.3, ymax=1.3, xtick={0,1,...,10},
+  ytick={-1,0,1}]
+  \addplot[black!35, domain=-0.3:10.5, samples=2] {0};
+  \addplot[thick, bookexample, domain=0:10.2, samples=600]
+    {cos(deg(1.8*pi*x))};
+  \addplot[very thick, bookaccent, domain=0:10.2, samples=200]
+    {cos(deg(0.2*pi*x))};
+  \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates
+    {(0,1) (1,0.809) (2,0.309) (3,-0.309) (4,-0.809) (5,-1) (6,-0.809)
+     (7,-0.309) (8,0.309) (9,0.809) (10,1)};
+\end{axis}
+\end{tikzpicture}
+
+\medskip
+\noindent
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.2cm, axis lines=left,
+  xmin=-4.3, xmax=4.3, ymin=0, ymax=1.75, xtick={-3,-1.5,0,1.5,3},
+  xticklabels={$-\frac{2\pi}h$,$-\frac\pi h$,$0$,$\frac\pi h$,$\frac{2\pi}h$},
+  ytick={0,1}, title={$h<\pi/W$: no overlap}, title style={yshift=-4pt}]
+  \addplot[thick, bookexample!60, domain=-4.3:4.3, samples=431]
+    {max(0,1-(x+3)^2)^2+max(0,1-(x-3)^2)^2};
+  \addplot[very thick, bookaccent, domain=-4.3:4.3, samples=431]
+    {max(0,1-x^2)^2};
+  \addplot[densely dotted, black!60] coordinates {(-1.5,0) (-1.5,1.5)};
+  \addplot[densely dotted, black!60] coordinates {(1.5,0) (1.5,1.5)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm, height=4.2cm, axis lines=left,
+  xmin=-2.6, xmax=2.6, ymin=0, ymax=1.75, xtick={-1.4,-0.7,0,0.7,1.4},
+  xticklabels={$-\frac{2\pi}h$,$-\frac\pi h$,$0$,$\frac\pi h$,$\frac{2\pi}h$},
+  ytick={0,1}, title={$h>\pi/W$: overlap}, title style={yshift=-4pt}]
+  \addplot[thick, bookexample!60, domain=-2.6:2.6, samples=261]
+    {max(0,1-(x+1.4)^2)^2};
+  \addplot[thick, bookexample!60, domain=-2.6:2.6, samples=261]
+    {max(0,1-(x-1.4)^2)^2};
+  \addplot[thick, bookexample!60, domain=-2.6:2.6, samples=261]
+    {max(0,1-(x+2.8)^2)^2};
+  \addplot[thick, bookexample!60, domain=-2.6:2.6, samples=261]
+    {max(0,1-(x-2.8)^2)^2};
+  \addplot[very thick, bookaccent, domain=-2.6:2.6, samples=261]
+    {max(0,1-x^2)^2};
+  \addplot[very thick, black, dashed, domain=-2.6:2.6, samples=261]
+    {max(0,1-x^2)^2+max(0,1-(x+1.4)^2)^2+max(0,1-(x-1.4)^2)^2
+     +max(0,1-(x+2.8)^2)^2+max(0,1-(x-2.8)^2)^2};
+  \addplot[densely dotted, black!60] coordinates {(-0.7,0) (-0.7,1.6)};
+  \addplot[densely dotted, black!60] coordinates {(0.7,0) (0.7,1.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Aliasing. Top: with the sampling step $h=1$, the functions
+$\cos(0.2\pi x)$ (blue) and $\cos(1.8\pi x)$ (orange) take the same values
+at the sample points $x=0,1,\dots,10$ (black dots), because their
+frequencies $0.2\pi$ and $-1.8\pi$ differ by $2\pi/h$ and the cosine is
+even. Bottom: the right side of \cref{periodic:cor:aliasing} for a
+$\hat\varphi$ (blue) that vanishes outside $[-W,W]$, with its translates by
+multiples of $2\pi/h$ (orange); the dotted lines mark $\pm\pi/h$. Left,
+$2\pi/h=3W$: the translates do not overlap, and on $[-\pi/h,\pi/h]$ the sum
+is $\hat\varphi$ itself. Right, $2\pi/h=1.4\,W$: they overlap, and the sum
+(dashed black) differs from $\hat\varphi$ on $[-\pi/h,\pi/h]$.}
+\label{periodic:fig:aliasing}
+\end{figure}
 
 \begin{theorem}[Shannon--Whittaker--Kotel'nikov sampling theorem]
 \label{periodic:thm:sampling}
@@ -636,6 +901,24 @@ $\Four(f-f_M)=\hat f-P_M$, and $\norm{f-f_M}_2=(2\pi)^{-1/2}\norm{\hat f-
 P_M}_2\to0$ by \cref{fourier-schwartz:thm:plancherel}.
 \end{proof}
 
+\begin{pitfall}[The step $\pi/W$ is the largest possible]
+With a larger step $h'>\pi/W$ the samples $f(mh')$ no longer determine a
+function of band $[-W,W]$. Put $a=\pi/h'<W$, choose $\eps>0$ with
+$a+\eps\le W$, and let
+\[
+  f(x)=\sin(ax)\,g(x),\qquad g(x)=\frac{\sin(\eps x)}x\quad(g(0)=\eps) .
+\]
+Then $f(mh')=\sin(m\pi)\,g(mh')=0$ for every $m\in\Z$, although $f\ne0$.
+And $f$ is band-limited with band $[-W,W]$: $g\in L^2(\R)$ and
+$\Four g=\pi\ind_{[-\eps,\eps]}$ (the cardinal sine of
+\cref{paley-wiener:sec:consequences}); since $\sin(ax)=\frac1{2\iu}
+(\e^{\iu ax}-\e^{-\iu ax})$, the modulation rule (part~4 of
+\cref{tempered:thm:rules}) gives $\Four f=\frac\pi{2\iu}\bigl(\ind_{[a-\eps,
+a+\eps]}-\ind_{[-a-\eps,-a+\eps]}\bigr)$, which vanishes outside
+$[-a-\eps,a+\eps]\subset[-W,W]$. So $f$ and the zero function are two
+functions of band $[-W,W]$ with the same samples at step $h'$.
+\end{pitfall}
+
 % =====================================================================
 \section{The heat equation on the torus}
 \label{periodic:sec:heat}
@@ -673,10 +956,55 @@ $\pair{u(t,\cdot)}\varphi\to\sum_kc_k\hat\varphi(-k)=\pair T\varphi$, by
 parts~2 and~3 of \cref{periodic:thm:series}.
 \end{proof}
 
+In words: the heat flow multiplies the $k$-th Fourier coefficient by
+$\e^{-t\abs k^2}$. However fast the coefficients $c_k$ grow (polynomially),
+for every $t>0$ the damped coefficients decrease faster than every power
+of $1/\abs k$, so $u(t,\cdot)$ is smooth
+(\cref{periodic:cor:derivatives}): the heat equation smooths even a
+distribution instantly. As $t\to\infty$ every coefficient with $k\ne0$
+tends to $0$, and $u(t,\cdot)$ tends to the constant $c_0$, the mean of
+$T$.
+
 For $T=\Sha$ (a unit heat source at each point $2\pi m$), $u$ is the
 \emph{heat kernel of the torus} (of the circle when $n=1$);
 \cref{periodic:exr:heat-kernel} shows, for $n=1$, that it is the
-periodisation of the Gaussian heat kernel of $\R$.
+periodisation of the Gaussian heat kernel of $\R$
+(\cref{periodic:fig:heat}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11.5cm, height=5cm, axis lines=left,
+  xmin=-3.1416, xmax=3.1416, ymin=0, ymax=1.4,
+  xtick={-3.1416,-1.5708,0,1.5708,3.1416},
+  xticklabels={$-\pi$,$-\frac\pi2$,$0$,$\frac\pi2$,$\pi$},
+  ytick={0,0.5,1}, extra y ticks={0.15915},
+  extra y tick labels={$\frac1{2\pi}$},
+  extra y tick style={tick label style={font=\scriptsize}}]
+  \addplot[thick, bookaccent, domain=-3.1416:3.1416, samples=400]
+    {exp(-x^2/0.2)/sqrt(0.2*pi)};
+  \addplot[thick, bookexample, domain=-3.1416:3.1416, samples=300]
+    {(exp(-x^2)+exp(-(x-6.2832)^2)+exp(-(x+6.2832)^2))/sqrt(pi)};
+  \addplot[thick, bookdef, domain=-3.1416:3.1416, samples=300]
+    {(exp(-x^2/4)+exp(-(x-6.2832)^2/4)+exp(-(x+6.2832)^2/4))/sqrt(4*pi)};
+  \addplot[dashed, black!70, domain=-3.1416:3.1416, samples=2] {0.15915};
+  \node[bookaccent, font=\footnotesize, anchor=west] at (axis cs:0.22,1.15)
+    {$t=0.05$};
+  \node[bookexample, font=\footnotesize, anchor=west] at (axis cs:0.75,0.47)
+    {$t=0.25$};
+  \node[bookdef, font=\footnotesize, anchor=south west] at (axis cs:1.75,0.19)
+    {$t=1$};
+\end{axis}
+\end{tikzpicture}
+\caption{The heat kernel of the circle, $u(t,x)=\frac1{2\pi}\sum_k
+\e^{-tk^2}\e^{\iu kx}$, on one period, for $t=0.05$ (blue), $t=0.25$
+(orange) and $t=1$ (green), computed from the equivalent formula of
+\cref{periodic:exr:heat-kernel}. As $t\to0^+$ the function concentrates at
+$0$ (it tends to $\Sha$ in $\Dpr$); as $t$ grows it flattens towards the
+constant $c_0(\Sha)=\frac1{2\pi}$ (dashed), keeping the integral
+$\int_{-\pi}^\pi u(t,x)\dd x=2\pi c_0=1$.}
+\label{periodic:fig:heat}
+\end{figure}
 
 \begin{sources}
 \begin{tabular}{@{}ll@{}}
