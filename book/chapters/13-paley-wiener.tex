@@ -49,9 +49,20 @@ Then
   \qquad
   \abs{\zeta^\alpha}\le\abs\zeta^{\abs\alpha} .
 \end{equation}
+The equality holds because $-\iu x\cdot\zeta=-\iu x\cdot\xi+x\cdot\eta$ and
+$\abs{\e^w}=\e^{\operatorname{Re}w}$ for $w\in\C$; the first inequality is
+the Cauchy--Schwarz inequality $x\cdot\eta\le\abs x\abs\eta$, and the last
+one follows from $\abs{\zeta_j}\le\abs\zeta$ for each $j$. The bound
+$\e^{\abs x\abs\eta}$ is the source of every exponential factor in this
+chapter: \emph{for real $\zeta$ the exponential $\e^{-\iu x\cdot\zeta}$ has
+modulus $1$; off the real space it grows, at a rate limited by $\abs x$}.
+
 A function $F\colon\C^n\to\C$ is called \emph{entire} if it is continuous
 and, for each $j$ and each choice of the other variables, the function
-$\zeta_j\mapsto F(\zeta)$ is holomorphic on $\C$.
+$\zeta_j\mapsto F(\zeta)$ is holomorphic on $\C$. Polynomials in $\zeta$ and
+the exponentials $\zeta\mapsto\e^{-\iu x\cdot\zeta}$ are entire, and sums
+and products of entire functions are entire, because these operations
+preserve continuity and holomorphy in each variable.
 
 % =====================================================================
 \section{The Fourier--Laplace transform}
@@ -79,7 +90,11 @@ $\R^n\times\R^{2n}$ and vanishes for $x\notin\supp\chi$, a compact set; so
 is $C^\infty$ in $(\xi,\eta)$, with derivatives taken under the bracket.
 For fixed $x$, $\zeta_j\mapsto\e^{-\iu x\cdot\zeta}$ is holomorphic, so it
 satisfies the Cauchy--Riemann equation $(\partial_{\xi_j}+\iu
-\partial_{\eta_j})\e^{-\iu x\cdot\zeta}=0$. Taking this under the bracket gives
+\partial_{\eta_j})\e^{-\iu x\cdot\zeta}=0$; directly, $\e^{-\iu x\cdot\zeta}=
+\e^{-\iu x\cdot\xi+x\cdot\eta}$ gives $\partial_{\xi_j}\e^{-\iu x\cdot\zeta}
+=-\iu x_j\e^{-\iu x\cdot\zeta}$ and $\iu\partial_{\eta_j}\e^{-\iu x\cdot
+\zeta}=\iu x_j\e^{-\iu x\cdot\zeta}$, whose sum is $0$. Taking this under
+the bracket gives
 $(\partial_{\xi_j}+\iu\partial_{\eta_j})\hat T=0$. A $C^1$ function of
 $\zeta_j=\xi_j+\iu\eta_j$ that satisfies the Cauchy--Riemann equation is
 holomorphic, so $\hat T$ is holomorphic in each $\zeta_j$; it is continuous
@@ -109,8 +124,22 @@ $\zeta_{k+1}\in I_{k+1},\dots,\zeta_n\in I_n$. The function
 $z\mapsto F(\zeta_1,\dots,\zeta_{k-1},z,\zeta_{k+1},\dots,\zeta_n)$ is
 holomorphic on $\C$ and, by the induction hypothesis, vanishes on $I_k$; by
 the identity theorem it vanishes on $\C$. This is the statement for $k$.
-For $k=n$ we get $F=0$. For the last sentence apply this to the difference.
+For $k=n$ we get $F=0$. For the last sentence apply this to the difference
+of the two functions, which is entire and vanishes on $\R^n$.
 \end{proof}
+
+Nothing of the kind holds for smooth functions of real variables: a
+non-zero test function vanishes on a non-empty open set. This rigidity of
+entire functions is what will prevent $T$ and $\hat T$ from both having
+compact support (\cref{paley-wiener:cor:both}).
+
+The next lemma prepares the main estimate. We need cut-off functions that
+are equal to $1$ on the ball $\cl{B(0,R)}$ and vanish outside a slightly
+larger ball $B(0,R+\eps)$. The narrower the transition zone, the larger the
+derivatives: a function that falls from $1$ to $0$ over a distance $\eps$
+has a first derivative of size at least $1/\eps$ somewhere. The lemma says
+that nothing worse happens: each derivative costs exactly one factor
+$1/\eps$ (\cref{paley-wiener:fig:cutoff}).
 
 \begin{lemma}[Cut-offs adapted to a scale]
 \label{paley-wiener:lem:cutoff}
@@ -139,6 +168,39 @@ $\int\abs{\partial^\alpha\rho_\delta}=\delta^{-\abs\alpha}\int\abs{
 \partial^\alpha\rho}$. With $\delta=\eps/4$ we may take $C_\alpha=4^{\abs
 \alpha}\int\abs{\partial^\alpha\rho}$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=11.5cm, height=4.6cm, axis lines=left,
+  xmin=0, xmax=2.35, ymin=0, ymax=1.3,
+  xtick={0,1,1.25,2}, xticklabels={$0$,$R$,$R+\frac14$,$R+1$},
+  ytick={0,1}, xlabel={$\abs x$}, xlabel style={at={(1,0)}, anchor=north west},
+  clip=false]
+  \addplot[thick, bookaccent, domain=0:2.35, samples=300]
+    {x<1.25 ? 1 : (x>1.75 ? 0 : 1-(3*((x-1.25)/0.5)^2-2*((x-1.25)/0.5)^3))};
+  \addplot[thick, bookexample, domain=0:2.35, samples=600]
+    {x<1.0625 ? 1 : (x>1.1875 ? 0 :
+      1-(3*((x-1.0625)/0.125)^2-2*((x-1.0625)/0.125)^3))};
+  \addplot[densely dotted, black!60] coordinates {(1,0) (1,1)};
+  \addplot[densely dotted, black!60] coordinates {(2,0) (2,0.25)};
+  \addplot[densely dotted, black!60] coordinates {(1.25,0) (1.25,0.25)};
+  \node[bookaccent, font=\footnotesize, anchor=west] at (axis cs:1.62,0.55)
+    {$\chi_\eps$, $\eps=1$};
+  \node[bookexample, font=\footnotesize, anchor=south] at (axis cs:1.125,1.04)
+    {$\chi_\eps$, $\eps=\frac14$};
+\end{axis}
+\end{tikzpicture}
+\caption{Profiles of the cut-offs $\chi_\eps$ of
+\cref{paley-wiener:lem:cutoff} as functions of $\abs x$ (schematic), for
+$\eps=1$ (blue) and $\eps=\frac14$ (orange). Both are equal to $1$ on
+$\cl{B(0,R)}$; $\chi_\eps$ vanishes outside $B(0,R+\eps)$, that is, beyond
+$R+1$ for the blue curve and beyond $R+\frac14$ for the orange one. The
+orange curve falls from $1$ to $0$ over a distance four times shorter, so
+it is four times steeper: $\sup\abs{\partial^\alpha\chi_\eps}\le
+C_\alpha\eps^{-\abs\alpha}$.}
+\label{paley-wiener:fig:cutoff}
+\end{figure}
 
 \begin{theorem}[Growth of the Fourier--Laplace transform]
 \label{paley-wiener:thm:growth}
@@ -171,9 +233,11 @@ Let $\abs\gamma\le m$. Since $\partial_x^\beta\e^{-\iu x\cdot\zeta}=
 On the support of $\chi_\eps$ we have $\abs x\le R+\eps$, so by
 \eqref{paley-wiener:eq:exp-bound}, $\abs{\e^{-\iu x\cdot\zeta}}\le
 \e^{R\abs\eta}\e^{\eps\abs\eta}\le\e\cdot\e^{R\abs\eta}$, because
-$\eps\abs\eta\le\abs\zeta/(1+\abs\zeta)\le1$. Also
+$\eps\abs\eta\le\abs\zeta/(1+\abs\zeta)\le1$. Also, by \cref{paley-wiener:lem:cutoff} with $\eps^{-1}=1+\abs\zeta$, and
+by \eqref{paley-wiener:eq:exp-bound},
 \[
   \abs{\partial^\alpha\chi_\eps}\,\abs{\zeta^{\gamma-\alpha}}
+  \le C_\alpha\eps^{-\abs\alpha}\abs\zeta^{\abs\gamma-\abs\alpha}
   \le C_\alpha(1+\abs\zeta)^{\abs\alpha}(1+\abs\zeta)^{\abs\gamma-\abs\alpha}
   \le C_\alpha(1+\abs\zeta)^m .
 \]
@@ -191,11 +255,25 @@ bounded.
 
 \begin{example}
 \label{paley-wiener:ex:examples}
-$\hat\delta_a(\zeta)=\e^{-\iu a\cdot\zeta}$, and $\abs{\e^{-\iu a\cdot\zeta}}
-\le\e^{\abs a\abs\eta}$: here $m=0$ and $R=\abs a$. For $T=\ind_{[-1,1]}$
-on $\R$, $\hat T(\zeta)=\int_{-1}^1\e^{-\iu x\zeta}\dd x=\frac{2\sin\zeta}
-\zeta$ for $\zeta\ne0$, and $\hat T(0)=2$; and $\abs{\hat T(\zeta)}\le
-\int_{-1}^1\e^{x\eta}\dd x\le2\e^{\abs\eta}$.
+\emph{A point mass.} $\hat\delta_a(\zeta)=\pair{\delta_a}{\e^{-\iu x\cdot
+\zeta}}=\e^{-\iu a\cdot\zeta}$, and by \eqref{paley-wiener:eq:exp-bound},
+$\abs{\e^{-\iu a\cdot\zeta}}=\e^{a\cdot\eta}\le\e^{\abs a\abs\eta}$: this is
+the bound of \cref{paley-wiener:thm:growth} with $m=0$ and $R=\abs a$. The
+exponent cannot be improved: for $\eta=ta/\abs a$, $t>0$, the modulus is
+exactly $\e^{\abs a\,t}=\e^{R\abs\eta}$. In the opposite direction
+$\eta=-ta/\abs a$ it is $\e^{-R\abs\eta}$: the direction in which
+$\hat T$ grows points towards the support.
+
+\emph{An indicator.} For $T=\ind_{[-1,1]}$ on $\R$ and $\zeta\ne0$,
+\[
+  \hat T(\zeta)=\int_{-1}^1\e^{-\iu x\zeta}\dd x=\Bigl[\frac{\e^{-\iu x\zeta}}
+  {-\iu\zeta}\Bigr]_{-1}^1=\frac{\e^{\iu\zeta}-\e^{-\iu\zeta}}{\iu\zeta}
+  =\frac{2\sin\zeta}\zeta ,
+\]
+and $\hat T(0)=2$. Here $m=0$ and $R=1$: $\abs{\hat T(\zeta)}\le
+\int_{-1}^1\e^{x\eta}\dd x\le2\e^{\abs\eta}$. On the imaginary axis,
+$\sin(\iu\eta)=\iu\sinh\eta$ gives $\hat T(\iu\eta)=2\sinh\eta/\eta$
+(\cref{paley-wiener:fig:growth}).
 \end{example}
 
 \begin{figure}[ht]
@@ -227,6 +305,14 @@ $2\sin\xi/\xi$, which is bounded.}
 \section{The Paley--Wiener theorem for test functions}
 \label{paley-wiener:sec:test}
 % =====================================================================
+
+The converse direction of the Paley--Wiener theorem must show that a
+function vanishes outside a ball, knowing only bounds on an entire function.
+The tool is a change of the domain of integration: the integral of an
+entire function over $\R^n$ is equal to its integral over the shifted copy
+$\R^n+\iu\eta$, provided the function decays in the real directions. In one
+variable this is Cauchy's theorem on a long rectangle
+(\cref{paley-wiener:fig:shift}).
 
 \begin{lemma}[Shifting the contour]
 \label{paley-wiener:lem:shift}
@@ -261,15 +347,55 @@ rectangle with vertices $-M$, $M$, $M+\iu\eta_k$, $-M+\iu\eta_k$,
   =\iu\int_0^{\eta_k}\bigl(g(-M+\iu s)-g(M+\iu s)\bigr)\dd s .
 \]
 
+(The four sides, taken counterclockwise, contribute $\int_{-M}^Mg(t)\dd t$,
+$\iu\int_0^{\eta_k}g(M+\iu s)\dd s$, $-\int_{-M}^Mg(t+\iu\eta_k)\dd t$ and
+$-\iu\int_0^{\eta_k}g(-M+\iu s)\dd s$, and their sum is $0$.)
+
 \emph{Step 4: the vertical sides vanish in the limit.}
-On the vertical sides $\abs{\operatorname{Im}}\le\abs\eta$ and the modulus
-of the argument is at least $M$, so with $A=\abs\eta$ the right side is at
-most $2\abs{\eta_k}C(1+M)^{-n-1}\to0$. The integrals on the left converge
-absolutely (same bound in the variable $t$), so letting $M\to\infty$,
+On the vertical sides, the argument $\zeta$ of $F$ has $k$-th coordinate
+$\pm M+\iu s$ with $s$ between $0$ and $\eta_k$; so
+$\abs{\operatorname{Im}\zeta}\le\abs\eta$ and $\abs\zeta\ge M$. By the
+hypothesis with $A=\abs\eta$, $\abs{g(\pm M+\iu s)}\le C(1+M)^{-n-1}$, and
+the right side is at most $2\abs{\eta_k}C(1+M)^{-n-1}\to0$ as $M\to
+\infty$. The integrals on the left converge absolutely as $M\to\infty$ (by
+the bound of Step~1, in the variable $t$); hence
 $\int_\R g(t)\dd t=\int_\R g(t+\iu\eta_k)\dd t$. Integrating this identity
-over the other real variables (Fubini, justified by absolute convergence)
-gives $I_{k-1}=I_k$.
+over the other real variables $\xi_j$, $j\ne k$ (Fubini's theorem, justified
+by the absolute convergence of Step~1) gives $I_{k-1}=I_k$.
 \end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1]
+  \draw[->, black!55] (-5.4,0) -- (5.6,0) node[below] {$\operatorname{Re}z$};
+  \draw[->, black!55] (0,-0.5) -- (0,2.6) node[left] {$\operatorname{Im}z$};
+  \draw[very thick, bookaccent] (-4.2,0) -- (4.2,0);
+  \draw[very thick, bookaccent, ->] (-4.2,0) -- (1.2,0);
+  \draw[very thick, bookexample] (4.2,0) -- (4.2,1.6);
+  \draw[very thick, bookexample, ->] (4.2,0) -- (4.2,0.95);
+  \draw[very thick, bookaccent] (4.2,1.6) -- (-4.2,1.6);
+  \draw[very thick, bookaccent, ->] (4.2,1.6) -- (-1.2,1.6);
+  \draw[very thick, bookexample] (-4.2,1.6) -- (-4.2,0);
+  \draw[very thick, bookexample, ->] (-4.2,1.6) -- (-4.2,0.65);
+  \node[below] at (-4.2,0) {$-M$};
+  \node[below] at (4.2,0) {$M$};
+  \node[above left] at (-4.2,1.6) {$-M+\iu\eta_k$};
+  \node[above right] at (4.2,1.6) {$M+\iu\eta_k$};
+  \node[bookaccent, below] at (-2.1,0) {$\int_{-M}^Mg(t)\dd t$};
+  \node[bookaccent, above] at (2.1,1.6) {$-\int_{-M}^Mg(t+\iu\eta_k)\dd t$};
+  \node[bookexample, right] at (4.4,0.8) {$\to0$};
+  \node[bookexample, left] at (-4.4,0.8) {$\to0$};
+\end{tikzpicture}
+\caption{The rectangle of Step~3 in the proof of
+\cref{paley-wiener:lem:shift}, drawn for $\eta_k>0$ and traversed
+counterclockwise. By Cauchy's theorem the integral of the entire function
+$g$ over the boundary is $0$. The integrals over the two vertical sides
+(orange) tend to $0$ as $M\to\infty$, because $g$ is small far from the
+origin. So the contributions of the two horizontal sides (blue) cancel in
+the limit; the top side is traversed from right to left, which gives the
+minus sign: $\int_\R g(t)\dd t-\int_\R g(t+\iu\eta_k)\dd t=0$.}
+\label{paley-wiener:fig:shift}
+\end{figure}
 
 \begin{theorem}[Paley--Wiener for test functions]
 \label{paley-wiener:thm:test}
@@ -314,8 +440,13 @@ integrand are $(\iu\xi)^\beta g(\xi)\e^{\iu x\cdot\xi}$, dominated by
 $\abs{\xi^\beta g(\xi)}$, integrable and independent of $x$) shows that
 $\varphi\in C^\infty(\R^n)$.
 
-\emph{Support.} Fix $x$ with $\abs x>R$ and $t>0$, and put $\eta=tx/\abs
-x$. The entire function $\zeta\mapsto F(\zeta)\e^{\iu x\cdot\zeta}$ satisfies
+\emph{Support.} The idea is to move the integral defining $\varphi(x)$
+from $\R^n$ to $\R^n+\iu\eta$, with $\eta$ a large multiple of $x$. There
+the factor $\e^{\iu x\cdot\zeta}$ is small, of modulus $\e^{-x\cdot\eta}=
+\e^{-\abs x\abs\eta}$, while $F$ is at most of size $\e^{R\abs\eta}$; for
+$\abs x>R$ the first effect wins. Fix $x$ with $\abs x>R$ and $t>0$, and
+put $\eta=tx/\abs x$, so that $\abs\eta=t$ and $x\cdot\eta=t\abs x$. The
+entire function $\zeta\mapsto F(\zeta)\e^{\iu x\cdot\zeta}$ satisfies
 the hypothesis of \cref{paley-wiener:lem:shift}: on $\abs{\operatorname{Im}
 \zeta}\le A$, $\abs{\e^{\iu x\cdot\zeta}}\le\e^{A\abs x}$ and $\abs{F(\zeta)}
 \le C_{n+1}(1+\abs\zeta)^{-n-1}\e^{RA}$. So, using $\abs{\e^{\iu x\cdot(\xi+
@@ -329,16 +460,16 @@ The right side is $C\e^{-t(\abs x-R)}\to0$ as $t\to\infty$, so
 $\varphi(x)=0$. Hence $\varphi$ vanishes outside $\cl{B(0,R)}$, and
 $\varphi\in\Cc^\infty(\R^n)$ with $\supp\varphi\subset\cl{B(0,R)}$.
 
-\emph{$\hat\varphi=F$.} Since $g\in L^1$, $\Four T_g=T_{\hat g}$
-(\cref{tempered:def:fourier} and the remark after it), and by part~1 of
-\cref{tempered:thm:rules}, $\Four^{-1}T_g=(2\pi)^{-n}\check{\widehat{T_g}}$,
-which is the function $x\mapsto(2\pi)^{-n}\hat g(-x)=\varphi(x)$. So
-$T_\varphi=\Four^{-1}T_g$, that is, $\Four T_\varphi=T_g$. Also
-$\Four T_\varphi=T_{\hat\varphi}$. By \cref{distributions:prop:lloc},
-$\hat\varphi=g$ almost everywhere; both are continuous, so the set where they
-differ is open and of measure zero, hence empty. So the entire functions
-$\hat\varphi$ and $F$ agree on $\R^n$, and they are equal by
-\cref{paley-wiener:lem:uniqueness}.
+\emph{$\hat\varphi=F$.} Since $g\in L^1$, \cref{tempered:lem:inverse-l1}
+(with $b=g$) says that $\Four^{-1}T_g=T_\varphi$; that is,
+$\Four T_\varphi=T_g$. On the other hand $\varphi$ is a test function, so
+$\Four T_\varphi=T_{\hat\varphi}$ (the remark after
+\cref{tempered:def:fourier}). Thus $T_{\hat\varphi}=T_g$, and by
+\cref{distributions:prop:lloc}, $\hat\varphi=g$ almost everywhere on
+$\R^n$. Both functions are continuous, so the set where they differ is
+open and of measure zero, hence empty. Therefore the entire functions
+$\hat\varphi$ and $F$ agree on $\R^n$, and by
+\cref{paley-wiener:lem:uniqueness} they are equal on $\C^n$.
 \end{proof}
 
 % =====================================================================
@@ -402,6 +533,31 @@ real directions: test functions give decay faster than any power, a
 distribution of order $m$ gives growth at most like $\abs\zeta^m$.
 \end{intuition}
 
+Here is how the theorem is read on $\C$ ($n=1$). The function $\cos\zeta=
+\frac12(\e^{\iu\zeta}+\e^{-\iu\zeta})$ is entire and $\abs{\cos\zeta}\le
+\e^{\abs{\operatorname{Im}\zeta}}$, so it is the transform of a
+distribution supported in $[-1,1]$: indeed $\cos\zeta=\hat T(\zeta)$ for
+$T=\frac12(\delta_1+\delta_{-1})$. A polynomial $P(\zeta)=\sum_kc_k\zeta^k$
+satisfies the estimate with $R=0$, so it is the transform of a distribution
+supported at the origin: $P=\hat T$ with $T=\sum_kc_k(-\iu)^k\delta^{(k)}$,
+since $\widehat{\delta^{(k)}}(\zeta)=(\iu\zeta)^k$. The function
+$\e^{-\zeta^2}$ is entire, but on the imaginary axis it is $\e^{\eta^2}$,
+which grows faster than every $\e^{R\abs\eta}$: it is not the transform of
+any compactly supported distribution
+(\cref{paley-wiener:exr:gaussian}).
+
+\begin{pitfall}[The estimate sees a ball, not the support]
+The theorem relates the exponent $R$ to the smallest ball $\cl{B(0,R)}$
+centred at the origin that contains $\supp T$, and to nothing finer. On
+$\R$, the distributions $\frac12(\delta_1+\delta_{-1})$, with support
+$\{-1,1\}$, and $\ind_{[-1,1]}$, with support $[-1,1]$, both satisfy the
+estimate with $R=1$ (their transforms are $\cos\zeta$ and $2\sin\zeta/
+\zeta$) and with no smaller $R$: by the theorem, an estimate with
+$R'<1$ would force the support into $[-R',R']$. A support that is not
+centred is also seen through the ball: for $\delta_a$ the exponent is
+$R=\abs a$ (\cref{paley-wiener:ex:examples}).
+\end{pitfall}
+
 % =====================================================================
 \section{Consequences}
 \label{paley-wiener:sec:consequences}
@@ -425,7 +581,14 @@ which is a non-empty open set.
 \end{proof}
 
 This settles the claim made in \cref{ch:tempered}: $\Four$ maps $\Ssp$ onto
-$\Ssp$, but it does not map $\Cc^\infty$ into $\Cc^\infty$.
+$\Ssp$, but it does not map $\Cc^\infty$ into $\Cc^\infty$. The hypothesis
+that $T$ has compact support is essential: a Schwartz function can very
+well have a transform that vanishes on an open set, or even has compact
+support. Take any non-zero test function $\psi$ and $\varphi=\Four^{-1}
+\psi\in\Ssp$; then $\hat\varphi=\psi$ has compact support, and the
+corollary shows that $\varphi$ itself does not
+(\cref{paley-wiener:exr:interval}). Functions of this kind, in $L^2$, are
+the subject of the rest of the section.
 
 \begin{definition}[Band-limited function]
 \label{paley-wiener:def:band-limited}
@@ -481,6 +644,28 @@ $(W,\infty)$ or in $(-\infty,-W)$, and by
 \cref{distributions:prop:lloc} (applied on these two open sets) $\Four f=0$
 almost everywhere outside $[-W,W]$.
 \end{proof}
+
+The basic example is the cardinal sine. For $W>0$ let $f(x)=\frac{\sin
+Wx}{\pi x}$ (and $f(0)=\frac W\pi$). By \cref{fourier-schwartz:ex:three},
+$\Four(\ind_{[-W,W]})(x)=\frac{2\sin Wx}x$; since $\ind_{[-W,W]}$ is even,
+the inverse transform is $\Four^{-1}(\ind_{[-W,W]})(x)=\frac1{2\pi}\cdot
+\frac{2\sin Wx}x=f(x)$ (\cref{tempered:lem:inverse-l1}; this function is
+also the inverse $L^2$ transform of $\ind_{[-W,W]}\in L^2$, by the remark
+after \cref{tempered:def:fourier}). So $f\in L^2(\R)$ and
+$\Four f=\ind_{[-W,W]}$:
+$f$ is band-limited with band $[-W,W]$. The entire function of
+\cref{paley-wiener:prop:band-limited} is $F(z)=\frac{\sin Wz}{\pi z}$, and
+the bound of the proposition reads $\abs{F(x+\iu y)}\le\frac{\sqrt{2W}}
+{2\pi}\cdot\sqrt{2W}\,\e^{W\abs y}=\frac W\pi\e^{W\abs y}$, with equality
+at $z=0$.
+
+A consequence of \cref{paley-wiener:prop:band-limited} is the form of the
+uncertainty principle used in signal processing: \emph{a non-zero
+band-limited function cannot vanish on a non-empty open interval}; in
+particular it cannot have compact support. Indeed, if $f=0$ almost
+everywhere on an interval $I$, the continuous function $F|_\R$ vanishes on
+$I$; by the identity theorem $F=0$ on $\C$, hence $f=0$ almost everywhere.
+A signal cannot be limited both in time and in frequency.
 
 The classical theorem of Paley and Wiener (\emph{Fourier Transforms in the
 Complex Domain}, 1934) needs a weaker hypothesis than
