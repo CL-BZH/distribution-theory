@@ -27,10 +27,8 @@ of van Dijk and Zemanian for the Laplace transform, and Aronszajn,
 Paulsen & Raghupathi, Rahimi & Recht and Rasmussen & Williams for kernels,
 are cited where they are followed. See [`references/`](references/README.md).
 
-**Status: first complete draft.** All eighteen chapters and both
-appendices are written, each with exercises and complete solutions. The
-draft has not yet been read through by the author; the concordance below
-was checked against the sources chapter by chapter.
+**Status.** All eighteen chapters and both appendices are complete, each
+with exercises and full solutions. The text may still be revised.
 
 The PDFs are rebuilt by GitHub Actions on every push to `main`:
 
